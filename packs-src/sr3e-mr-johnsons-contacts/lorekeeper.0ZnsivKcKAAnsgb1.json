@@ -285,7 +285,8 @@
       "ccef7a1dacabce87",
       "fbf22bef8169ff6b",
       "396570892c928b79",
-      "2cf4ea70fb222c8c"
+      "2cf4ea70fb222c8c",
+      "2c59fec4f01090c0"
     ],
     "effects": [],
     "folder": "1d8a3ad0f30e8fb9",
@@ -420,6 +421,41 @@
         "systemVersion": null,
         "createdTime": 1788537621562,
         "modifiedTime": 1788537621562,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!0ZnsivKcKAAnsgb1.2c59fec4f01090c0": {
+      "_id": "2c59fec4f01090c0",
+      "name": "Talismongering",
+      "type": "skill",
+      "system": {
+        "skillName": "Talismongering",
+        "rating": 3,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
         "lastModifiedBy": null
       }
     },

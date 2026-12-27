@@ -53,8 +53,8 @@
           "force": 0
         },
         "magic": {
-          "base": 7,
-          "value": 7,
+          "base": 6,
+          "value": 6,
           "mod": 0,
           "force": 0
         },
@@ -707,7 +707,8 @@
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": 1
+        "rating": 1,
+        "focusActive": true
       },
       "_id": "Lpedx7RQ5wyVkTa9",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
@@ -718,7 +719,11 @@
         "default": 0,
         "ge55aFMax5sNd2Ho": 3
       },
-      "flags": {},
+      "flags": {
+        "The2ndChumming3e": {
+          "bonded": true
+        }
+      },
       "_stats": {
         "coreVersion": "14.364",
         "systemId": "The2ndChumming3e",

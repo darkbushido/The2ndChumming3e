@@ -178,7 +178,9 @@ export async function run(t) {
   t.ok('whisperGM: a player\'s client asks the GM\'s to post it', /return SR3EQuery\.asGM\('sr3e\.gm\.whisper', \{ content, speaker, style \}\);/.test(query));
   t.ok('…blind when no GM is on', /blind: true/.test(query));
   // Files that still whisper by hand: each does it on a GM's client alone, or to the owners as well.
-  const byHand = { 'SR3EQuery.js': 2, 'sr3e.js': 2, 'SR3EConcealment.js': 1, 'SR3EDetection.js': 1, 'SR3EHostRun.js': 1, 'SR3ENpcReset.js': 1, 'SR3EStreet.js': 1, 'documents/SR3EWard.js': 1 };
+  const byHand = { 'SR3EQuery.js': 2, 'sr3e.js': 2, 'SR3EConcealment.js': 1, 'SR3EDataSearch.js': 1, 'SR3EDetection.js': 1, 'SR3EHostRun.js': 1, 'SR3ENpcReset.js': 1, 'SR3EStreet.js': 1, 'documents/SR3EWard.js': 1,
+    'SR3EOrthoWorms.js': 1,     // a private result card: the GMs and the player who rolled
+    'macros/import-sr3-character.js': 1 };   // the creation check card: the GMs and whoever imported (TODO 437)
   const found = {};
   for (const f of fs.readdirSync(new URL('../scripts/', import.meta.url), { recursive: true }).map(x => String(x).replaceAll('\\', '/')).filter(x => x.endsWith('.js'))) {
     const n = (read(f).match(/users\.filter\(u => u\.isGM\)\.map|getWhisperRecipients\('GM'\)|users\.filter\(u => u\.isGM \|\| payer/g) ?? []).length;

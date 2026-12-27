@@ -10,7 +10,7 @@
  *   attack; kept through the opponent's position attack; lost when either icon evades detection (p.225).
  * - **Position Attack:** a win lets the icon lower the TN of its next attack, or raise its Power, by the net successes;
  *   if the OPPOSING icon wins, that icon gets the bonus (p.225).
- * - **Slow** (p.224): Security Value against the Slow Rating; each 2 net successes costs the IC 1 action; proactive IC only.
+ * - **Slow** (p.222): Security Value against the Slow Rating; each 2 net successes costs the IC 1 action; proactive IC only.
  */
 
 export const MANEUVERS = {
@@ -109,7 +109,17 @@ export const OrthodoxManeuvers = {
     };
   },
 
-  /* ── Slow (p.224) ── */
+  /* ── Slow (SR3 p.222) ── */
+
+  /**
+   * Slow's Opposed Test (SR3 p.222; SR3 p.39): each side rolls its own Rating against a TN equal to the other's, never under 2 —
+   * the Slow Rating's dice against the Security Value, the Security Value's dice against the Slow Rating. `mods` is what the
+   * decker's own tests carry (wounds, Condition Monitor, recorded bonus).
+   */
+  slowTest({ rating, securityValue, mods = 0 }) {
+    const sv = whole(securityValue), r = whole(rating);
+    return { deckerDice: Math.max(1, r), deckerTN: Math.max(2, sv + (Number(mods) || 0)), icDice: Math.max(1, sv), icTN: Math.max(2, r) };
+  },
 
   /** Reactive IC is not vulnerable to Slow. */
   slowWorks(proactive) {

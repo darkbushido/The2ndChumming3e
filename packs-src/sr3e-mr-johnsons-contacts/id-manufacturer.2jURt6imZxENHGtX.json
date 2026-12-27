@@ -453,8 +453,8 @@
             "costPerMp": 200
           },
           "response": {
-            "value": 4,
-            "base": 4,
+            "value": 2,
+            "base": 2,
             "maxLevel": 0,
             "initiativeDice": 0,
             "reactionBonus": 0
@@ -663,10 +663,10 @@
     },
     "!actors.items!2jURt6imZxENHGtX.53f0b9ef9cc10af1": {
       "_id": "53f0b9ef9cc10af1",
-      "name": "Shotgun",
+      "name": "Shotguns",
       "type": "skill",
       "system": {
-        "skillName": "Shotgun",
+        "skillName": "Shotguns",
         "rating": 4,
         "linkedAttribute": "quickness",
         "category": "Combat skills",

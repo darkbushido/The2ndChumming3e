@@ -269,7 +269,8 @@
       "d6d5ebec34278318",
       "a1464a9c76e7dd8e",
       "02f8ec56a44dec82",
-      "203bcfb8a91a8788"
+      "203bcfb8a91a8788",
+      "1e0e298162b465b7"
     ],
     "effects": [],
     "folder": "bdb57608de38aa01",
@@ -408,6 +409,41 @@
         "systemVersion": null,
         "createdTime": 1788537621570,
         "modifiedTime": 1788537621570,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!E75RdSBD50bLjG7W.1e0e298162b465b7": {
+      "_id": "1e0e298162b465b7",
+      "name": "[Relevant Related Field]",
+      "type": "skill",
+      "system": {
+        "skillName": "[Relevant Related Field]",
+        "rating": 6,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
         "lastModifiedBy": null
       }
     },
@@ -997,7 +1033,7 @@
         "era": "2060s (3e)",
         "cost": 144000,
         "streetIndex": 0,
-        "availability": "16/7 days",
+        "availability": "6/7 days",
         "legalityCode": "4P-S",
         "weight": 0,
         "notes": "Well-rounded professional deck.",
@@ -1030,8 +1066,8 @@
             "costPerMp": 200
           },
           "response": {
-            "value": 3,
-            "base": 3,
+            "value": 1,
+            "base": 1,
             "maxLevel": 0,
             "initiativeDice": 0,
             "reactionBonus": 0

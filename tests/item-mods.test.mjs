@@ -146,7 +146,7 @@ export async function run(t) {
     /_processSubmitData\(event, form, submitData, options\) \{\s*if \(this\.document\._sr3eHost\) return this\.document\.update\(submitData\);/.test(sheet));
   t.ok('…and is editable by whoever owns the host', /get isEditable\(\) \{\s*const host = this\.document\._sr3eHost;\s*return host \? host\.isOwner/.test(sheet));
   t.ok('the Installed mods and Changes sections are on the sheet', /\$\{this\._modsSection\(\)\}/.test(sheet) && /\$\{this\._modifiersSection\(\)\}/.test(sheet));
-  t.ok('…wired before the isEditable bail-out, so ✎ works on a read-only sheet', /_onRender\(_context, _options\) \{\s*this\._wireMods\(this\.element\);\s*if \(!this\.isEditable\) return;/.test(sheet));
+  t.ok('…wired before the isEditable bail-out, so ✎ works on a read-only sheet', /_onRender\(_context, _options\) \{\s*(?:PageRefs\.apply[^\n]*\s*)?this\._wireMods\(this\.element\);\s*if \(!this\.isEditable\) return;/.test(sheet));
 
   const actorSheet = read('scripts/sheets/SR3EActorSheet.js');
   t.ok('a mod dropped on a host\'s row is installed — only a mod, so a gun dragged over a gun still sorts',

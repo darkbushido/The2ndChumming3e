@@ -173,6 +173,7 @@ export const SR3EStress = {
     const plan = Stress.plan({
       kind:      isItem ? item.type : 'attribute',
       grade:     isItem ? (item.system?.grade ?? '') : '',
+      category:  isItem ? (item.system?.biowareCategory ?? '') : '',
       attribute: isItem ? 0 : SR3EStress.unaugmented(actor, id),
       points:    after,
       integrity: isItem ? (integrity || Number(item.system?.integrity) || 0) : 0,
@@ -246,12 +247,13 @@ export const SR3EStress = {
       .filter(e => e.essence > 0);
   },
 
-  /** Both assignments, with the cyberzombie's doubling applied when the flag is set · p.127. */
+  /** Both assignments. Essence slots double up only for a cyberzombie (p.127); Bio Index slots double up for anyone
+   * with more bioware than six slots hold (p.128) — Bio Index goes up to 9. */
   assignments(actor) {
     const doubleUp = !!actor?.system?.cybermancy?.is;
     return {
       cyberware: CyberSlots.assignSlots(SR3EStress.slotEntries(actor, 'cyberware'), { doubleUp }),
-      bioware:   CyberSlots.assignSlots(SR3EStress.slotEntries(actor, 'bioware'),   { doubleUp }),
+      bioware:   CyberSlots.assignSlots(SR3EStress.slotEntries(actor, 'bioware'),   { doubleUp: true }),
     };
   },
 
@@ -289,11 +291,11 @@ export const SR3EStress = {
           <input type="number" id="sr-we-count" value="" min="0" max="20" placeholder="auto" style="width:56px"/>
         </label>
         <label style="display:block;font-size:12px">
-          <input type="checkbox" id="sr-we-electrical"/> Electrical attack (M&amp;M p.129)
+          <input type="checkbox" id="sr-we-electrical"/> Electrical attack (M&amp;M p.127)
         </label>
         <p style="font-size:11px;color:var(--sr-muted);margin:6px 0 0">
-          Electrical damage skips the Wound Effect Table — every effect goes straight to the
-          cybersystem, plus an extra 1D6 each where 1-2 damages another implant.
+          Against a character with cyberware, electrical damage skips the Wound Effect Table — every effect goes
+          straight to the cybersystem, plus an extra 1D6 each where 1-2 damages another implant.
           ${cyber.length ? '' : '<br/><strong>This character has no cyberware</strong>, so cybersystem results are ignored.'}
           ${bio.length ? '' : '<br/><strong>No bioware</strong>, so bioware results are ignored.'}
         </p>`,
@@ -331,9 +333,10 @@ export const SR3EStress = {
 
     for (let i = 0; i < effects; i++) {
       // ⚠ Electrical damage does NOT roll the Wound Effect Table — "apply the wound effect as
-      //    described in Determine System Affected" (p.129). Only the extra spread die is rolled.
-      const type = result.electrical
-        ? { type: 'cyberware', label: 'Cybersystem damage (electrical)', page: 'M&M p.129' }
+      //    described in Determine System Affected" (p.127). Only the extra spread die is rolled.
+      // Only for a character WITH cyberware; anyone else takes an electrical hit on the ordinary table.
+      const type = result.electrical && has.hasCyberware
+        ? { type: 'cyberware', label: 'Cybersystem damage (electrical)', page: 'M&M p.127' }
         : CyberSlots.woundEffectType((await new Roll('1d6').evaluate()).total);
 
       if (!CyberSlots.applies(type.type, has)) {
@@ -343,7 +346,7 @@ export const SR3EStress = {
 
       const d = (await new Roll('1d6').evaluate()).total;
       const hit = CyberSlots.systemHit(maps[type.type], d);
-      const extra = result.electrical
+      const extra = result.electrical && type.type === 'cyberware'
         ? CyberSlots.electricalSpreads((await new Roll('1d6').evaluate()).total)
         : false;
       rows.push({ type, d, hit, extra });
@@ -374,7 +377,7 @@ export const SR3EStress = {
           ${r.hit.partial ? ` — <span style="color:var(--sr-amber)">${Math.round(r.hit.hitChance * 100)}% chance of a hit</span>` : ''}
         </div>
         <div class="sr-roll-meta" style="color:var(--sr-muted);font-size:11px">${esc(r.hit.note)}${
-          r.extra ? ' ⚡ The extra die damages <strong>another</strong> implant too (M&amp;M p.129).' : ''}</div>
+          r.extra ? ' ⚡ The extra die damages <strong>another</strong> implant too (M&amp;M p.127).' : ''}</div>
         ${buttons ? `<div class="sr-soak-action">${buttons}</div>` : ''}`;
     }).join('');
 

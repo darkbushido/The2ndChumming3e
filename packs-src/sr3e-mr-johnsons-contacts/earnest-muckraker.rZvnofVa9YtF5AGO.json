@@ -278,7 +278,11 @@
       "673cf8a47564ef84",
       "1d708e157987c207",
       "69f0a3d7a4b0ed4d",
-      "bf796c7d164f6863"
+      "bf796c7d164f6863",
+      "de3d550b26765b91",
+      "3e5f0b1b2f07a127",
+      "6be80ce518f63eb9",
+      "7c6f51d0722a2220"
     ],
     "effects": [],
     "folder": "f9e325c54986605b",
@@ -538,6 +542,47 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!rZvnofVa9YtF5AGO.3e5f0b1b2f07a127": {
+      "_id": "3e5f0b1b2f07a127",
+      "name": "Ear Hearing Amplification",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
+      "system": {
+        "cyberwareCategory": "Earware",
+        "essenceCost": 0.2,
+        "cost": 3500,
+        "availability": "4/48 hours",
+        "streetIndex": 1.25,
+        "legalCode": "Legal",
+        "mods": "",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "sr3.299",
+        "grade": "Standard",
+        "rating": null,
+        "description": "Similar to shotgun microphone\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "srcgName": "Ear Hearing Amp",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0399",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621574,
+        "modifiedTime": 1788537621574,
+        "lastModifiedBy": null
+      }
+    },
     "!actors.items!rZvnofVa9YtF5AGO.4fn0SfLEjW6a2Un8": {
       "name": "Disguise Kit",
       "type": "gear",
@@ -685,6 +730,87 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!rZvnofVa9YtF5AGO.6be80ce518f63eb9": {
+      "_id": "6be80ce518f63eb9",
+      "name": "Ear Recorder",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
+      "system": {
+        "cyberwareCategory": "Earware",
+        "essenceCost": 0.3,
+        "cost": 7000,
+        "availability": "8/48 hours",
+        "streetIndex": 2,
+        "legalCode": "12P-N",
+        "mods": "",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "sr3.299",
+        "grade": "Standard",
+        "rating": null,
+        "description": "Record what is heard\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.3 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0402",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621574,
+        "modifiedTime": 1788537621574,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!rZvnofVa9YtF5AGO.7c6f51d0722a2220": {
+      "_id": "7c6f51d0722a2220",
+      "name": "Sound Filter",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
+      "system": {
+        "cyberwareCategory": "Earware",
+        "essenceCost": 0.2,
+        "cost": 10000,
+        "availability": "6/48 hours",
+        "streetIndex": 1.25,
+        "legalCode": "Legal",
+        "mods": "",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "sr3.299",
+        "grade": "Standard",
+        "rating": 1,
+        "description": "+1 die to sound Perception, 2x against white noise\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that changes or protects hearing — filters, amplification, other frequencies, recording. It costs Essence. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
+      },
+      "effects": [],
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1789435951595,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0403",
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      }
+    },
     "!actors.items!rZvnofVa9YtF5AGO.8795a530a37f6590": {
       "_id": "8795a530a37f6590",
       "name": "Car",
@@ -820,14 +946,14 @@
       }
     },
     "!actors.items!rZvnofVa9YtF5AGO.Fl9Q5lO0j3W3yTNw": {
-      "name": "Micro-recorder",
+      "name": "Micro-recorder [Rating 5]",
       "type": "gear",
       "system": {
-        "quantity": 5,
+        "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 5
       },
       "_id": "Fl9Q5lO0j3W3yTNw",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
@@ -1186,14 +1312,14 @@
       }
     },
     "!actors.items!rZvnofVa9YtF5AGO.dTsyEvqVCxowx2aL": {
-      "name": "Shotgun Microphone",
+      "name": "Shotgun Microphone [Rating 4]",
       "type": "gear",
       "system": {
         "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 4
       },
       "_id": "dTsyEvqVCxowx2aL",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
@@ -1215,6 +1341,47 @@
         "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
+      }
+    },
+    "!actors.items!rZvnofVa9YtF5AGO.de3d550b26765b91": {
+      "_id": "de3d550b26765b91",
+      "name": "Ears Cyber Replacement",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
+      "system": {
+        "cyberwareCategory": "Earware",
+        "essenceCost": 0.3,
+        "cost": 4000,
+        "availability": "2/24 hours",
+        "streetIndex": 0.75,
+        "legalCode": "Legal",
+        "mods": "",
+        "capacity": 0.5,
+        "isReplacement": false,
+        "bookPage": "sr3.299",
+        "grade": "Standard",
+        "rating": null,
+        "description": "Holds .5 Essence of ear mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that changes or protects hearing — filters, amplification, other frequencies, recording. It costs Essence. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.3 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "srcgName": "Ears Cyber Repl",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0397",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621573,
+        "modifiedTime": 1788537621573,
+        "lastModifiedBy": null
       }
     },
     "!actors.items!rZvnofVa9YtF5AGO.e190ea4a2946eb5a": {
@@ -1329,14 +1496,14 @@
       }
     },
     "!actors.items!rZvnofVa9YtF5AGO.yHf1Q6buIrTuWzmT": {
-      "name": "Micro-transceiver",
+      "name": "Micro-transceiver [Rating 3]",
       "type": "gear",
       "system": {
-        "quantity": 3,
+        "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 3
       },
       "_id": "yHf1Q6buIrTuWzmT",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",

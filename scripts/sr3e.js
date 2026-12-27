@@ -1,5 +1,6 @@
 import { MagicalPower } from './data/magical-power.mjs';
 import { SkillDescriptions } from './data/skill-descriptions.mjs';
+import { RollClicks } from './data/roll-mode.mjs';
 import { CharacterData, NpcData, VehicleData, ICData, HostData, AgentData, WardData } from './data/ActorDataModels.js';
 import {
   MeleeData, ProjectileData, ThrownData, FirearmData, AmmunitionData,
@@ -55,6 +56,7 @@ import { SR3EVisibleThreat, THREAT_FLAG } from './SR3EVisibleThreat.js';
 import { SR3EItemMods } from './SR3EItemMods.js';
 import { SR3EDesignImport } from './SR3EDesignImport.js';
 import { SR3ELegwork } from './SR3ELegwork.js';
+import { SR3EDataSearch } from './SR3EDataSearch.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EAstralDomains } from './SR3EAstralDomains.js';
@@ -79,11 +81,13 @@ import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
 import { SR3ECalendar } from './SR3ECalendar.js';   // 📅 TODO 318
 import { SR3EUpkeep } from './SR3EUpkeep.js';       // 💴 TODO 190
+import { SR3ESurprise } from './SR3ESurprise.js';   // ⚡ TODO 440 — who is surprised by whom (SR3 p.109)
 import { SR3EEdgesFlaws } from './SR3EEdgesFlaws.js';   // ⚖ TODO 432 — Edges and Flaws (SRComp pp.15-31)
 import { EdgesFlaws } from './data/edges-flaws.mjs';
 import { NullsheenMagic, NullsheenVehicles, NullsheenLog } from './data/nullsheen-map.mjs';   // TODO 303 — the importer and the exporter share Nullsheen's names
 import { NullsheenChargen } from './data/nullsheen-chargen.mjs';   // what a Nullsheen character spent, and its foci
 import { NullsheenEdges } from './data/nullsheen-edges.mjs';   // TODO 434 — the importer makes real Edge and Flaw items
+import { CreationCheck } from './data/creation-check.mjs';   // TODO 437 — the import report's creation rules check
 import { SR3EContactRules } from './SR3EContactRules.js';   // 🤝 TODO 431 — the Companion's contact upkeep, raising, Wrong Party, enemies
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
@@ -115,7 +119,10 @@ import { SR3EMoveRuler } from './SR3EMoveRuler.js';   // TODO 429 — the walk/r
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC that does not fight like killer IC
+import { SR3EOrthoAsist } from './SR3EOrthoAsist.js';   // TODO 441 — the jack-out test
+import { SR3EOrthoWorms } from './SR3EOrthoWorms.js';   // TODO 441 — worms, Matrix pp.92-94
 import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
+import { SR3EOrthoHost } from './SR3EOrthoHost.js';   // TODO 441 — the host side: shutdown, paydata, random sheaf (Matrix pp.49-50, 112-116)
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps, STEP_BUTTONS } from './data/open-steps.mjs';
@@ -144,6 +151,7 @@ Hooks.once('init', () => {
   SR3EActionLedger.register();   // sr3e.action.charge — TODO 48
   SR3ECombat.registerQuickStrike();   // sr3e.combat.quickStrike — TODO 78
   SR3ECombat.registerNextTurn();      // sr3e.combat.nextTurn — a player's End Turn, TODO 241
+  SR3ESurprise.registerQueries();     // sr3e.surprise.record / .set — TODO 440
   SR3EOrders.registerSettings();      // ⏱ Downtime / In session and what is waiting — TODO 288
   SR3EOrders.registerQueries();       // sr3e.orders.place / sr3e.orders.recover — TODO 288
 
@@ -201,14 +209,18 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EEdgesFlaws, EdgesFlaws, NullsheenEdges, NullsheenChargen, NullsheenMagic, NullsheenVehicles, NullsheenLog, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EEdgesFlaws, EdgesFlaws, NullsheenEdges, CreationCheck, NullsheenChargen, NullsheenMagic, NullsheenVehicles, NullsheenLog, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EDataSearch, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
+  game.sr3e.SR3EOrthoAsist = SR3EOrthoAsist;
+  game.sr3e.SR3EOrthoWorms = SR3EOrthoWorms;
   game.sr3e.SR3EOrthoCyber = SR3EOrthoCyber;   // TODO 403/405 — Orthodox cybercombat extras
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
+  game.sr3e.SR3ESurprise = SR3ESurprise;   // TODO 440
+  game.sr3e.releaseClaim = _releaseClaim;   // TODO 439
 
   // TODO 260: name an actor on a card by actorRef (a token actor's uuid, else its id) and read it back with
   // actorFrom (a plain id resolves exactly as game.actors.get did). An unlinked token's actor shares its sidebar
@@ -477,6 +489,26 @@ Hooks.once('init', () => {
    * engaged; the book's ways out are a Biotech (4) Test, a biomonitor, or falling unconscious
    * at Deadly Physical. Stun never knocks the character out while it is running.
    */
+  // TODO 439 — each player's own choice, on their own browser. Read in one place: SR3EActor.physicalMode.
+  game.settings.register('The2ndChumming3e', 'physicalDice', {
+    name: 'Physical dice — type in my rolls',
+    hint: 'Your rolls ask for the successes on your own dice (initiative: the total) instead of rolling. Shift-click a '
+        + 'roll to swap for that one roll. Roll explosions yourself: typed rolls have no 💥 button and cannot be held '
+        + 'for Karma. Whoever makes a roll uses their own setting, both sides of an opposed card included. Still rolled '
+        + 'for you: Open Tests (chase Driver Points), and automatic side rolls such as durations, grenade scatter, a '
+        + 'spirit resisting banishment and IC defending against a program.',
+    scope: 'client',
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+  document.addEventListener('click', event => {
+    if (!event.isTrusted) return;   // a card that clicks itself is not the player's click
+    const control = event.target?.closest?.('button, [data-action], a') ?? null;
+    // Shift counts on a control only: a GM Shift-clicks tokens to select several, and the next automatic roll is not theirs to type.
+    RollClicks.note({ shift: event.shiftKey && !!control, inDialog: !!event.target?.closest?.('dialog'), control });
+  }, true);
+
   game.settings.register('The2ndChumming3e', 'painEditorHidesWounds', {
     name: 'Pain Editor and Damage Compensators hide wounds from players',
     hint: 'While a Pain Editor is engaged, or whenever Damage Compensators are installed (M&M '
@@ -498,6 +530,7 @@ Hooks.once('init', () => {
   // keep the Waiting-on panel and the chat-tab count current.
   SR3EOpenSteps.registerSettings();
   SR3EOpenSteps.registerHooks();
+  SR3EOrthoHost.registerHooks();   // TODO 441 — a new combat round reminds the GM of a running shutdown
 
   // Magical groups (MitS pp.62-65, TODO 378) — one shared record per group, edited by the GM's Magical Groups window.
   game.settings.register('The2ndChumming3e', 'magicGroups', {
@@ -1507,7 +1540,8 @@ async function _openChunkySalsaCalculator(opts = {}) {
       ? t.waves.map(w => `<div style="font-size:11px;color:var(--sr-muted);padding-left:8px;">• ${w.label}: ${w.power}${t.level}</div>`).join('')
       : '';
     const breakdown    = t.waves.length > 1 ? ` (${t.waves.map(w => w.power).join('+')}=)` : '';
-    const soakPayload  = JSON.stringify({ targetActorId: t.actorId, power: t.power, level: t.level, isStun: false, armorType: 'ballistic', label: 'Confined Blast' });
+    // The soak card's own field names; `areaBlast` picks Impact armour (SR3 p.119).
+    const soakPayload  = JSON.stringify({ targetActorId: t.actorId, stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true });
     return `
       <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--sr-border);">
         <div style="font-size:12px;font-weight:bold;margin-bottom:2px;">${t.name}</div>
@@ -1980,6 +2014,7 @@ async function _openEscapeArtistCalculator() {
 Hooks.on('renderCombatTracker', (_app, html) => {
   const el  = html instanceof HTMLElement ? html : html[0];
   SR3EMoveRuler.decorateTracker(el);   // TODO 429 — Walk / Run / Stationary per row (guarded per row)
+  SR3ESurprise.decorateTracker(game.combat, el);   // TODO 440 — who is surprised, and the GM's ⚡ window
 
   // Label drone and jumped-in combatants
   const combat = game.combat;
@@ -3092,6 +3127,8 @@ function _claimBtn(btn, mid, cls, idx) {
   const key = `${mid}|${cls}|${idx}`;
   if (_usedButtons.has(key)) { btn.disabled = true; return false; }
   _usedButtons.add(key);
+  // TODO 439: kept until a roll lands, so a cancelled typed-dice window can release the button.
+  RollClicks.claim({ messageId: mid, key, btn, html: btn.innerHTML });
   btn.disabled = true;
   return true;
 }
@@ -3126,6 +3163,21 @@ async function _runOrRevive(btn, mid, key, i, run, step = null) {
     await SR3EOpenSteps.mark(mid, OpenSteps.key(step, i), who ? `${STEP_BUTTONS[step].label} — ${who}` : STEP_BUTTONS[step].label);
   }
   return true;
+}
+
+/**
+ * A typed-dice window was cancelled (TODO 439): the claimed button is live again here, and its ⏳ step comes off the card.
+ * ⚠ Not a corner's Submit: both corners stay in and the GM's ⚔ Resolve now rolls it, as a cancelled opposed roll does.
+ */
+async function _releaseClaim({ messageId, key, btn, html, marks }) {
+  if (key.includes('|csubmit-')) return;
+  _usedButtons.delete(key);
+  delete btn.dataset.sr3eStepMarked;
+  try {
+    if (marks.length) await game.sr3e.SR3EQuery.asGM('sr3e.card.unmark', { messageId, roles: marks });
+  } catch (err) { console.warn('SR3E | could not take the step back off the card:', err); }
+  // Deferred: the cancelled handler still has its own "Rolling…" reset to run, and this has the last word.
+  setTimeout(() => { btn.innerHTML = html; _reviveBtn(btn, messageId); }, 0);
 }
 
 /* ── Shared "who has acted" state (TODO 42) ──────────────────────────────────
@@ -3170,7 +3222,9 @@ async function _claimExplosion(mid, cls, i) {
 /** Record that `role` has acted on this card. Routed to the GM; safe to await. */
 async function _markActed(messageId, role, label, data) {
   try {
-    return await game.sr3e.SR3EQuery.asGM('sr3e.card.mark', { messageId, role, label, data });
+    const res = await game.sr3e.SR3EQuery.asGM('sr3e.card.mark', { messageId, role, label, data });
+    if (!res?.already) RollClicks.marked(messageId, role);
+    return res;
   } catch (err) {
     // Never let bookkeeping break the action the user actually asked for.
     console.warn('SR3E | could not record card progress:', err);
@@ -3607,6 +3661,26 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 🔎 Data search fees · Matrix p.130 (TODO 441): the searcher's owner or the GM. The claim is recorded on the
+  // message, so a second client cannot pay again. (👂 on the same card is the Wrong Party button, GM-only.)
+  html.querySelectorAll('.sr-search-pay-btn').forEach((btn, i) => {
+    if (_actedOn(message).searchPay) return _denyBtn(btn, 'These search fees have been paid.');
+    if (!_checkBtn(btn, mid, 'searchPay', i)) return;
+    const p = _payload(btn);
+    if (!p) return;
+    if (!_mine(p)) return _denyBtn(btn, 'Only this character\'s owner (or the GM) pays these fees.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'searchPay', i)) return;
+      const claim = async () => !(await _markActed(mid, 'searchPay', 'fees paid'))?.already;
+      if (!await SR3EDataSearch.pay(p, { claim }) && !_actedOn(game.messages.get(mid)).searchPay) {   // cancelled
+        _usedButtons.delete(`${mid}|searchPay|${i}`);
+        _reviveBtn(btn, mid);
+      }
+    });
+  });
+
   // Rule of Six explosion button
   html.querySelectorAll('.sr-explode-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'explode', i)) return;
@@ -4022,7 +4096,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     melee:       (btn, shift) => SR3EActor.handleMeleeRoll(btn, shift),
     astral:      (btn, shift) => SR3EActor.handleAstralRoll(btn, shift),
     contested:   (btn, shift) => SR3EActor.handleContestedRoll(btn, shift),
-    cybercombat: (btn)        => SR3EActor.handleCybercombatRoll(btn),
+    cybercombat: (btn, shift) => SR3EActor.handleCybercombatRoll(btn, shift),
     miji:        (btn)        => game.sr3e.SR3EMIJI.handleMIJIRoll(btn),
     ost:         (btn)        => SR3EActor.handleOrthodoxSystemTestRoll(btn),
     occ:         (btn)        => SR3EActor.handleOrthodoxCybercombatRoll(btn),
@@ -4226,12 +4300,32 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     ['sr-icmonitor-btn',       pl => _mineId(pl.icActorId),             (_btn, pl) => SR3EOrthoCyber.assignICBoxes(pl)],
     // 🦠 Orthodox IC that is not killer IC (TODO 404): the IC's own tests are the GM's; what a result changes on a decker is that decker's
     // owner's (or the GM's) click.
+    // TODO 441: the decker's own jack-out test under black IC (it rolls, so one user).
+    ['sr-ortho-jackout-btn',   pl => _isDeciderId(pl.deckerActorId),    (_btn, pl) => SR3EOrthoAsist.jackOut(pl)],
     ['sr-orthoic-roll-btn',    () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
     ['sr-orthoic-opt-btn',     () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
+    ['sr-orthoic-trap-btn',    () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.springTrap(pl)],   // TODO 441 — Matrix pp.86-87
+    ['sr-orthoic-cascade-btn', () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.cascade(pl)],   // TODO 441 — Matrix p.85
     ['sr-orthoic-apply-btn',   pl => _mineId(pl.actorId),               (_btn, pl) => SR3EOrthoIC.apply(pl)],
     // 💣🧠 TODO 430: the decker resists a data bomb and takes the psychotropic Willpower Test (the decker's own roll); the cerebropathic shot and the
     // conditioning Edge/Flaw offer are the GM's. `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.
     ['sr-orthoic-cond-btn',    pl => (pl.test === 'bomb' || pl.test === 'will') ? _isDeciderId(pl.deckerActorId) : game.user.isGM, (_btn, pl) => SR3EOrthoIC.conditioning(pl)],
+    // 🪱 TODO 441, worms (Matrix pp.92-94): the worm's own tests and what goes on a host are the GM's; a change to a decker is that
+    // decker's owner's (or the GM's). `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.
+    ['sr-worm-record-btn',       () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.record(pl)],
+    ['sr-worm-infect-btn',       () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.tryDeck(pl)],
+    ['sr-worm-host-btn',         () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.onHost(pl)],
+    ['sr-worm-glitch-btn',       () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.glitch(pl)],
+    ['sr-worm-drain-btn',        () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.drain(pl)],
+    ['sr-worm-glitch-apply-btn', pl => _mineId(pl.deckerActorId),       (_btn, pl) => SR3EOrthoWorms.applyGlitch(pl)],
+    ['sr-worm-clear-btn',        pl => _mineId(pl.deckerActorId),       (_btn, pl) => SR3EOrthoWorms.clear(pl)],
+    // ⏻ TODO 441, host shutdown (Matrix p.112): the GM ends each Combat Turn, tells a decker who noticed, and dumps at the end.
+    ['sr-shutdown-turn-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.advance(pl)],
+    ['sr-shutdown-tell-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.tell(pl)],
+    ['sr-shutdown-dump-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.dump(pl)],
+    // ⚠ TODO 441: a security tally passed a trigger step — the GM's card offers the alert and the shutdown the step's text names.
+    ['sr-sheaf-alert-btn',     () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.setAlert(pl)],
+    ['sr-sheaf-shutdown-btn',  () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.startFromSheaf(pl)],
   ]) {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       const pl = _payload(btn) ?? {};

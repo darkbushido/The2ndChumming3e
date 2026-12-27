@@ -1,0 +1,1233 @@
+{
+  "_key": "!actors!m0uDA59pIlf5unZk",
+  "doc": {
+    "name": "Info Broker",
+    "type": "character",
+    "system": {
+      "metatype": "human",
+      "nuyen": 0,
+      "karma": 0,
+      "totalKarma": 0,
+      "karmaPool": 2,
+      "notes": "<p>Matrix, p.127. PR 2. Karma Pool 2.</p><p>As printed: INIT 4 (5) + 1D6, Matrix INIT 4 (7) + 2D6. Dice Pools: Combat 7, Hacking 4 (6), Task 2.</p><p>Knowledge skills also: 10 others at rating 5.</p>",
+      "attributes": {
+        "body": {
+          "base": 3,
+          "value": 3,
+          "mod": 0,
+          "force": 0
+        },
+        "quickness": {
+          "base": 3,
+          "value": 3,
+          "mod": 0,
+          "force": 0
+        },
+        "strength": {
+          "base": 3,
+          "value": 3,
+          "mod": 0,
+          "force": 0
+        },
+        "charisma": {
+          "base": 6,
+          "value": 6,
+          "mod": 0,
+          "force": 0
+        },
+        "intelligence": {
+          "base": 6,
+          "value": 6,
+          "mod": 0,
+          "force": 0
+        },
+        "willpower": {
+          "base": 5,
+          "value": 5,
+          "mod": 0,
+          "force": 0
+        },
+        "essence": {
+          "base": 6,
+          "value": 3.05,
+          "force": 0,
+          "lost": 2.95
+        },
+        "magic": {
+          "base": 0,
+          "value": 0,
+          "mod": 0,
+          "force": 0
+        },
+        "reaction": {
+          "base": 3,
+          "value": 3,
+          "reactionBonus": 0,
+          "diceBonus": 0,
+          "override": false,
+          "force": 0
+        }
+      },
+      "biography": "",
+      "gender": "",
+      "age": "",
+      "height": "",
+      "weight": "",
+      "ethnicity": "",
+      "reputation": 0,
+      "notoriety": 0,
+      "streetCred": 0,
+      "hackingBonus": 0,
+      "initiativeDiceBonus": 0,
+      "equippedArmor": "",
+      "equippedMelee": "",
+      "activeVCRItemId": "",
+      "equippedCyberdeck": "pXGmUsYN4Gu0UZjp",
+      "matrixUserMode": "",
+      "activeHostId": "",
+      "currentMatrixNode": "",
+      "matrixMarks": [],
+      "linkLocked": false,
+      "astralMode": "",
+      "magicTradition": "",
+      "magicType": "",
+      "magicTotem": "",
+      "magicElement": "",
+      "initiateGrade": 0,
+      "combatPoolSpent": 0,
+      "combatPoolMod": 0,
+      "spellPoolSpent": 0,
+      "spellPoolMod": 0,
+      "astralPoolSpent": 0,
+      "astralPoolMod": 0,
+      "hackingPoolSpent": 0,
+      "spellDefensePool": 0,
+      "spellDefenseSorceryDice": 0,
+      "fullDefense": false,
+      "fullDefensePool": 0,
+      "recoilCompensation": 0,
+      "roundsFiredThisPhase": 0,
+      "stimBonus": 0,
+      "wounds": {
+        "stun": {
+          "value": 0,
+          "max": 10
+        },
+        "physical": {
+          "value": 0,
+          "max": 10
+        },
+        "overflow": {
+          "value": 0
+        }
+      },
+      "ew": {
+        "deckRating": 0,
+        "fluxRating": 0,
+        "protocolModule": 0,
+        "ivisPool": {
+          "value": 0,
+          "max": 0
+        }
+      },
+      "orthodoxDeck": {
+        "deckModel": "",
+        "mccp": 0,
+        "bod": 0,
+        "evasion": 0,
+        "masking": 0,
+        "sensor": 0,
+        "hardening": 0,
+        "activeMemory": 0,
+        "storageMemory": 0,
+        "ioSpeed": 0,
+        "responseIncrease": 0,
+        "sleazeRating": 0
+      },
+      "orthodoxRunState": {
+        "securityTally": 0,
+        "alertLevel": "none",
+        "currentHostId": ""
+      },
+      "orthodoxMatrixCM": {
+        "value": 0
+      },
+      "professionalRating": 2,
+      "bookPage": "mat.127"
+    },
+    "_id": "m0uDA59pIlf5unZk",
+    "img": "icons/svg/mystery-man.svg",
+    "prototypeToken": {
+      "name": "Info Broker",
+      "displayName": 0,
+      "actorLink": true,
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "texture": {
+        "src": "icons/svg/mystery-man.svg",
+        "anchorX": 0.5,
+        "anchorY": 0.5,
+        "fit": "contain",
+        "scaleX": 1,
+        "scaleY": 1,
+        "tint": "#ffffff",
+        "alphaThreshold": 0.75
+      },
+      "lockRotation": false,
+      "rotation": 0,
+      "alpha": 1,
+      "disposition": -1,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "wounds.physical"
+      },
+      "bar2": {
+        "attribute": "wounds.stun"
+      },
+      "light": {
+        "negative": false,
+        "priority": 0,
+        "alpha": 0.5,
+        "angle": 360,
+        "bright": 0,
+        "color": null,
+        "coloration": 1,
+        "dim": 0,
+        "attenuation": 0.5,
+        "luminosity": 0.5,
+        "saturation": 0,
+        "contrast": 0,
+        "shadows": 0,
+        "animation": {
+          "type": null,
+          "speed": 5,
+          "intensity": 5,
+          "reverse": false
+        },
+        "darkness": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "sight": {
+        "enabled": true,
+        "range": 0,
+        "angle": 360,
+        "visionMode": "basic",
+        "color": null,
+        "attenuation": 0.1,
+        "brightness": 0,
+        "saturation": 0,
+        "contrast": 0
+      },
+      "detectionModes": {},
+      "occludable": {
+        "radius": 0
+      },
+      "ring": {
+        "enabled": true,
+        "colors": {
+          "ring": null,
+          "background": null
+        },
+        "effects": 1,
+        "subject": {
+          "scale": 1,
+          "texture": null
+        }
+      },
+      "turnMarker": {
+        "mode": 1,
+        "animation": null,
+        "src": null,
+        "disposition": false
+      },
+      "movementAction": null,
+      "flags": {},
+      "randomImg": false,
+      "appendNumber": false,
+      "prependAdjective": false
+    },
+    "items": [
+      "aTEFXf8Lg9oWmK4a",
+      "SwudCkP7fXr9b5Ep",
+      "FPQneOhhnNj7f8pG",
+      "CxN4VS3j77rkBeKy",
+      "uvxS1InTZ2XAzdEF",
+      "wvC54pUXHRy1U2tI",
+      "5j4TWUQR0V4PTbZH",
+      "FSOVMr2366VCn57e",
+      "vCYbDaMzPUDKojji",
+      "jYSCCIeKDqbTaWs7",
+      "Z9cLE1W25Uo9erwG",
+      "ajMvbSkpquUpBv7l",
+      "p5y6Zu5hRDSg8Zxj",
+      "pibTMr3dU5mSEsh1",
+      "iZV5IZahkT1s0U6M",
+      "gnJJlZmDnGrNTk3L",
+      "WFBgil344sBjVM6c",
+      "qccuXn3A8osREGl7",
+      "pXGmUsYN4Gu0UZjp",
+      "mlJQKyWEeuJKs1hZ",
+      "omE52FdUSfsnh09I",
+      "EpDvZqMcx8cjEQyk",
+      "U4z7fMccEBT1O8tl",
+      "afAmM9pKOwZ6ONZ2"
+    ],
+    "effects": [],
+    "folder": "fb8138a6fec62ec9",
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "The2ndChumming3e": {
+        "isTemplate": false,
+        "generatedBy": "build-matrix-contacts"
+      }
+    },
+    "_stats": {
+      "coreVersion": "14",
+      "systemId": "The2ndChumming3e",
+      "systemVersion": null,
+      "createdTime": 1788537621572,
+      "modifiedTime": 1788537621572,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0
+  },
+  "embedded": {
+    "!actors.items!m0uDA59pIlf5unZk.5j4TWUQR0V4PTbZH": {
+      "_id": "5j4TWUQR0V4PTbZH",
+      "name": "Criminal Organizations",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Criminal Organizations",
+        "rating": 6,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.CxN4VS3j77rkBeKy": {
+      "_id": "CxN4VS3j77rkBeKy",
+      "name": "Negotiation",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Negotiation",
+        "rating": 6,
+        "linkedAttribute": "charisma",
+        "category": "Social skills",
+        "skillType": "active",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.EpDvZqMcx8cjEQyk": {
+      "_id": "EpDvZqMcx8cjEQyk",
+      "name": "Dataline Scanner",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Stuff With Ratings",
+        "concealability": "2",
+        "rating": 8,
+        "cost": 800,
+        "weight": 1,
+        "availability": "8/14days",
+        "streetIndex": "2",
+        "bookPage": "sr3.292",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+        "legality": "4P-U"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.d3fe6afbced6cd29",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.FPQneOhhnNj7f8pG": {
+      "_id": "FPQneOhhnNj7f8pG",
+      "name": "Interrogation",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Interrogation",
+        "rating": 4,
+        "linkedAttribute": "charisma",
+        "category": "Social skills",
+        "skillType": "active",
+        "specialisation": "Mental 6",
+        "specialisations": [
+          {
+            "name": "Mental",
+            "level": 2
+          }
+        ],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.FSOVMr2366VCn57e": {
+      "_id": "FSOVMr2366VCn57e",
+      "name": "Data Brokerage",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Data Brokerage",
+        "rating": 8,
+        "linkedAttribute": "intelligence",
+        "category": "6th World knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.SwudCkP7fXr9b5Ep": {
+      "_id": "SwudCkP7fXr9b5Ep",
+      "name": "Etiquette",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Etiquette",
+        "rating": 5,
+        "linkedAttribute": "charisma",
+        "category": "Social skills",
+        "skillType": "active",
+        "specialisation": "Matrix 7",
+        "specialisations": [
+          {
+            "name": "Matrix",
+            "level": 2
+          }
+        ],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.U4z7fMccEBT1O8tl": {
+      "_id": "U4z7fMccEBT1O8tl",
+      "name": "Dataline Tap",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Stuff With Ratings",
+        "concealability": "12",
+        "rating": 8,
+        "cost": 8000,
+        "weight": 0,
+        "availability": "8/8days",
+        "streetIndex": "1.5",
+        "bookPage": "sr3.292",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+        "legality": "6P-V"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.5e34ed36db94c376",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.WFBgil344sBjVM6c": {
+      "_id": "WFBgil344sBjVM6c",
+      "name": "Ares Predator II",
+      "type": "firearm",
+      "img": "systems/The2ndChumming3e/styles/icons/firearm-pistol-heavy.svg",
+      "system": {
+        "category": "HPist",
+        "skill": "Pistols",
+        "attribute": "quickness",
+        "concealability": "4",
+        "ammunition": "15(c)",
+        "mode": "SA",
+        "damage": "9M",
+        "weight": "2.5",
+        "availability": "4/24hrs",
+        "cost": 550,
+        "streetIndex": ".5",
+        "accessories": "Smartlink",
+        "bookPage": "cc.19",
+        "notes": "",
+        "hands": 1,
+        "smartgun": true,
+        "laserSight": false,
+        "legality": "6P-E",
+        "installed": [
+          {
+            "_id": "integral00000001",
+            "type": "gear",
+            "name": "Smartlink level I (Weapon)",
+            "system": {
+              "category": "Firearms Accessories",
+              "modFor": "weapon",
+              "quantity": 1,
+              "rating": null,
+              "cost": 0,
+              "bookPage": "sr3.282",
+              "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Smartlink\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276). An internal smartgun system — no mount (SR3 p.281).</p>",
+              "modifiers": [
+                {
+                  "target": "smartgun",
+                  "value": 1,
+                  "perRating": false
+                }
+              ]
+            },
+            "flags": {
+              "The2ndChumming3e": {
+                "integral": true,
+                "integralSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.976939c2631d86f8"
+              }
+            }
+          }
+        ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.19): A heavy pistol: hard-hitting, harder to hide. Damage 9M; fires semi-automatic; holds 15(c); Concealability 4. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). It carries a smartgun system (−2 to the target number once linked). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-cc-firearms.Item.sr3e-firearm-0073",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.Z9cLE1W25Uo9erwG": {
+      "_id": "Z9cLE1W25Uo9erwG",
+      "name": "Cerebral Booster",
+      "type": "bioware",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-brain.svg",
+      "system": {
+        "biowareCategory": "Cultured",
+        "grade": "Cultured",
+        "bioIndex": 0.4,
+        "cost": 50000,
+        "availability": "6/14 days",
+        "streetIndex": 2,
+        "mods": "+1RNT,",
+        "bookPage": "mm.072",
+        "rating": 1,
+        "description": "+1INT\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Engineered tissue that adds a specific function — a gland, a booster, a filter, a damper or a tougher organ. See its book entry for the exact effect. <em>(M&amp;M p.72)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.4 (Cultured grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Intelligence to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "bonusInt": 1,
+        "legality": "Legal",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-mm-bioware.Item.sr3e-bioware-0131",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.aTEFXf8Lg9oWmK4a": {
+      "_id": "aTEFXf8Lg9oWmK4a",
+      "name": "Computer",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Computer",
+        "rating": 4,
+        "linkedAttribute": "intelligence",
+        "category": "Technical skills",
+        "skillType": "active",
+        "specialisation": "Search Operations 7",
+        "specialisations": [
+          {
+            "name": "Search Operations",
+            "level": 3
+          }
+        ],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.afAmM9pKOwZ6ONZ2": {
+      "_id": "afAmM9pKOwZ6ONZ2",
+      "name": "White Noise Generator",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Stuff With Ratings",
+        "concealability": "3",
+        "rating": 8,
+        "cost": 12000,
+        "weight": 1,
+        "availability": "8/72hrs",
+        "streetIndex": "1.5",
+        "bookPage": "sr3.292",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. The two are opposed by Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+        "legality": "8P-U"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.cce98475e5192bc3",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.ajMvbSkpquUpBv7l": {
+      "_id": "ajMvbSkpquUpBv7l",
+      "name": "Data Compactor",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
+      "system": {
+        "cyberwareCategory": "Headware",
+        "essenceCost": 0.25,
+        "cost": 38000,
+        "availability": "6/60 hours",
+        "streetIndex": 1,
+        "legalCode": "Legal",
+        "mods": "",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "mm.22",
+        "grade": "Standard",
+        "rating": 4,
+        "description": "Headware memory is +80% when compressed\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Implants in the skull — data links, memory, locks and chip sockets. They cost Essence and are the usual way a body talks to a machine. <em>(M&amp;M p.22)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-mm-cyberware.Item.sr3e-cyberware-0530",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.gnJJlZmDnGrNTk3L": {
+      "_id": "gnJJlZmDnGrNTk3L",
+      "name": "Mnemonic Enhancer",
+      "type": "bioware",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-brain.svg",
+      "system": {
+        "biowareCategory": "Cultured",
+        "grade": "Cultured",
+        "bioIndex": 0.6,
+        "cost": 45000,
+        "availability": "6/7 days",
+        "streetIndex": 1,
+        "mods": "+3MNE",
+        "bookPage": "mm.072",
+        "rating": 3,
+        "description": "+3 die Memory and Language tests, +1 die Knowledge Skills, -1 Karma cost to learn/improve skills, +3 default to INT for Knowledge Skills\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Engineered tissue that adds a specific function — a gland, a booster, a filter, a damper or a tougher organ. See its book entry for the exact effect. <em>(M&amp;M p.72)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.2 (Cultured grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag MNE is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "srcgName": "Mnemonic Enhanc.[1]",
+        "legality": "Legal",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-mm-bioware.Item.sr3e-bioware-0142",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.iZV5IZahkT1s0U6M": {
+      "_id": "iZV5IZahkT1s0U6M",
+      "name": "Memory",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
+      "system": {
+        "cyberwareCategory": "Headware",
+        "essenceCost": 1,
+        "cost": 45000,
+        "availability": "3/24 hours",
+        "streetIndex": 0.8,
+        "legalCode": "Legal",
+        "mods": "",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "sr3.298",
+        "grade": "Standard",
+        "rating": 300,
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0557",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.jYSCCIeKDqbTaWs7": {
+      "_id": "jYSCCIeKDqbTaWs7",
+      "name": "Famous Deckers",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Famous Deckers",
+        "rating": 5,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.mlJQKyWEeuJKs1hZ": {
+      "_id": "mlJQKyWEeuJKs1hZ",
+      "name": "Data Codebreaker",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Stuff With Ratings",
+        "concealability": "2",
+        "rating": 8,
+        "cost": 80000,
+        "weight": 5,
+        "availability": "8/10days",
+        "streetIndex": "1.5",
+        "bookPage": "sr3.292",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+        "legality": "4P-V"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.d35d26eafdac60e6",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.omE52FdUSfsnh09I": {
+      "_id": "omE52FdUSfsnh09I",
+      "name": "Data Encryption System",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Stuff With Ratings",
+        "concealability": "2",
+        "rating": 8,
+        "cost": 8000,
+        "weight": 1,
+        "availability": "8/14days",
+        "streetIndex": "2",
+        "bookPage": "sr3.292",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+        "legality": "4P-V"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.570236bd7962d1b3",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.p5y6Zu5hRDSg8Zxj": {
+      "_id": "p5y6Zu5hRDSg8Zxj",
+      "name": "Datajack",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
+      "system": {
+        "cyberwareCategory": "Headware",
+        "essenceCost": 0.2,
+        "cost": 1000,
+        "availability": "Always",
+        "streetIndex": 0.9,
+        "legalCode": "Legal",
+        "mods": "+1DJK",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "sr3.298",
+        "grade": "Standard",
+        "rating": null,
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0535",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.pXGmUsYN4Gu0UZjp": {
+      "_id": "pXGmUsYN4Gu0UZjp",
+      "name": "CMT Avatar",
+      "type": "cyberdeck",
+      "img": "systems/The2ndChumming3e/styles/icons/matrix/friendly/cyberdeck.svg",
+      "system": {
+        "cost": 250000,
+        "availability": "6/7days",
+        "streetIndex": 1,
+        "bookPage": "sr3.207,sr3.304",
+        "notes": "<p>Stock cyberdeck — SR3 p.207 (stats), p.304 (availability, cost). MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp/turn, Response Increase 1.</p><p>Orthodox Matrix: load it from the Matrix tab's cyberdeck picker.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.207 · SR3 p.304, Orthodox ruleset): A stock Orthodox cyberdeck: MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp per turn, Response Increase 1. Cost 250,000¥, availability 6/7days. Its MPCP sets the decker's Hacking Pool: ⌊(Intelligence + MPCP) ÷ 3⌋ (SR3 p.207).</p><p><strong>In this system:</strong> Automated: Orthodox ruleset only — load it from the Matrix tab's cyberdeck picker; the sheet derives the Hacking Pool from its MPCP, tracks Loaded Programs against Active Memory and a 10-box Matrix Condition Monitor. By hand: Response Increase and I/O in play.</p></div>",
+        "modules": [
+          {
+            "_odmType": "orthodox",
+            "hardening": 4,
+            "storageMemory": 1400,
+            "responseIncrease": 1
+          }
+        ],
+        "attributes": {
+          "mpcp": {
+            "base": 7,
+            "value": 7
+          },
+          "memory": {
+            "total": 700,
+            "used": 0,
+            "unit": "Mp"
+          },
+          "dataTransferRate": {
+            "value": 300,
+            "unit": "Mp per Combat Turn"
+          }
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-odm-cyberdecks.Item.4395bb98525735fa",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.pibTMr3dU5mSEsh1": {
+      "_id": "pibTMr3dU5mSEsh1",
+      "name": "Encephalon",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
+      "system": {
+        "cyberwareCategory": "Headware",
+        "essenceCost": 1.5,
+        "cost": 115000,
+        "availability": "6/12 days",
+        "streetIndex": 2,
+        "legalCode": "Legal",
+        "mods": "+2HAC,+2TAS",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "mm.20",
+        "grade": "Standard",
+        "rating": 2,
+        "description": "+2 Hacking Pool, +2 Task Pool, +2Int for learning new skills\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Implants in the skull — data links, memory, locks and chip sockets. They cost Essence and are the usual way a body talks to a machine. <em>(M&amp;M p.20)</em></p><p><strong>In this system:</strong> Automated: Essence 0.75 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Hacking Pool +1, Task Pool +1 is kept on the item but has no field of its own — by hand; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-mm-cyberware.Item.sr3e-cyberware-0543",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.qccuXn3A8osREGl7": {
+      "_id": "qccuXn3A8osREGl7",
+      "name": "Bug Scanner",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Stuff With Ratings",
+        "concealability": "3",
+        "rating": 8,
+        "cost": 4000,
+        "weight": 1,
+        "availability": "8/48hrs",
+        "streetIndex": "1.5",
+        "bookPage": "sr3.292",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+        "legality": "5P-V"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.06d4ffc38398edc7",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.uvxS1InTZ2XAzdEF": {
+      "_id": "uvxS1InTZ2XAzdEF",
+      "name": "Pistols",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Pistols",
+        "rating": 3,
+        "linkedAttribute": "quickness",
+        "category": "Combat skills",
+        "skillType": "active",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.vCYbDaMzPUDKojji": {
+      "_id": "vCYbDaMzPUDKojji",
+      "name": "Data Havens",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Data Havens",
+        "rating": 6,
+        "linkedAttribute": "intelligence",
+        "category": "6th World knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!m0uDA59pIlf5unZk.wvC54pUXHRy1U2tI": {
+      "_id": "wvC54pUXHRy1U2tI",
+      "name": "Corporate Politics",
+      "type": "skill",
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "system": {
+        "skillName": "Corporate Politics",
+        "rating": 7,
+        "linkedAttribute": "intelligence",
+        "category": "6th World knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    }
+  }
+}

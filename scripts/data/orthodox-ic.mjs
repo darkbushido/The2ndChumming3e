@@ -19,7 +19,7 @@
  * - **Black IC** (p.230) when the decker dies or is knocked out: a parting shot at the MPCP "as if blaster IC, with double its
  *   rating"; a destroyed MPCP deletes the downloaded data. With the icon down its Rating counts +2.
  * - **Trace** (Matrix p.104): a hunt-cycle Attack Test; the intruder tests Evasion against the IC's Rating and a net success
- *   locks on. The location cycle takes (10 + jackpoint Trace Modifier + Carom) ÷ net successes turns, rounded down. A traced
+ *   locks on. The location cycle takes (10 + jackpoint Trace Modifier + Camo) ÷ net successes turns, rounded down. A traced
  *   intruder takes −1 on every proactive IC's attack TN and +1 on every tally increase.
  *
  * - **Data bomb** (reactive, Matrix p.103) and **Pavlov** (p.104): not set off by the tally but by any icon that ACCESSES the file or device
@@ -213,11 +213,14 @@ export const OrthodoxIC = {
   /** The trace locks on with at least 1 net success. */
   traceNet(icHits, evadeHits) { return Math.max(0, whole(icHits) - whole(evadeHits)); },
 
-  /** Full Combat Turns for the location cycle: (10 + jackpoint Trace Modifier + Carom) ÷ net, rounded down, at least 1. */
-  locationTurns({ jackpointTrace = 0, carom = 0, net }) {
+  /** The Camo utility's program name (Matrix p.70). "Carom" was a bad OCR reading of it; an item made with that name still counts. */
+  CAMO: /^\s*ca(mo|rom)\b/i,
+
+  /** Full Combat Turns for the location cycle: (10 + jackpoint Trace Modifier + Camo) ÷ net, rounded down, at least 1. */
+  locationTurns({ jackpointTrace = 0, camo = 0, net }) {
     const n = whole(net);
     if (n < 1) return null;
-    const top = Math.max(0, 10 + (Number(jackpointTrace) || 0) + whole(carom));
+    const top = Math.max(0, 10 + (Number(jackpointTrace) || 0) + whole(camo));
     return Math.max(1, Math.floor(top / n));
   },
 

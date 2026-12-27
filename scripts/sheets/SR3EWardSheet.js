@@ -1,4 +1,5 @@
 import { actorFrom } from '../data/actor-ref.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 export class SR3EWardSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   static DEFAULT_OPTIONS = {
@@ -33,6 +34,11 @@ export class SR3EWardSheet extends foundry.applications.sheets.ActorSheetV2 {
     div.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column;';
     div.innerHTML = this._buildSheet(this.actor, this.actor.system);
     return div;
+  }
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    PageRefs.apply(this.element, 'ward');
   }
 
   _replaceHTML(result, content, _options) {

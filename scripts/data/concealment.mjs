@@ -136,7 +136,7 @@ export const Concealment = {
     if (cat === 'Cyberlimbs') {
       // The category also holds the enhancements and accessories ("Quickness [5] w/Torso", "Induction Pad") —
       // only the limb itself shows.
-      if (!/cyber(?:arm|leg|skull|torso|limb)|kid stealth/i.test(name)) return null;
+      if (!/cyber\s?(?:arm|leg|skull|torso|limb|hand|foot|fore\s?arm|fore\s?leg)|kid stealth/i.test(name)) return null;
       if (/synthetic/i.test(name)) {
         return { state: 'disguised', conceal: 8,
           note: 'Synthetic limb: Concealability 8 (p.303); clothing over it adds 3 (p.301); enhancements change it — edit the number' };

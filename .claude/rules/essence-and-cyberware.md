@@ -162,7 +162,7 @@ Rules `scripts/data/stress.mjs` (pure); dialog/card `scripts/SR3EStress.js`. Fie
 | | |
 |---|---|
 | Stress Level | 1-2 Light · 3-5 Moderate · 6-9 Serious · **10+ Deadly = automatic failure** |
-| Stress Test dice | cyberware Basic 1 / Alpha 2 / Beta 3 / Delta 5 · bioware Cosmetic 1 / Basic 2 / Cultured 4 · an Attribute **half its unaugmented rating** |
+| Stress Test dice | cyberware Basic 1 / Alpha 2 / Beta 3 / Delta 5 · bioware Cosmetic 1 (by `biowareCategory`, unless cultured) / Basic 2 / Cultured 4 · an Attribute **half its unaugmented rating** |
 | Target number | **the current total** − a cyberlimb's Integrity Rating + a bioware Attribute boost |
 | A wound effect | **1D6 ÷ 2** Stress, then the test |
 
@@ -182,7 +182,7 @@ what each effect hit → ⚙ **Apply Stress — <implant>** (TODO 109's dialog, 
 | How many effects | Damage Resistance Test read as a Success Test: **boxes − the highest die** · M&M p.127 |
 | What kind | 1D6: **1-2 cybersystem · 3-4 bioware · 5-6 organic** · M&M p.127 |
 | Which system | 1D6 against the **six Essence slots**, one per point of Essence · M&M p.127 |
-| Bioware | same procedure with **Bio Index slots** · M&M p.128 |
+| Bioware | same procedure with **Bio Index slots**, which anyone over six doubles up on · M&M p.128 |
 | The Stress | 1D6 ÷ 2 and a Stress Test (TODO 109) · M&M p.127 |
 
 - ⚠ **Count = MARGIN OF FAILURE, not successes** (1,1,2,2,3 vs 6 boxes = 3). Mutant `wound-effects-count-successes`.
@@ -190,8 +190,8 @@ what each effect hit → ⚙ **Apply Stress — <implant>** (TODO 109's dialog, 
 - ⚠ **Ignore, never re-roll** an effect on an empty slot or a type the character lacks.
 - ⚠ **Never pick within a slot** — `systemHit` returns candidates with shares (sum 1, for the optional 1D10); the GM chooses.
 - ⚠ **Slots hold GRADED Essence** (alphaware VCR = 2.4).
-- ⚠ **Electrical damage skips the Wound Effect Table** (M&M p.127): straight to system affected, plus 1D6 each where 1-2 hits another implant.
-- ⚠ **Cyberzombies wrap** to slot 1 and can damage two systems at once (`system.cybermancy.is`).
+- ⚠ **Electrical damage skips the Wound Effect Table** (M&M p.127): straight to system affected, plus 1D6 each where 1-2 hits another implant. Only for a character with cyberware.
+- ⚠ **Cyberzombies wrap** (Essence slots; Bio Index slots always wrap) to slot 1 and can damage two systems at once (`system.cybermancy.is`).
 - ⚠ `assignSlots` is pinned to Leggy's printed slots (M&M p.127); the reaction enhancers' "Essence Cost .6"
   is the pair's combined cost.
 - ⚠ **Offered, never automatic** — `tests/cyber-slots.test.mjs` asserts `SR3EActor.js` never calls it.

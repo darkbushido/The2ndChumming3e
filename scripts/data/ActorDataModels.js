@@ -449,6 +449,13 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         ioSpeed:         new NumberField({ integer: true, initial: 0, min: 0 }),
         responseIncrease: new NumberField({ integer: true, initial: 0, min: 0 }),
         sleazeRating:    new NumberField({ integer: true, initial: 0, min: 0 }),
+        // The interface ticks (Matrix pp.18-21, data/orthodox-asist.mjs). null = follow what the actor owns.
+        pureDNI:         new BooleanField({ initial: false }),
+        realityFilter:   new BooleanField({ required: false, nullable: true, initial: null }),
+        filterBorrowed:  new BooleanField({ initial: false }),
+        trodes:          new BooleanField({ required: false, nullable: true, initial: null }),
+        iccm:            new BooleanField({ required: false, nullable: true, initial: null }),
+        noRas:           new BooleanField({ initial: false }),
       }),
       orthodoxRunState: new SchemaField({
         securityTally:   new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -574,6 +581,13 @@ export class NpcData extends foundry.abstract.TypeDataModel {
         ioSpeed:         new NumberField({ integer: true, initial: 0, min: 0 }),
         responseIncrease: new NumberField({ integer: true, initial: 0, min: 0 }),
         sleazeRating:    new NumberField({ integer: true, initial: 0, min: 0 }),
+        // The interface ticks (Matrix pp.18-21, data/orthodox-asist.mjs). null = follow what the actor owns.
+        pureDNI:         new BooleanField({ initial: false }),
+        realityFilter:   new BooleanField({ required: false, nullable: true, initial: null }),
+        filterBorrowed:  new BooleanField({ initial: false }),
+        trodes:          new BooleanField({ required: false, nullable: true, initial: null }),
+        iccm:            new BooleanField({ required: false, nullable: true, initial: null }),
+        noRas:           new BooleanField({ initial: false }),
       }),
       orthodoxRunState: new SchemaField({
         securityTally:   new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -622,6 +636,24 @@ export class ICData extends foundry.abstract.TypeDataModel {
       orthodoxTarTarget: new StringField({ initial: '' }),
       // The icon attribute a crippler or ripper attacks (SR3 p.227, TODO 404); '' = read it from the IC's type, else ask.
       orthodoxIcAttribute: new StringField({ initial: '' }),
+      // IC options, Matrix pp.85-86 (TODO 441, data/orthodox-ic-options.mjs). Old documents read as none.
+      orthodoxOptions: new SchemaField({
+        armor:  new BooleanField({ initial: false }),
+        shield: new BooleanField({ initial: false }),
+        shift:  new BooleanField({ initial: false }),
+        expertOffense: new NumberField({ integer: true, initial: 0, min: 0 }),
+        expertDefense: new NumberField({ integer: true, initial: 0, min: 0 }),
+        cascading: new BooleanField({ initial: false }),
+        // Trap IC (Matrix pp.86-87): the IC (actor refs) it triggers when it is crashed.
+        trapLinks: new ArrayField(new StringField()),
+        // Party cluster (Matrix p.86): how many IC programs the cluster was built with; 0 = none.
+        partySize: new NumberField({ integer: true, initial: 0, min: 0 }),
+      }),
+      // How far a cascading IC has climbed (Matrix p.85): extra attack dice and extra Rating. The GM's to clear.
+      orthodoxCascade: new SchemaField({
+        dice:   new NumberField({ integer: true, initial: 0, min: 0 }),
+        rating: new NumberField({ integer: true, initial: 0, min: 0 }),
+      }),
       // The IC icon's Condition Monitor (SR3 p.226, TODO 403): one damage track, 10 boxes crash it.
       orthodoxMatrixCM: new SchemaField({
         value: new NumberField({ integer: true, initial: 0, min: 0, max: 10 }),

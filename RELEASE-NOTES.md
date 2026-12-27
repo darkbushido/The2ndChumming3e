@@ -6,6 +6,8 @@ What changed, for the people running games with it. Newest first.
 
 _0.9.2 was never released; its changes ship here._
 
+- **Surprise is remembered** (SR3 p.109). The ⚡ Surprise roll is kept for the Combat Turn: a card and the combat tracker show who is surprised by whom, and the attack, Combat Pool and dodge windows warn — nothing is blocked. The GM can change or clear it from the tracker.
+
 Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
 
 ### Before you upgrade
@@ -15,6 +17,15 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- **The chase window has the whole Vehicle Points Table** (SR3 p.140): boats, Semiballistic (-25, apart from HSCT/Suborbital), small airplane, ultra-light, tracked vehicle, tractor trailer and train. A boat now starts as a small motorboat, not a car.
+- **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
+- **The Trace IC's location cycle now finds your Camo utility** (Matrix pp.70, 104): it had been looked up as "Carom", a misreading. A program named Carom still counts.
+- **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).
+- ⚠ **Slow (Orthodox) is a real Opposed Test** (SR3 p.222): the Slow Rating rolls against the Security Value and the Security Value against the Slow Rating, instead of both at the attack's target number.
+- ⚠ **AV rounds against people halve Ballistic armour**, as APDS rounds do (CC p.36); they only mattered against vehicles. AV rockets and grenade blasts are unchanged.
+- ⚠ **Matrix Defragged: only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30). Browse and Decrypt were being used as weapons, at Serious, and the pack's Attack program was never found. An Attack program that states no level asks for one (Light assumed); Nosebleed, Blackout, Killjoy and Black Hammer deal Biofeedback to the user. An attack program's window now starts at TN 4, not 6 (MDF p.26).
+- ⚠ **About 150 compendium figures now match the printed page.** Cyberdeck Response, Availability and memory (Matrix Defragged p.35), a dozen Rigger 3 vehicles and drones, Cannon Companion weapons and armour, Matrix components (p.169), Man & Machine implants (cost, Essence, Legality) and four MitS spells. Owned copies are corrected by the migration where they still hold the old figure; a number you typed yourself is kept. Check characters with a Brightlight eye (Essence .2, was .4) or a CyberSquirt (.4, was .3).
+- **Orthodox IC can carry the Matrix book's options** (Matrix pp.83-87): armor, shield, shift, expert offense and defense, cascading, trap and party cluster, set on the IC sheet. The attack windows show what each changes as named lines; cascading steps and traps are offered for the GM to click. Penetration, chaser and area utilities are ticks in the decker's attack window.
 - ⚠ **A vehicle has ten boxes of damage, whatever its Body** (SR3 p.145): Light at 1, Moderate at 3, Serious at 6, destroyed at 10. The sheet always drew ten, but hits stopped at twice the Body, so a small car could never be destroyed, and the modifiers for a big truck came far too late.
 - **A vehicle's gun remembers the rounds it fired this phase**, so a second burst carries the recoil of the first (SR3 p.153). The count is a box you can change in the Fire Mode & Recoil window.
 - **Drone Comprehension rolls the drone's Pilot Rating.** It offered one die for any drone.
@@ -60,6 +71,10 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.
 - ⚠ **Northrup Wasp Load is 72** (R3 p.184), following the later book over SR3 p.311's 68.
 
+### Book pages on the sheets
+
+- **Hover a rules button or heading to see its book and page** (TODO 438): attacks, tests, spells, Karma, vehicles, Matrix (the page of the ruleset you play) and more. Buttons that are not a printed rule show none.
+
 ### The character importer (Nullsheen)
 
 - ⚠ **Imported cyberware, bioware and adept powers now do something.** Their Attribute, Reaction and Initiative bonuses were left off, so an imported Wired Reflexes or Improved Reflexes gave nothing. **The migration fills them in on characters already imported** — only where every bonus is still blank — so check those characters' Reaction and Initiative after updating, and take out any bonus you had added by hand to the Attribute itself.
@@ -85,10 +100,42 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **The 💥 Resist buttons from the sidebar Chunky Salsa calculator work**: their card had no Power or Damage Level.
+- **Grenades and rockets are resisted on Impact armour** (SR3 p.119), not Ballistic: an armor jacket (5/3) now takes 3 off a blast, not 5.
+- **An electrical hit on a character with no cyberware uses the ordinary Wound Effect Table** (M&M p.127): every effect had been ignored.
+- **Bioware past 6 points of Bio Index can be damaged** (M&M p.128): it doubles up on the slots instead of dropping off the end.
+- **Cosmetic bioware rolls 1 Stress Test die, not 2** (M&M p.126). A grade written the book's way ("Alphaware") also rolls its own dice.
+- **Long Haul's dose card gave the wrong extension** (M&M p.120): a second dose keeps the user awake 1D6 ÷ 2 more days, not 1D6 × 2.
+- **Shielding dice now help resist elemental spells too** (MitS p.79).
+- **Spell Defense, Shielding and Centering foci have their prices** (MitS p.169).
+- **Ritual sorcery**: all ones on the Sorcery Test now adds +2 to every Drain (SR3 p.182); the leader's Spell Pool on that test is capped at the Ritual Pool dice used, and a leader who used Spell Pool dice has none for Drain (MitS p.38); a spell with a "DL" Drain Code asks for its Damage Level.
+- **Spell Defense, Reflecting and Dispelling take no more Spell Pool dice than Sorcery dice** (SR3 p.180, MitS p.78), as casting already did.
+- **A Sorcery specialisation bought or added on the sheet now counts** for spellcasting, Spell Defense, Dispelling and ritual sorcery; only the old single-specialisation box was read.
+- **A tie in astral combat goes to the attacker** at base damage, as in melee (SR3 pp.122, 174), instead of doing nothing.
+- **Astral combat: a weapon focus wielder may roll Sorcery instead of the weapon skill** (SR3 p.174), and a spirit in astral form rolls its Force instead of being asked to default.
+- **An active weapon focus in astral combat uses Charisma instead of Strength** (SR3 p.191): the card added both. A projecting character who has to default now defaults on Charisma (p.173).
+- **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
+- **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).
+- **Improved Razors count as implant blades** (SR3 pp.121-122): matched pair, second weapon and the off-hand skill.
+- **A search lists cyber hands, feet, forearms and forelegs.**
+- **Cyberlimb capacity reads the level of an older copy whose level is only in its name.**
+- **Owned bioware named with its level gets its Legality Code**, including in worlds already updated.
+- **+Print Scanner, +Synthetic Fingerprint, +Built in Program and +External Program offer their Level again.**
+- **Imported implants get their full names.** The generator writes "Vehicle Ctrl Rig [2]"; it now comes in as Vehicle Control Rig [2], so the rules that look for it find it. Characters already imported are renamed by the world update.
+- **The Nullsheen import checks the character against the creation rules** (SR3 pp.54-63, MitS p.22, SRComp p.16). A card in chat, seen by the importer and the GM, lists what is over a limit or worth a look — priorities, points, specializations, Power and Spell Points, money, Edges and Flaws, tradition, language, guns without the skill and ammunition that fits nothing. Nothing is blocked and no number is changed. It is skipped for the budgets of a character already played.
+- **Matrix tests roll Computer, not Computer B/R**, whichever comes first on the sheet.
+- **Orthodox Matrix: worms** (Matrix pp.92-94). 🪱 Worms on the Matrix tab: plant one in a program or a host subsystem, check for them, remove them. The GM tries a worm on a deck and runs what it does (crashworm and the Glitch Table, dataworm, deathworm, spawnworm, ringworm, tapeworm); their cards are whispered, and nothing is recorded or changed until clicked. Writing worms is not built.
+- **Matrix contacts** (Matrix pp.126-129): the eight statted ones (Decker, Deckmeister, Info Broker, Otaku, Researcher, Security Sysop, Software Pirate, Telecommuting Wage Slave) are in *Mr. Johnson's Contacts*, folder **Matrix Contacts**. The 🔎 Legwork window gains a Matrix contact tick (Etiquette (Matrix)), the GM's Matrix social modifier, and a data haven tick (−2, Wrong Party +2D6).
 - **Stacked foci**: Spend Karma offers every unbonded purpose whatever the item is called, and a spell aimed at one names the Force it really resists with.
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
+- **Physical dice can be your default.** A new per-player setting (System settings, *Physical dice*) has every roll ask for your successes; Shift-click any roll button to swap for that one roll. Off unless you turn it on. Cancelling the entry window cancels the roll and hands pool dice back. Open Tests and automatic side rolls are still rolled.
 - **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).
+- **🔎 Data search** on the Matrix tab, in both rulesets (Matrix pp.129-131): type and area of search, target number, time, hourly fees paid only when you click, and the GM's Wrong Party Test. Legwork's *Search the Matrix* is unchanged.
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
+- **Orthodox hosts can shut down** (Matrix p.112). Starting it rolls the countdown, you end each Combat Turn, deckers test Sensor in secret, everyone gets the final warning, and at the end each decker has a Dump button. Nothing is dumped until you click.
+- **Random paydata** (Matrix p.50): a button on an Orthodox host rolls its Paydata Points, file sizes and file defences, keeps the list, and works out what unsold points are still worth.
+- **Random security sheaves and Nasty Surprises** (Matrix pp.113-116) for an Orthodox host you already have, and a card to the GM whenever a decker's security tally passes a trigger step, offering the alert or the shutdown it names.
+- **Orthodox Matrix: the decker's interface** (Matrix pp.18-21). New ticks on the Matrix tab: pure DNI, reality filter (and "someone else's"), trodes, ICCM filter, no RAS override; all off unless you tick them or own a matching item. They change VR-Hot Initiative, the Hacking Pool (a running filter takes 1 off the MPCP) and black IC: ICCM gives a Body and a Willpower resistance test and −2 on the new jack-out test. ⚠ **A decker jacked in on VR now has +8 on physical actions and Perception** pre-filled in the roll windows (the book's RAS override); the target number is yours to change. Matrix Defragged is unchanged. **Restart Foundry.**
 - **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
   offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.
 - **Circles are drawn for their element.** Picking Fire, Water, Air or Earth in the draw window now draws that circle, not the plain
@@ -98,6 +145,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
   card already did.
 - ⚠ **A materialized spirit attacks with its Reaction and its own Damage Code** (SR3 pp.264-267). It was sent to the Default table: Strength at +4, no Combat Pool, and a punch for Stun. Now an earth elemental hits for (Force + 4)S at +1 Reach. A spirit already summoned works at once; one you have given an Unarmed Combat skill uses that skill.
 - **The Corporate Security Guard contact has Willpower 3 and Charisma 2**, as printed (Mr. Johnson's Little Black Book p.38); they were swapped. Copies in a world are corrected by the migration.
+- **All 62 Little Black Book contacts were re-read against the printed pages** (pp.38-68). Attributes that were counted twice with their cyberware are right (Mercenary, Freedom Fighter, Cybersurgeon, Wiz Kid's Magic); pistol, SMG, shotgun, rifle, throwing and pole arm skills are now found by their weapons; missing skills, gear and the Muckraker's cyberears are added; the Triad Member's adept powers work; surveillance gear has ratings, a fire coat now gives its printed armour; the Ghoul has Essence 5 and no Karma Pool. Copies in a world are corrected by the migration where they were not edited.
 - **Buy ammo on a missile launcher** lists only the rounds that launcher fires. The Ballista, Arbelast, LAW and other special launchers were offered none; ordinary ones were offered rounds that do not fit.
 - **Firing a rocket or missile:** the card shows the launch exhaust, whether a designator is needed and whether the launcher is spent. Those lines never appeared, and a missile was called a rocket.
 - **Missiles fired at a vehicle** use its real Signature as the target number. Every vehicle was read as Signature 0, so the target number was always 2.

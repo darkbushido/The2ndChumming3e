@@ -249,6 +249,8 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   ⚠ **Dermal armour drops an `(f)` code one level** (`SR3EActor.flechetteCodedDrop`, TODO 161 — the maintainer,
   2026-09-28): the code carries the increase, dermal armour negates it. **Dermal only** — worn armour alone
   leaves an `(f)` code as it is.
+  **AV rounds against non-vehicles use the APDS rules** (CC p.36, `Apds.avActsAsApds`); an AV rocket or grenade blast is marked `areaBlast` and
+  left alone (SR3 p.280: an explosion, not a round).
   Anti-Vehicle sets `weaponOpts.avMunition` (bypasses vehicle Power/2; the vehicle's soak card halves its armour
   instead, SR3 p.149). Tracer: FA only, raises Level not Power, TN bonus is a manual note.
 - **Shooting a vehicle** — `SR3EItem.vehicleTargetDamage` (SR3 p.149, TODO 168): Power ÷ 2 **round down**, level −1,
@@ -343,7 +345,7 @@ Requires a scene.
    along the throw axis (dir 1 over, 4 short); re-detects every token in range **including the thrower**;
    marker = **Region** (`visibility: ALWAYS`), fallback a local PIXI circle (`game.sr3e._blastMarkers`); 🧹
    Clear removes either. Per-target Power = base − distance × the grenade's own falloff (`system.blast`,
-   `scripts/data/blast.mjs`: Offensive −1/m, Defensive −1/.5 m, SR3 p.119, TODO 150; blank = −1/m), or the Chunky Salsa GUI
+   `scripts/data/blast.mjs`, resisted on **Impact** armour, p.119: Offensive −1/m, Defensive −1/.5 m, SR3 p.119, TODO 150; blank = −1/m), or the Chunky Salsa GUI
    (`game.sr3e.openChunkySalsa({...returnOnly})`) when confined. A soak button per caught PC or vehicle; NPCs batch (below).
 - **Vehicles in a blast** (TODO 233, 364): every blast — grenade, mini-grenade, rocket — is half Power and a Level down against a
   vehicle unless anti-vehicle (`Rocket.targetCode`). SR3 p.149 names only the Damage Level for grenades; SR3 p.150

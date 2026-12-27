@@ -82,7 +82,7 @@ export const SR3EMetamagic = {
     game.sr3e.SR3EActionLedger?.charge(actor, 'freeAction', 'Centering');
     const label = `🧘 ${actor.name} — Centering (${Centering.USES[choice.use].label.toLowerCase()})`;
     const ctx = { actorRef: actorRef(actor), choice, next };
-    if (next.options?.physicalDice) {
+    if (game.sr3e.SR3EActor.physicalMode(next.options?.physicalDice)) {   // the setting, swapped by that Shift (TODO 439)
       const hits = await game.sr3e.SR3EActor._promptPhysicalSuccesses(choice.dice, choice.tn, label);
       if (hits === null) return null;
       return SR3EMetamagic._centered(ctx, { successes: hits });

@@ -8,6 +8,7 @@
  *   • his Reaction rolls 1D6÷2 → 3 Stress, then half his unaugmented Reaction vs TN 3: it holds.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { Stress, STRESS_DICE, PAGE } from '../scripts/data/stress.mjs';
 
 export const name = 'stress';
@@ -33,6 +34,14 @@ export async function run(t) {
   t.is('"Used Alpha" rolls its equivalent grade — used is a modifier ON a grade, as with Essence',
     S.dice({ kind: 'cyberware', grade: 'Used Alpha' }), 2);
   t.is('an unknown grade falls to basic', S.dice({ kind: 'cyberware', grade: 'Exotic' }), 1);
+  t.is('a cosmetic bioware item rolls 1 die, whatever its grade field says',
+    S.dice({ kind: 'bioware', grade: 'Exotic', category: 'Cosmetic' }), 1);
+  t.is('cosmetic bought as cultured rolls the cultured 4 (p.76)', S.dice({ kind: 'bioware', grade: 'Cultured', category: 'Cosmetic' }), 4);
+  t.is('an Exotic bioware item that is not cosmetic rolls the basic 2', S.dice({ kind: 'bioware', grade: 'Exotic', category: 'Genetech' }), 2);
+  t.eq('the book\'s grade names read too: alphaware 2, betaware 3, deltaware 5',
+    ['Alphaware', 'Betaware', 'Used Deltaware'].map(g => S.dice({ kind: 'cyberware', grade: g })), [2, 3, 5]);
+  t.ok('⚙ Apply Stress hands the bioware category to the plan',
+    readSource('scripts/SR3EStress.js').includes("category:  isItem ? (item.system?.biowareCategory ?? '') : '',"));
   t.is('an Attribute rolls HALF its unaugmented rating', S.dice({ kind: 'attribute', attribute: 5 }), 2);
   t.eq('the table is the book\'s', [STRESS_DICE.cyberware.delta, STRESS_DICE.bioware.cultured], [5, 4]);
 

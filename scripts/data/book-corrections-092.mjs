@@ -318,7 +318,12 @@ export function valueAt(doc, field) {
 
 /** The update that corrects an owned copy (item or vehicle/drone actor), or null. Overwrites — argued above. */
 export function fixItem(doc) {
-  const rows = BY_NAME.get(doc?.name);
+  return applyRows(BY_NAME, doc);
+}
+
+/** The row matcher, over any table indexed by document name (also the 0.10.0 numbers table). */
+export function applyRows(byName, doc) {
+  const rows = byName.get(doc?.name);
   if (!rows) return null;
   const out = {};
   for (const r of rows) {

@@ -44,6 +44,7 @@ import { VehicleIcons } from './data/vehicle-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { VehicleTypes } from './data/vehicle-types.mjs';
 import { PackFixes0100 } from './data/pack-corrections-0-10-0.mjs';
+import { BookNumbers0100 } from './data/book-numbers-0-10-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
 import { VehicleArt } from './data/vehicle-art.mjs';
@@ -83,6 +84,7 @@ import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { JohnsonGrades } from './data/johnson-grades.mjs';
 import { JohnsonStubs } from './data/johnson-stubs.mjs';
+import { JohnsonCorrections } from './data/johnson-corrections.mjs';
 import { MeleeReach } from './data/melee-reach.mjs';
 import { ContactLevels } from './data/contacts.mjs';
 import { AmbidexterityMigration } from './data/ambidexterity-migration.mjs';
@@ -1329,6 +1331,43 @@ const MIGRATIONS = [
      * World items, actors and unlinked tokens. Idempotent (the type is no longer Regular).
      */
     fixItem: item => HollowPoint.fixItem(item, i => WeaponDescriptions.fixItem(i)?.['system.description']),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Little Black Book contacts match the printed pages: attributes, skills, gear, powers and ratings (LBB pp.38-68)',
+    /**
+     * Every printed block was re-read. Rule and table in `JohnsonCorrections` (`scripts/data/johnson-corrections.mjs`, pure,
+     * tested): boosted figures stored as the base (counted twice with the ware), skill names no weapon could find, lost
+     * skills, gear and cyberware, adept powers with no bonus, ratings stored as quantities.
+     *
+     * ⚠ **This OVERWRITES and removes, and argues for it:** each change only while the copy still holds exactly the shipped
+     * value, on a contact whose compendiumSource names the pack entry (else an NPC of its exact name). World actors and
+     * unlinked tokens. Idempotent.
+     */
+    fixActorItems: actor => JohnsonCorrections.migrate(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Stats that disagreed with the printed tables (Matrix Defragged, Rigger 3, Cannon Companion, Matrix, Man & Machine, MitS)',
+    /**
+     * Decks, vehicles and drones, weapons, armour, gear, implants and four spells. `BookNumbers0100`
+     * (`scripts/data/book-numbers-0-10-0.mjs`, pure, tested) is a table of `{ name, type, field, from, to }`, one row per
+     * field. ⚠ **OVERWRITES, and argues it there:** a row fires only while the copy still holds EXACTLY the figure this
+     * system shipped (and its page, or a deck's era), so a GM's own number survives and a second run finds nothing. A
+     * generated description is rebuilt only while the copy still holds it word for word. Vehicles and drones are actors;
+     * world items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => BookNumbers0100.fixDoc(item),
+    fixActor: actor => BookNumbers0100.fixDoc(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'The Legality Code 0.9.0 missed on owned bioware named with its level (TODO 130)',
+    /** 0.9.0 looked "Muscle Augmentation [3]" up by that whole name and found nothing. Blank only; idempotent. */
+    fixItem: item => (item.type === 'bioware' ? Legality.fillDelta(item) : null),
   },
 ];
 

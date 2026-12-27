@@ -265,7 +265,8 @@
       "0f6ac321f211b77d",
       "800026a87933cfb6",
       "1220ea9c32dcb0b4",
-      "6adb43953147af0d"
+      "6adb43953147af0d",
+      "153af131606ea3b1"
     ],
     "effects": [],
     "folder": "57ff5b318a23b144",
@@ -360,6 +361,38 @@
         "createdTime": 1788319812170,
         "modifiedTime": 1788319812170,
         "lastModifiedBy": null
+      }
+    },
+    "!actors.items!wVjquKkp9WRbtIL9.153af131606ea3b1": {
+      "name": "Tres Chic Clothing (traditional Japanese and corporate style)",
+      "type": "gear",
+      "system": {
+        "quantity": 1,
+        "cost": 0,
+        "weight": 0,
+        "description": "",
+        "rating": null
+      },
+      "_id": "153af131606ea3b1",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1789435951595,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     "!actors.items!wVjquKkp9WRbtIL9.2b46233b2cc2d861": {
@@ -803,7 +836,7 @@
         "specialisations": [
           {
             "name": "Corporate",
-            "level": 2
+            "level": 0
           },
           {
             "name": "Japanese",
@@ -873,7 +906,7 @@
       }
     },
     "!actors.items!wVjquKkp9WRbtIL9.xuVWhwyN3q5cI5Hs": {
-      "name": "Ceremonial Katana (traditional Japanese clothing style)",
+      "name": "Ceremonial Katana",
       "type": "gear",
       "system": {
         "quantity": 1,

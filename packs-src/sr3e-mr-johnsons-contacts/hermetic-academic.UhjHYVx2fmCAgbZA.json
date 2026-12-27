@@ -313,14 +313,14 @@
   },
   "embedded": {
     "!actors.items!UhjHYVx2fmCAgbZA.1hWuDB3UFXOSI7iy": {
-      "name": "Hermetic Library",
+      "name": "Hermetic Library (Rating 7)",
       "type": "gear",
       "system": {
         "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 7
       },
       "_id": "1hWuDB3UFXOSI7iy",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
@@ -969,7 +969,7 @@
         "category": "Transformation",
         "type": "Physical",
         "duration": "Sustained",
-        "range": "LOS(A)",
+        "range": "LOS",
         "drain": "+2(M)",
         "target": "4",
         "bookPage": "mits.147",

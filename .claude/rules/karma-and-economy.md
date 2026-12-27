@@ -416,7 +416,7 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
 
 ### The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)
 - **Surprise Test** (SR3 p.109): the sheet's **⚡ Surprise** button (`SR3EEdgesFlaws.surpriseTest`, `EdgesFlaws.surpriseTest`): Reaction dice against TN 4, -2 for an ambusher who
-  delayed, never below 2; dice and TN editable in the dialog. **Lightning Reflexes** (+1 Reaction per 2 points, at most 3; the book says Surprise only, *not* Initiative, so the TODO's
+  delayed, never below 2; dice and TN editable in the dialog. The result is **remembered** (TODO 440, combat-resolution.md, *Surprise*). **Lightning Reflexes** (+1 Reaction per 2 points, at most 3; the book says Surprise only, *not* Initiative, so the TODO's
   word "Initiative" was read as this), **Combat Paralysis** +2 TN, **Deaf** +4 TN.
 - **Perception dialog**: `EdgesFlaws.senseOffers/senseTotal` — Blind +6, Deaf +4 (sound), Night Blindness +2 only in Full Darkness or Minimal Light are ticked; **Color Blind +4 is offered unticked**.
   The vision reminder and ranged window carry the same as a `⚖` note (they do not change the window's numbers). **Night Vision** adds natural low-light in `detectVision` unless the eyes are replaced.
@@ -439,3 +439,9 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
   or power's `Mods` into real `bonus*` fields and its name's level into the level field (nothing reads the string for those); `foci`; `spell` (`SpellCategories`, the Manipulation subtypes by
   name). Our own export marks its purse `purseIsNet`. ⚠ `repairItem` is the 0.10.0 migration for characters imported before.
   an unmatched entry is a custom `edgeflaw` with a warning. The Notes line is only the fallback.
+- **Creation check on import** (TODO 437, `scripts/data/creation-check.mjs`, `CreationCheck`): a card whispered to the importer and the GM, lines `over` / `look` / `skip` ("not checked: …") with
+  their page, plus one line of what passed. ⚠ **Warn, never refuse, never change a number.** It reads the export and the importer's parsed items. Priority tables SR3 p.54; skill cost SR3 p.57; Knowledge INT x 5
+  (SR3 p.58), Language INT x 1.5 with overflow into Knowledge (SR3 p.59); Spell Points 25 / 35 (+ bought, max 50) and a magician adept's 6 per Magical Power (MitS p.22); Edges and Flaws SRComp p.16.
+  The file's `cgmethod` picks what applies (priority · Sum to Ten may repeat a letter · point-based has no priority budgets · unknown: budgets not checked). Karma spent or an initiation = past creation, no budget lines; Karma only in hand is still checked, with a line saying so.
+  ⚠ The generator's `plevel` **2** is the book's table (1 gives less). `NullsheenChargen.augment` also expands its short implant names, keeping `srcgName`.
+  Specializations are only REPORTED: whether the import should lower the base by 1 is the maintainer's call. ⚠ A new limit goes in the pure module, never in the macro (worlds keep old macro copies).

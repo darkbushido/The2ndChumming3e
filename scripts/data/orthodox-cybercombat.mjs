@@ -21,7 +21,7 @@
  * - **Simsense overload** (p.226-227, TODO 403): white or gray IC that damages a persona makes the decker test Willpower
  *   against 2 / 3 / 5 by the level the icon took; a failure is a Light Stun wound. Deadly crashes the icon outright and
  *   black IC has no overload.
- * - Black Hammer and Killjoy (p.221) are the decker's own black IC; Slow (p.224) works on proactive IC (TODO 405).
+ * - Black Hammer and Killjoy (p.221) are the decker's own black IC; Slow (p.222) works on proactive IC (TODO 405).
  *
  * Matrix Defragged has its own cybercombat and uses none of this.
  */

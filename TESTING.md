@@ -349,6 +349,8 @@ Formula: `⌊(INT + MPCP) / 3⌋` where MPCP comes from the equipped cyberdeck. 
 
 ## 4. Initiative - Passed
 
+- [ ] **Tie order** (SR3 p.102): two combatants with the same score and the same Reaction, one of them augmented (lower natural Quickness/Intelligence) → the other acts first with no tie-break card; equal on both → the 1D6 card appears.
+
 ### Physical (default) - passed
 Formula: `REA + woundMod` base + `initiativeDice d6` (wired reflexes add to REA and grant extra dice)
 **In:** REA 4, no wounds, no cyber → **Out:** rolls `4 + 1d6`, result 5–10.
@@ -1385,10 +1387,18 @@ Firewall and soak pool shown read-only in each corner for reference.
 
 | Condition | Damage code |
 |---|---|
-| Has Attack/Offensive category program | `${currentRating or rating}S` |
+| Has an Attack utility (by name; Browse, Decrypt etc. never) | `${currentRating or rating}` + the level it was bought at |
 | No such program (fallback) | `${deck.MPCP}L` |
 
-**In:** Attack utility Rating 5 → damage `5S` pre-filled. No attack utility, MPCP 8 → damage `8L`.
+**In:** "Attack" with Multiplier 4 and Rating 5 → damage `5S` pre-filled. No attack utility, MPCP 8 → damage `8L`.
+
+### Attack utilities do damage at the level bought (MDF pp.29-30)
+- [ ] Drag the pack's **Attack** (Multiplier 0) onto a decker, rating 6. ⚔ Cybercombat: the dialog asks for the Damage Level (Light preselected) and says why; pick Serious → the card's damage reads `6S`.
+- [ ] A decker with only Browse or Decrypt attacks with `(MPCP)L`; rolling Browse from the Matrix tab shows successes only, no IC target.
+- [ ] A program named **Black Hammer**: the card's hit reads Biofeedback and offers the Willpower soak (VR-Hot Physical, VR-Cold Stun, AR immune); against IC it says there is no user.
+- [ ] Roll an Attack program from the sheet with a host Alert up: the window starts at **TN 4** (plus your own deck damage), and the Alert adds nothing.
+- [ ] An agent whose operator has an Attack utility uses it, with the same level question on the agent's ⚔.
+- [ ] A program rolled from a utility slot keeps its multiplier (x3 reads Moderate).
 
 ### MCM penalty pre-applied to decker TN
 
@@ -1662,6 +1672,10 @@ Formula: `Damage Power` (no armor reduction for vehicles).
 Formula: `max(2, Signature − Sensor rating)` (or − VCR level if jumped in).
 
 **In:** Target Sig 4, Sensor 2 → TN **2**. Sig 4, Sensor 6 → TN **2** (min).
+
+### Chase vehicle rows (SR3 p.140)
+
+- [ ] Add a boat actor to a chase: its type starts on Small Motorboat (0); a ship on Yacht (-10). The list has Racing Boat, Semiballistic -25, Small Airplane, Ultra-light, Tracked Vehicle, Tractor Trailer and Train/Monorail, and picking one changes the Maneuver Score.
 
 ### Chase — quarry & auto-distance
 Open **🚗 Chase Scene** (Rollable Tables tab). Add 2+ participants with vehicles + speeds.
@@ -2132,7 +2146,7 @@ On each vehicle's **Electronic Warfare tab**: set ECM, ECCM, Flux.
 | Secondary-drone tick | +2 to Final TN |
 | Command channel at 5 boxes | degradation pre-fills +2 |
 
-### IVIS Test (BattleTac, R3 p.96)
+### IVIS Test (BattleTac, R3 p.43)
 
 12. On a **rigger** with a Small Unit Tactics (or Vehicle Tactics) skill: Matrix tab → EW block →
     **📶 IVIS Test** (also a tower-broadcast button on that character's token HUD). Setup dialog
@@ -3155,6 +3169,8 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 - [x] *(live 2026-12-25, `tests/e2e/carried-and-seen.spec.mjs`; a Cannon Companion launcher; the shot offered, not fired)* **Minimum range, grenade launcher.** At 3 m its roll window warns that a mini-grenade does not arm under 5 m; the shot is still allowed.
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
+
+- [ ] AV rounds at a person (CC p.36): load AV in a pistol, shoot someone in Ballistic 6 armour → the soak card reads Ballistic 3 with a note naming CC p.36. Fire an AV rocket at the same person → armour is not halved.
 
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Shoot a drone (or vehicle) with an APDS-loaded weapon. On its soak card the Armor is **not** halved and the note reads
       "APDS is not anti-vehicular: treated as normal ammunition". Shoot a person with the same weapon: Ballistic is halved.
@@ -5127,6 +5143,8 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 - [ ] Hacking Pool on a maneuver is capped at Evasion and spent through the pool (check the sheet's pool); the opposing decker's pool field defaults to 0.
 - [ ] ⚔ Cybercombat now lists **other deckers** beside the IC. Attack the second decker with the Attack utility: a card with their Bod / Armor / Hacking Pool corner, TN from the *Intruding* column (editable via the status select). No overload offered.
 - [ ] **Black Hammer** on the second decker: the card adds the ☠ lethal black IC block (their own Body test, Hardening off the Power, jack-out rule). **Killjoy**: the non-lethal block (Willpower, Stun). Pointed at IC instead: a warning, then an ordinary attack.
+- [ ] **Maneuver pool cap** (SR3 p.44): against a decker with more Hacking Pool than Sensor, "Its Hacking Pool" tops out at the Sensor dice (lower the Sensor dice and the ceiling follows); typing more spends only the cap.
+- [ ] **Slow TNs** (SR3 p.222): pick Slow in the attack dialog → the TN field shows the Security Value (plus your wounds and Matrix CM); the IC's dice then roll against the Slow Rating, not the same number.
 - [ ] **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
 - [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).
 
@@ -5156,7 +5174,7 @@ Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a dec
 - [ ] **Blaster / Sparky:** attack as killer IC. Fill the decker's icon (assign boxes to 10): the crash card adds the **Blaster Test** / **Sparky Test** button (GM); the result offers the MPCP loss, and the sparky card adds a **Stun** jolt with a Body resist button.
 - [ ] **Black IC:** the hit card still has the decker's own resist; it now also has *Black IC's parting shot at the MPCP*. Fill the icon: the card reads **Icon Down** and says the connection stays up, with the +2 Rating; the next attack dialog pre-fills Power +2 against that decker. Set the decker to VR-Cold: a lethal hit's resist button turns into the non-lethal one.
 - [ ] A decker's own **Black Hammer** on another decker: no parting-shot button.
-- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows Carom from the decker's utilities; an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
+- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows the Camo rating from the decker's utilities (give the decker a program named Camo and check it fills in); an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
 - [ ] Killer IC and Tar Baby behave as before.
 
 ## 193. ⏳ Healing takes time — record it, apply it when the time has passed (TODO 196 — SR3 pp.126-127; reload all clients, no restart)
@@ -5629,3 +5647,158 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
+- [ ] Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
+- [ ] The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
+- [ ] The combat tracker tags the surprised; the tooltip names the surprisers. The **⚡ Surprise** button shows for the GM only.
+- [ ] A surprised character attacks the one who surprised him: a warning on picking the target and a line above Combat Pool (ranged), both lines on the melee boxing card; the attack still goes through. Attacking someone he beat warns of nothing.
+- [ ] The surpriser attacks the surprised: the dodge window and the Damage Resistance card carry the no Combat Pool line (try a vehicle-mounted weapon and a spell too).
+- [ ] Two unlinked copies of one NPC: only the token that rolled is tagged and warned.
+- [ ] End the surprised character's turn (the player's End Turn and the GM's): the tag and warnings go. A new round: all gone without touching anything.
+- [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
+
+## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
+- [ ] With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
+- [ ] Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
+- [ ] With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
+- [ ] Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
+- [ ] Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
+- [ ] Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
+- [ ] A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
+- [ ] Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
+
+## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
+*Checked by unit and source tests only; nothing here has been seen in a live client.*
+
+- [ ] On a character sheet, hover 🎲 on an Attribute, a Skill, a gun and Initiative: each shows its hover text, if it had one, then the book and page. Edit, delete and the tabs show no page.
+- [ ] Hover *Reset All Pools*: one tooltip, not two. Change a number so the sheet re-renders: the page is still named once.
+- [ ] Heal / Perception / Surprise, which already cite a page, show it once.
+- [ ] Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
+- [ ] Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
+- [ ] A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
+
+## 246. ⏻ Orthodox host side: shutdown (Matrix p.112, TODO 441; JS and CSS, **reload all clients**; `matrixRuleset` = orthodox)
+*Setting an Orthodox host to Shutdown did nothing.*
+
+- [ ] On an Orthodox host sheet, the Shutdown alert button opens the countdown window with rolled, editable turns (Security Value ÷ 2 dice, added) and a final warning of 1-3. Cancel starts nothing.
+- [ ] Start: a GM-only card shows the turns left and **End of a Combat Turn**; the host sheet shows the same under Host Shutdown. A player sees neither.
+- [ ] With a player's decker logged on, ending a turn rolls their Sensor in secret on the GM card; on a success, **Tell** whispers that player that a shutdown is running, without the number.
+- [ ] At the warning turn the player is told how many turns remain. No more tests are rolled.
+- [ ] After the last turn the GM card lists each decker on the host; **Dump** posts the dump shock card (Willpower, Stun, Power = Security Value) and logs them off.
+- [ ] Clicking an older turn card after a newer one only warns. A new combat round while a shutdown runs reminds the GM.
+
+Paydata (Matrix p.50):
+- [ ] **💰 Paydata…** on the host sheet rolls points, a file size for each and its defence by the host's Security Code. **Re-roll** changes them; **Keep on this host** brings the same list back next time.
+- [ ] Typing Days unsold lowers the points still worth selling by 1 a day, at 5,000¥ each. Enter in a box does not close the window.
+
+Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
+- [ ] **🎲 Random sheaf…** on a host with steps offers **Add after** and **Replace**, rows editable, ending in Shutdown. The chosen rows show in the Security Sheaf table; Cancel changes nothing.
+- [ ] **☠ Nasty Surprise** shows one result; **Add to host Notes** appends it on the Notes tab.
+- [ ] With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
+- [ ] A Passive Alert step's button sets the alert on the host and the decker's Matrix tab, and the next System Test window shows the +2. A Shutdown step's button opens the countdown.
+- [ ] An unlinked NPC decker's token passing a step also prompts.
+
+## 247. 🔎 Data search (Matrix pp.129-131, TODO 441; JS only, **reload all clients**)
+Rules, card and fees are unit-tested (`data-search`); this is what only a client shows. Run it in each ruleset.
+- [ ] Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
+- [ ] Dice start from Computer (Search Operations); the TN line follows every tick. Switching to *One database*
+      hides the general rows; picking a sample database fills its modifier.
+- [ ] More searches than half Intelligence: an amber warning, and it still rolls.
+- [ ] A detailed search (TN 8): a 💥 card appears on a 6 and the result waits for the last explosion.
+- [ ] The card shows the time in hours or days and one row per way of spending extra successes, with fees.
+- [ ] 💴 (owner): pick the split, the amount follows, Cancel leaves the button; Pay takes the nuyen once, with a
+      ledger line, and the button is dead on the GM's client too. Another player's button is greyed.
+- [ ] 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
+- [ ] *Result card to the GM and me only* hides the card from other players.
+
+## 248. 🛡 Orthodox IC options — armor, shield, shift, expert, cascading, trap, party cluster (Matrix pp.83-87, TODO 441; data model, **restart Foundry, then reload all clients**; Orthodox world)
+Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it, a decker logged on with an Attack utility.
+- [ ] The IC sheet's **IC Options** section keeps each tick and number after closing and reopening. Shield with Shift, and both expert ratings at once, show a ⚠ and are not refused.
+- [ ] Armor: the decker's ⚔ Cybercombat card says *Armor −2 Power*; a Power 6 attack gives the IC's corner TN 4. With **Area** ticked in the dialog it is −4.
+- [ ] Shield: the dialog's TN is 2 higher with a named line; **Penetration** takes it off, **Chaser** makes it +4. Shift the other way round. Changing target refills the TN.
+- [ ] Expert offense 2: the IC attack window pre-fills 8 dice and the IC resists with 4 in the decker's card. Expert defense 2 is the reverse.
+- [ ] Cascading: an IC attack with no successes offers **attack dice +0 → +1** (GM only; greyed for the player); a hit fully resisted offers **Rating +1**. After the click the next attack window shows the raised dice / Power. On a Green host the offer stops at +2. The sheet's numbers can be cleared.
+- [ ] Trap: **Link IC** adds a second IC. Crash the first (assign boxes from the decker's hit): the GM alone gets the 🪤 card; its button deploys the linked IC on the host. Filling the monitor by hand on the sheet offers it too.
+- [ ] Party cluster of 3: the IC attack window's TN is 2 higher with a named line; the decker's TN to hit it is 3 higher, not with **Area**.
+- [ ] A Defragged world's IC sheet is unchanged.
+
+## 249. 🧠 Orthodox decker interface: pure DNI, reality filter, trodes, ICCM, RAS (Matrix pp.18-21, TODO 441; Orthodox world, data model, **restart Foundry, then reload all clients**)
+*An Orthodox character with a deck (MPCP 6, Response 1), Reaction 5, Intelligence 6, Willpower 4, on the Matrix tab, user mode VR-Hot.*
+
+- [ ] With nothing ticked, Initiative is as before (7 + 2D6) and the Interface row is all unticked.
+- [ ] Tick Pure DNI: 10 + 3D6; add Reality filter: 12 + 4D6 and the Hacking Pool figured on MPCP 5; each effect is a line on the Initiative card.
+- [ ] Trodes alone: 3 + 2D6. A tick survives closing and reopening the sheet; unticking a pre-ticked item stays unticked.
+- [ ] Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
+- [ ] 👁 Perception shows the RAS box ticked, +8; unticking takes it off.
+- [ ] No RAS override ticked: +4 on a Computer roll and on the System Test TN, +8 Perception. Log off: all of it goes away.
+- [ ] With ICCM ticked, a black IC hit offers two resistance buttons (Body and Willpower) and ⏏ Jack out: TN = IC Rating − 2, +2 more with the icon down; a fail offers it again.
+- [ ] The decker's player can press ⏏ Jack out and another player cannot.
+- [ ] A Matrix Defragged world shows none of this.
+
+## 250. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
+
+- [ ] A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
+- [ ] Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
+- [ ] The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
+- [ ] The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
+- [ ] After the update, the same contacts already in a world (sidebar and unlinked tokens) read the same, the Triad Member has no "Mystic Armor" skill, and a skill the GM had raised is left as it was.
+- [ ] A second reload changes nothing (no new "0.10.0" lines in the console).
+
+## 251. 📚 Printed stats corrected (2026-12-26; **restart Foundry**; the packs need `npm run packs:install` with Foundry closed; the last two steps need a world stamped below 0.10.0)
+*Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
+
+- [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
+- [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
+- [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
+
+## 252. 🖧 Matrix contacts (Matrix pp.126-129, TODO 441; JS and the compendium pack; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed)
+*A runner with Etiquette 4 (Matrix 6) and two contacts, one linked to the pack's Info Broker.*
+
+- [ ] *Mr. Johnson's Contacts* has a **Matrix Contacts** folder with eight entries; the Decker opens with Computer (Decking 7), a Kraftwerk-8 equipped and Essence 3.9.
+- [ ] 🔎 Legwork, Ask the contact: picking the Info Broker contact ticks *A Matrix contact* and picks Etiquette (Matrix); another contact unticks it.
+- [ ] Tick the data haven: the TN drops by 2, a Wrong Party dice box shows 3 (with the Companion closed), and the card has one 👂 button with that many dice, GM only.
+- [ ] A social modifier of +3 raises the TN by 3 in the window and on the card.
+- [ ] Search the Matrix with Shadowland and the data haven both ticked: −2 once, not −4.
+
+### Worms (Matrix pp.92-94, Orthodox world; JS and CSS)
+*A decker with a deck (MPCP 6, Hardening 2, Sensor 4), Computer 6, Attack and Armor utilities, on a host.*
+
+- [ ] The Matrix tab has 🪱 Worms; a Defragged world has none. The player sees only Plant, Check and Remove; the GM sees the three GM entries too.
+- [ ] Plant, a program of rating 4 with a rating 4 worm: Computer dice at TN 6, the note says 4 successes; the card says whether it took.
+- [ ] Plant in a subsystem: the System Test opens with *Infect* and utility 4; on a win the GM is whispered *Record it on the host*. The next System Test on that subsystem whispers the worm's try.
+- [ ] GM, *A worm tries this deck*: dice = rating, TN 6, 3 successes needed; the card is whispered and the player sees no worm name. *Record it* puts it on the tab for the GM only.
+- [ ] Deathworm 4 recorded: System Test, Cybercombat, maneuver and the resistance corner are at +2.
+- [ ] Crashworm on Attack: success offers the Glitch Table; a crash result's click marks the program crashed (↻ Reload).
+- [ ] Spawnworm: Drain picks the highest program; it shows −N 🪱 on the sheet; Next Combat Turn keeps eating it, marks it crashed at 0 and moves on.
+- [ ] Remove, MPCP: TN 6 + rating − Disinfect; the success card's click takes the record off. A player cannot press another decker's buttons.
+
+## 258. 📋 The Nullsheen import checks the character against the creation rules (TODO 437; JS, **reload all clients**; a world whose importer macro is current)
+*Made-up exports only: a legal human street samurai, and a copy with two categories on one priority letter, a specialised skill, a clip of the wrong size and no language above 2.*
+
+- [ ] Import the legal one: a whispered *Creation check* card says nothing is over a limit, lists what passed and the money left; a player who is not the importer and not a GM does not see it.
+- [ ] Import the faulty one: the card lists each fault under *Over the limit* or *Worth a look* with its page, and a pop-up gives the counts. Names with `<` in them show as text.
+- [ ] The actor's ratings, nuyen and items are the same as before this change (the specialised skill keeps its rating).
+- [ ] A character with Karma spent: one "past creation" line and no budget lines.
+- [ ] One real export from each generator method in use (priority, point-based, Sum to Ten): note what its `cgmethod` says, and that no budget error is false.
+- [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.
+
+## 259. 💥 Blasts on Impact armour, and Stress for bioware (SR3 p.119, M&M pp.126-128; JS, **reload all clients**; the Long Haul note needs `npm run packs:install` with Foundry closed)
+*A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
+
+- [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
+- [ ] The (f) grenade: the card uses the flechette armour (the higher of Ballistic and twice Impact), whichever row is chosen.
+- [ ] Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
+- [ ] Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
+- [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
+
+## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
+*A projecting magician with a bonded, active (STR+3)M weapon focus, Charisma 6, Strength 4, Sorcery 6 and an Astral Combat specialization; a second magician; a spirit in astral form.*
+
+- [ ] The projector's armed attack is 9M (Charisma + 3). Perceiving instead of projecting, it is 7M (Strength + 3).
+- [ ] The card rolls the better of the weapon skill (with the focus's Force) and Sorcery with its specialization. A spirit in astral form rolls its Force and is not asked to default.
+- [ ] An equal number of successes: the attacker wins at base damage and the other side gets the resist button.
+- [ ] Spell Defense with 2 Sorcery and 5 Spell Pool dice: a warning, and 2 Spell Pool dice are used. Dispelling offers no more than the Sorcery dice.
+- [ ] A Spellcasting specialization bought with Karma adds its dice to a cast.
+- [ ] An elemental spell at a shielded target: the resist card has the shielding dice, named.
+- [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.

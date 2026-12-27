@@ -110,4 +110,9 @@ export async function run(t) {
   t.ok('the grenade flow hands over the centre, the scale and each target token', /scene: \{ centre: \{ x: center\.x, y: center\.y \}, pxPerMetre: SR3EWallBarrier\.pxPerMetre\(\)/.test(actor) && /targets: hits\.map\(h => \(\{ ref: actorRef\(h\.actor\), at: h\.at \}\)\)/.test(actor));
   const wb = readSource('scripts/SR3EWallBarrier.js');
   t.ok('map walls offered skip movement-free walls and open doors', /w\.move === NONE \|\| w\.ds === OPEN/.test(wb));
+
+  /* SR3 p.119: a blast is resisted on Impact armour, from a grenade card or from the sidebar calculator. */
+  t.ok('a blast soak uses Impact armour', /payload\.useImpact === true \|\| shock\s*\|\| payload\.areaBlast === true;/.test(actor));
+  t.ok('the sidebar calculator posts the soak card\'s own fields, marked as a blast',
+    sr3e.includes('stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true'));
 }

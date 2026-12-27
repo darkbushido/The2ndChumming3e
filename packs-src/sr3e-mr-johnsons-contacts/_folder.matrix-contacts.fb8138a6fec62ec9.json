@@ -1,0 +1,25 @@
+{
+  "_key": "!folders!fb8138a6fec62ec9",
+  "doc": {
+    "_id": "fb8138a6fec62ec9",
+    "name": "Matrix Contacts",
+    "type": "Actor",
+    "description": "",
+    "folder": null,
+    "sorting": "a",
+    "sort": 1100000,
+    "color": null,
+    "flags": {},
+    "_stats": {
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "coreVersion": "14",
+      "systemId": "The2ndChumming3e",
+      "systemVersion": null,
+      "createdTime": 1788537621572,
+      "modifiedTime": 1788537621572,
+      "lastModifiedBy": null
+    }
+  },
+  "embedded": {}
+}

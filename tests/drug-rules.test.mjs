@@ -8,6 +8,7 @@
  * withdrawal's "26 days"), the RULE is asserted and the discrepancy is named.
  */
 import { DrugRules, DRUG_EFFECTS } from '../scripts/data/drug-rules.mjs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'drug-rules';
 
@@ -15,6 +16,9 @@ const CRAM = { addiction: '4M', tolerance: '2', edge: '5/50' };
 const dose = (s, n, sys = CRAM) => { let r = { state: s }; for (let i = 0; i < n; i++) r = DrugRules.takeDose(r.state, sys, 'Cram'); return r; };
 
 export async function run(t) {
+  // M&M p.120: a second dose of Long Haul adds 1D6 DIVIDED by 2 days.
+  t.ok('the Long Haul note says a second dose adds 1D6 ÷ 2 days', readSource('scripts/data/drug-rules.mjs').includes('adds 1D6 ÷ 2 days'));
+
   /* ── Parsing the ratings ────────────────────────────────────────────────────── */
   t.eq('4M/5P — mental and physical, separately', DrugRules.parseAddiction('4M/5P'), { M: 4, P: 5 });
   t.eq('SR2 writes 4M+3P', DrugRules.parseAddiction('4M+3P'), { M: 4, P: 3 });

@@ -1,6 +1,8 @@
 import { PoolBadge } from '../data/pool-badge.mjs';
+import { WeaponSkill } from '../data/weapon-skill.mjs';
 import { SR3EItem } from './SR3EItem.js';
 import { parseMods } from '../SR3EMods.js';
+import { usesTypedDice, typedDice, RollClicks } from '../data/roll-mode.mjs';
 import { itemRating, vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
@@ -21,6 +23,7 @@ import { AreaEffect } from '../data/area-effect.mjs';
 import { MeleeProne } from '../data/melee-prone.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../data/open-steps.mjs';
 import { SpellDefense } from '../data/spell-defense.mjs';
+import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { VehicleSpell } from '../data/vehicle-spell.mjs';
 import { Centering, Shielding, Reflecting } from '../data/metamagic.mjs';
 import { WillingTarget } from '../data/willing-target.mjs';
@@ -34,6 +37,8 @@ import { CombatPool } from '../data/combat-pool.mjs';
 import { EdgesFlaws } from '../data/edges-flaws.mjs';   // ⚖ TODO 432
 import { Collisions } from '../data/collisions.mjs';
 import { Apds } from '../data/apds.mjs';
+import { AttackUtility } from '../data/attack-utility.mjs';
+import { OrthodoxManeuvers } from '../data/orthodox-maneuvers.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { Movement } from '../data/movement.mjs';
 import { GrenadeTiming } from '../data/grenade-timing.mjs';
@@ -43,6 +48,7 @@ import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';
+import { OrthodoxICOptions } from '../data/orthodox-ic-options.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Gyro } from '../data/gyro.mjs';
 import { ShockCharges } from '../data/shock-charges.mjs';
@@ -61,11 +67,15 @@ import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.m
 import { ActorRef, actorFrom, actorRef, holders, tokenRows } from '../data/actor-ref.mjs';
 import { MagicLoss } from '../data/magic-loss.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
+import { AstralCombat } from '../data/astral-combat.mjs';
+import { SkillRules } from '../data/skill-rules.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
 import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
+import { OrthodoxWorms } from '../data/orthodox-worms.mjs';   // TODO 441
+import { OrthodoxAsist } from '../data/orthodox-asist.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
 import { TokenNudge } from '../data/token-nudge.mjs';   // TODO 313 — the cornered +2 (SR3 p.124)
 
@@ -248,8 +258,10 @@ export class SR3EActor extends Actor {
       return;
     }
 
-    const atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
+    let atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
     if (!atk) return false;   // defaulting cancelled
+    const askLevel = atk.utility && !atk.utility.stated;
+    let level = null;
     const mcmPenalty = this._matrixTNPenalty?.() ?? 0;
     const mcmNote = mcmPenalty > 0
       ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN on all matrix rolls</p>`
@@ -271,12 +283,13 @@ export class SR3EActor extends Actor {
         <div style="padding:8px 0">
           ${mcmNote}
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.skillName} &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}</strong>
+            ${atk.skillName} &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}${atk.biofeedback ? ' Biofeedback' : ''}</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="cc-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${askLevel ? AttackUtility.levelSelectHtml('cc-level', atk.utility.name) : ''}
         </div>`,
       buttons: [
         {
@@ -285,6 +298,7 @@ export class SR3EActor extends Actor {
           default: true,
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#cc-target')?.value ?? null;
+            level     = dlg.element.querySelector('#cc-level')?.value ?? null;
             confirmed = true;
           },
         },
@@ -299,6 +313,7 @@ export class SR3EActor extends Actor {
 
     const def = await SR3EActor._buildCCParticipant(defActor);
     if (!def) return false;   // defaulting cancelled
+    atk = SR3EActor._applyUtilityLevel(atk, level);
 
     await SR3EActor.postCybercombatCard({
       attackerActorId:  actorRef(this),
@@ -311,6 +326,7 @@ export class SR3EActor extends Actor {
       atkTN:            atk.tn,
       atkDamageCode:    atk.damageCode,
       atkDamageBase:    atk.damageBase,
+      atkBiofeedback:   !!atk.biofeedback,
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
@@ -325,6 +341,8 @@ export class SR3EActor extends Actor {
       defFirewall:      def.firewall,
       defSoakPool:      def.soakPool,
       defUserMode:      def.userMode,
+      defBiofeedback:   !!def.biofeedback,
+      defLevelAssumed:  !!def.utility && !def.utility.stated,
 
       attackerProgramId:       atk.programId,
       attackerOperatorActorId: atk.operatorActorId,
@@ -381,29 +399,18 @@ export class SR3EActor extends Actor {
       const firewall  = SR3EActor._getMatrixFirewall(actor.id);
       const opId      = sys.operatorActorId ?? '';
       const operator  = opId ? actorFrom(opId) : null;
-      let dmgCode     = `${rating}L`;
-      let programId   = null;
-
-      if (operator) {
-        const progs = operator.items.filter(i => i.type === 'program' && /attack|offensive/i.test(i.system.category ?? ''));
-        const best  = progs.reduce((b, p) => {
-          const eR  = (p.system.currentRating ?? 0) > 0 ? p.system.currentRating : p.system.rating;
-          const bR  = b ? ((b.system.currentRating ?? 0) > 0 ? b.system.currentRating : b.system.rating) : 0;
-          return eR > bR ? p : b;
-        }, null);
-        if (best) {
-          const effR = (best.system.currentRating ?? 0) > 0 ? best.system.currentRating : best.system.rating;
-          dmgCode   = `${effR}S`;
-          programId = best.id;
-        }
-      }
+      // Only an Attack utility does damage, at the level it was bought at (MDF pp.29-30).
+      const util    = AttackUtility.best(operator?.items);
+      const dmgCode = util ? `${util.rating}${util.level}` : `${rating}L`;
 
       return {
         label: 'Agent', skillName: `Cybercombat (Rating ${rating})`,
         skillDice: rating, hackPoolAvail: 0, tn: 4,
         damageCode: dmgCode, damageBase: SR3EItem.parseDamageCode(dmgCode),
         firewall, soakPool: rating, userMode: '',
-        programId, operatorActorId: opId || null,
+        programId: util?.item.id ?? null, operatorActorId: opId || null,
+        utility: SR3EActor._utilityInfo(util),
+        biofeedback: !!util?.biofeedback,
       };
     }
 
@@ -436,17 +443,31 @@ export class SR3EActor extends Actor {
 
     const deckMpcp     = deck?.system?.attributes?.mpcp?.base ?? ccRating;
     const deckFirewall = deck?.system?.attributes?.firewall?.base ?? 0;
-    const attackProg   = actor.items.find(i => i.type === 'program' && /attack|offensive/i.test(i.system.category ?? ''));
-    const progEffR     = attackProg ? ((attackProg.system.currentRating ?? 0) > 0 ? attackProg.system.currentRating : attackProg.system.rating) : 0;
-    const dmgCode      = progEffR > 0 ? `${progEffR}S` : `${deckMpcp}L`;
+    // Only an Attack utility does damage, at the level it was bought at (MDF pp.29-30).
+    const util         = AttackUtility.best(actor.items);
+    const dmgCode      = util ? `${util.rating}${util.level}` : `${deckMpcp}L`;
 
     return {
       label: 'Decker', skillName,
       skillDice: ccRating, hackPoolAvail, tn: 4 + mcmPenalty + defTnMod + (attacking ? SR3EActor.woundTN(actor) : 0) + SR3EActor.standingTN(actor),
       damageCode: dmgCode, damageBase: SR3EItem.parseDamageCode(dmgCode),
       firewall: deckFirewall, soakPool: deckMpcp, userMode: sys.matrixUserMode ?? '',
-      programId: attackProg?.id ?? null, operatorActorId: null,
+      programId: util?.item.id ?? null, operatorActorId: null,
+      utility: SR3EActor._utilityInfo(util),
+      biofeedback: !!util?.biofeedback,
     };
+  }
+
+  /** What an attack dialog needs to know of the Attack utility in use. */
+  static _utilityInfo(util) {
+    return util ? { name: util.item.name, rating: util.rating, level: util.level, stated: util.stated } : null;
+  }
+
+  /** The level the player picked for an Attack utility that states none, applied to the corner built for it. */
+  static _applyUtilityLevel(atk, level) {
+    if (!atk.utility || atk.utility.stated || !level) return atk;
+    const damageCode = `${atk.utility.rating}${level}`;
+    return { ...atk, damageCode, damageBase: SR3EItem.parseDamageCode(damageCode) };
   }
 
   /* ------------------------------------------------------------------ */
@@ -474,7 +495,7 @@ export class SR3EActor extends Actor {
     };
 
     const _corner = (name, label, skillName, skillDice, hackPoolAvail, tn, damageCode, firewall, soakPool, userMode,
-                     skillClass, poolClass, tnClass, dmgClass, role, owner) => `
+                     skillClass, poolClass, tnClass, dmgClass, role, owner, note = '') => `
       <div class="sr-melee-corner"
            data-corner-role="${role}" data-corner-owner="${owner ?? ''}" data-corner-label="${name}">
         <div class="sr-melee-name">${name} <span style="font-size:11px;color:var(--sr-muted)">[${label}]</span>${_vrBadge(userMode)}</div>
@@ -505,6 +526,7 @@ export class SR3EActor extends Actor {
         <div style="font-size:10px;color:var(--sr-muted);margin-top:4px">
           Firewall: ${firewall} &nbsp;·&nbsp; Soak pool: ${soakPool}
         </div>
+        ${note ? `<div style="font-size:10px;color:var(--sr-amber)">${note}</div>` : ''}
       </div>`;
 
     await ChatMessage.create({
@@ -521,7 +543,8 @@ export class SR3EActor extends Actor {
             ${_corner(def.name, ctx.defLabel, ctx.defSkillName, ctx.defSkillDice, ctx.defHackPoolAvail, ctx.defTN,
                       ctx.defDamageCode, ctx.defFirewall, ctx.defSoakPool, ctx.defUserMode ?? '',
                       'sr-cc-def-skill', 'sr-cc-def-pool', 'sr-cc-def-tn', 'sr-cc-def-dmg',
-                      'defender', ctx.defenderActorId)}
+                      'defender', ctx.defenderActorId,
+                      ctx.defLevelAssumed ? '⚠ Attack utility states no level: Light assumed. Edit Damage if it was bought higher (MDF pp.29-30).' : '')}
           </div>
           ${SR3EActor.cornerActions(payload, [
             { role: 'attacker', label: atk.name, owner: ctx.attackerActorId },
@@ -532,7 +555,7 @@ export class SR3EActor extends Actor {
     });
   }
 
-  static async handleCybercombatRoll(btn) {
+  static async handleCybercombatRoll(btn, shiftKey = false) {
     const ctx  = JSON.parse(btn.dataset.payload);
     const card = btn.closest('.sr-melee-card');
 
@@ -587,6 +610,13 @@ export class SR3EActor extends Actor {
     const atkPool = Math.max(1, atkSkillDice + atkSpent);
     const defPool = Math.max(1, defSkillDice + defSpent);
 
+    // The dice come first: a cancelled typed roll must not have degraded anything.
+    const physical = SR3EActor.physicalMode(shiftKey);
+    const atkRoll  = await SR3EActor.firstDice(atkActor, atkPool, atkTN, { physical, label: `💻 ${atkActor.name} attacks` });
+    if (!atkRoll) return false;
+    const defRoll  = await SR3EActor.firstDice(defActor, defPool, defTN, { physical, label: `💻 ${defActor.name} defends` });
+    if (!defRoll) return false;
+
     // Program degradation — attacker's program (may be on operator's deck if agent)
     if (ctx.attackerProgramId) {
       const progOwner = ctx.attackerOperatorActorId
@@ -620,14 +650,8 @@ export class SR3EActor extends Actor {
       }
     }
 
-    // Roll both sides
-    const atkDice = atkActor._rollWave(atkPool, atkTN, true);
-    const defDice = defActor._rollWave(defPool, defTN, true);
-
-    const atkOnes   = atkDice.filter(d => d.isOne).length;
-    const defOnes   = defDice.filter(d => d.isOne).length;
-    const atkGlitch = SR3EActor.isRuleOfOne(atkOnes, atkPool);
-    const defGlitch = SR3EActor.isRuleOfOne(defOnes, defPool);
+    const { dice: atkDice, ones: atkOnes, glitch: atkGlitch } = atkRoll;
+    const { dice: defDice, ones: defOnes, glitch: defGlitch } = defRoll;
 
     const ccCtx = {
       ...ctx,
@@ -637,22 +661,24 @@ export class SR3EActor extends Actor {
     };
     // F4 — at TN 7+ (a System Rating of 7 is ordinary) the result waits for the explosions.
     const opposed = await SR3EActor._openOpposed('cybercombat', ccCtx, atkDice, defDice,
-      { atkName: atkActor.name, defName: defActor.name });
+      { atkName: atkActor.name, defName: defActor.name, physicalDice: physical });
 
     // Post wave cards for both sides
     await atkActor._postWaveCard({
       actorId: ctx.attackerActorId,
       label:   `💻 ${atkActor.name} attacks`,
-      tn: atkTN, pool: atkPool, wave: 0,
-      dice: atkDice, ones: atkOnes, glitch: atkGlitch,
+      tn: atkTN, pool: atkPool, wave: 0, physicalDice: physical,
+      dice: atkDice,
+      physicalSuccesses: physical ? atkRoll.successes : undefined, ones: atkOnes, glitch: atkGlitch,
       isWeaponRoll: false, isMeleeAtk: true, meleeCtx: null,
       opposed: opposed?.atk ?? null,
     });
     await defActor._postWaveCard({
       actorId: ctx.defenderActorId,
       label:   `💻 ${defActor.name} defends`,
-      tn: defTN, pool: defPool, wave: 0,
-      dice: defDice, ones: defOnes, glitch: defGlitch,
+      tn: defTN, pool: defPool, wave: 0, physicalDice: physical,
+      dice: defDice,
+      physicalSuccesses: physical ? defRoll.successes : undefined, ones: defOnes, glitch: defGlitch,
       isWeaponRoll: false, isMeleeDef: true, meleeCtx: null,
       opposed: opposed?.def ?? null,
     });
@@ -689,6 +715,11 @@ export class SR3EActor extends Actor {
       </div>`;
   }
 
+  /** Biofeedback bypasses the icon to hurt its user (MDF p.30); IC and agents have none, and no rule says what else happens. */
+  static _biofeedbackNoUserHtml(icon) {
+    return `<div class="sr-staging-result">⚠ Biofeedback damages the user, not the icon (MDF p.30): ${icon?.name ?? 'the IC'} has no user, so there is nothing to resist. GM's call.</div>`;
+  }
+
   static async _postCCResult(ctx, atkDice, defDice) {
     const atkHits = atkDice.filter(d => d.success).length;
     const defHits = defDice.filter(d => d.success).length;
@@ -719,7 +750,7 @@ export class SR3EActor extends Actor {
       const isStun     = staged.isStun && !isVRHot;
       // Cybercombat's Attack deals Overload (MDF p.26) — the Matrix Condition Monitor, not Stun or Physical. Only a
       // Biofeedback attack (Ripper, Sparky) reaches the user's own track, by user mode (TODO 292).
-      const isBio      = atkWins && !!ctx.atkBiofeedback;
+      const isBio      = !!(atkWins ? ctx.atkBiofeedback : ctx.defBiofeedback);
       const bioTrack   = isBio ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;
       const trackLabel = isBio ? (bioTrack === 'physical' ? 'Physical Biofeedback' : bioTrack === 'stun' ? 'Stun Biofeedback' : 'Biofeedback')
         : 'Overload';
@@ -733,7 +764,9 @@ export class SR3EActor extends Actor {
 
       const loserIsIC = loser?.type === 'ic' || loser?.type === 'agent';
       let soakBtn;
-      if (isBio && !loserIsIC) {
+      if (isBio && loserIsIC) {
+        soakBtn = SR3EActor._biofeedbackNoUserHtml(loser);
+      } else if (isBio) {
         soakBtn = SR3EActor._biofeedbackSoakHtml(loser, winner, staged, bioTrack, winnerDmgCode);
       } else if (loserIsIC) {
         const resistCtx = JSON.stringify({
@@ -814,7 +847,12 @@ export class SR3EActor extends Actor {
     }
 
     const category    = (item.system.category ?? '').toLowerCase();
-    const isOffensive = /exploit|attack|offensive|hammer/.test(category);
+    // Only an Attack utility attacks (MDF pp.29-30): Browse, Exploit and the other Offensive programs lower target numbers.
+    const utility     = AttackUtility.read(item);
+    const isOffensive = !!utility;
+    const askLevel    = !!utility && !utility.stated;
+    const utilRating  = Math.max(1, AttackUtility.rating(item.system));
+    let level         = utility?.level ?? null;
 
     const _combatIds = game.combat?.combatants.size
       ? new Set(game.combat.combatants.contents.map(c => c.actorId).filter(Boolean))
@@ -822,9 +860,10 @@ export class SR3EActor extends Actor {
     const icActors   = isOffensive ? game.actors.filter(a => a.type === 'ic' && game.sr3e.isLiveActor(a) && (!_combatIds || _combatIds.has(a.id))) : [];
     const hostActors = game.actors.filter(a => a.type === 'host' && game.sr3e.isLiveActor(a));
 
-    const firstAlertPenalty = hostActors.length ? (hostActors[0]?.system?.derived?.alertTNPenalty ?? 0) : 0;
-    const defaultTN = 6 + mcmPenalty + firstAlertPenalty + defTnMod;   // defaulting TN modifier baked in
-    const tnLabel   = isOffensive ? 'Target System Rating' : 'System Rating / Threshold';
+    // An attack is cybercombat: base TN 4 (MDF p.26), and an Alert raises only tests on the Hacking skill (MDF p.25).
+    const firstAlertPenalty = !utility && hostActors.length ? (hostActors[0]?.system?.derived?.alertTNPenalty ?? 0) : 0;
+    const defaultTN = AttackUtility.baseTN(utility) + mcmPenalty + firstAlertPenalty + defTnMod;   // defaulting TN modifier baked in
+    const tnLabel   = isOffensive ? 'cybercombat, base 4' : 'System Rating / Threshold';
 
     const icOptions = isOffensive && icActors.length
       ? icActors.map(a => `<option value="${a.id}">${a.name} (Rating ${a.system.rating ?? 1}, Sys ${a.system.systemRating ?? 6})</option>`).join('')
@@ -864,6 +903,8 @@ export class SR3EActor extends Actor {
             Target IC:
             <select id="prog-target" style="width:100%;margin-top:4px">${icOptions}</select>
           </label>` : ''}
+          ${utility ? `<p style="margin:0 0 8px;font-size:12px">Attack utility: <strong>${utilRating}${askLevel ? '' : utility.level} ${utility.biofeedback ? 'Biofeedback' : 'Overload'}</strong></p>` : ''}
+          ${askLevel ? `<div style="margin-bottom:8px">${AttackUtility.levelSelectHtml('prog-level', item.name)}</div>` : ''}
           <label style="display:block;margin-bottom:8px">
             Allocate Hacking Pool (0–${availHackPool}):
             <input type="number" id="prog-pool" value="0" min="0" max="${availHackPool}" style="width:60px;margin-left:4px">
@@ -887,6 +928,7 @@ export class SR3EActor extends Actor {
             hackPoolDice = Math.min(availHackPool, parseInt(dlg.element.querySelector('#prog-pool')?.value) || 0);
             tn           = parseInt(dlg.element.querySelector('#prog-tn')?.value) || defaultTN;
             targetId     = dlg.element.querySelector('#prog-target')?.value || null;
+            level        = dlg.element.querySelector('#prog-level')?.value || level;
             hostActorId  = dlg.element.querySelector('#prog-host')?.value   || null;
             confirmed    = true;
           },
@@ -908,9 +950,9 @@ export class SR3EActor extends Actor {
     const hostActor       = hostActorId ? actorFrom(hostActorId) : null;
     const securityThreshold = hostActor?.system?.securityTierThreshold ?? 0;
 
-    // Offensive programs damage = program rating + S by default
-    const damageCode = `${item.system.rating ?? 1}S`;
-    const damageBase = SR3EItem.parseDamageCode(damageCode);
+    // An Attack utility: Power = its rating, at the level it was bought at. No other program has a Damage Code.
+    const damageCode = utility ? `${utilRating}${level}` : '';
+    const damageBase = utility ? SR3EItem.parseDamageCode(damageCode) : null;
 
     const label = `${this.name}: ${item.name} (Rating ${item.system.rating ?? 0})`;
     await this.rollPool(pool, tn, label, {
@@ -926,6 +968,7 @@ export class SR3EActor extends Actor {
         securityThreshold,
         damageCode,
         damageBase,
+        biofeedback:       !!utility?.biofeedback,
       },
       ...(options.physicalDice ? { physicalDice: true } : {}),
     });
@@ -1522,7 +1565,7 @@ export class SR3EActor extends Actor {
         <div class="sr-staging-result">${res.successes} success${res.successes === 1 ? '' : 'es'} →
           <strong>+${DISORIENT_MOD}</strong> to all Success Tests for <strong>${turns} Combat Turn${turns === 1 ? '' : 's'}</strong>
           (${seconds} seconds; SR3 p.156)</div>
-        <div class="sr-roll-meta" style="font-size:11px">Willpower vs TN ${DISORIENT_TN}: ${(res.dice ?? []).map(d => d.total).join(', ')}</div>
+        <div class="sr-roll-meta" style="font-size:11px">Willpower vs TN ${DISORIENT_TN}: ${(res.dice ?? []).filter(d => !d.typed).map(d => d.total).join(', ') || 'typed dice'}</div>
       </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
@@ -1755,8 +1798,10 @@ export class SR3EActor extends Actor {
       return;
     }
 
-    const atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
+    let atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
     if (!atk) return false;   // defaulting cancelled
+    const askLevel = atk.utility && !atk.utility.stated;
+    let level = null;
 
     const targetOptions = targets.map(a => {
       const typeTag = a.type === 'agent' ? 'Agent' : a.type === 'ic' ? 'IC' : a.type.toUpperCase();
@@ -1777,12 +1822,13 @@ export class SR3EActor extends Actor {
       content: `
         <div style="padding:8px 0">
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} Overload</strong>
+            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} ${atk.biofeedback ? 'Biofeedback' : 'Overload'}</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="ic-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${askLevel ? AttackUtility.levelSelectHtml('ic-level', atk.utility.name) : ''}
           ${bioCode ? `<label style="display:block;margin-top:8px">Attack (MDF p.26):
             <select id="ic-attack-kind" style="width:100%;margin-top:4px">
               <option value="overload">Attack — ${atk.damageCode} Overload (Matrix Condition Monitor)</option>
@@ -1797,6 +1843,7 @@ export class SR3EActor extends Actor {
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#ic-target')?.value ?? null;
             useBio    = !!bioCode && dlg.element.querySelector('#ic-attack-kind')?.value === 'bio';
+            level     = dlg.element.querySelector('#ic-level')?.value ?? null;
             confirmed = true;
           },
         },
@@ -1810,6 +1857,7 @@ export class SR3EActor extends Actor {
 
     const def = await SR3EActor._buildCCParticipant(defActor);
     if (!def) return false;   // defaulting cancelled
+    atk = SR3EActor._applyUtilityLevel(atk, level);
 
     await SR3EActor.postCybercombatCard({
       attackerActorId:  actorRef(this),
@@ -1822,7 +1870,7 @@ export class SR3EActor extends Actor {
       atkTN:            atk.tn,
       atkDamageCode:    useBio ? bioCode : atk.damageCode,
       atkDamageBase:    useBio ? SR3EItem.parseDamageCode(bioCode) : atk.damageBase,
-      atkBiofeedback:   useBio,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
+      atkBiofeedback:   useBio || !!atk.biofeedback,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
@@ -1837,6 +1885,8 @@ export class SR3EActor extends Actor {
       defFirewall:      def.firewall,
       defSoakPool:      def.soakPool,
       defUserMode:      def.userMode,
+      defBiofeedback:   !!def.biofeedback,
+      defLevelAssumed:  !!def.utility && !def.utility.stated,
 
       attackerProgramId:       atk.programId,
       attackerOperatorActorId: atk.operatorActorId,
@@ -2901,7 +2951,11 @@ _prepareCharacter(sys, attr) {
   // Defragged INT + ⌊MPCP ÷ 3⌋ (MDF p.11). The equipped deck's MPCP feeds it; an Orthodox decker with no
   // deck item falls back to the deck stats kept on the actor (`system.orthodoxDeck.mccp`).
   const matrixRuleset = (() => { try { return game.settings.get('The2ndChumming3e', 'matrixRuleset'); } catch { return 'defragged'; } })();
-  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, mpcp, sys.orthodoxDeck?.mccp, sys.matrixUserMode);
+  // A running reality filter takes 1 off the effective MPCP (Matrix p.20), Orthodox only.
+  const filterOn = matrixRuleset === 'orthodox' && OrthodoxAsist.inVR(sys.matrixUserMode) && OrthodoxAsist.flags(sys, Array.from(this.items ?? [], i => i.name)).realityFilter;
+  const poolMpcp = OrthodoxAsist.effectiveMpcp(mpcp, filterOn);
+  const poolMccp = OrthodoxAsist.effectiveMpcp(sys.orthodoxDeck?.mccp, filterOn);
+  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, poolMpcp, poolMccp, sys.matrixUserMode);
 
   const astralPoolBase = magicBase > 0
     ? Math.max(0, Math.floor(
@@ -3028,7 +3082,7 @@ _prepareCharacter(sys, attr) {
     hackingPoolBase,
     hackingPoolBlocked:   HackingPool.blockedBy(matrixRuleset, sys.matrixUserMode),
     hackingPoolNote:      hackingPoolBase !== null
-      ? HackingPool.explain(matrixRuleset, attr.intelligence?.value ?? 0, HackingPool.mpcpFor(matrixRuleset, mpcp, sys.orthodoxDeck?.mccp)) : '',
+      ? HackingPool.explain(matrixRuleset, attr.intelligence?.value ?? 0, HackingPool.mpcpFor(matrixRuleset, poolMpcp, poolMccp)) : '',
     hackingPool:         hackingPoolBase !== null ? Math.max(0, hackingPoolBase) : null,
     availableHackingPool: hackingPoolBase !== null ? Math.max(0, hackingPoolBase - (sys.hackingPoolSpent ?? 0)) : null,
     vcrRating,
@@ -3120,6 +3174,12 @@ _prepareCharacter(sys, attr) {
       : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod + edgeMod);
     const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod + geasMod + edgeMod;
 
+    /* Typed or rolled (TODO 439). Typed dice can be CANCELLED, so what this roll costs is charged only once the
+     * successes are in; rolled dice charge as they always have. */
+    const physical = SR3EActor.physicalMode(options.physicalDice);
+    const owed     = [];
+    const charge   = async cost => { if (physical) owed.push(cost); else await cost(); };
+
     /* 🍀 Karma Pool before the roll (p.246, p.248), from the roll dialog's row. Charged here, once,
      * whichever dialog asked — the dialogs only collect the numbers. */
     if (SR3EActor.hasKarmaPool(this)) {
@@ -3129,7 +3189,8 @@ _prepareCharacter(sys, attr) {
         // dice from other pools)" — the flow's own count when it has one, else the pool as given.
         const cap = KarmaPool.extraDiceCap(options.karmaDiceCap ?? pool);
         if (k > cap) ui.notifications.warn(`${this.name}: ${k} Karma dice is more than the ${cap} base dice allow (SR3 p.246) — rolled anyway.`);
-        await this.spendKarmaPool(KarmaPool.extraDiceCost(k), `${k} extra ${k === 1 ? 'die' : 'dice'} — ${label}`);
+        const extraReason = `${k} extra ${k === 1 ? 'die' : 'dice'} — ${label}`;
+        await charge(() => this.spendKarmaPool(KarmaPool.extraDiceCost(k), extraReason));
         pool  += k;
         label  = `${label} (+${k} 🍀)`;
       }
@@ -3138,7 +3199,8 @@ _prepareCharacter(sys, attr) {
         const r = KarmaPool.hooperNelson(effectiveTN, hn);
         if (!r.recommended) ui.notifications.warn(`Hooper-Nelson is meant for TN 12 or higher (SR3 p.248); this TN is ${effectiveTN}.`);
         if (r.burned > 0) {
-          await this.burnKarmaPool(r.burned, `Hooper-Nelson: TN ${effectiveTN} → ${r.tn} — ${label}`);
+          const hnReason = `Hooper-Nelson: TN ${effectiveTN} → ${r.tn} — ${label}`;
+          await charge(() => this.burnKarmaPool(r.burned, hnReason));
           label = `${label} (🍀 TN ${effectiveTN} → ${r.tn})`;
           effectiveTN = r.tn;
         }
@@ -3153,15 +3215,21 @@ _prepareCharacter(sys, attr) {
     {
       const want = Math.max(0, parseInt(options.initiatePoolDice) || 0);
       if (want > 0) {
-        const got = await this.spendInitiatePool(want);
+        // Typed dice plan on what is there and pay once the successes are in.
+        const got = physical
+          ? Math.min(want, Math.max(0, this.system.derived?.availableInitiatePool ?? 0))
+          : await this.spendInitiatePool(want);
         if (got < want) ui.notifications.warn(`${this.name}: only ${got} of ${want} Initiate Astral Pool dice were available.`);
         if (got > 0) { pool += got; label = `${label} (+${got} Initiate Astral Pool)`; }
+        if (physical && got > 0) owed.push(() => this.spendInitiatePool(got));
       }
     }
 
-    if (options.physicalDice) {
+    if (physical) {
       const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label, tn, woundDisplay);
       if (successes === null) return null;
+      for (const cost of owed) await cost();
+      await options.beforePost?.();
       await this._postWaveCard({
         actorId:             actorRef(this),
         label,
@@ -3251,6 +3319,7 @@ _prepareCharacter(sys, attr) {
       return successes;
     }
 
+    await options.beforePost?.();
     const dice = this._rollWave(pool, effectiveTN, /* isFirstWave */ true);
     const ones   = dice.filter(d => d.isOne).length;
     const glitch = SR3EActor.isRuleOfOne(ones, pool);
@@ -3700,12 +3769,46 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
-   * Give pool dice back when a physical-dice window was cancelled after they were charged: `[[actor, 'combat'|'astral'|'initiate'|'spell', n]]`.
-   * Answers `false`, the "cancelled" of `_runOrRevive`, so a handler can `return` it.
+   * Typed or rolled? The player's `physicalDice` client setting, swapped by a Shift-click (TODO 439). `shift` is what a
+   * caller read off its own event; the click listener in sr3e.js covers the controls that pass nothing.
    */
-  static async refundPools(paid) {
-    for (const [actor, pool, n] of paid) if (actor && n > 0) await actor.refundPool(pool, n);
-    return false;
+  static physicalMode(shift = false) {
+    let setting = false;
+    try { setting = !!game.settings.get('The2ndChumming3e', 'physicalDice'); } catch { /* not registered */ }
+    return usesTypedDice(setting, shift || RollClicks.shiftHeld());
+  }
+
+  /**
+   * The ONE place a roll's first dice come from: typed into a window, or rolled. Returns
+   * `{ dice, ones, glitch, physical, successes }`, or **null when the window is cancelled** — the caller stops.
+   * Pass `physical` when one click rolls several sides, so they all use one mode.
+   */
+  static async firstDice(actor, pool, tn, { label = 'Roll', shift = false, physical } = {}) {
+    physical ??= SR3EActor.physicalMode(shift);
+    let dice;
+    if (physical) {
+      const typed = await SR3EActor._promptPhysicalSuccesses(pool, tn, label);
+      if (typed === null) return null;
+      dice = SR3EActor._buildPhysicalDice(pool, typed);
+    } else {
+      dice = actor._rollWave(pool, tn, true);
+    }
+    const ones = dice.filter(d => d.isOne).length;
+    return {
+      dice, ones, physical,
+      glitch:    !physical && SR3EActor.isRuleOfOne(ones, pool),
+      successes: dice.filter(d => d.success).length,
+    };
+  }
+
+  /**
+   * A typed-dice window was cancelled: nothing is rolled. Pool dice spent by this click go back, and a chat button
+   * it claimed is released (with its ⏳ step) so it can be pressed again.
+   */
+  static async rollCancelled() {
+    const { claim, spends } = RollClicks.cancel();
+    for (const { actor, pool, n } of spends) await actor.refundPool(pool, n);
+    if (claim) await game.sr3e?.releaseClaim?.(claim);
   }
 
   static async _promptPhysicalSuccesses(pool, tn, label, baseTN = tn, woundPenalty = 0) {
@@ -3719,6 +3822,8 @@ _prepareCharacter(sys, attr) {
         <div style="padding:8px 0">
           <p>TN: <strong>${tn}</strong> &nbsp;—&nbsp; Pool: <strong>${pool}</strong> dice</p>
           ${woundNote}
+          <p style="font-size:11px;color:var(--sr-muted)">Cancel: nothing is rolled and pool dice are handed back.
+            Ammunition or an action already recorded stays — fix it on the sheet.</p>
           <label style="display:flex;align-items:center;gap:8px">
             Successes:
             <input type="number" id="phys-successes" value="0" min="0" max="${pool * 5}"
@@ -3737,6 +3842,7 @@ _prepareCharacter(sys, attr) {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
+    if (successes === null) await SR3EActor.rollCancelled();
     return successes;
   }
 
@@ -3766,7 +3872,7 @@ _prepareCharacter(sys, attr) {
   }
 
   // For a rigger jumped into a VCR drone, the Simsense degradation acts exactly like a wound
-  // modifier (R3 p.145): +N to ALL their target numbers and −N to initiative. Returns +N (0 if
+  // modifier (R3 pp.37-38): +N to ALL their target numbers and −N to initiative. Returns +N (0 if
   // not jacked in or no degradation). The VCR is exclusive, so at most one drone applies.
   static _jackedSignalMod(actor) {
     if (!actor || (actor.type !== 'character' && actor.type !== 'npc')) return 0;
@@ -3779,15 +3885,7 @@ _prepareCharacter(sys, attr) {
   }
 
   static _buildPhysicalDice(pool, successes) {
-    return Array.from({ length: pool }, (_, i) => ({
-      index:          i,
-      total:          i < successes ? 4 : 1,
-      faces:          [i < successes ? 4 : 1],
-      isOne:          false,
-      needsExplosion: false,
-      done:           true,
-      success:        i < successes,
-    }));
+    return typedDice(pool, successes);
   }
 
   /**
@@ -3923,6 +4021,7 @@ _prepareCharacter(sys, attr) {
    * attribute so the click handler can resume without any server storage.
    */
   async _postWaveCard(state) {
+    RollClicks.rolled();   // the roll is made: nothing before it is handed back by a later cancel
     const { actorId, label, tn, pool, wave, dice, ones, glitch } = state;
     const successes     = state.physicalDice ? (state.physicalSuccesses ?? 0) : dice.filter(d => d.success).length;
     const explodingDice = state.physicalDice ? [] : dice.filter(d => d.needsExplosion);
@@ -4626,7 +4725,7 @@ _prepareCharacter(sys, attr) {
             stagingHtml += '<div class="sr-staging-result sr-soak-blocked">✅ IC blocks all hits — no effect!</div>';
           } else {
             const staged = SR3EItem.stageDamage(pc.damageBase, netHits);
-            const trackLabel = staged.isStun ? 'Stun' : 'Physical';
+            const trackLabel = pc.biofeedback ? 'Biofeedback' : 'Overload';
             stagingHtml += `
               <div class="sr-staging-result">
                 💻 Net ${netHits} hit${netHits !== 1 ? 's' : ''}: ${pc.damageCode} → <strong>${staged.power}${staged.level} ${trackLabel}</strong>
@@ -4638,7 +4737,7 @@ _prepareCharacter(sys, attr) {
               isStun:      staged.isStun,
               rawDamage:   pc.damageCode,
             }).replace(/'/g, '&#39;');
-            postRollHtml = `
+            postRollHtml = pc.biofeedback ? SR3EActor._biofeedbackNoUserHtml(targetIC ?? { name: icName }) : `
               <div class="sr-soak-action">
                 <button class="sr-matrix-ic-resist-btn" data-payload='${resistCtx}'>
                   💻 ${icName}: Resist Matrix Damage
@@ -4649,7 +4748,7 @@ _prepareCharacter(sys, attr) {
           // Utility/defensive program — show successes, GM resolves effect
           stagingHtml = `
             <div class="sr-staging-result">
-              💻 ${successes} success${successes !== 1 ? 'es' : ''} — apply program effect as appropriate
+              💻 ${successes} success${successes !== 1 ? 'es' : ''} — apply program effect as appropriate${pc.damageCode ? ` (Attack utility: ${pc.damageCode} ${pc.biofeedback ? 'Biofeedback, to the user' : 'Overload'})` : ''}
             </div>`;
         }
 
@@ -5488,6 +5587,7 @@ _prepareCharacter(sys, attr) {
       rawDamage:       `${t.power}${t.level}`,
       net:             { attackHits: p.attackHits ?? 0, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
       blastKey:        p.blastKey ?? null,
+      areaBlast:       true,
     };
   }
 
@@ -5727,6 +5827,7 @@ _prepareCharacter(sys, attr) {
         // p.119 compares the thrower's successes with the target's total — TODO 165.
         net:             { attackHits: successes, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
         blastKey,                                 // the soak card names its blast (TODO 250)
+        areaBlast:       true,                    // an explosion, not an AV round (CC p.36 does not apply)
       }).replace(/'/g, '&#39;');
       postRollHtml += `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${tActor.name}: Resist Damage (${t.power}${t.level})</button></div>`;
     }
@@ -5846,15 +5947,23 @@ _prepareCharacter(sys, attr) {
     const byI = new Map(rows.map(r => [r.i, r]));
     const rolled = [];
     const separate = [];
+    // Every NPC's dice first — a cancelled typed window cancels the whole batch before anything is charged.
+    const physical = SR3EActor.physicalMode();
+    const thrown = [];
     for (const choice of picked) {
       const r = byI.get(choice.i);
       if (!r) continue;
       if (!choice.roll) { separate.push(r); continue; }
-      const { actor, s, incoming } = r;
-      const useCP = Math.min(choice.cp, s.availPool);
+      const useCP = Math.min(choice.cp, r.s.availPool);
       const pool  = Math.max(1, choice.body + useCP);
-      const dice  = actor._rollWave(pool, choice.tn, true);
-      const glitch = SR3EActor.isRuleOfOne(dice.filter(d => d.isOne).length, pool);
+      const roll  = await SR3EActor.firstDice(r.actor, pool, choice.tn, { physical, label: `💥 ${r.actor.name} resists` });
+      if (!roll) return false;
+      thrown.push({ choice, r, useCP, pool, roll });
+    }
+    RollClicks.rolled();
+
+    for (const { choice, r, useCP, pool, roll: { dice, glitch } } of thrown) {
+      const { actor, s, incoming } = r;
       // Charged after the roll, as the soak card does; `spendCombatPool` clamps and says what it took.
       let spent = 0;
       if (useCP > 0) spent = await actor.spendCombatPool(useCP);
@@ -6102,10 +6211,12 @@ _prepareCharacter(sys, attr) {
     shockStun:         ['SR3EActor', '_shockStunOutcome'],       // Body or Willpower (4) vs a shock weapon, p.124-125
     collisionBraking:  ['SR3ECollision', 'brakingRolled'],      // TODO 189 — the Braking Test, p.142
     concealPerception: ['SR3EConcealment', 'perceptionRolled'],
+    surpriseRecord:    ['SR3ESurprise', 'rolled'],               // TODO 440 — the Surprise Test's result, SR3 p.109
     visibleThreat:     ['SR3EVisibleThreat', 'rolled'],           // TODO 321 — scan the scene's tokens for visible weapons, p.231-232
     perception:        ['SR3EPerception', 'rolled'],           // TODO 304 — the sheet's 👁 Perception Test, p.231-232  // TODO 195 — Perception vs Concealability, p.231
     wrongParty:        ['SR3EContactRules', 'wrongPartyRolled'],   // TODO 431 — the Wrong Party Test, SRComp p.63
     legwork:           ['SR3ELegwork', 'rolled'],                 // TODO 268 — Etiquette for legwork, p.253-254
+    dataSearch:        ['SR3EDataSearch', 'rolled'],            // TODO 441 — the Search Test, Matrix pp.129-131
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
     streetNotice:       ['SR3EStreet', 'noticed'],          // TODO 374 — the officer's Perception before the legality roll, p.273
     streetOfficer:      ['SR3EStreet', 'officerRolled'],    // TODO 374 — officer vs restriction level, p.273
@@ -6123,6 +6234,8 @@ _prepareCharacter(sys, attr) {
     orthoScout:        ['SR3EOrthoIC', 'onScout'],               // TODO 430 — scout IC's probing Attack Test, Matrix p.104
     orthoPsycho:       ['SR3EOrthoIC', 'onPsycho'],              // TODO 430 — the Willpower Test against psychotropic IC, Matrix p.108
     orthoBrain:        ['SR3EOrthoIC', 'onBrain'],               // TODO 430 — cerebropathic IC's last shot at the brain, Matrix p.107
+    orthoJackOut:      ['SR3EOrthoAsist', 'onJackOut'],           // TODO 441 — the jack-out test under black IC, SR3 p.230
+    orthoWorm:         ['SR3EOrthoWorms', 'rolled'],              // TODO 441 — planting, infection and worm effects, Matrix pp.92-94
     orthoMpcp:         ['SR3EOrthoIC', 'onMpcp'],                // TODO 404 — ripper / blaster / sparky / black IC against the MPCP, SR3 pp.228-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
     conjUncontrolled:  ['SR3EConjuring', 'uncontrolledRolled'],   // TODO 421 — an uncontrolled elemental's Force (6) Test, SR3 p.186
@@ -6250,6 +6363,13 @@ _prepareCharacter(sys, attr) {
     return { pool: p, tn: t, dice: actor._rollWave(p, t, true) };
   }
 
+  /** `_firstWave` for a roll this player makes: typed or rolled. Null when the window is cancelled. */
+  static async _firstSide({ actor, pool, tn, label }, physical) {
+    const p = Math.max(1, pool | 0), t = Math.max(2, tn | 0);
+    const roll = await SR3EActor.firstDice(actor, p, t, { label, physical });
+    return roll && { pool: p, tn: t, dice: roll.dice };
+  }
+
   /** A wave card for a first wave that still has dice to explode. */
   static async _postSideWave(actor, roll, label, extra = {}) {
     const ones = roll.dice.filter(d => d.isOne).length;
@@ -6265,10 +6385,14 @@ _prepareCharacter(sys, attr) {
    * The result posts now when nothing explodes, else once both sides' explosions are rolled.
    */
   static async rollOpposedPair(kind, ctx, atk, def) {
-    const a = SR3EActor._firstWave(atk.actor, atk.pool, atk.tn);
-    const d = SR3EActor._firstWave(def.actor, def.pool, def.tn);
+    const physical = SR3EActor.physicalMode();
+    const a = await SR3EActor._firstSide(atk, physical);
+    if (!a) return false;
+    const d = await SR3EActor._firstSide(def, physical);
+    if (!d) return false;
+    RollClicks.rolled();
     const opposed = await SR3EActor._openOpposed(kind, ctx, a.dice, d.dice,
-      { atkName: atk.name ?? atk.actor.name, defName: def.name ?? def.actor.name });
+      { atkName: atk.name ?? atk.actor.name, defName: def.name ?? def.actor.name, physicalDice: physical });
     if (!opposed) return SR3EActor.postOpposedResult(kind, ctx, a.dice, d.dice);
     // Only a side with dice to explode needs a card to click; the other's dice are on the ⏳ card.
     if (SR3EActor.opposedNeedsExplosion(a.dice)) await SR3EActor._postSideWave(atk.actor, a, atk.label, { opposed: opposed.atk });
@@ -6280,7 +6404,9 @@ _prepareCharacter(sys, attr) {
    * nothing explodes, else after the last 💥 (`_postWaveCard` runs it once the wave card is posted).
    */
   static async rollThen(actor, pool, tn, { label, followUp }) {
-    const r = SR3EActor._firstWave(actor, pool, tn);
+    const r = await SR3EActor._firstSide({ actor, pool, tn, label }, SR3EActor.physicalMode());
+    if (!r) return false;
+    RollClicks.rolled();
     if (!SR3EActor.opposedNeedsExplosion(r.dice)) return SR3EActor.runFollowUp(followUp, r.dice);
     await SR3EActor._postSideWave(actor, r, label, { followUp });
   }
@@ -7450,6 +7576,7 @@ _prepareCharacter(sys, attr) {
             <div class="sr-melee-prone-note" style="font-size:11px;color:var(--sr-accent);margin:-2px 0 6px;text-align:center">
               ${MeleeProne.cardNote(ctx.autoProne ?? null, atk.name, def.name)}
             </div>` : ''}
+          ${(ctx.surpriseNotes ?? []).map(n => game.sr3e.SR3ESurprise?.banner(n) ?? '').join('')}
           <div class="sr-melee-boxing">
             ${_corner(atk.name, ctx.atkInfo, ctx.atkWeaponName, ctx.atkRawDamage, ctx.atkDamageBase,
                       ctx.atkReach ?? 0, ctx.atkTN, 'sr-melee-atk-pool', 'sr-melee-atk-tn', 'sr-melee-atk-damage', 'sr-melee-atk-skill-dice', 'attacker', ctx.attackerActorId)}
@@ -7570,7 +7697,8 @@ _prepareCharacter(sys, attr) {
    * Handle the Roll! button click on a melee card.
    * Reads each side's SUBMITTED pool/TN values, rolls both sides, posts results, compares.
    */
-  static async handleMeleeRoll(btn, physicalDice = false) {
+  static async handleMeleeRoll(btn, shiftKey = false) {
+    const physicalDice = SR3EActor.physicalMode(shiftKey);
     const ctx  = JSON.parse(btn.dataset.payload);
     const card = btn.closest('.sr-melee-card');
 
@@ -7694,23 +7822,12 @@ _prepareCharacter(sys, attr) {
     const def = actorFrom(ctx.defenderActorId);
     if (!atk || !def) return;
 
-    let atkDice, defDice;
-    if (physicalDice) {
-      const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `⚔ ${atk.name} attacks`);
-      if (atkSuccesses === null) return SR3EActor.refundPools([[atkActor, 'combat', atkSpent], [defActor, 'combat', defSpent]]);
-      const defSuccesses = await SR3EActor._promptPhysicalSuccesses(defPool, defTN, `⚔ ${def.name} defends`);
-      if (defSuccesses === null) return SR3EActor.refundPools([[atkActor, 'combat', atkSpent], [defActor, 'combat', defSpent]]);
-      atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
-      defDice = SR3EActor._buildPhysicalDice(defPool, defSuccesses);
-    } else {
-      atkDice = atk._rollWave(atkPool, atkTN, true);
-      defDice = def._rollWave(defPool, defTN, true);
-    }
-
-    const atkOnes   = atkDice.filter(d => d.isOne).length;
-    const defOnes   = defDice.filter(d => d.isOne).length;
-    const atkGlitch = SR3EActor.isRuleOfOne(atkOnes, atkPool);
-    const defGlitch = SR3EActor.isRuleOfOne(defOnes, defPool);
+    const atkRoll = await SR3EActor.firstDice(atk, atkPool, atkTN, { physical: physicalDice, label: `⚔ ${atk.name} attacks` });
+    if (!atkRoll) return false;
+    const defRoll = await SR3EActor.firstDice(def, defPool, defTN, { physical: physicalDice, label: `⚔ ${def.name} defends` });
+    if (!defRoll) return false;
+    const { dice: atkDice, ones: atkOnes, glitch: atkGlitch } = atkRoll;
+    const { dice: defDice, ones: defOnes, glitch: defGlitch } = defRoll;
 
     // Post both wave cards with melee context (use edited damage codes)
     const meleeCtx = {
@@ -7870,6 +7987,7 @@ _prepareCharacter(sys, attr) {
         <p style="margin-bottom:8px;font-size:11px;color:var(--sr-amber)">
           Only Combat Pool dice may be used (p.124). Every dodge success cancels one of the
           attacker's net successes before damage is staged.</p>
+        ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(def, actorFrom(ctx.attackerActorId))) ?? ''}
         <label style="display:block">Combat Pool dice ${PoolBadge.html(avail)}:
           <input type="number" id="fd-dodge" value="0" min="0" max="${avail}" style="width:60px;margin-left:6px"/>
         </label>`,
@@ -7886,11 +8004,13 @@ _prepareCharacter(sys, attr) {
     if (spent !== wanted) {
       ui.notifications.warn(`${def.name}: only ${spent} of ${wanted} Combat Pool dice were available.`);
     }
-    await def.clearFullDefense();
-
     const tn = Math.max(2, parseInt(ctx.defTN) || 4);
-    const dice = spent > 0 ? def._rollWave(spent, tn, true) : [];
-    const ones = dice.filter(d => d.isOne).length;
+    const roll = spent > 0
+      ? await SR3EActor.firstDice(def, spent, tn, { label: `🎯 ${def.name} — Full Defense Dodge` })
+      : { dice: [], ones: 0, glitch: false, physical: false };
+    if (!roll) return false;   // cancelled: the dice are handed back and Full Defense stands
+    await def.clearFullDefense();
+    const { dice, ones } = roll;
 
     await def._postWaveCard({
       actorId:  ctx.defenderActorId,
@@ -7900,7 +8020,9 @@ _prepareCharacter(sys, attr) {
       wave:     0,
       dice,
       ones,
-      glitch:   SR3EActor.isRuleOfOne(ones, spent),
+      glitch:   roll.glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll: false,
       isFullDefenseDodge:  true,
       fullDefenseContext:  ctx,
@@ -8226,6 +8348,7 @@ _prepareCharacter(sys, attr) {
         exchangeId,
         defenderUuid:    targetActor.uuid,
         attackerName:    ctx.attackerName ?? 'The attacker',
+        attackerRef:     ctx.attackerActorId ?? null,   // TODO 440 — did they surprise the defender?
         weaponName:      ctx.rawDamage ?? 'the attack',
         attackSuccesses: ctx.attackSuccesses ?? 0,
         // So the defender sees the TN they are actually rolling against — dodging a
@@ -8309,6 +8432,7 @@ _prepareCharacter(sys, attr) {
       attackSuccesses: ctx.attackSuccesses ?? 0,
       burstRounds:     ctx.burstRounds   ?? 0,
       shotgunSpread:   ctx.shotgunSpread ?? 0,
+      attackerRef:     ctx.attackerActorId ?? null,   // TODO 440
     }, { fallback: { dice: 0 } });
     const wanted    = Math.min(Math.max(0, declared?.dice ?? 0), rigger.cap);
     const committed = wanted > 0 ? await rigger.driver.spendControlPool(wanted) : 0;
@@ -10466,7 +10590,7 @@ _prepareCharacter(sys, attr) {
       buttons += SR3EActor._soakButtonHtml({
         attackerActorId: payload.attackerActorId, targetActorId: t.actorId, weaponItemId: payload.weaponItemId,
         ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
-        rawDamage: `${power}${level}`,
+        rawDamage: `${power}${level}`, areaBlast: true,
         net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: level },
       });
     }
@@ -10508,8 +10632,8 @@ _prepareCharacter(sys, attr) {
     const label = `🖐 ${targetActor.name} parries — TN ${TN} (Reaction ${rea}`
                 + `${poolDice > 0 ? ` + ${poolDice} pool` : ''})`;
 
-    const rolled = targetActor._rollWave(dice, TN, true);
-    const ones   = rolled.filter(d => d.isOne).length;
+    const roll = await SR3EActor.firstDice(targetActor, dice, TN, { label });
+    if (!roll) return false;
 
     await targetActor._postWaveCard({
       actorId:      actorRef(targetActor),
@@ -10517,9 +10641,11 @@ _prepareCharacter(sys, attr) {
       tn:           TN,
       pool:         dice,
       wave:         0,
-      dice:         rolled,
-      ones,
-      glitch:       SR3EActor.isRuleOfOne(ones, dice),
+      dice:         roll.dice,
+      ones:         roll.ones,
+      glitch:       roll.glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll: false,
       isSoakRoll:   false,
       isDodgeRoll:  true,
@@ -10527,7 +10653,7 @@ _prepareCharacter(sys, attr) {
     });
   }
 
-  static async _rollDodge(targetActor, dodgeDice, dodgeContext, physicalDice = false) {
+  static async _rollDodge(targetActor, dodgeDice, dodgeContext, shiftKey = false) {
     // p.113's three modifiers. `_rollWave` takes the TN as given — it is `rollPool` that
     // folds in the wound modifier, and the dodge path does not go through rollPool, which is
     // why a wounded defender used to dodge as though unhurt.
@@ -10551,16 +10677,9 @@ _prepareCharacter(sys, attr) {
         ? `🎯 ${targetActor.name} dodges — TN ${DODGE_TN} (4 ${tnParts.join(' ')})`
         : `🎯 ${targetActor.name} dodges`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(dodgeDice, DODGE_TN, label);
-      if (successes === null) return false;
-      dice = SR3EActor._buildPhysicalDice(dodgeDice, successes); ones = 0; glitch = false;
-    } else {
-      dice   = roller._rollWave(dodgeDice, DODGE_TN, true);
-      ones   = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, dodgeDice);
-    }
+    const roll = await SR3EActor.firstDice(roller, dodgeDice, DODGE_TN, { label, shift: shiftKey });
+    if (!roll) return false;
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     await roller._postWaveCard({
       actorId:           actorRef(roller),
@@ -10593,8 +10712,8 @@ _prepareCharacter(sys, attr) {
 
     const tn   = Math.max(2, parseInt(ctx.tn) || 5);
     const dice = Math.max(1, actor.system?.attributes?.quickness?.value ?? 1);
-    const roll = actor._rollWave(dice, tn, true);
-    const ones = roll.filter(d => d.isOne).length;
+    const roll = await SR3EActor.firstDice(actor, dice, tn, { label: `🏃 ${actor.name} — Quickness (${tn})` });
+    if (!roll) return false;
 
     await actor._postWaveCard({
       actorId: actorRef(actor),
@@ -10602,9 +10721,11 @@ _prepareCharacter(sys, attr) {
       tn,
       pool:    dice,
       wave:    0,
-      dice:    roll,
-      ones,
-      glitch:  SR3EActor.isRuleOfOne(ones, dice),
+      dice:    roll.dice,
+      ones:    roll.ones,
+      glitch:  roll.glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll:    false,
       isChargeRecovery: true,
       chargeContext:    { actorId: actorRef(actor), tn },
@@ -10823,8 +10944,9 @@ _prepareCharacter(sys, attr) {
     if (go === null) return false;   // Esc or ✕: the test is still owed. Skip: nobody makes it.
     if (!go) return;
 
-    const dice = target._rollWave(bodyDice, tn, true);
-    const ones = dice.filter(d => d.isOne).length;
+    const roll = await SR3EActor.firstDice(target, bodyDice, tn, { label: `💥 ${target.name} — Knockdown Test` });
+    if (!roll) return false;
+    const { dice, ones, glitch } = roll;
 
     await target._postWaveCard({
       actorId: actorRef(target),
@@ -10834,7 +10956,9 @@ _prepareCharacter(sys, attr) {
       wave:    0,
       dice,
       ones,
-      glitch:  SR3EActor.isRuleOfOne(ones, bodyDice),
+      glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll:     false,
       isKnockdownRoll:  true,
       knockdownContext: { ...ctx, needed: need },
@@ -10936,6 +11060,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">
             Incoming: <strong>${stagedPower}${effStagedLevel} ${trackLabel}</strong>
           </div>
+          ${availPool > 0 && !payload.noPools ? game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(this, actorFrom(payload.attackerActorId))) ?? '' : ''}
           ${ammoNote ? `<div class="sr-roll-meta" style="color:var(--sr-gold);font-size:11px">🔸 ${ammoNote}</div>` : ''}
           ${adeptArmorNotes.length ? `<div class="sr-roll-meta" style="color:var(--sr-gold);font-size:11px">✨ ${adeptArmorNotes.join(' · ')}</div>` : ''}
           <div class="sr-soak-fields">
@@ -11020,6 +11145,10 @@ _prepareCharacter(sys, attr) {
       efDice += w - baseResist;
       efNotes.push(`${efs.willpowerResist > 0 ? 'Spike Resistance' : 'Sensitive Neural Structure'} ${w - baseResist > 0 ? '+' : ''}${w - baseResist} Willpower (SRComp ${efs.willpowerResist > 0 ? 'p.25' : 'p.24'})`);
     }
+    // Shielding dice work "against all spells, including elemental manipulation spells" (MitS p.79), and an elemental
+    // spell's Spell Resistance Test is this Damage Resistance Test (SR3 p.183).
+    const shieldDice = payload.elemental === true && this.type !== 'vehicle' ? SR3EActor.shieldingOn(actorRef(this)).dice : 0;
+    if (shieldDice) { efDice += shieldDice; efNotes.push(`Shielding +${shieldDice} dice (MitS p.79)`); }
     const body     = baseResist + efDice;
 
     // Body dice are free; Combat Pool dice are not, so they are separate fields — one merged
@@ -11092,11 +11221,13 @@ _prepareCharacter(sys, attr) {
       ammoNote  = `Anti-vehicle munition — vehicle armour halved, round down (now ${ballistic}; p.149)`;
     } else if (ammoRules.armorEffect === 'gel') {
       ammoNote = `Gel — Impact armour applies (${impact}), not Ballistic`;
-    } else if (ammoRules.armorEffect === 'apds') {
+    } else if (ammoRules.armorEffect === 'apds' || Apds.avActsAsApds(ammoRules.armorEffect, this.type === 'vehicle', payload.areaBlast)) {
       // SR3 p.116: APDS "is not anti-vehicular and is therefore treated as normal ammunition against vehicles and drones".
       const apds = Apds.resolve(ballistic, this.type === 'vehicle');
       ballistic = apds.ballistic;
-      ammoNote  = apds.note;
+      ammoNote  = ammoRules.armorEffect === 'antiVehicle'
+        ? `AV rounds use the APDS rules against non-vehicle targets (CC p.36): ballistic armour halved (now ${ballistic})`
+        : apds.note;
     } else if (ammoRules.armorEffect === 'hollowPoint') {
       const hp = HollowPoint.resolve({ power: stagedPower, ballistic, impact, isVehicle: this.type === 'vehicle' });
       stagedPower = hp.power; ballistic = hp.ballistic; impact = hp.impact; ammoNote = hp.note;
@@ -11166,11 +11297,12 @@ _prepareCharacter(sys, attr) {
       ammoNote  = payload.noArmorNote ?? 'No armour applies — this is not an attack';
     }
 
-    // Which armour rating resists this attack. Melee uses Impact, ranged uses Ballistic —
-    // except gel rounds, which are a ranged attack the rules resist with Impact. That
+    // Which armour rating resists this attack. Melee and blasts (SR3 p.119: the Power "minus the target's Impact Armor
+    // Rating") use Impact, ranged uses Ballistic — except gel rounds, which are a ranged attack the rules resist with Impact. That
     // exception is declared on the ammo type (config.js) rather than hard-coded here, so it
     // sits with the rest of the ammo-armour rules instead of hiding in the selection.
-    const usesImpact   = isMelee || ammoRules.armorEffect === 'gel' || payload.elemental === true || payload.useImpact === true || shock;
+    const usesImpact   = isMelee || ammoRules.armorEffect === 'gel' || payload.elemental === true || payload.useImpact === true || shock
+      || payload.areaBlast === true;
     const defaultArmor = usesImpact ? impact : ballistic;
 
     // Already stunned by a shock weapon: +2 on this test too (p.124, "all tests"; the maintainer, 2026-10-18).
@@ -11266,7 +11398,7 @@ _prepareCharacter(sys, attr) {
   /**
    * Handle a click on "Roll to Resist".
    */
-  static async handleSoakRollClick(btn, physicalDice = false) {
+  static async handleSoakRollClick(btn, shiftKey = false) {
     const payload   = JSON.parse(btn.dataset.payload);
     const card      = btn.closest('.sr-soak-card');
     const body      = Math.max(0, parseInt(card.querySelector('.sr-soak-body')?.value) || 0);
@@ -11298,17 +11430,10 @@ _prepareCharacter(sys, attr) {
         ? `🛡 ${actor.name} resists (${body} ${attrName} + ${useCtl} Control Pool)`
         : `🛡 ${actor.name} resists`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      // Nothing has been spent yet, so a cancel here costs the actor nothing.
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll Soak'; return false; }
-      dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
-    } else {
-      dice  = actor._rollWave(pool, effectiveTN, true);
-      ones  = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, pool);
-    }
+    const roll = await SR3EActor.firstDice(actor, pool, effectiveTN, { label, shift: shiftKey });
+    // A cancel costs the actor nothing: pool dice are not yet spent, or are handed back.
+    if (!roll) { btn.disabled = false; btn.textContent = 'Roll Soak'; return false; }
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     // Charge AFTER the roll is certain — the physical-dice path above is cancellable, and
     // spending before it would bill an actor for a roll that never happened. Routed through
@@ -12023,7 +12148,7 @@ _prepareCharacter(sys, attr) {
       await game.sr3e.SR3EQuery.asGM('sr3e.pool.refund', { uuid: this.uuid, pool, n });
       return;
     }
-    const key = { combat: 'combatPoolSpent', spell: 'spellPoolSpent', astral: 'astralPoolSpent', initiate: 'initiatePoolSpent' }[pool];
+    const key = { combat: 'combatPoolSpent', spell: 'spellPoolSpent', astral: 'astralPoolSpent', initiate: 'initiatePoolSpent', hacking: 'hackingPoolSpent' }[pool];
     if (!key) throw new Error(`SR3E | pool.refund: unknown pool '${pool}'`);
     await game.sr3e.SR3EQueue.run(this.uuid, () => this.update({ [`system.${key}`]: Math.max(0, (this.system[key] ?? 0) - Math.max(0, n)) }));
   }
@@ -12299,9 +12424,9 @@ _prepareCharacter(sys, attr) {
   static async promptSpellDefenseFor(actor, opts = {}) {
     const sorcery      = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorRating    = sorcery?.system?.rating ?? 0;
-    const hasSDSpec    = /spell.?defense/i.test(sorcery?.system?.specialisation ?? '');
-    const sorEffective = hasSDSpec ? sorRating + 2 : sorRating;
-    const specNote     = hasSDSpec ? ` (${sorRating}+2 spec)` : '';
+    const sdSpec       = SkillRules.specBonus(sorcery?.system, /spell.?defense/i);
+    const sorEffective = sorRating + sdSpec;
+    const specNote     = sdSpec ? ` (${sorRating}+${sdSpec} spec)` : '';
     const spellAvail   = actor.system.derived?.availableSpellPool ?? 0;
 
     /* Who is protected · SR3 p.183 (TODO 370). Scene tokens, else everyone; yourself ticked on a fresh
@@ -12384,6 +12509,7 @@ _prepareCharacter(sys, attr) {
           </label>
         </div>
         ${declared ? '<p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Dice are already declared this turn — only the subjects change.</p>' : ''}
+        <p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">No more Spell Pool dice than Sorcery dice allocated (SR3 p.180).</p>
         <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.skillMagic(actor.system.attributes))} m — p.183):
           <span id="sd-count" style="color:var(--sr-muted)"></span></p>
         <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>
@@ -12396,12 +12522,15 @@ _prepareCharacter(sys, attr) {
           callback: (_e, _b, dialog) => {
             const el = dialog.element;
             sor = Math.min(Math.max(0, parseInt(el.querySelector('#sd-sor')?.value) || 0), sorEffective);
-            spl = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            const splWant = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            spl = SpellPoolCap.sorceryTest(splWant, sor);                       // SR3 p.180
+            if (spl < splWant) ui.notifications.warn(`${actor.name}: ${spl} Spell Pool dice, no more than the ${sor} Sorcery dice allocated (SR3 p.180).`);
             subjects = [...el.querySelectorAll('.sd-subject:checked')].map(c => c.value);
             const n = id => Math.max(0, parseInt(el.querySelector(id)?.value) || 0);
             if (knowsShield) shield = { sor: n('#sh-sor'), spl: Math.min(n('#sh-spl'), spellAvail),
               subjects: [...el.querySelectorAll('.sh-subject:checked')].map(c => c.value) };
-            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: Math.min(n('#rf-spl'), spellAvail) };
+            // "the same limitations as spell defense" (MitS p.78)
+            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: SpellPoolCap.sorceryTest(Math.min(n('#rf-spl'), spellAvail), n('#rf-sor')) };
           }
         },
         { label: 'None', action: 'none' },
@@ -12708,18 +12837,6 @@ _prepareCharacter(sys, attr) {
 
     const rollLabel = `${reflect ? '🪞' : '🛡'} ${defender.name} — ${reflect ? 'Reflect' : 'Spell Defense'} vs ${sc.spellName} [F${force}]`;
 
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(poolAvail, force, rollLabel);
-      if (successes === null) { btn.disabled = false; btn.textContent = `🛡 Roll Spell Defense`; return false; }
-      await useDice(poolAvail);
-      await defender.rollPool(poolAvail, force, rollLabel, {
-        isSpellDefenseRoll:  true,
-        spellDefenseContext: { defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect },
-        physicalDice:        true,
-      });
-      return;
-    }
-
     let dicesToUse = 0;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${defender.name} — Spell Defense` },
@@ -12752,8 +12869,6 @@ _prepareCharacter(sys, attr) {
       return false;
     }
 
-    await useDice(dicesToUse);
-
     // Foci add dice to Spell Defense (SR3 p.190: a category or power focus; MitS p.45: a spell defense focus, never more than
     // the Spell Pool) — asked at the roll, spent on the item, never added by themselves. Reflecting is not Spell Defense.
     const focus = reflect ? { dice: 0, parts: [] } : await game.sr3e.SR3EFoci.promptDice(defender, { test: {
@@ -12766,6 +12881,9 @@ _prepareCharacter(sys, attr) {
       {
         isSpellDefenseRoll:   true,
         spellDefenseContext:  { defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect },
+        physicalDice,
+        // Charged once the roll is certain (typed dice can be cancelled) and before the card that lists who is left.
+        beforePost:           () => useDice(dicesToUse),
       }
     );
   }
@@ -13236,7 +13354,7 @@ _prepareCharacter(sys, attr) {
   /**
    * Handle click on "Roll to Resist Drain".
    */
-  static async handleDrainRollClick(btn, physicalDice = false) {
+  static async handleDrainRollClick(btn, shiftKey = false) {
     const payload   = JSON.parse(btn.dataset.payload);
     const card      = btn.closest('.sr-soak-card');
     const willDice  = parseInt(card.querySelector('.sr-drain-pool')?.value)       || 1;
@@ -13269,19 +13387,10 @@ _prepareCharacter(sys, attr) {
     const effectiveTN = Math.max(2, tn);
     const label       = `⚡ ${actor.name} resists drain${focus.dice ? ` (${focus.parts.join(', ')})` : ''}`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      if (successes === null) {   // cancelled: the Spell Pool dice go back (a focus's dice are the player's to reset)
-        await SR3EActor.refundPools([[actor, 'spell', spellDice]]);
-        btn.disabled = false; btn.textContent = 'Roll Drain'; return false;
-      }
-      dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
-    } else {
-      dice   = actor._rollWave(pool, effectiveTN, true);
-      ones   = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, pool);
-    }
+    const roll = await SR3EActor.firstDice(actor, pool, effectiveTN, { label, shift: shiftKey });
+    // A cancel costs the actor nothing: pool dice are not yet spent, or are handed back.
+    if (!roll) { btn.disabled = false; btn.textContent = 'Roll Drain'; return false; }
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     await actor._postWaveCard({
       actorId:           payload.actorId,
@@ -13301,7 +13410,33 @@ _prepareCharacter(sys, attr) {
     });
   }
 
+  /** Initiative typed from the player's own dice (TODO 439): the total, or null when cancelled. */
+  static async promptInitiative(name, base, dice) {
+    let entered = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `⚡ Initiative — ${name}` },
+      content: `
+        <div style="padding:8px 0">
+          <p style="margin-bottom:8px">${base} base + ${dice}d6 — roll your dice then enter the total.</p>
+          <label style="display:flex;align-items:center;gap:8px">
+            Score:
+            <input type="number" id="init-score" value="${base}" min="0" max="99"
+                   style="width:60px" autofocus/>
+          </label>
+        </div>`,
+      buttons: [
+        { label: 'Confirm', action: 'confirm', default: true,
+          callback: (_e, _b, dlg) => { entered = parseInt(dlg.element.querySelector('#init-score')?.value) || base; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (entered === null) await SR3EActor.rollCancelled(); else RollClicks.rolled();
+    return entered;
+  }
+
   async rollInitiative(options = {}) {
+    // Typed or rolled, decided once for whichever kind of initiative this is (TODO 439).
+    const physical = SR3EActor.physicalMode(options.physicalDice);
     // --- Vehicle: VCR, RCD, or Auto initiative ---
     if (this.type === 'vehicle') {
       const controlMode = this.system.controlMode ?? '';
@@ -13330,8 +13465,10 @@ _prepareCharacter(sys, attr) {
             const base = Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;
             const dice = Rigging.vcrInitiativeDice(vcrLevel);
 
-            const rolls    = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
-            const rolled   = rolls.reduce((s, r) => s + r, 0);
+            const typed    = physical ? await SR3EActor.promptInitiative(this.name, base, dice) : null;
+            if (physical && typed === null) return null;
+            const rolls    = physical ? [] : Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
+            const rolled   = physical ? typed - base : rolls.reduce((s, r) => s + r, 0);
             const score    = base + rolled;
             const diceHtml = rolls.map(r => `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}">${r}</span>`).join('');
             const wmPart  = wm !== 0 ? ` + wound (${wm})` : '';
@@ -13364,8 +13501,10 @@ _prepareCharacter(sys, attr) {
                        + (rigger.system.woundMod ?? 0) + vertigo.value;
             const dice = d.initiativeDice ?? 1;
 
-            const rolls    = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
-            const rolled   = rolls.reduce((s, r) => s + r, 0);
+            const typed    = physical ? await SR3EActor.promptInitiative(this.name, base, dice) : null;
+            if (physical && typed === null) return null;
+            const rolls    = physical ? [] : Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
+            const rolled   = physical ? typed - base : rolls.reduce((s, r) => s + r, 0);
             const score    = base + rolled;
             const diceHtml = rolls.map(r => `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}">${r}</span>`).join('');
             const reaVal  = rigger.system.attributes?.reaction?.value ?? 0;
@@ -13395,8 +13534,10 @@ _prepareCharacter(sys, attr) {
 
       // Auto: Pilot rating base + 2d6
       const base     = pilotRating;
-      const rolls    = [Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1];
-      const rolled   = rolls[0] + rolls[1];
+      const typed    = physical ? await SR3EActor.promptInitiative(this.name, base, 2) : null;
+      if (physical && typed === null) return null;
+      const rolls    = physical ? [] : [Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1];
+      const rolled   = physical ? typed - base : rolls[0] + rolls[1];
       const score    = base + rolled;
       const diceHtml = rolls.map(r => `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}">${r}</span>`).join('');
       await ChatMessage.create({
@@ -13461,10 +13602,13 @@ _prepareCharacter(sys, attr) {
       // Wired reflexes excluded while jacked in.
       const wm           = this.system.woundMod ?? 0;
       const reactionBase = this.system.attributes?.reaction?.base ?? 0;
-      const resp         = this.system.orthodoxDeck?.responseIncrease ?? 0;
-      base = reactionBase + wm + (resp * 2);
-      dice = 1 + resp;
-      modeNote = `<div class="sr-roll-meta" style="color:var(--sr-accent)">💻 Orthodox Matrix Init — REA base ${reactionBase}${resp ? ` + Response ${resp}×2` : ''}</div>`;
+      // Pure DNI, reality filter and trodes are ticks on the Matrix tab (Matrix pp.18-21).
+      const asist = OrthodoxAsist.initiative({ reaction: reactionBase, intelligence: this.system.attributes?.intelligence?.value ?? 0,
+        response: this.system.orthodoxDeck?.responseIncrease ?? 0, flags: OrthodoxAsist.flagsOf(this) });
+      base = asist.reaction + wm;
+      dice = asist.dice;
+      modeNote = `<div class="sr-roll-meta" style="color:var(--sr-accent)">💻 Orthodox Matrix Init</div>`
+        + asist.lines.map(l => `<div class="sr-roll-meta" style="font-size:11px">${l}</div>`).join('');
     } else if (useMatrixHot) {
       // VR-Hot: (base Reaction + woundMod + Response×2) + (1+Response)d6
       // Wired reflexes excluded — use reaction.base, not reaction.value
@@ -13506,7 +13650,7 @@ _prepareCharacter(sys, attr) {
     if (vertigo.value) { base += vertigo.value; efNote = `<div class="sr-roll-meta" style="color:var(--sr-amber)">⚖ ${vertigo.note} → ${base} base</div>`; }
     const para = EdgesFlaws.paralysisMinimum({ rows: efRows, first: !!options.firstOfCombat, base, dice });
     let takeMinimum = false;
-    if (para.offer && !options.physicalDice) {
+    if (para.offer && !physical) {
       takeMinimum = !!(await foundry.applications.api.DialogV2.confirm({
         window: { title: `Combat Paralysis — ${this.name}` },
         content: `<p>${foundry.utils.escapeHTML(this.name)} freezes up on the first Initiative roll of this combat: the result is the lowest the dice allow (every die a 1), <strong>${para.score}</strong> (SRComp p.22).</p><p>Take the minimum? (No rolls the dice normally.)</p>`,
@@ -13516,25 +13660,8 @@ _prepareCharacter(sys, attr) {
     let score;
     let cardContent;
 
-    if (options.physicalDice) {
-      let entered = null;
-      await foundry.applications.api.DialogV2.wait({
-        window: { title: `⚡ Initiative — ${this.name}` },
-        content: `
-          <div style="padding:8px 0">
-            <p style="margin-bottom:8px">${base} base + ${dice}d6 — roll your dice then enter the total.</p>
-            <label style="display:flex;align-items:center;gap:8px">
-              Score:
-              <input type="number" id="init-score" value="${base}" min="0" max="99"
-                     style="width:60px" autofocus/>
-            </label>
-          </div>`,
-        buttons: [
-          { label: 'Confirm', action: 'confirm', default: true,
-            callback: (_e, _b, dlg) => { entered = parseInt(dlg.element.querySelector('#init-score')?.value) || base; } },
-          { label: 'Cancel', action: 'cancel' },
-        ],
-      });
+    if (physical) {
+      const entered = await SR3EActor.promptInitiative(this.name, base, dice);
       if (entered === null) return null;
       score = entered;
       cardContent = `
@@ -13593,8 +13720,8 @@ _prepareCharacter(sys, attr) {
     // Find Sorcery skill and check Dispelling specialisation
     const sorcerySkill  = this.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorceryRating = sorcerySkill?.system?.rating ?? 0;
-    const sorcerySpec   = sorcerySkill?.system?.specialisation ?? '';
-    const hasDispelSpec = /dispel/i.test(sorcerySpec);
+    const specBonus     = SkillRules.specBonus(sorcerySkill?.system, /dispel/i);
+    const hasDispelSpec = specBonus > 0;
 
     // Dialog: gather spell info
     let force = null, originalSuccesses = null, drainCode = '', dispelCategory = '', cancelled = true;
@@ -13605,7 +13732,7 @@ _prepareCharacter(sys, attr) {
         <div style="font-size:12px;margin-bottom:8px">
           Sorcery dice:
           <strong>${hasDispelSpec
-            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + 2})</span> — Dispelling spec`
+            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + specBonus})</span> — Dispelling spec`
             : (sorceryRating || '(none)')
           }</strong>
         </div>
@@ -13639,23 +13766,24 @@ _prepareCharacter(sys, attr) {
     });
     if (cancelled || force === null) return null;
 
-    const specBonus   = hasDispelSpec ? 2 : 0;
     const sorceryDice = Math.max(0, sorceryRating + specBonus);
 
     const spBase    = SR3EActor.spellPoolFor(this.system.attributes ?? {}) ?? 0;   // F5
     const spTotal   = spBase + (this.system.spellPoolMod ?? 0);
     const spSpent   = this.system.spellPoolSpent ?? 0;
     const availSpell = Math.max(0, spTotal - spSpent);
+    const maxSpell   = SpellPoolCap.sorceryTest(availSpell, sorceryDice);   // SR3 p.180
 
     let spellDice = 0;
-    if (availSpell > 0) {
+    if (maxSpell > 0) {
       spellDice = null;   // Esc and ✕ stop the dispel; Skip rolls it without the pool
       await foundry.applications.api.DialogV2.wait({
         window: { title: `${this.name} — Spell Pool (Dispel)` },
         content: `
           <p>Allocate Spell Pool dice to the dispel roll.</p>
-          <p style="font-size:11px;color:var(--sr-muted)">Available: <strong>${availSpell}</strong> dice (0 = none)</p>
-          <input type="number" id="dispel-spell-dice" min="0" max="${availSpell}" value="0" style="width:80px"/>
+          <p style="font-size:11px;color:var(--sr-muted)">Available: <strong>${maxSpell}</strong> dice (0 = none)</p>
+          <p style="font-size:11px;color:var(--sr-muted)">${SpellPoolCap.note(availSpell, sorceryDice)}</p>
+          <input type="number" id="dispel-spell-dice" min="0" max="${maxSpell}" value="0" style="width:80px"/>
         `,
         buttons: [
           {
@@ -13663,7 +13791,7 @@ _prepareCharacter(sys, attr) {
             action: 'confirm',
             default: true,
             callback: (_e, _b, dialog) => {
-              spellDice = Math.min(availSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
+              spellDice = Math.min(maxSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
             }
           },
           { label: 'Skip', action: 'skip', callback: () => { spellDice = 0; } },
@@ -13686,7 +13814,7 @@ _prepareCharacter(sys, attr) {
     const spellPoolForDrain = Math.max(0, spTotal - (this.system.spellPoolSpent ?? 0));
 
     const sorceryLabel = hasDispelSpec
-      ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Dispelling`
+      ? `Sorcery ${sorceryRating} (${sorceryRating + specBonus}) — Dispelling`
       : `Sorcery ${sorceryRating}`;
     const label = `✦ ${this.name} — Dispel [F${force}] ${sorceryLabel}${dispelFocus.dice ? ` + ${dispelFocus.parts.join(', ')}` : ''}`;
 
@@ -13843,74 +13971,51 @@ _prepareCharacter(sys, attr) {
       );
       const spirits = game.sr3e.SR3ESpiritSummoning;
       const isSpirit = !!spirits?._spiritFlag(actor, 'isSpirit');
+      const astralMode = actor.system.astralMode ?? '';
       const dmg = SR3EActor.astralDamageCode({
-        astralMode: actor.system.astralMode ?? '',
+        astralMode,
         attributes: actor.system.attributes,
-        weaponFocus: weaponFocus ? SR3EItem.parseDamageCode(weaponFocus.system.damage ?? '', actor) : null,
+        weaponFocus: weaponFocus
+          ? SR3EItem.parseDamageCode(weaponFocus.system.damage ?? '', AstralCombat.focusReader(actor, astralMode))
+          : null,
         spiritForce: isSpirit ? spirits._spiritFlag(actor, 'force') : null,
       });
       const rawDamage = dmg.code;
 
-      // Armed: astral combat uses the same Armed Combat skill resolution as physical melee
-      // (matching the focus's weapon category) — Sorcery has nothing to do with it.
-      if (weaponFocus) {
-        const meleeInfo = SR3EItem._buildMeleePoolInfo(actor, weaponFocus);
-        return {
-          skillName: meleeInfo.skillName,
-          skillDice: meleeInfo.skillDice,
-          isDefault: meleeInfo.isDefault,
-          rawDamage,
-          astralPool: meleeInfo.isDefault ? 0 : astralPool,
-          poolKind,
-          initiatePool: meleeInfo.isDefault ? 0 : initiatePool,
-        };
-      }
-
-      // Unarmed: Unarmed Combat (incl. Martial Arts) OR Sorcery w/ Astral Combat specialisation
-      // substitutes for it — use whichever gives more dice. Only default if the actor has neither.
+      // Armed: the Armed Combat skill matching the focus's weapon category, resolved as in physical melee.
+      // Unarmed: Unarmed Combat or a Martial Art. Either way Sorcery may be used instead (p.174).
+      const weapon = weaponFocus ? SR3EItem._buildMeleePoolInfo(actor, weaponFocus) : null;
       const unarmedCandidates = actor.items.filter(i =>
         i.type === 'skill' && (i.name === 'Unarmed Combat' || /^MA:/i.test(i.name))
       );
       const bestUnarmed = unarmedCandidates.length
         ? unarmedCandidates.reduce((best, s) => (s.system.rating ?? 0) > (best.system.rating ?? 0) ? s : best)
         : null;
-      const unarmedDice = bestUnarmed ? (bestUnarmed.system.rating ?? 0) : null;
 
       const sorcery = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === 'sorcery');
-      let sorceryDice = null;
-      let sorceryLabel = 'Sorcery';
+      let sorceryChoice = null;
       if (sorcery) {
         const rating  = (sorcery.system.rating ?? sorcery.system.skillRating ?? 1)
           + SR3EItem._skillBonusDice(actor, sorcery);
-        const hasSpec = (sorcery.system.specialisation ?? '').toLowerCase() === 'astral combat'
-          || (sorcery.system.specialisations ?? []).some(sp => (sp.name ?? '').toLowerCase() === 'astral combat');
-        sorceryDice  = hasSpec ? rating + 2 : rating;
-        sorceryLabel = hasSpec ? 'Sorcery (Astral Combat spec)' : 'Sorcery';
+        const specDice = SkillRules.specBonus(sorcery.system, /^astral combat$/i);
+        sorceryChoice = { name: specDice ? 'Sorcery (Astral Combat spec)' : 'Sorcery', dice: rating + specDice };
       }
 
-      if (unarmedDice != null || sorceryDice != null) {
-        const useSorcery = sorceryDice != null && (unarmedDice == null || sorceryDice > unarmedDice);
-        return {
-          skillName: useSorcery ? sorceryLabel : bestUnarmed.name,
-          skillDice: useSorcery ? sorceryDice : unarmedDice,
-          isDefault: false,
-          rawDamage,
-          astralPool,
-          poolKind,
-          initiatePool,
-        };
-      }
-
-      // No Unarmed Combat and no Sorcery — defaulting (resolved interactively below).
+      const choice = AstralCombat.skill({
+        spiritForce: isSpirit ? spirits._spiritFlag(actor, 'force') : null,
+        astralForm: astralMode === 'astral',
+        weapon,
+        unarmed: bestUnarmed ? { name: bestUnarmed.name, dice: bestUnarmed.system.rating ?? 0 } : null,
+        sorcery: sorceryChoice,
+        defaultDice: actor.system.attributes?.[AstralCombat.strengthAttr(astralMode)]?.base,
+      });
       return {
-        skillName:    'Unarmed Combat (defaulting)',
-        skillDice:    Math.max(1, actor.system.attributes?.strength?.base ?? 1),
-        isDefault:    true,
+        ...choice,
         defaultTnMod: 0,
         rawDamage,
-        astralPool:   0,
+        astralPool: choice.isDefault ? 0 : astralPool,
         poolKind,
-        initiatePool: 0,
+        initiatePool: choice.isDefault ? 0 : initiatePool,
       };
     };
 
@@ -13924,7 +14029,7 @@ _prepareCharacter(sys, attr) {
     const _applyAstralDefault = async (info, dActor, who) => {
       if (!info.isDefault) return true;
       const def = await SR3EItem.promptDefaultChoice(dActor, {
-        linkedAttr: 'strength',
+        linkedAttr: AstralCombat.strengthAttr(dActor.system.astralMode ?? ''),
         title:      `Defaulting — ${dActor.name} (${who})`,
         message:    `${dActor.name} has no <strong>Unarmed Combat</strong> or <strong>Sorcery</strong> skill — choose how to default:`,
       });
@@ -14036,7 +14141,8 @@ _prepareCharacter(sys, attr) {
     });
   }
 
-  static async handleAstralRoll(btn, physicalDice = false) {
+  static async handleAstralRoll(btn, shiftKey = false) {
+    const physicalDice = SR3EActor.physicalMode(shiftKey);
     const ctx  = JSON.parse(btn.dataset.payload);
     const card = btn.closest('.sr-melee-card');
 
@@ -14098,23 +14204,12 @@ _prepareCharacter(sys, attr) {
     const def = actorFrom(ctx.defenderActorId);
     if (!atk || !def) return;
 
-    let atkDice, defDice;
-    if (physicalDice) {
-      const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `✦ ${atk.name} — Astral Combat`);
-      if (atkSuccesses === null) return SR3EActor.refundPools(paid);
-      const defSuccesses = await SR3EActor._promptPhysicalSuccesses(defPool, defTN, `✦ ${def.name} — Astral Combat`);
-      if (defSuccesses === null) return SR3EActor.refundPools(paid);
-      atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
-      defDice = SR3EActor._buildPhysicalDice(defPool, defSuccesses);
-    } else {
-      atkDice = atk._rollWave(atkPool, atkTN, true);
-      defDice = def._rollWave(defPool, defTN, true);
-    }
-
-    const atkOnes   = atkDice.filter(d => d.isOne).length;
-    const defOnes   = defDice.filter(d => d.isOne).length;
-    const atkGlitch = SR3EActor.isRuleOfOne(atkOnes, atkPool);
-    const defGlitch = SR3EActor.isRuleOfOne(defOnes, defPool);
+    const atkRoll = await SR3EActor.firstDice(atk, atkPool, atkTN, { physical: physicalDice, label: `✦ ${atk.name} — Astral Combat` });
+    if (!atkRoll) return false;
+    const defRoll = await SR3EActor.firstDice(def, defPool, defTN, { physical: physicalDice, label: `✦ ${def.name} — Astral Combat` });
+    if (!defRoll) return false;
+    const { dice: atkDice, ones: atkOnes, glitch: atkGlitch } = atkRoll;
+    const { dice: defDice, ones: defOnes, glitch: defGlitch } = defRoll;
 
     const astralCtx = { ...ctx, atkPool, atkTN, defPool, defTN, atkRawDamage, defRawDamage, isPhysical };
     // F4 — at TN 7+ the result waits for both sides' explosions.
@@ -14145,60 +14240,52 @@ _prepareCharacter(sys, attr) {
   static async _postAstralResult(ctx, atkDice, defDice) {
     const atkSuccesses = atkDice.filter(d => d.success).length;
     const defSuccesses = defDice.filter(d => d.success).length;
-    const net          = Math.abs(atkSuccesses - defSuccesses);
+    // "Astral combat uses the same rules as Melee Combat" (p.174): a tie goes to the attacker (p.122),
+    // at base damage.
+    const { winnerIsAtk, net, tie } = SR3EActor.meleeOutcome(atkSuccesses, defSuccesses);
 
     const atk = actorFrom(ctx.attackerActorId);
     const def = actorFrom(ctx.defenderActorId);
 
-    let resultHtml;
+    const winner      = winnerIsAtk ? atk : def;
+    const loser       = winnerIsAtk ? def : atk;
+    const winnerName  = winner?.name ?? 'Winner';
+    const loserName   = loser?.name  ?? 'Loser';
 
-    if (atkSuccesses === defSuccesses) {
-      resultHtml = `
-        <div class="sr-melee-result sr-melee-tie">
-          🤝 Tie! ${atkSuccesses} vs ${defSuccesses} — no damage dealt.
-        </div>`;
-    } else {
-      const winnerIsAtk = atkSuccesses > defSuccesses;
-      const winner      = winnerIsAtk ? atk : def;
-      const loser       = winnerIsAtk ? def : atk;
-      const winnerName  = winner?.name ?? 'Winner';
-      const loserName   = loser?.name  ?? 'Loser';
+    const winnerCha    = winner?.system?.attributes?.charisma?.base ?? 1;
+    const isStun       = !(ctx.isPhysical ?? false);
+    const winnerRaw    = winnerIsAtk ? (ctx.atkRawDamage || `${winnerCha}M`) : (ctx.defRawDamage || `${winnerCha}M`);
+    const baseDamage   = SR3EItem.parseDamageCode(winnerRaw, winner) ?? { power: winnerCha, level: 'M', isStun: false };
+    // "Astral combat uses the same rules as Melee Combat" (SR3 p.174), so the p.122
+    // melee exception applies: past Deadly, leftover successes raise Power.
+    const staged       = SR3EItem.stageDamage(baseDamage, net, { meleeRules: true });
+    const finalIsStun  = isStun ?? staged.isStun;
+    const trackLabel   = finalIsStun ? 'Stun' : 'Physical';
 
-      const winnerCha    = winner?.system?.attributes?.charisma?.base ?? 1;
-      const isStun       = !(ctx.isPhysical ?? false);
-      const winnerRaw    = winnerIsAtk ? (ctx.atkRawDamage || `${winnerCha}M`) : (ctx.defRawDamage || `${winnerCha}M`);
-      const baseDamage   = SR3EItem.parseDamageCode(winnerRaw, winner) ?? { power: winnerCha, level: 'M', isStun: false };
-      // "Astral combat uses the same rules as Melee Combat" (SR3 p.174), so the p.122
-      // melee exception applies: past Deadly, leftover successes raise Power.
-      const staged       = SR3EItem.stageDamage(baseDamage, net, { meleeRules: true });
-      const finalIsStun  = isStun ?? staged.isStun;
-      const trackLabel   = finalIsStun ? 'Stun' : 'Physical';
+    const stagingHtml = `<div class="sr-staging-result">📊 ${winnerRaw} + ${net} net hit${net !== 1 ? 's' : ''} → <strong>${staged.power}${staged.level} ${trackLabel}</strong></div>`;
 
-      const stagingHtml = `<div class="sr-staging-result">📊 ${winnerRaw} + ${net} net hit${net !== 1 ? 's' : ''} → <strong>${staged.power}${staged.level} ${trackLabel}</strong></div>`;
+    const soakPayload = JSON.stringify({
+      actorId:         actorRef(loser),
+      attackerActorId: actorRef(winner),
+      winnerCha,
+      stagedPower:     staged.power,
+      stagedLevel:     staged.level,
+      isStun:          finalIsStun,
+    }).replace(/'/g, '&#39;');
 
-      const soakPayload = JSON.stringify({
-        actorId:         actorRef(loser),
-        attackerActorId: actorRef(winner),
-        winnerCha,
-        stagedPower:     staged.power,
-        stagedLevel:     staged.level,
-        isStun:          finalIsStun,
-      }).replace(/'/g, '&#39;');
-
-      const soakBtn = `
+    const soakBtn = `
         <div class="sr-soak-action">
           <button class="sr-astral-soak-btn" data-payload='${soakPayload}'>
             🛡 ${loserName}: Resist Damage (Astral)
           </button>
         </div>`;
 
-      resultHtml = `
+    const resultHtml = `
         <div class="sr-melee-result sr-melee-win">
-          ✦ ${winnerName} wins! ${atkSuccesses} vs ${defSuccesses} (net ${net})
+          ✦ ${tie ? `Tie — goes to the attacker, ${winnerName}` : `${winnerName} wins!`} ${atkSuccesses} vs ${defSuccesses} (net ${net})
         </div>
         ${stagingHtml}
         ${soakBtn}`;
-    }
 
     await ChatMessage.create({
       speaker: { alias: 'Astral Result' },
@@ -14282,10 +14369,11 @@ _prepareCharacter(sys, attr) {
    * > Unarmed Attack — (Charisma)M · Armed Attack — (Charisma) + Weapon Focus Damage ·
    * > Dual Being — (Strength)M or by type · Spirit, Focus or Barrier — (Force)M
    *
-   * An astral being (`astralMode === 'astral'`) uses Charisma, plus the active weapon focus's damage
-   * when armed. Any other fighter is a dual being (p.174) and deals (Strength)M with EFFECTIVE Strength —
+   * An astral being (`astralMode === 'astral'`) uses Charisma; armed, the focus's own damage code with
+   * Charisma standing in for Strength (p.191) - a (STR+3)M sword is (CHA+3)M, not CHA + STR + 3. Any other fighter is a dual being (p.174) and deals (Strength)M with EFFECTIVE Strength —
    * "or by type": armed, the weapon's own damage code as in physical melee. A spirit deals (Force)M.
-   * `weaponFocus` is the focus's parsed `{ power, level }` (STR-relative codes already resolved) or null.
+   * `weaponFocus` is the focus's parsed `{ power, level }` (STR-relative codes already resolved, against
+   * `AstralCombat.focusReader`) or null.
    * ⚠ The shipped bug gave every fighter (Charisma)M. Returns `{ code, basis, label }`; the card field
    * stays editable.
    */
@@ -14294,7 +14382,7 @@ _prepareCharacter(sys, attr) {
     if (force > 0) return { code: `${force}M`, basis: 'force', label: 'Force (spirit)' };
     if (astralMode === 'astral') {
       const cha = Math.max(1, attributes?.charisma?.base ?? 1);
-      if (weaponFocus) return { code: `${cha + weaponFocus.power}${weaponFocus.level}`, basis: 'charisma', label: 'Charisma + focus (astral being)' };
+      if (weaponFocus) return { code: `${weaponFocus.power}${weaponFocus.level}`, basis: 'charisma', label: 'Focus damage with Charisma (astral being)' };
       return { code: `${cha}M`, basis: 'charisma', label: 'Charisma (astral being)' };
     }
     if (weaponFocus) return { code: `${weaponFocus.power}${weaponFocus.level}`, basis: 'weapon', label: 'Weapon damage (dual being)' };
@@ -14346,6 +14434,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">
             Incoming: <strong>${stagedPower}${stagedLevel} ${trackLabel}</strong>
           </div>
+          ${availPool > 0 ? game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(this, actorFrom(payload.attackerActorId))) ?? '' : ''}
           <div class="sr-soak-fields">
             <label class="sr-soak-label" title="SR3 p.175: Willpower or Force for astral beings, Body for dual beings">
               Resist Pool — ${resist.label} (${resist.value}):
@@ -14376,7 +14465,7 @@ _prepareCharacter(sys, attr) {
     });
   }
 
-  static async handleAstralSoakRoll(btn, physicalDice = false) {
+  static async handleAstralSoakRoll(btn, shiftKey = false) {
     const payload = JSON.parse(btn.dataset.payload);
     const card    = btn.closest('.sr-astral-soak-card');
     const base    = parseInt(card.querySelector('.sr-astral-soak-pool')?.value) || 1;
@@ -14399,16 +14488,10 @@ _prepareCharacter(sys, attr) {
       ? `✦ ${actor.name} resists astral damage (${base} + ${useCP} Combat Pool)`
       : `✦ ${actor.name} resists astral damage`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll to Resist'; return false; }
-      dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
-    } else {
-      dice   = actor._rollWave(pool, effectiveTN, true);
-      ones   = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, pool);
-    }
+    const roll = await SR3EActor.firstDice(actor, pool, effectiveTN, { label, shift: shiftKey });
+    // A cancel costs the actor nothing: pool dice are not yet spent, or are handed back.
+    if (!roll) { btn.disabled = false; btn.textContent = 'Roll to Resist'; return false; }
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     // Charge after the roll is certain — the physical-dice prompt above can be cancelled.
     if (useCP > 0) {
@@ -14780,7 +14863,7 @@ _prepareCharacter(sys, attr) {
                 // A starting point in their corner — their own wounds included (SR3 p.125).
                 oppTN:     4 + SR3EActor.woundTN(actorFrom(oppActId)) + SR3EActor.standingTN(actorFrom(oppActId)),
                 oppDamage: '4L',
-                physicalDice: shiftKey,
+                physicalDice: !!shiftKey && SR3EActor.physicalMode(shiftKey),
               };
               resolve();
             },
@@ -14983,7 +15066,8 @@ _prepareCharacter(sys, attr) {
 
   static async handleContestedRoll(btn, physicalDice = false) {
     const ctx         = JSON.parse(btn.dataset.payload);
-    const usePhysical = physicalDice || (ctx.physicalDice ?? false);
+    // The roller's mode; an initiator who Shift-clicked for typed dice still gets them unless the roller Shift-clicks.
+    const usePhysical = (ctx.physicalDice && !physicalDice) || SR3EActor.physicalMode(physicalDice);
     const card        = btn.closest('.sr-melee-card');
 
     btn.disabled    = true;
@@ -15004,18 +15088,11 @@ _prepareCharacter(sys, attr) {
     const oppActor = ctx.oppActorId ? actorFrom(ctx.oppActorId) : null;
     if (!atkActor) return;
 
-    let atkDice, oppDice;
-    if (usePhysical) {
-      const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `⚔ ${ctx.atkActorName}`);
-      if (atkSuccesses === null) return false;
-      const oppSuccesses = await SR3EActor._promptPhysicalSuccesses(oppPool, oppTN, `⚔ ${ctx.oppActorName}`);
-      if (oppSuccesses === null) return false;
-      atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
-      oppDice = SR3EActor._buildPhysicalDice(oppPool, oppSuccesses);
-    } else {
-      atkDice = atkActor._rollWave(atkPool, atkTN, true);
-      oppDice = atkActor._rollWave(oppPool, oppTN, true);
-    }
+    const atkRoll = await SR3EActor.firstDice(atkActor, atkPool, atkTN, { physical: usePhysical, label: `⚔ ${ctx.atkActorName}` });
+    if (!atkRoll) return false;
+    const oppRoll = await SR3EActor.firstDice(atkActor, oppPool, oppTN, { physical: usePhysical, label: `⚔ ${ctx.oppActorName}` });
+    if (!oppRoll) return false;
+    const atkDice = atkRoll.dice, oppDice = oppRoll.dice;
 
     const updatedCtx = { ...ctx, atkPool, oppPool, atkTN, oppTN, atkDamage, oppDamage };
     // F4 — at TN 7+ the result waits for both sides' explosions.
@@ -15157,7 +15234,7 @@ _prepareCharacter(sys, attr) {
 
   // ── Orthodox System Test ────────────────────────────────────────────────────
 
-  async rollOrthodoxSystemTest() {
+  async rollOrthodoxSystemTest(pre = {}) {
     game.sr3e.SR3EActionLedger?.begin(this);
     const sys  = this.system;
     const run  = sys.orthodoxRunState ?? {};
@@ -15176,7 +15253,7 @@ _prepareCharacter(sys, attr) {
     if (!secVal) ui.notifications.warn('Host has no Security Value set — counter-roll will use 0 dice.');
 
     // Computer skill
-    const compSkill     = this.items.find(i => i.type === 'skill' && /computer|decking/i.test(i.name));
+    const compSkill     = WeaponSkill.computer(this.items);
     const compRating    = compSkill?.system?.rating ?? 0;
     const compLabel     = compSkill?.name ?? 'Computer (none)';
     // TODO 275: the one derived pool — it follows the world's Matrix ruleset and reads an Orthodox
@@ -15193,6 +15270,8 @@ _prepareCharacter(sys, attr) {
     // SR3 p.211: "When a system goes on passive alert status, increase all Subsystem Ratings by 2" — and
     // nothing takes it away at active alert, which follows passive (0.6.3 rules check; was passive-only).
     const alertMod   = SR3EActor.orthoAlertSubsystemMod(alertLevel);
+    const asistTN    = OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode);
+    const wormTN     = OrthodoxWorms.deathwormTN(OrthodoxWorms.of(this));   // TODO 441 — Matrix p.93
 
     const subsOpts = [
       ['access',  'Access',  subs.access  ?? 0],
@@ -15200,7 +15279,7 @@ _prepareCharacter(sys, attr) {
       ['index',   'Index',   subs.index   ?? 0],
       ['files',   'Files',   subs.files   ?? 0],
       ['slave',   'Slave',   subs.slave   ?? 0],
-    ].map(([v, l, r]) => `<option value="${v}" data-rating="${r}">${l} (Rating ${r}${alertMod ? ` +${alertMod} alert` : ''})</option>`).join('');
+    ].map(([v, l, r]) => `<option value="${v}" data-rating="${r}"${v === pre.subsystem ? ' selected' : ''}>${l} (Rating ${r}${alertMod ? ` +${alertMod} alert` : ''})</option>`).join('');
 
     let confirmed = false, subsystem = 'access', opName = 'System Test', deckerDice = compRating, deckerTN = 0, utilMod = 0, hpAlloc = 0, efMatrix = { dice: 0, note: '' };
 
@@ -15213,16 +15292,18 @@ _prepareCharacter(sys, attr) {
           Hacking Pool: <strong>${hackPool}</strong> &nbsp;|&nbsp;
           Detect. Factor: <strong>${detectFactor}</strong>
           ${SR3EActor.woundTN(this) ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">Wound +${SR3EActor.woundTN(this)} TN</span>` : ''}
+          ${asistTN.mod ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">${asistTN.note} TN</span>` : ''}
+          ${wormTN ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">${game.user.isGM ? 'Deathworm' : 'Something slows the deck:'} +${wormTN} TN</span>` : ''}
         </p>
         <label>Subsystem:
           <select id="ost-sub" style="width:100%;margin-top:2px">${subsOpts}</select>
         </label>
         <label>Operation name:
-          <input type="text" id="ost-op" value="System Test" style="width:100%;margin-top:2px">
+          <input type="text" id="ost-op" value="${foundry.utils.escapeHTML(pre.opName ?? 'System Test')}" style="width:100%;margin-top:2px">
         </label>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <label>Utility TN modifier (−):
-            <input type="number" id="ost-util" value="0" min="0" max="10" style="width:55px;margin-left:4px">
+            <input type="number" id="ost-util" value="${pre.util ?? 0}" min="0" max="10" style="width:55px;margin-left:4px">
           </label>
           <label>Hacking Pool (0–${hpMax}):
             <input type="number" id="ost-hp" value="0" min="0" max="${hpMax}" style="width:55px;margin-left:4px">
@@ -15246,7 +15327,7 @@ _prepareCharacter(sys, attr) {
             efMatrix   = game.sr3e.SR3EEdgesFlaws.matrixFor(this, { subsystem, operation: opName });
             deckerDice = Math.max(1, deckerDice + efMatrix.dice);
             // The decker's own wounds (SR3 p.125 — every test but resisting or avoiding damage).
-            deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value));
+            deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value) + asistTN.mod + wormTN);
           },
         },
         { label: 'Cancel', action: 'cancel' },
@@ -15270,6 +15351,7 @@ _prepareCharacter(sys, attr) {
       hostTN:        Math.max(2, detectFactor),
       compLabel: efMatrix.note ? `${compLabel} (${efMatrix.note})` : compLabel,
       secVal,
+      worm: pre.worm ?? null,   // TODO 441 — an Infect or Disinfect operation
     };
     const payload = JSON.stringify(ctx).replace(/'/g, '&#39;');
     const _corner = (name, skill, dice, tn, tnLabel, dcls, tcls, role, owner) => `
@@ -15326,7 +15408,7 @@ _prepareCharacter(sys, attr) {
     if (!deckerActor || !hostActor) { ui.notifications.warn('Orthodox System Test: missing actor.'); return; }
 
     // Explosions are rolled on wave cards, and the result waits for them.
-    await SR3EActor.rollOpposedPair('ortho-system', ctx,
+    return SR3EActor.rollOpposedPair('ortho-system', ctx,
       { actor: deckerActor, pool: deckerDice, tn: deckerTN, label: `💻 ${ctx.deckerName} — ${ctx.opName}` },
       { actor: hostActor,   pool: hostDice,   tn: hostTN,   label: `💻 ${ctx.hostName} — System Test` });
   }
@@ -15374,6 +15456,7 @@ _prepareCharacter(sys, attr) {
     // Probe IC tests on every System Test (SR3 p.228, TODO 404) — the GM is reminded, never rolled for.
     const hostForProbe = actorFrom(ctx.hostActorId);
     if (deckerActor && hostForProbe) await game.sr3e.SR3EOrthoIC.probeReminder(deckerActor, hostForProbe);
+    await game.sr3e.SR3EOrthoWorms.afterSystemTest(ctx, won);   // TODO 441 — Infect, Disinfect, and an infested subsystem (Matrix pp.92, 98-99)
   }
 
   // ── Orthodox Cybercombat ────────────────────────────────────────────────────
@@ -15407,7 +15490,9 @@ _prepareCharacter(sys, attr) {
     // The decker attacks, so their own wounds count (SR3 p.125) and so does their own Condition Monitor (p.226); the target's
     // resistance takes none. Deployed IC is a Legitimate icon on its own host (p.226); another decker is Intruding unless the GM
     // says otherwise. A recorded position or parry bonus (p.225) is pre-filled; all of it is editable.
-    const own      = SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value);
+    const own      = SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value)
+      + OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode).mod
+      + OrthodoxWorms.deathwormTN(OrthodoxWorms.of(this));
     const tnFor    = (t, status) => OrthodoxCybercombat.targetTN(secCode, status) + own + game.sr3e.SR3EOrthoCyber.attackMods(this, t).tn;
     const powerFor = t => game.sr3e.SR3EOrthoCyber.attackMods(this, t).power;
     const statusOf = t => (t.type === 'ic' ? 'legitimate' : 'intruding');
@@ -15415,7 +15500,9 @@ _prepareCharacter(sys, attr) {
       const label = a.type === 'ic'
         ? `${a.name} [${a.system.orthodoxIcType ?? a.system.icType ?? 'IC'}, Rating ${a.system.rating ?? 0}${a.system.orthodoxProactive === false ? ', reactive' : ''}]`
         : `${a.name} [decker persona]`;
-      return `<option value="${a.id}" data-status="${statusOf(a)}" data-tn-legitimate="${tnFor(a, 'legitimate')}" data-tn-intruding="${tnFor(a, 'intruding')}"
+      // Slow is not a cybercombat attack roll: its TN is the Security Value (SR3 p.222), plus the decker's own modifiers.
+      const tnSlow = OrthodoxManeuvers.slowTest({ rating: 0, securityValue: secVal, mods: own + game.sr3e.SR3EOrthoCyber.attackMods(this, a).tn }).deckerTN;
+      return `<option value="${a.id}" data-status="${statusOf(a)}" data-tn-legitimate="${tnFor(a, 'legitimate')}" data-tn-intruding="${tnFor(a, 'intruding')}" data-tn-slow="${tnSlow}"
         data-power="${powerFor(a)}" data-note="${foundry.utils.escapeHTML(game.sr3e.SR3EOrthoCyber.attackMods(this, a).notes.join('; '))}">${label}</option>`;
     }).join('');
     const programs = OrthodoxCybercombat.offensivePrograms(this.items);
@@ -15430,6 +15517,10 @@ _prepareCharacter(sys, attr) {
       hpAlloc = 0, atkPower = first.rating, dmgLevel = lvlOf(first), prog = programs[0] ?? null;
     // Picking a utility fills its rating, Power and level; the pool's ceiling follows the rating (SR3 p.44);
     // picking a target (or its status) fills the Target Number and any position bonus to Power.
+    const optionsTarget = id => targets.find(t => t.id === id && t.type === 'ic');
+    const defendingOf = (ic, q) => OrthodoxICOptions.defending(ic.system, {
+      securityValue: secVal, penetration: q('#occ-pen').checked, chaser: q('#occ-chaser').checked, area: q('#occ-area').checked });
+    let utility = { penetration: false, chaser: false, area: false };
     const wireHpCap = (_app, html) => {
       const q = sel => html.querySelector(sel);
       const dice = q('#occ-dice'), hp = q('#occ-hp'), pwr = q('#occ-pwr');
@@ -15437,16 +15528,26 @@ _prepareCharacter(sys, attr) {
       const retarget = fromTarget => {
         const opt = q('#occ-target').selectedOptions[0];
         if (fromTarget) q('#occ-status').value = opt.dataset.status;
-        q('#occ-tn').value = opt.dataset[q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
+        const slowing = programs[q('#occ-prog')?.value]?.kind === 'slow';
+        q('#occ-tn').value = opt.dataset[slowing ? 'tnSlow' : q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
         pwr.value = (parseInt(dice.value) || 0) + (parseInt(opt.dataset.power) || 0);
-        q('#occ-note').textContent = opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '';
+        // IC options (Matrix pp.83-86): named lines, added to the editable TN. Slow is not a test to hit.
+        const ic = optionsTarget(opt.value);
+        const opts = ic ? defendingOf(ic, q) : null;
+        const slow = programs[q('#occ-prog')?.value]?.kind === 'slow';
+        if (opts && !slow) q('#occ-tn').value = Number(q('#occ-tn').value) + opts.tn;
+        const o = ic ? OrthodoxICOptions.read(ic.system) : null;
+        q('#occ-util').style.display = o && (o.armor || o.shield || o.shift || OrthodoxICOptions.cluster(o)) ? '' : 'none';
+        q('#occ-note').textContent = [opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '',
+          ...(opts && !slow ? [...opts.lines, ...opts.warnings] : [])].filter(Boolean).join(' · ');
       };
+      for (const id of ['#occ-pen', '#occ-chaser', '#occ-area']) q(id).addEventListener('change', () => retarget(false));
       dice.addEventListener('input', () => { pwr.value = dice.value; sync(); retarget(false); });
       q('#occ-target').addEventListener('change', () => retarget(true));
       q('#occ-status').addEventListener('change', () => retarget(false));
       q('#occ-prog')?.addEventListener('change', ev => {
         const p = programs[ev.target.value];
-        if (!p) return;
+        if (!p) return retarget(false);
         dice.value = p.rating;
         q('#occ-level').value = lvlOf(p);
         sync(); retarget(false);
@@ -15488,6 +15589,11 @@ _prepareCharacter(sys, attr) {
         <label>Attack TN${SR3EActor.woundTN(this) ? ` (wound +${SR3EActor.woundTN(this)})` : ''}${OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value) ? ` (Matrix CM +${OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value)})` : ''}:
           <input type="number" id="occ-tn" value="4" min="2" max="30" style="width:55px;margin-left:4px">
         </label>
+        <div id="occ-util" style="display:none;font-size:12px">The utility has (Matrix pp.83-85):
+          <label><input type="checkbox" id="occ-pen"> Penetration</label>
+          <label><input type="checkbox" id="occ-chaser"> Chaser</label>
+          <label><input type="checkbox" id="occ-area"> Area</label>
+        </div>
         <div id="occ-note" style="font-size:11px;color:var(--sr-amber)"></div>
         <label>Hacking Pool (no more than the utility rating, SR3 p.44):
           <input type="number" id="occ-hp" value="0" min="0" max="${HackingPool.cap(hackPool, first.rating)}" style="width:55px;margin-left:4px">
@@ -15510,6 +15616,7 @@ _prepareCharacter(sys, attr) {
             atkTN     = Math.max(2, parseInt(q('#occ-tn')?.value)   || 4);
             atkPower  = Math.max(1, parseInt(q('#occ-pwr')?.value)  || atkDice);
             dmgLevel  = q('#occ-level')?.value || lvlOf(first);
+            utility   = { penetration: q('#occ-pen').checked, chaser: q('#occ-chaser').checked, area: q('#occ-area').checked };
             const hpWant = parseInt(q('#occ-hp')?.value) || 0;
             hpAlloc   = HackingPool.cap(hpWant, HackingPool.cap(hackPool, atkDice));
             if (hpWant > hpAlloc) ui.notifications.info(`Hacking Pool held to ${hpAlloc}: no more than the utility rating or the pool (SR3 p.44).`);
@@ -15531,8 +15638,8 @@ _prepareCharacter(sys, attr) {
     await game.sr3e.SR3EOrthoCyber.spendStances(this, targetActor);   // the position and parry bonuses are spent by this attack (p.225)
 
     if (prog?.kind === 'slow') {
-      if (targetActor.type !== 'ic') return void ui.notifications.warn('Slow works on proactive IC only (SR3 p.224) — pick an IC.');
-      return game.sr3e.SR3EOrthoCyber.slow(this, targetActor, prog, { atkTN, atkHp: hpAlloc });
+      if (targetActor.type !== 'ic') return void ui.notifications.warn('Slow works on proactive IC only (SR3 p.222) — pick an IC.');
+      return game.sr3e.SR3EOrthoCyber.slow(this, targetActor, prog, { atkTN, rating: atkDice, atkHp: hpAlloc });
     }
     if (targetActor.type !== 'ic') {
       // A persona: the decker's own utility, with the target's Bod/Armor test in its own corner (SR3 p.226). Black Hammer and
@@ -15550,9 +15657,10 @@ _prepareCharacter(sys, attr) {
     if (!icActor) return;
     const icType    = icActor.system.orthodoxIcType ?? icActor.system.icType ?? 'IC';
     const icRating  = icActor.system.rating ?? 0;
-    // Damage Resistance (SR3 p.226): the host's Security Value against the Power. Core IC carry no armor.
-    const soakPool  = secVal;
-    const soakTN    = OrthodoxCybercombat.resistTN({ power: atkPower });
+    // Damage Resistance (SR3 p.226): the host's Security Value against the Power — moved by the IC's options (Matrix pp.85-86).
+    const icOpts    = OrthodoxICOptions.defending(icActor.system, { securityValue: secVal, ...utility });
+    const soakPool  = icOpts.dice;
+    const soakTN    = OrthodoxCybercombat.resistTN({ power: atkPower, armor: icOpts.armor });
 
     const ctx = {
       deckerActorId: actorRef(this),
@@ -15590,11 +15698,12 @@ _prepareCharacter(sys, attr) {
           ${host.name} (${secCode}) &nbsp;|&nbsp; Base damage: <strong>${atkPower}${dmgLevel}</strong>
           ${hpAlloc > 0 ? ` &nbsp;|&nbsp; HP spent: ${hpAlloc}` : ''}
         </div>
+        ${[...icOpts.lines, ...icOpts.warnings].map(l => `<div style="font-size:11px;color:var(--sr-amber);text-align:center">${l}</div>`).join('')}
         <div class="sr-melee-boxing">
           ${_corner(this.name, `${atkName} (${atkDice}${hpAlloc > 0 ? `+${hpAlloc}HP` : ''})`,
                     totalAtkDice, atkTN, 'TN (attack)', 'sr-occ-atk-dice', 'sr-occ-atk-tn', 'attacker', this.id)}
           <div class="sr-melee-vs">VS</div>
-          ${_corner(icActor.name, `Damage Resistance (Sec.Val ${secVal})`,
+          ${_corner(icActor.name, `Damage Resistance (Sec.Val ${secVal}${soakPool !== secVal ? ` → ${soakPool} dice` : ''})`,
                     soakPool, soakTN, 'TN (Power)', 'sr-occ-soak-dice', 'sr-occ-soak-tn', 'defender', targetId)}
         </div>
         ${SR3EActor.cornerActions(payload, [
@@ -15619,7 +15728,9 @@ _prepareCharacter(sys, attr) {
 
     const code   = host.system.orthodoxSecurityCode ?? 'Green';
     const secVal = host.system.orthodoxSecurityValue ?? 0;
-    const rating = sys.rating ?? 1;
+    // IC options (Matrix pp.85-86): expert offense / defense move the attack dice; cascading raises them and the Rating.
+    const icOpts = OrthodoxICOptions.attacking(sys, { securityValue: secVal });
+    const rating = icOpts.rating;
     const dmgLevel = OrthodoxCybercombat.icLevel(code);
     // The IC's own Condition Monitor modifies its tests (p.226); a Legitimate decker: the GM edits it (p.226)
     const cmTN     = OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value);
@@ -15647,11 +15758,11 @@ _prepareCharacter(sys, attr) {
     // A scout IC's probing successes add dice to the next proactive attack on that intruder (Matrix p.104, TODO 430).
     const scoutOf  = a => a.getFlag('The2ndChumming3e', 'scoutDice')?.dice ?? 0;
     const noteOf   = a => [...modsOf(a).notes, tracedOf(a) ? 'traced −1 TN' : '', downOf(a) ? 'icon down: Rating +2' : '', scoutOf(a) ? `scouted: +${scoutOf(a)} dice` : ''].filter(Boolean).join('; ');
-    const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"
-      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-dice="${OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
+    const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + icOpts.tn + modsOf(a).tn, tracedOf(a))}"
+      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-dice="${OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
 
     let confirmed = false, targetId = null;
-    let atkDiceOverride = secVal, atkTNOverride = atkTN, atkPower = rating;
+    let atkDiceOverride = icOpts.dice, atkTNOverride = atkTN + icOpts.tn, atkPower = rating;
 
     // The `renderDialogV2` hook that lived here existed only to mirror the selected
     // decker's Cybercombat rating and Hacking Pool into fields the IC should never have
@@ -15663,7 +15774,7 @@ _prepareCharacter(sys, attr) {
       content: `<div style="padding:8px 0;display:flex;flex-direction:column;gap:8px">
         <p style="margin:0;font-size:12px;color:var(--color-text-dark-secondary)">
           Host: <strong>${host.name}</strong> (${code}) &nbsp;|&nbsp;
-          IC attack pool: <strong>${secVal}d6</strong>, TN <strong>${atkTN}</strong>
+          IC attack pool: <strong>${icOpts.dice}d6</strong>, TN <strong>${atkTN}</strong>
           &nbsp;|&nbsp; Base damage: <strong>${rating}${dmgLevel}</strong>
         </p>
         <label>Target decker:
@@ -15673,12 +15784,12 @@ _prepareCharacter(sys, attr) {
           The decker sets their own Damage Resistance Test (Bod, Armor, Hacking Pool) in their corner of the card.
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <label>IC attack dice (${secVal}):
-            <input type="number" id="icia-atk-dice" value="${secVal}" min="1" max="30"
+          <label>IC attack dice (${icOpts.dice}):
+            <input type="number" id="icia-atk-dice" value="${icOpts.dice}" min="1" max="30"
               style="width:54px;margin-left:4px">
           </label>
           <label>Attack TN (${atkTN} vs Intruding):
-            <input type="number" id="icia-atk-tn" value="${atkTN}" min="2" max="30"
+            <input type="number" id="icia-atk-tn" value="${atkTN + icOpts.tn}" min="2" max="30"
               style="width:54px;margin-left:4px">
           </label>
           <label>Power (${rating}):
@@ -15695,7 +15806,7 @@ _prepareCharacter(sys, attr) {
           q('#icia-atk-tn').value = opt.dataset.tn;
           q('#icia-pwr').value = opt.dataset.power;
           q('#icia-atk-dice').value = opt.dataset.dice;
-          q('#icia-note').textContent = [cmTN ? `Matrix CM +${cmTN}` : '', opt.dataset.note ? `Recorded: ${opt.dataset.note}` : ''].filter(Boolean).join(' · ');
+          q('#icia-note').textContent = [cmTN ? `Matrix CM +${cmTN}` : '', ...icOpts.lines, ...icOpts.warnings, opt.dataset.note ? `Recorded: ${opt.dataset.note}` : ''].filter(Boolean).join(' · ');
         };
         q('#icia-target').addEventListener('change', fill);
         fill();
@@ -15706,8 +15817,8 @@ _prepareCharacter(sys, attr) {
           callback: (_e, _b, dlg) => {
             confirmed       = true;
             targetId        = dlg.element.querySelector('#icia-target')?.value;
-            atkDiceOverride = Math.max(1, parseInt(dlg.element.querySelector('#icia-atk-dice')?.value)  || secVal);
-            atkTNOverride   = Math.max(2, parseInt(dlg.element.querySelector('#icia-atk-tn')?.value)    || atkTN);
+            atkDiceOverride = Math.max(1, parseInt(dlg.element.querySelector('#icia-atk-dice')?.value)  || icOpts.dice);
+            atkTNOverride   = Math.max(2, parseInt(dlg.element.querySelector('#icia-atk-tn')?.value)    || atkTN + icOpts.tn);
             atkPower        = Math.max(1, parseInt(dlg.element.querySelector('#icia-pwr')?.value)       || rating);
           },
         },
@@ -15756,7 +15867,8 @@ _prepareCharacter(sys, attr) {
     const totalDefDice = Math.max(1, bod);
     const defSkillDice = bod;
     const defHpAvail   = HackingPool.cap(deckerActor.system.derived?.availableHackingPool ?? 0, defSkillDice);
-    const defTN        = OrthodoxCybercombat.resistTN({ power: atkPower, armor, hardening });
+    const wormTN       = OrthodoxWorms.deathwormTN(OrthodoxWorms.of(deckerActor));   // Resistance Tests too, Matrix p.93
+    const defTN        = OrthodoxCybercombat.resistTN({ power: atkPower, armor, hardening }) + wormTN;
     const baseCode     = `${atkPower}${dmgLevel}`;
 
     const ctx = {
@@ -15843,7 +15955,7 @@ _prepareCharacter(sys, attr) {
     const armorRaw = parseInt(f('defender', 'sr-icia-def-armor'));
     const armor    = Number.isFinite(armorRaw) ? Math.max(0, armorRaw) : (ctx.armor ?? 0);
     const defTN    = SR3EActor.cornerTN(f('defender', 'sr-icia-def-tn'),
-      OrthodoxCybercombat.resistTN({ power: ctx.atkPower, armor, hardening: ctx.hardening }));
+      OrthodoxCybercombat.resistTN({ power: ctx.atkPower, armor, hardening: ctx.hardening }) + OrthodoxWorms.deathwormTN(OrthodoxWorms.of(actorFrom(ctx.deckerActorId))));
 
     const icActor     = actorFrom(ctx.icActorId);
     const deckerActor = actorFrom(ctx.deckerActorId);
@@ -15855,7 +15967,7 @@ _prepareCharacter(sys, attr) {
     const defHpWant  = HackingPool.cap(parseInt(f('defender', 'sr-icia-def-hp')) || 0, ctx.defSkillDice ?? ctx.defDice);
     const defHpSpent = defHpWant > 0 ? await deckerActor.spendHackingPool(defHpWant) : 0;
 
-    await SR3EActor.rollOpposedPair('ortho-ic', { ...ctx, armor },
+    return SR3EActor.rollOpposedPair('ortho-ic', { ...ctx, armor },
       { actor: icActor,     pool: atkDice,              tn: atkTN, label: `⚔ ${ctx.icName} attacks` },
       { actor: deckerActor, pool: defDice + defHpSpent, tn: defTN, label: `🛡 ${ctx.deckerName} resists` });
   }
@@ -15873,7 +15985,7 @@ _prepareCharacter(sys, attr) {
     // Lethal black IC only kills a user on a HOT ASIST; on a cold one it acts as non-lethal (Matrix p.109).
     const kind = OrthodoxIC.effectiveBlack(listed, decker?.system?.matrixUserMode);
     const r = OrthodoxBlackIC.deckerResist(kind, staged, hardening);
-    const soakCtx = JSON.stringify({
+    const soakCtx = {
       attackerActorId: ctx.icActorId,
       targetActorId:   ctx.deckerActorId,
       isMelee:         false,
@@ -15885,14 +15997,20 @@ _prepareCharacter(sys, attr) {
       noArmor:         true,
       noArmorNote:     `Black IC: Hardening already taken off the Power; no Hacking Pool (Karma Pool allowed) — ${OrthodoxBlackIC.PAGE}`,
       noKnockdown:     true,
-    }).replace(/'/g, '&#39;');
-    const attr = r.resistAttr === 'body' ? 'Body' : 'Willpower';
+    };
+    // An ICCM filter gives a second test with the other attribute; the decker keeps the better (Matrix p.21).
+    const iccm = !!decker && OrthodoxAsist.flagsOf(decker).iccm;
+    const soakButtons = OrthodoxAsist.resistAttrs(r.resistAttr, iccm).map(a => `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${
+      JSON.stringify({ ...soakCtx, resistAttr: a }).replace(/'/g, '&#39;')
+    }'>🛡 ${ctx.deckerName}: Resist the black IC (${a === 'body' ? 'Body' : 'Willpower'})</button></div>`).join('\n      ');
     return `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${kind === 'lethal' ? 'Lethal' : 'Non-lethal'} black IC:
         <strong>${r.power}${r.level} ${r.isStun ? 'Stun (Mental)' : 'Physical'}</strong> to ${ctx.deckerName} as well as the icon (${OrthodoxBlackIC.PAGE})</div>
       <div class="sr-roll-meta" style="font-size:11px">Jacking out now takes a Complex Action and a Willpower (${OrthodoxBlackIC.jackOutTN(ctx.icRating)}) Test,
         and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
       ${kind !== listed ? `<div class="sr-roll-meta" style="font-size:11px">${ctx.deckerName} is on a cold ASIST: lethal black IC acts as non-lethal (Matrix p.109).</div>` : ''}
-      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>
+      ${iccm ? `<div class="sr-roll-meta" style="font-size:11px">ICCM filter: roll both, use the better and assign only that wound; Karma Pool dice go on the one chosen (Matrix p.21).</div>` : ''}
+      ${soakButtons}
+      ${game.sr3e.SR3EOrthoAsist.jackOutButton(ctx.deckerActorId, ctx.icRating, ctx.deckerName)}
       ${game.sr3e.SR3EOrthoIC.variantHtml(ctx, staged)}
       ${game.sr3e.SR3EOrthoIC.blackPartingShot(ctx)}`;
   }
@@ -15951,6 +16069,9 @@ _prepareCharacter(sys, attr) {
         }
       }
     }
+
+    // A cascading IC that missed, or whose hit did nothing, offers its step (Matrix p.85).
+    if (!ctx.attackerIsDecker) outcome += game.sr3e.SR3EOrthoIC.cascadeOffer(ctx.icActorId, { attackHits: aHits, neutralised: res.hit && !res.damaged });
 
     await ChatMessage.create({
       speaker: { alias: 'Cybercombat' },
@@ -16059,7 +16180,7 @@ _prepareCharacter(sys, attr) {
     const icActor     = actorFrom(ctx.icActorId);
     if (!deckerActor || !icActor) { ui.notifications.warn('Orthodox Cybercombat: missing actor.'); return; }
 
-    await SR3EActor.rollOpposedPair('ortho-cc', ctx,
+    return SR3EActor.rollOpposedPair('ortho-cc', ctx,
       { actor: deckerActor, pool: atkDice,  tn: atkTN,  label: `⚔ ${ctx.deckerName} — ${ctx.atkName}` },
       { actor: icActor,     pool: soakDice, tn: soakTN, label: `🛡 ${ctx.icName} resists` });
   }
@@ -16087,7 +16208,7 @@ _prepareCharacter(sys, attr) {
         (${res.boxes} box${res.boxes !== 1 ? 'es' : ''}) on ${ctx.icName}
       </div>
       <div class="sr-soak-action">
-        <button class="sr-icmonitor-btn" data-payload='${JSON.stringify({ icActorId: ctx.icActorId, dmgCode: `${ctx.atkPower}${res.level}`, boxes: res.boxes }).replace(/'/g, '&#39;')}'>
+        <button class="sr-icmonitor-btn" data-payload='${JSON.stringify({ icActorId: ctx.icActorId, deckerName: ctx.deckerName, dmgCode: `${ctx.atkPower}${res.level}`, boxes: res.boxes }).replace(/'/g, '&#39;')}'>
           💻 Assign ${res.boxes} box${res.boxes !== 1 ? 'es' : ''} to ${ctx.icName}'s Matrix CM${CC_CRASH(res.level)}
         </button>
       </div>`;
@@ -16106,4 +16227,16 @@ _prepareCharacter(sys, attr) {
       style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     });
   }
+}
+
+/* TODO 439: every pool spend THIS client starts is noted, so a cancelled typed-dice window can hand it back. A spend
+ * made on a player's behalf (`remote`, the sr3e.pool.spend query on the GM) is that player's to note, not the GM's. */
+for (const [pool, fn] of [['combat', 'spendCombatPool'], ['spell', 'spendSpellPool'], ['astral', 'spendAstralPool'],
+  ['initiate', 'spendInitiatePool'], ['hacking', 'spendHackingPool']]) {
+  const spend = SR3EActor.prototype[fn];
+  SR3EActor.prototype[fn] = async function (amount, { remote = false } = {}) {
+    const spent = await spend.call(this, amount);
+    if (!remote) RollClicks.spent(this, pool, spent);
+    return spent;
+  };
 }

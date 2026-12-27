@@ -9,10 +9,10 @@
       "era": "2080s (6e)",
       "cost": 703200,
       "streetIndex": 0,
-      "availability": "34/7 days",
+      "availability": "4/7 days",
       "legalityCode": "4P-S",
       "weight": 0,
-      "notes": "The third generation of the legend. The absolute pinnacle of decking technology.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2080s (6e)): MPCP 12, Firewall 6, Response 6, Memory 6000 Mp, 0 utility slots, I/O 120 Mp per turn, Flux 1. Cost 703,200¥, availability 34/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
+      "notes": "The third generation of the legend. The absolute pinnacle of decking technology.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2080s (6e)): MPCP 12, Firewall 6, Response 3, Memory 6000 Mp, 0 utility slots, I/O 120 Mp per turn, Flux 1. Cost 703,200¥, availability 4/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
       "damage": {
         "matrixConditionMonitor": {
           "boxes": 10,
@@ -42,8 +42,8 @@
           "costPerMp": 200
         },
         "response": {
-          "value": 6,
-          "base": 6,
+          "value": 3,
+          "base": 3,
           "maxLevel": 0,
           "initiativeDice": 0,
           "reactionBonus": 0

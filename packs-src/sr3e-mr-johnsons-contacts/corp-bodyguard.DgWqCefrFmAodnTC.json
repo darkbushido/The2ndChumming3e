@@ -309,10 +309,10 @@
   "embedded": {
     "!actors.items!DgWqCefrFmAodnTC.0a5353c99cc59681": {
       "_id": "0a5353c99cc59681",
-      "name": "SMG",
+      "name": "Submachine Guns",
       "type": "skill",
       "system": {
-        "skillName": "SMG",
+        "skillName": "Submachine Guns",
         "rating": 6,
         "linkedAttribute": "quickness",
         "category": "Combat skills",
@@ -414,12 +414,12 @@
     },
     "!actors.items!DgWqCefrFmAodnTC.2f8ae906aee3e9f4": {
       "_id": "2f8ae906aee3e9f4",
-      "name": "Throwing",
+      "name": "Throwing Weapons",
       "type": "skill",
       "system": {
-        "skillName": "Throwing",
+        "skillName": "Throwing Weapons",
         "rating": 6,
-        "linkedAttribute": "quickness",
+        "linkedAttribute": "strength",
         "category": "Combat skills",
         "skillType": "active",
         "specialisation": "",

@@ -167,8 +167,11 @@ export async function run(t) {
   }
   t.ok('closing the Full Defense Dodge is not "no dodge"', /if \(wanted === null\) return false;/.test(readSource('scripts/documents/SR3EActor.js')) && /label: 'No dodge', action: 'skip', callback: \(\) => \{ wanted = 0; \}/.test(actor));
   t.ok('closing the Knockdown Test leaves it owed; Skip does not', /if \(go === null\) return false;/.test(actor) && /label: 'Skip', action: 'skip', callback: \(\) => \{ go = false; \}/.test(actor));
-  t.ok('cancelling physical dice for Drain gives the Spell Pool dice back', /if \(successes === null\) \{   \/\/ cancelled: the Spell Pool dice go back[\s\S]{0,150}refundPools\(\[\[actor, 'spell', spellDice\]\]\)/.test(actor));
-  t.is('…and in melee, astral combat and contested rolls, for either side', (readSource('scripts/documents/SR3EActor.js').match(/Successes === null\) return (SR3EActor\.refundPools\(|false;)/g) ?? []).length, 6);
+  // TODO 439: one refund for every flow — what the click spent goes back when its typed-dice window is cancelled.
+  t.ok('cancelling physical dice gives back what the roll spent', /if \(successes === null\) await SR3EActor\.rollCancelled\(\);/.test(readSource('scripts/documents/SR3EActor.js'))
+    && /for \(const \{ actor, pool, n \} of spends\) await actor\.refundPool\(pool, n\);/.test(readSource('scripts/documents/SR3EActor.js')));
+  t.is('…and melee, astral combat, cybercombat and contested rolls answer "cancelled", for either side',
+    (readSource('scripts/documents/SR3EActor.js').match(/if \(!(atk|def|opp)Roll\) return false;/g) ?? []).length, 8);
   t.ok('…from a player\'s client too: the refund goes to the GM as an amount, not as a new total',
     /async refundPool\(pool, n\) \{\s+if \(!game\.users\.activeGM\?\.isSelf\) \{\s+await game\.sr3e\.SR3EQuery\.asGM\('sr3e\.pool\.refund', \{ uuid: this\.uuid, pool, n \}\);/.test(readSource('scripts/documents/SR3EActor.js'))
     && /queries\['sr3e\.pool\.refund'\]/.test(read('scripts/SR3EQuery.js')));

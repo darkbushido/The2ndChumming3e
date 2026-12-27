@@ -609,14 +609,14 @@
       }
     },
     "!actors.items!0yhDmnZRQKj25SJW.EzuNVSauOsf6vfMN": {
-      "name": "Radio",
+      "name": "Radio [Rating 3]",
       "type": "gear",
       "system": {
         "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 3
       },
       "_id": "EzuNVSauOsf6vfMN",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",

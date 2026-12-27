@@ -8,20 +8,20 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` f4f3c66584ff
 - `chat-cards.md` f170ae64736c
-- `combat-resolution.md` 43244bc9d7ff
+- `combat-resolution.md` 9e472d8a13af
 - `data-model.md` 7155f88aabf4
-- `dice-and-defaulting.md` a75e4d4a2759
+- `dice-and-defaulting.md` 465b1261cba1
 - `drugs-and-healing.md` d72c8e559bb3
-- `electronic-warfare.md` c0eb3d490caa
-- `essence-and-cyberware.md` 52585a8f3afc
-- `initiative-and-vehicles.md` d1e8494e435d
-- `karma-and-economy.md` 1d5ff4f69a4c
-- `magic.md` a863f910d9ac
-- `matrix.md` fa2ee2172c69
+- `electronic-warfare.md` efef37b93ca8
+- `essence-and-cyberware.md` a7314171a6c5
+- `initiative-and-vehicles.md` 46a78551b1c2
+- `karma-and-economy.md` d4ee4ee9de1c
+- `magic.md` 0eb757e7235b
+- `matrix.md` f28459620892
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 6dab440efe24
+- `ranged-combat.md` 6e4c3bf1ebee
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 
@@ -45,6 +45,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Called shots** — SR3 p.114
 - **Knockdown** — SR3 p.124, SR3 p.116
 - **Combat Pool** — SR3 p.43, SR3 p.104, SR3 p.169, SR3 p.285, SR3 p.282, SR3 p.189 — scripts/data/combat-pool.mjs, sr3e.js, tests/initiative.test.mjs
+- **Surprise — TODO 440** — SR3 p.109 — scripts/data/surprise.mjs, scripts/SR3ESurprise.js
 
 ## data-model
 - **Actor data model** — *(no citation: not audited)*
@@ -58,6 +59,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## dice-and-defaulting
 - **Dice rolling — Rule of Six & Rule of One** — SR3 p.38-39, SR3 p.38, SR3 p.39 — tests/opposed-explosions.test.mjs, tests/interactive-explosions.test.mjs, scripts/data/open-test.mjs
+- **Typed (physical) dice · TODO 439** — *(no citation: not audited)* — scripts/data/roll-mode.mjs
 - **Defaulting (SR3 Default Table) — interactive** — SR3 p.84-85, SR3 p.85, SR3 p.84 — tests/defaulting.test.mjs
 
 ## drugs-and-healing
@@ -81,7 +83,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Where an attribute's modifiers come from — derived.attributeSources · TODO 100** — *(no citation: not audited)* — tests/attribute-sources.test.mjs
 
 ## initiative-and-vehicles
-- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/combatant-order.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
+- **Initiative** — SR3 p.103-104, SR3 p.102, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/combatant-order.mjs, data/initiative-ties.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
 - **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, CC p.94-96, CC p.94, CC p.96, SR3 p.121, CC p.105, CC p.33, SR3 p.113, SR3 p.282, CC p.34, MM p.36, SR3 p.280 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, data/two-weapon.mjs, tools/fill-weapon-accessories.mjs, scripts/data/gyro.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.145, SR3 p.149, SR3 p.148 — scripts/data/rigging.mjs, data/vehicle-damage.mjs
@@ -105,16 +107,16 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
 - **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
 - **Edges and Flaws — SRComp pp.15-31 (and Ambidexterity, CC pp.96-97) · TODO 432** — COMP p.15-31, CC p.96-97, COMP p.16, COMP p.32 — scripts/data/edges-flaws-catalog.mjs, scripts/data/edges-flaws.mjs, edges-flaws-view.mjs, scripts/SR3EEdgesFlaws.js, tools/build-edges-flaws.mjs
-- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.25, COMP p.22, COMP p.29, SR3 p.61-62, ? p.63 — scripts/data/nullsheen-edges.mjs, scripts/data/nullsheen-chargen.mjs
+- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.25, COMP p.22, COMP p.29, SR3 p.61-62, ? p.63, SR3 p.54, SR3 p.57, SR3 p.58, SR3 p.59, MITS p.22, COMP p.16 — scripts/data/nullsheen-edges.mjs, scripts/data/nullsheen-chargen.mjs, scripts/data/creation-check.mjs
 
 ## magic
-- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.105, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
+- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.191, SR3 p.173-174, SR3 p.172-174, SR3 p.184, MITS p.105, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/astral-combat.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
 - **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194, SR3 p.193-194, SR3 p.97, SR3 p.187, SR3 p.246, MITS p.48, SR3 p.54-60 — scripts/data/sustaining.mjs, data/sustaining.mjs, SR3ESpellLearning.js, data/totem-spell-dice.mjs
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.150, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183, SR3 p.149, ? p.176, MITS p.83, ? p.174, SR3 p.176, MM p.109, MITS p.31, SR3 p.163, MITS p.30, MITS p.93, SR3 p.149-150 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, scripts/data/vehicle-spell.mjs, tests/spell-gaps.test.mjs, scripts/data/astral-object.mjs, scripts/data/magic-loss.mjs, sr3e.js, scripts/data/multi-cast.mjs, scripts/data/spell-defense.mjs, tests/explosion-carry.test.mjs, tests/spell-defense.test.mjs
 - **Conjuring  (SR3ESpiritSummoning.js)** — MITS p.128, SR3 p.182, MITS p.140, ? p.56, SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/detection-spells.mjs, scripts/SR3EDetection.js, scripts/data/spell-result.mjs, scripts/data/willing-target.mjs
-- **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, SR3 p.160, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65, MITS p.64-66, MITS p.66, MITS p.67, MITS p.70-79, MITS p.70-73, MITS p.45, MITS p.71, MITS p.169, MITS p.76-77, MITS p.74, MITS p.107, MITS p.75, MITS p.89, MITS p.58-61, MITS p.70, MITS p.92, MITS p.47-48 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js, scripts/data/magic-group-resources.mjs, tests/magic-group-resources.test.mjs, upkeep.mjs, scripts/data/metamagic.mjs, scripts/SR3EMetamagic.js, actor-ref.mjs, scripts/data/anchoring.mjs, scripts/SR3EAnchoring.js, tests/anchoring.test.mjs, data/possessing.mjs, scripts/SR3EPossession.js, metamagic.mjs, tests/metamagic-extras.test.mjs, scripts/data/initiation-tests.mjs, scripts/SR3EInitiationTests.js, data/spell-design.mjs
-- **Foci, ritual sorcery, conjuring extras (TODO 369)** — SR3 p.166-167, SR3 p.305, MITS p.34-38, MITS p.169, SR3 p.190, MITS p.44-46, MITS p.44-45, SR3 p.176, SR3 p.191, SR3 p.189, MITS p.31, MITS p.38, SR3 p.186-188, ? p.187, SR3 p.172, SR3 p.186 — scripts/data/foci.mjs, scripts/SR3EFoci.js, tests/foci-defense.test.mjs, tests/foci-stack.test.mjs, scripts/data/foci-stack.mjs, scripts/data/spirit-control.mjs, scripts/SR3EControl.js, scripts/data/rigger-projection.mjs, tests/focus-target.test.mjs, data/ritual-sorcery.mjs, SR3ERitual.js, data/conjuring-extras.mjs, SR3EConjuring.js, data/conjuring-calls.mjs, data/magic-places.mjs, data/magic-circle-art.mjs, SR3EMagicPlaces.js, tests/magic-places.test.mjs
+- **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, SR3 p.160, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65, MITS p.64-66, MITS p.66, MITS p.67, MITS p.70-79, MITS p.79, MITS p.70-73, MITS p.45, MITS p.71, MITS p.169, MITS p.76-77, MITS p.74, MITS p.107, MITS p.75, MITS p.89, MITS p.58-61, MITS p.70, MITS p.92, MITS p.47-48 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js, scripts/data/magic-group-resources.mjs, tests/magic-group-resources.test.mjs, upkeep.mjs, scripts/data/metamagic.mjs, scripts/SR3EMetamagic.js, actor-ref.mjs, scripts/data/anchoring.mjs, scripts/SR3EAnchoring.js, tests/anchoring.test.mjs, data/possessing.mjs, scripts/SR3EPossession.js, metamagic.mjs, tests/metamagic-extras.test.mjs, scripts/data/initiation-tests.mjs, scripts/SR3EInitiationTests.js, data/spell-design.mjs
+- **Foci, ritual sorcery, conjuring extras (TODO 369)** — SR3 p.166-167, SR3 p.305, MITS p.34-38, MITS p.169, SR3 p.190, MITS p.44-46, MITS p.44-45, SR3 p.176, SR3 p.191, SR3 p.189, MITS p.31, SR3 p.182, MITS p.38, SR3 p.186-188, ? p.187, SR3 p.172, SR3 p.186 — scripts/data/foci.mjs, scripts/SR3EFoci.js, tests/foci-defense.test.mjs, tests/foci-stack.test.mjs, scripts/data/foci-stack.mjs, scripts/data/spirit-control.mjs, scripts/SR3EControl.js, scripts/data/rigger-projection.mjs, tests/focus-target.test.mjs, data/ritual-sorcery.mjs, SR3ERitual.js, data/conjuring-extras.mjs, SR3EConjuring.js, data/conjuring-calls.mjs, data/magic-places.mjs, data/magic-circle-art.mjs, SR3EMagicPlaces.js, tests/magic-places.test.mjs
 - **Invisibility against every sense (TODO 357)** — SR3 p.195, SR3 p.111, SR3 p.282, MM p.18, MM p.75, MM p.79, SR3 p.123, SR3 p.196 — scripts/data/invisibility.mjs, token-senses.mjs, SR3ESenses.js
 - **Insect spirits and shamans (TODO 312)** — MITS p.127-137, MITS p.136-137, MITS p.128, SR3 p.264-268, MITS p.131, MITS p.132, MITS p.129, MITS p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js, scripts/data/spirit-attack.mjs
 - **Good Karma and spirits (TODO 219)** — MITS p.44-45, MITS p.100, MITS p.88, MITS p.104, MITS p.108-115, MITS p.114-118 — scripts/data/spirit-karma.mjs, data/foci-stack.mjs
@@ -122,7 +124,9 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs
-- **Orthodox cybercombat · SR3 pp.221-227 (TODO 388)** — SR3 p.221-227, SR3 p.226, SR3 p.222, SR3 p.230, SR3 p.226-227, SR3 p.125, SR3 p.212, SR3 p.224, SR3 p.221-225, SR3 p.221, SR3 p.207, SR3 p.304, SR3 p.220-222 — data/orthodox-cybercombat.mjs, data/orthodox-maneuvers.mjs, scripts/SR3EOrthoCyber.js, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
+- **Orthodox cybercombat · SR3 pp.221-227 (TODO 388)** — SR3 p.221-227, SR3 p.226, SR3 p.222, SR3 p.230, SR3 p.226-227, SR3 p.125, SR3 p.212, SR3 p.224, SR3 p.221-225, SR3 p.221, SR3 p.39, SR3 p.207, SR3 p.304, SR3 p.220-222 — data/orthodox-cybercombat.mjs, data/orthodox-maneuvers.mjs, scripts/SR3EOrthoCyber.js, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
+- **Matrix contacts · Matrix pp.126-129 (TODO 441)** — MAT p.126-129, MAT p.126, MAT p.128-129 — data/matrix-contacts.mjs, tools/data/matrix-contacts.mjs
+- **Orthodox worms · Matrix pp.92-94 (TODO 441)** — MAT p.92-94, MAT p.82 — data/orthodox-worms.mjs, SR3EOrthoWorms.js
 - **Matrix rules (Matrix Defragged v2)** — *(no citation: not audited)* — tests/matrix-defragged.test.mjs
 - **System Rating** — *(no citation: not audited)*
 - **Security Tiers** — *(no citation: not audited)*
@@ -131,19 +135,25 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Matrix actions are Complex · MDF p.8** — MDF p.8
 - **Hacking procedure** — *(no citation: not audited)*
 - **Overwatch / Convergence** — MDF p.22-23, MDF p.26, MDF p.23-24, MDF p.24 — data/overwatch-crash.mjs, data/sheaf-steps.mjs
-- **Cybercombat** — MDF p.26
-- **IC / Agents** — MDF p.40-44, ? p.26, MDF p.26-27, MDF p.33, MDF p.40, MDF p.25 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
+- **Cybercombat** — MDF p.26, MDF p.29-30 — data/attack-utility.mjs
+- **IC / Agents** — MDF p.40-44, MDF p.26, MDF p.25, MDF p.26-27, MDF p.33, MDF p.40 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
 - **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
 - **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
 - **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44, MAT p.26 — tests/hacking-pool.test.mjs
 - **Orthodox Tar IC · SR3 p.228-230 (TODO 372)** — SR3 p.228-230 — data/orthodox-tar-ic.mjs, scripts/SR3ETarIC.js, ic-damage.mjs, ic-memory.mjs
 - **Orthodox IC that does not fight like killer IC · TODO 404** — SR3 p.228, SR3 p.227, SR3 p.229, SR3 p.228-230, SR3 p.221, SR3 p.230, MAT p.109, MAT p.104-105, MAT p.103-109, MAT p.103-104, MAT p.98, MAT p.104, MAT p.107, MAT p.108, MM p.8, MM p.38, MM p.71, COMP p.29 — data/orthodox-ic.mjs, scripts/SR3EOrthoIC.js, SR3EOrthoIC.js, data/neuro-implants.mjs
+- **Orthodox host shutdown · Matrix p.112 (TODO 441)** — MAT p.112 — data/orthodox-shutdown.mjs, scripts/SR3EOrthoHost.js
+- **Orthodox random paydata · Matrix p.50 (TODO 441)** — MAT p.50, MAT p.116 — data/orthodox-paydata.mjs
+- **Orthodox random sheaf, Nasty Surprises, step prompt · Matrix pp.113-116 (TODO 441)** — MAT p.113-116, ? p.116 — data/orthodox-sheaf-tables.mjs, orthodox-sheaf.mjs
+- **Orthodox IC options · TODO 441 —** — MAT p.83-87 — data/orthodox-ic-options.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
+- **Orthodox decker interface · Matrix pp.18-21, p.26, p.109 (TODO 441)** — MAT p.18-21, MAT p.26, MAT p.109, MAT p.19, SR3 p.230, SR3 p.223, MAT p.42 — data/orthodox-asist.mjs, scripts/SR3EOrthoAsist.js, tests/orthodox-asist.test.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14
 - **Host sheet (SR3EHostSheet.js)** — *(no citation: not audited)* — SR3EHostSheet.js
 - **💻 Deck designer and 📀 programming calculator · TODO 322 / 323 —** — MDF p.13, MDF p.33, MDF p.37, MAT p.78-79 — scripts/data/deck-design.mjs, scripts/SR3EDeckDesigner.js, scripts/data/deck-designer-view.mjs
+- **Data searches — the Search Test (TODO 441)** — MAT p.129-131, SR3 p.254, MAT p.131, MAT p.129 — scripts/data/data-search.mjs, scripts/SR3EDataSearch.js
 
 ## melee-combat
 - **Melee combat flow** — SR3 p.121-123, SR3 p.122
@@ -175,7 +185,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Armour on the soak** — SR3 p.300, MM p.27, MM p.28, MM p.68, SR3 p.303, SR3 p.285, CC p.51, CC p.52-53, CC p.52 — scripts/data/armor-mods.mjs
 - **Firearms — fire modes, recoil** — SR3 p.111, SR3 p.115, SR3 p.116 — tests/fire-modes.test.mjs, phase-targets.mjs
 - **Shotgun shot, choke and spread — TODO 57** — SR3 p.117, SR3 p.113 — scripts/data/shotgun.mjs
-- **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, CC p.38, SR3 p.119, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, data/hollow-point.mjs, scripts/data/thrown-weapons.mjs
+- **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, CC p.38, SR3 p.119, CC p.36, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, data/hollow-point.mjs, scripts/data/thrown-weapons.mjs
 - **Vehicle weapon recoil and the side-firing fixed mount — TODO 282, TODO 308** — SR3 p.151, SR3 p.153, R3 p.136-140, R3 p.142, R3 p.137, R3 p.88, SR3 p.307, R3 p.136 — scripts/data/vehicle-weapon-recoil.mjs, scripts/data/gyro.mjs
 - **Grenade timing, arming and the optional damage rule — TODO 373** — SR3 p.118-119, SR3 p.282 — scripts/data/grenade-timing.mjs
 - **Laser sight limits** — SR3 p.112 — data/laser-sight.mjs

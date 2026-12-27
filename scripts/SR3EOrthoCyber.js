@@ -10,7 +10,9 @@
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxManeuvers as MV, utilityRating } from './data/orthodox-maneuvers.mjs';
+import { OrthodoxAsist } from './data/orthodox-asist.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
+import { OrthodoxWorms } from './data/orthodox-worms.mjs';   // TODO 441 — a deathworm, Matrix p.93
 
 const SYS = 'The2ndChumming3e';
 const esc = s => foundry.utils.escapeHTML(String(s ?? ''));
@@ -95,6 +97,9 @@ export class SR3EOrthoCyber {
         data-pool="${a.type === 'ic' ? 0 : o.pool}">${esc(a.name)}${a.type === 'ic' ? ' [IC]' : ''}</option>`;
     };
     const moverCap = HackingPool.cap(me.pool, me.evasion);
+    // The interface's own TN changes (Matrix p.20), on each decker's side.
+    const asistTN = a => (a.type === 'ic' ? 0 : OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(a), a.system.matrixUserMode).mod
+      + OrthodoxWorms.deathwormTN(OrthodoxWorms.of(a)));
     let chosen = null;
     const wire = (_app, html) => {
       const q = s => html.querySelector(s);
@@ -102,15 +107,20 @@ export class SR3EOrthoCyber {
         const opt = q('#mv-opp').selectedOptions[0];
         const s = MV.sides({ evasion: parseInt(q('#mv-dice').value) || 0, cloak: me.cloak, cm: me.cm },
           { sensor: parseInt(opt.dataset.sensor) || 0, lockOn: parseInt(opt.dataset.lockon) || 0, cm: parseInt(opt.dataset.cm) || 0 });
-        q('#mv-tn').value = s.atkTN;
+        q('#mv-tn').value = s.atkTN + asistTN(actor);
         q('#mv-odice').value = s.defDice;
-        q('#mv-otn').value = s.defTN;
+        q('#mv-otn').value = s.defTN + asistTN(others.find(a => a.id === opt.value) ?? {});
+        capOther();
+      };
+      // The other icon's pool is held to the base dice of ITS test, its Sensor dice (SR3 p.44), as the mover's is.
+      const capOther = () => {
         const ohp = q('#mv-ohp');
-        ohp.max = parseInt(opt.dataset.pool) || 0;
+        ohp.max = HackingPool.cap(parseInt(q('#mv-opp').selectedOptions[0].dataset.pool) || 0, parseInt(q('#mv-odice').value) || 0);
         if ((parseInt(ohp.value) || 0) > ohp.max) ohp.value = ohp.max;
       };
       q('#mv-opp').addEventListener('change', sync);
       q('#mv-dice').addEventListener('input', sync);
+      q('#mv-odice').addEventListener('input', capOther);
       sync();
     };
     await foundry.applications.api.DialogV2.wait({
@@ -144,7 +154,8 @@ export class SR3EOrthoCyber {
               dice: Math.max(1, parseInt(q('#mv-dice').value) || 1), tn: Math.max(2, parseInt(q('#mv-tn').value) || 2),
               hp: HackingPool.cap(parseInt(q('#mv-hp').value) || 0, moverCap),
               odice: Math.max(1, parseInt(q('#mv-odice').value) || 1), otn: Math.max(2, parseInt(q('#mv-otn').value) || 2),
-              ohp: Math.max(0, parseInt(q('#mv-ohp').value) || 0),
+              ohp: HackingPool.cap(parseInt(q('#mv-ohp').value) || 0,
+                HackingPool.cap(parseInt(q('#mv-opp').selectedOptions[0].dataset.pool) || 0, Math.max(1, parseInt(q('#mv-odice').value) || 1))),
             };
           },
         },
@@ -229,18 +240,20 @@ export class SR3EOrthoCyber {
     ui.notifications.info(`${holder.name}: recorded — the next attack's dialog will pre-fill it.`);
   }
 
-  /* ── Slow (SR3 p.224) ─────────────────────────────────────────────────────────────────── */
+  /* ── Slow (SR3 p.222) ─────────────────────────────────────────────────────────────────── */
 
-  /** The decker fires Slow at proactive IC: Security Value against the Slow Rating. */
-  static async slow(decker, ic, program, { atkTN, atkHp = 0 }) {
+  /** The decker fires Slow at proactive IC: an Opposed Test, Security Value against the Slow Rating (SR3 p.222). */
+  static async slow(decker, ic, program, { atkTN, rating, atkHp = 0 }) {
     const host = actorFrom(ic.system.activeHostId ?? '');
     const sv = host?.system?.orthodoxSecurityValue ?? 0;
-    if (!MV.slowWorks(ic.system.orthodoxProactive)) ui.notifications.warn(`${ic.name} is reactive IC — the slow utility does not work on it (SR3 p.224).`);
+    if (!MV.slowWorks(ic.system.orthodoxProactive)) ui.notifications.warn(`${ic.name} is reactive IC — the slow utility does not work on it (SR3 p.222).`);
+    const test = MV.slowTest({ rating: rating ?? program.rating, securityValue: sv });
     const ctx = { deckerActorId: actorRef(decker), icActorId: actorRef(ic), deckerName: decker.name, icName: ic.name,
-      programName: program.name, rating: program.rating, sv };
+      programName: program.name, rating: rating ?? program.rating, sv };
     await game.sr3e.SR3EActor.rollOpposedPair('ortho-slow', ctx,
-      { actor: decker, pool: program.rating + atkHp, tn: atkTN, label: `🐌 ${decker.name} — ${program.name}` },
-      { actor: ic, pool: Math.max(1, sv), tn: atkTN, label: `🛡 ${ic.name} (Security Value ${sv})` });
+      // The decker's TN is the dialog's (Security Value plus their own modifiers, editable); the IC's is the Slow Rating.
+      { actor: decker, pool: test.deckerDice + atkHp, tn: Math.max(2, atkTN || test.deckerTN), label: `🐌 ${decker.name} — ${program.name}` },
+      { actor: ic, pool: test.icDice, tn: test.icTN, label: `🛡 ${ic.name} (Security Value ${sv})` });
   }
 
   static async onSlow(ctx, deckerDice, icDice) {
@@ -254,8 +267,8 @@ export class SR3EOrthoCyber {
           <div><strong>${esc(ctx.icName)}</strong> (Security Value ${ctx.sv}): ${d} hit${d === 1 ? '' : 's'}<br>${diceHtml(icDice)}</div></div>
         ${o.lost
           ? `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${esc(ctx.icName)} loses <strong>${o.lost}</strong> action${o.lost === 1 ? '' : 's'}
-              (${o.net} net successes, 1 per 2). With none left this turn it hangs (SR3 p.224).</div>
-             <div class="sr-roll-meta" style="font-size:11px">A slowed IC raises no security tally, but suppressing it takes 1 point of Detection Factor (SR3 p.212, p.224);
+              (${o.net} net successes, 1 per 2). With none left this turn it hangs (SR3 p.222).</div>
+             <div class="sr-roll-meta" style="font-size:11px">A slowed IC raises no security tally, but suppressing it takes 1 point of Detection Factor (SR3 p.212, p.222);
               unsuppressed, it rolls Initiative again next Combat Turn and resumes.</div>`
           : `<div class="sr-staging-result" style="color:var(--sr-red)">✗ Nothing happens to ${esc(ctx.icName)}${a > d ? ' (under 2 net successes)' : ''}.</div>`}
       </div>`,
@@ -277,6 +290,7 @@ export class SR3EOrthoCyber {
           <div class="sr-roll-meta">Matrix CM full. Crashed IC raises the decker's security tally unless suppressed (SR3 p.212, p.226) — the GM adds it
           and undeploys the program.</div></div>`,
       });
+      await game.sr3e.SR3EOrthoIC.trapOffer(ic, pl.deckerName);
     } else {
       ui.notifications.info(`${ic.name}: Matrix CM ${next.value}/10 (${pl.dmgCode}).`);
     }

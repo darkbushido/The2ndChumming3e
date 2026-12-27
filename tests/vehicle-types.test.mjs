@@ -12,6 +12,8 @@ import { VehicleWeaponRecoil } from '../scripts/data/vehicle-weapon-recoil.mjs';
 import { TYPE_FOR } from '../scripts/data/vehicle-design-actor.mjs';
 import { CATEGORY_TYPE, TYPE_CATEGORY } from '../scripts/data/nullsheen-map.mjs';
 
+import { ChaseVehicles } from '../scripts/data/chase-vehicles.mjs';
+
 export const name = 'vehicle-types';
 
 const PACKS = new URL('../packs-src/', import.meta.url);
@@ -65,8 +67,8 @@ export async function run(t) {
 
   /* ── The chase and weapon recoil ── */
   const chase = readSource('scripts/SR3EVehicleChase.js');
-  t.ok('the chase reads the shared name', /ACTOR_TYPE_DEFAULT\[VehicleTypes\.norm\(vActor\.system\.vehicleType\)\]/.test(chase));
-  const map = /const ACTOR_TYPE_DEFAULT = \{([^}]*)\}/.exec(chase)?.[1] ?? '';
-  t.eq('…and has a default for every type', known.filter(v => !new RegExp(`\\b${v}:`).test(map)), []);
+  t.ok('the chase takes its default from the chase rows', chase.includes('ChaseVehicles.defaultKey(vActor.system.vehicleType)'));
+  t.eq('…which normalise the shared name, so every type has a default of its own or the car on purpose',
+    known.filter(v => ChaseVehicles.defaultKey(v) === 'car' && !['car', 'drone', 'other', 'bike'].includes(v)), []);
   t.eq('all watercraft triple recoil on Handling, not only boats (R3R p.136)', ['boat', 'ship', 'submarine', 'hovercraft', 'car'].map(v => VehicleWeaponRecoil.handlingFactor(v)), [3, 3, 3, 2, 1]);
 }

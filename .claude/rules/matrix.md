@@ -11,6 +11,9 @@ paths:
   - "tests/e2e/cybercombat.spec.mjs"
   - "tests/e2e/orthodox-matrix.spec.mjs"
   - "audit/matrix-defragged-audit.md"
+  - "scripts/SR3EDataSearch.js"
+  - "scripts/data/data-search.mjs"
+  - "tests/data-search.test.mjs"
 ---
 # The Matrix — two rulesets
 
@@ -63,7 +66,8 @@ the maneuverer's TN, Lock-On the other's; Hacking Pool may be added. The card OF
 opponent's position attack and ends when either icon evades; a position attack that the OPPOSING icon wins gives them the bonus. The decker's ⚔ Cybercombat
 dialog also targets another decker's persona (the icia card, `postOrthoICAttackCard`) and offers **Black Hammer** / **Killjoy** (the decker's own
 lethal / non-lethal black IC, SR3 p.221; level from the IC Damage Table) and **Slow** (proactive IC only: Security Value vs Slow Rating, 1 action per 2 net).
-⚠ The book gives Slow's Opposed Test no target numbers: both sides roll at the attack's Cybercombat TN (a ruling to confirm).
+**Slow is an Opposed Test** (SR3 p.222, p.39): Slow Rating dice vs TN Security Value (plus the decker's wounds, Condition Monitor and
+recorded bonus), Security Value dice vs TN Slow Rating, minimum 2 (`OrthodoxManeuvers.slowTest`).
 
 ⚠ **The Orthodox IC-attack dialog configures ONE side** — `rollOrthodoxICAttack` names the decker and sets the
 IC's dice/TN/Power. The decker's Bod, Armor and `sr-icia-def-hp` live in **their** corner; the spend happens in
@@ -78,6 +82,16 @@ a row disagrees with the book; `tests/odm-packs.test.mjs` diffs the packs.
   `packAllowed`); `sr3e-mdf-cyberdecks`/`-programs` are tagged `'defragged'`. IC, agents, hosts untagged.
   Presentation only, fails visible.
 - Program items keep extra fields in `modules[0]` with `_odmType: 'orthodox'`.
+
+### Matrix contacts · Matrix pp.126-129 (TODO 441)
+`data/matrix-contacts.mjs`, in the Legwork window: Etiquette (Matrix), the GM's social modifier (Matrix p.126, no physical-world modifiers online),
+data haven contact −2 TN and +2D6 Wrong Party (Matrix pp.128-129; Shadowland's −2 is the same bonus, once). The eight statted contacts are generated
+into `sr3e-mr-johnsons-contacts` (folder *Matrix Contacts*) by `node tools/build-matrix-contacts.mjs` from `tools/data/matrix-contacts.mjs`.
+
+### Orthodox worms · Matrix pp.92-94 (TODO 441)
+`data/orthodox-worms.mjs` (the six kinds, infest / infection / removal tests, the Glitch Table of Matrix p.82, the spawnworm's drain) and
+`SR3EOrthoWorms.js` (the 🪱 window). Records are flags `orthoWorms` on the decker and on a host; a deathworm's TN is added by the
+System Test, cybercombat, maneuver and resistance code. A worm's own tests are the GM's and whispered. Not built: writing worms (programming).
 
 ## Matrix rules (Matrix Defragged v2)
 Audited page by page — TODO 119, `audit/matrix-defragged-audit.md`; `tests/matrix-defragged.test.mjs` pins it.
@@ -168,6 +182,12 @@ The character sheet's Matrix tab already lists the current node's prompts with a
 - ⚠ **Charge both corners**, through the pool helpers (`spendHackingPool` → `sr3e.pool.spend`), and roll what
   they return.
 
+- ⚠ **Only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30, `data/attack-utility.mjs`): Overload x2 L,
+  x3 M, x4 S (printed "Severe"), x5 D; Biofeedback Nosebleed L x5, Blackout M x10, Killjoy S x15, Black Hammer D x20. Read from
+  the name and multiplier (x5 is decided by the name). Unstated (the shipped Attack is multiplier 0) → the dialogs ask, Light
+  assumed. A decker or agent with none keeps (MPCP)L / (Rating)L. A Biofeedback utility takes the IC's Biofeedback path
+  (`atkBiofeedback` / `defBiofeedback`); against IC or an agent the card says there is no user.
+
 ### IC / Agents
 - **Firewall** = the host's Security Threshold (no separate IC stat).
 - IC initiative by tier (`_prepareIC`): Ivory Rating + 0d6 · Blue +1d6 · Green +2d6 · Orange +3d6 ·
@@ -176,6 +196,7 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   Crippler ×4, Gemini ×6, Looper ×10, Mr. Medkit ×6, Scrambler ×5, Tracker ×11), **Gray** (Blaster ×7, Dataworm ×10,
   Hydra ×12, Killer ×8, Tar Baby ×9), **Black** (Ripper ×6, Sparky ×26). ⚠ This list used to put Crippler, Gemini and
   Tracker in Gray, Killer in Black and Sparky in Gray — wrong against the book; fixed in the pack 2026-11.
+- **An attack starts at TN 4** (MDF p.26, `AttackUtility.baseTN`); a host Alert's +2 is for Hacking tests only (MDF p.25). Other programs start at 6.
 - ⚠ **IC damage = the stat block's Attack utility, as Overload** (TODO 292, `scripts/data/ic-damage.mjs`, `IcDamage`): every agent is
   `(Rating)L Overload` except Crippler M and Killer S (MDF pp.40-44). Overload goes on the Matrix Condition Monitor (p.26) — the
   cybercombat card labels it **Overload**, never Stun/Physical. **Ripper** (Nosebleed L) and **Sparky** (Killjoy S) also carry
@@ -260,7 +281,7 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
 - **Black IC keeps the connection** when its icon goes down (SR3 p.230): the crash card says so, the IC's Rating counts +2 (the attack dialog pre-fills it),
   and dump shock waits for the jack-out. Lethal black IC acts as non-lethal against a cold ASIST (VR-Cold, Matrix p.109).
 - **Trace** (Matrix pp.104-105): a hunt-cycle Attack Test (+1 TN per Redirect Datatrail success); the intruder tests Evasion vs the Rating; 1 net success locks
-  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Carom) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
+  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Camo) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
   −1 TN and every System Test tally increase carries +1. A new Log On / Log Off clears it.
 - **The Matrix book's new IC** (TODO 430, Matrix pp.103-109; all in `data/orthodox-ic.mjs`, flows in `SR3EOrthoIC.js`; the `Data Bomb`, `Pavlov`, `Scout`,
   `Cerebropathic Black IC`, `Psychotropic Black IC` types are on the sheet — the Orthodox IC has no pack):
@@ -281,6 +302,34 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
     (`pl.test: 'willGM'`), `psychoImplantedFor` implants whatever that roll gives, and `psychoCare` drops the monthly shrug-off (`monthlyTN: null`).
   - `sr-orthoic-cond-btn` carries `pl.test`: `bomb` and `will` are the decker's (`_isDeciderId`), `brain`, `flaw` and `willGM` the GM's.
 
+### Orthodox host shutdown · Matrix p.112 (TODO 441)
+Rules `data/orthodox-shutdown.mjs`, Foundry side `scripts/SR3EOrthoHost.js` (host side of the Orthodox Matrix). State is the host's `shutdown` flag
+(`total, warnAt, elapsed, warned, down, aware`). The sheet's Shutdown alert or **Start shutdown** opens the window: ⌈Security Value ÷ 2⌉ dice added =
+Combat Turns, 1D6 ÷ 2 (rounded up) = the warning turn. The GM ends each turn (card or sheet; the button carries the turn, so a stale one does nothing):
+each unaware decker's Sensor vs the turns left (+ icon Condition Monitor, floor 2) in secret, then **Tell** is offered; the warning is whispered to
+the deckers' owners; at the end each decker gets **Dump** (`_postOrthoDumpshock`, then log off). Cancel clears the flag and leaves the alert.
+
+### Orthodox random paydata · Matrix p.50 (TODO 441)
+`data/orthodox-paydata.mjs` (points and Mp per point by Security Code, 1D6 file defences, Worm Table Matrix p.116, 5,000¥ a point, 1 lost per unsold day);
+**💰 Paydata…** on the Orthodox host sheet, kept in the host's `paydata` flag. The printed Blue defence row skips a 4 (read as scramble, marked `*`).
+
+### Orthodox random sheaf, Nasty Surprises, step prompt · Matrix pp.113-116 (TODO 441)
+`data/orthodox-sheaf-tables.mjs` (the Matrix book's tables; `orthodox-sheaf.mjs` stays the core book's ladder for the generator), **🎲 Random sheaf…** and
+**☠ Nasty Surprise** on the host sheet. Rows are `{tally, event}` text — nothing creates IC actors. Readings are listed in the module header. ⚠ The IC
+Rating Table's "4 or lower" column is mostly lost in the p.116 scan: 4 and 7 come from page 64 of Virtual Realities 2.0 (same table). Ultraviolet and grids are out.
+**Passing a step:** `updateActor` on `orthodoxRunState.securityTally` (active GM) whispers the steps passed, with buttons for the alert (host and each
+logged-on decker — the decker's `alertLevel` is what raises System Test TNs) and the shutdown.
+### Orthodox IC options · TODO 441 — *Matrix pp.83-87*
+Rules `data/orthodox-ic-options.mjs` (`OrthodoxICOptions`); data `system.orthodoxOptions` / `system.orthodoxCascade` on the IC; the Orthodox IC sheet edits them.
+Changes show as named lines and pre-fill editable fields. Illegal pairs (shield + shift, both experts, penetration + chaser) are applied and warned.
+- **Armor** Power −2 on the IC's Damage Resistance Test (−4 vs an area utility). **Shield** / **Shift** +2 TN to hit: penetration beats shield (shift +4), chaser beats shift (shield +4).
+- **Expert offense / defense** 1-3: ±1 die on the IC's Attack Tests and the opposite on its Damage Resistance Tests (floor 1 die, our reading).
+- **Cascading** (proactive): miss → +1 attack dice; hit resisted or neutralised → +1 Rating; each capped by the Cascading IC Table (Blue +1, Green 25% or 2,
+  Orange 50% or 3, Red 100% or 4, higher; fractions drop — our reading). GM-only offer button on the result cards (cybercombat, crippler/ripper, trace).
+- **Trap** (`trapLinks`): crashed by a hit or by the GM filling the monitor → whispered GM offer to deploy the linked IC.
+- **Party cluster** (`partySize`): IC attacks at +1 TN per other piece; TN to hit +pieces (not area). Grouping, the SV × 2 Rating limit and activation are stated, not enforced.
+- Not built: IC **sensitive** and **optimization**, design ratings. Slow gets no option modifiers (it is an Opposed Test, not a test to hit).
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with
@@ -293,6 +342,19 @@ scenario spreads them over TS 1… and adds a VR-Hot decker logged in (Defragged
 Orange +2 / Red +1; no alert runs reactive IC (Probe, Scramble, Tar Baby), passive alert (the 3rd step) proactive white/gray (Crippler, Ripper,
 Blaster, Killer), active alert (the 5th) Killer/Blaster/Sparky. Counts per code and the type lists are a starting point (the book fixes neither);
 IC Rating ramps from Security Value − 2 up to the Security Value (the maintainer, 2026-11-19). Black IC is a type on the sheet (above) but the generator does not place it.
+
+### Orthodox decker interface · Matrix pp.18-21, p.26, p.109 (TODO 441)
+Rules `data/orthodox-asist.mjs` (`OrthodoxAsist`), Foundry side `scripts/SR3EOrthoAsist.js`, `tests/orthodox-asist.test.mjs`. Orthodox only.
+Ticks on `system.orthodoxDeck.{pureDNI, realityFilter, filterBorrowed, trodes, iccm, noRas}`; `realityFilter`, `trodes` and `iccm` are
+`null` until saved and follow an item's name (`toggleAsist` writes the flipped figure).
+- **Initiative is VR-Hot only** (the maintainer's ruling). The book gives pure DNI, the filter and trodes to cold ASIST too: not applied.
+- Pure DNI: Intelligence as Reaction, +2 and +1D6. Filter: +2 and +1D6, MPCP −1 (Hacking Pool, persona limits); someone else's: no bonus, +2 TN
+  on Matrix tests. Trodes: the whole Matrix Reaction halved (round down, min 1), at most 2D6. Response adds its usual +2 and +1D6.
+- **RAS** (Matrix p.19): VR = +8 physical and Perception; `noRas` = +8 Perception, +4 all else. Pre-filled and named in the roll windows, ranged, melee,
+  throws; never on Damage Resistance. "Physical" = Body, Quickness, Strength, Reaction and their skills. Vehicle flows are not touched.
+- **ICCM**: black IC (both kinds) and sparky offer Body AND Willpower resistance (player keeps the better); jack-out TN −2. No help against
+  psychotropic effects. **Jack out** (SR3 p.230): the black IC card's button, Willpower vs Rating (+2 icon down), Hacking Pool allowed (Matrix p.26).
+- Not built: −1D6 Initiative while talking to the physical world (SR3 p.223), sculpted systems against a filter (Matrix p.42), switching delays.
 
 ### Matrix Condition Monitor
 - 10 boxes, click-to-toggle; *"When an icon achieves 10 boxes of Overload Damage, it crashes"* (MDF p.26).
@@ -325,3 +387,19 @@ Rules `scripts/data/deck-design.mjs` (`DeckDesign`, `ProgramDesign`), window `sc
 - **Agents** (MDF p.37): multiplier 1 + 1 per skillsoft + each utility's multiplier; TN = rating; 30 days ÷ successes.
 - ⚠ **Utilities borrow the Matrix sourcebook's test** (MDF gives none): TN = rating, Mp days ÷ successes, plan −1/success, no
   plan +2, double memory −2, mainframe Blue −1 … Red −4, floor 2 — flagged on every card. Rolled through `rollThen`.
+
+## Data searches — the Search Test · *Matrix pp.129-131* (TODO 441)
+
+🔎 **Data search** on the sheet's Matrix tab, **both rulesets** (nothing in it depends on the ruleset: skill,
+Intelligence, contacts and the interface used). Legwork's core-book *Search the Matrix* (SR3 p.254) is separate and
+stays. Rules: `scripts/data/data-search.mjs`; window and card: `scripts/SR3EDataSearch.js`.
+
+- Computer (Search Operations), no Hacking Pool. Simple 4 / 1D6 h / free · Standard 5 / 2D6 h / 10¥ h ·
+  Detailed 8 / 1D6÷2 days / 25¥ h. Table Matrix p.131 is an image — render it, don't trust text extraction.
+- Specific database (11 samples) or general Matrix; fees are general only. Half INT searches at once, +1 each extra.
+- Frame/agent help is a typed number (frames are not built).
+- Readings (the page is open): extra = successes − 1, divide time by the number spent (one saves nothing); grids
+  +N for N ≥ 2; time multipliers do not stack (RI ≤1 ×2, terminal ×2, Tortoise ×3); a day = 24 h for fees.
+- ⚠ **Offer, never apply**: nuyen moves only on 💴 (owner or GM, confirmed, claimed on the message).
+- 👂 is the Companion's Wrong Party Test (`SR3EContactRules`), with the Matrix book's dice: 1D6 specific, 3D6 general, +2D6 via a
+  data haven contact (Matrix p.129); TN 6, or 10 at a low profile.

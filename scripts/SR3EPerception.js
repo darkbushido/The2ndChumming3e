@@ -39,6 +39,7 @@ export class SR3EPerception {
     // roller has ticked or cleared keeps that state as the sense or the light changes.
     const efRows = EdgesFlaws.rows(actor.items);
     const efTouched = new Map();
+    const ras = game.sr3e.SR3EOrthoAsist.ras(actor, 'perception');   // a jacked-in decker, +8 (Matrix p.19)
 
     const wireDialog = (_app, html) => {
       const el = html?.querySelector ? html : null;
@@ -65,7 +66,8 @@ export class SR3EPerception {
           box.querySelectorAll('.pc-ef').forEach(c => c.addEventListener('change', () => { efTouched.set(c.dataset.key, c.checked); draw(); }));
         }
         const tn = Perception.targetNumber({ base: q('#pc-base').value, picks, visibility: vis,
-          soundRating: q('.pc-sound-rating')?.value, extra: (parseInt(q('#pc-extra').value) || 0) + EdgesFlaws.senseTotal(offers) });
+          soundRating: q('.pc-sound-rating')?.value,
+          extra: (parseInt(q('#pc-extra').value) || 0) + EdgesFlaws.senseTotal(offers) + (q('#pc-ras')?.checked ? ras.mod : 0) });
         q('#pc-tn').value = tn;
         const dice = Perception.dicePool({ intelligence: q('#pc-int').value, situational: q('#pc-sit').value, extra: q('#pc-dx').value });
         q('#pc-out').textContent = `${dice} dice against TN ${tn}${vis ? ` (visibility ${vis >= 0 ? '+' : ''}${vis})` : ''} — the wound modifier is added when rolled.`;
@@ -98,6 +100,7 @@ export class SR3EPerception {
           <label style="${FIELD}">Seeing with <select id="pc-vision">${st.visions.map(k => `<option value="${k}">${esc(visionLabel(k))}</option>`).join('')}</select></label>
         </div>
         <div id="pc-ef" style="margin-top:6px"></div>
+        ${ras.mod ? `<label style="display:flex;align-items:center;gap:6px;font-size:12px"><input type="checkbox" id="pc-ras" checked/> 🧠 ${ras.note}</label>` : ''}
         <div style="margin:8px 0 2px;font-size:12px;color:var(--sr-muted)">Perception Test Modifiers (p.232):</div>
         <div style="max-height:200px;overflow:auto">${rows}</div>
         <label style="${FIELD};margin-top:6px">Target number (the GM's call — overrides the sum)

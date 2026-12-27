@@ -19,6 +19,7 @@
  * and the prompts agree. No actor → the GM.
  */
 import { OpenSteps, STEP_BUTTONS } from './data/open-steps.mjs';
+import { RollClicks } from './data/roll-mode.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 
 const MODULE = 'The2ndChumming3e';
@@ -100,7 +101,9 @@ export class SR3EOpenSteps {
   /** Record a step as done. Never throws — bookkeeping must not block the action. */
   static async mark(messageId, key, label) {
     try {
-      return await game.sr3e.SR3EQuery.asGM('sr3e.card.mark', { messageId, role: key, label });
+      const res = await game.sr3e.SR3EQuery.asGM('sr3e.card.mark', { messageId, role: key, label });
+      if (!res?.already) RollClicks.marked(messageId, key);   // undone if this click's typed roll is cancelled
+      return res;
     } catch (err) {
       console.warn('SR3E | could not record an open step:', err);
       return null;

@@ -48,6 +48,7 @@ import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { Hands } from '../data/hands.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
+import { SkillRules } from '../data/skill-rules.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { Foci } from '../data/foci.mjs';
 import { SpellPerTarget } from '../data/spell-per-target.mjs';
@@ -448,6 +449,9 @@ export class SR3EItem extends Item {
     const atkReach = atkR.total;
     const defReach = defR.total;
 
+    // Surprise (SR3 p.109, TODO 440): warns, never refuses. The boxing card is where both sides put in Combat Pool.
+    const surpriseNotes = [game.sr3e.SR3ESurprise?.warnAction(actor, targetActor), game.sr3e.SR3ESurprise?.defenceNote(targetActor, actor)].filter(Boolean);
+
     // SR3 Default Table — either side may lack the skill. Prompt each defaulter
     // (attacker first, then defender) and patch their pool info / TN modifier.
     const _applyMeleeDefault = async (info, dActor, who, weapon) => {
@@ -576,11 +580,14 @@ export class SR3EItem extends Item {
     const defSust   = A.standingTN(targetActor);
     const atkPerc   = AstralPerception.mundaneTN(actor.system);   // SR3 p.172 (TODO 373)
     const defPerc   = AstralPerception.mundaneTN(targetActor.system);
-    const baseAtkTN = Math.max(2, 4 + (atkInfo.defaultTnMod ?? 0) + (calledShot.tnMod ?? 0) + atkWound + atkSust + atkPerc);
-    const baseDefTN = Math.max(2, 4 + (defInfo.defaultTnMod ?? 0) + defWound + defSust + defPerc);
+    const atkRas    = game.sr3e.SR3EOrthoAsist.ras(actor);        // a jacked-in decker's RAS override (Matrix p.19)
+    const defRas    = game.sr3e.SR3EOrthoAsist.ras(targetActor);
+    const baseAtkTN = Math.max(2, 4 + (atkInfo.defaultTnMod ?? 0) + (calledShot.tnMod ?? 0) + atkWound + atkSust + atkPerc + atkRas.mod);
+    const baseDefTN = Math.max(2, 4 + (defInfo.defaultTnMod ?? 0) + defWound + defSust + defPerc + defRas.mod);
     const woundNote = [atkWound && `${actor.name} wounded +${atkWound}`, defWound && `${targetActor.name} wounded +${defWound}`,
       atkSust && `${actor.name}: ${A.standingNote(actor)}`, defSust && `${targetActor.name}: ${A.standingNote(targetActor)}`,
-      atkPerc && `${actor.name}: ${AstralPerception.note(actor.system)}`, defPerc && `${targetActor.name}: ${AstralPerception.note(targetActor.system)}`]
+      atkPerc && `${actor.name}: ${AstralPerception.note(actor.system)}`, defPerc && `${targetActor.name}: ${AstralPerception.note(targetActor.system)}`,
+      atkRas.mod && `${actor.name}: ${atkRas.note}`, defRas.mod && `${targetActor.name}: ${defRas.note}`]
       .filter(Boolean).join(' · ');
 
     // Default election: the holder takes the bonus themselves.
@@ -702,6 +709,7 @@ export class SR3EItem extends Item {
       autoProne:        _mProne,
       // Movement the flow applied itself (no window, p.108, TODO 390) · and an Interception's note (p.108).
       autoMoveNote:     _mMoveNote || null,
+      surpriseNotes,                                  // TODO 440 — shown on the boxing card
       interception:     intercept === true,
       calledShot:       calledShot.calledShot,
       charging:         calledShot.charging === true,
@@ -1405,6 +1413,7 @@ export class SR3EItem extends Item {
       woundMod: actor.system.woundMod ?? 0,
       armorQTN: this._getDefaultAttribute() === 'quickness' ? (actor.system.derived?.armorQuicknessTN ?? 0) : 0,
       perceiving: AstralPerception.mundaneTN(actor.system),
+      ras: game.sr3e.SR3EOrthoAsist.ras(actor),
     });
     if (sling && slingSetup.anchored) {   // two characters hold the ends: +1 TN (CC p.13)
       pre.mod += SlingLauncher.tnMod(true);
@@ -1776,7 +1785,8 @@ export class SR3EItem extends Item {
   // `rollPool` is told to skip both.
   const sustainTN    = game.sr3e.SR3EActor.standingTN(actor);
   const perceiveTN   = AstralPerception.mundaneTN(actor.system);   // SR3 p.172 (TODO 373)
-  const extraTNMod   = recoilTNMod + (fireModeResult?.additionalTNPenalty ?? 0) + woundPenalty + armorQTN + sustainTN + (shot?.tn ?? 0) + perceiveTN;
+  const ras          = game.sr3e.SR3EOrthoAsist.ras(actor);        // a jacked-in decker's RAS override (Matrix p.19)
+  const extraTNMod   = recoilTNMod + (fireModeResult?.additionalTNPenalty ?? 0) + woundPenalty + armorQTN + sustainTN + (shot?.tn ?? 0) + perceiveTN + ras.mod;
   const tnBreakdownParts = [];
   if (recoilTNMod)                           tnBreakdownParts.push(`Recoil +${recoilTNMod}`);
   if (gyro.used)                             tnBreakdownParts.push(`Gyro −${gyro.used} of recoil (up to ${gyro.left} off movement too)`);
@@ -1787,6 +1797,7 @@ export class SR3EItem extends Item {
   if (armorQTN > 0)                          tnBreakdownParts.push(`Layered armour +${armorQTN}`);
   if (sustainTN > 0)                         tnBreakdownParts.push(game.sr3e.SR3EActor.standingNote(actor));
   if (perceiveTN > 0)                        tnBreakdownParts.push(AstralPerception.note(actor.system));
+  if (ras.mod)                               tnBreakdownParts.push(ras.note);
   if (shot?.spreads) tnBreakdownParts.push(`Shot spread −${shot.spreads} (choke ${shot.choke}, ${shot.spreads + 1} m wide; Power −${shot.spreads}, their Dodge +${shot.spreads})`);
   if (shot) tnBreakdownParts.push('Shot: everyone in the spread is a valid target, and each gets +1 Damage Resistance die per other target in front of them (p.117 — GM)');
   // Tracer TN bonus is conditional (beyond Short range, non-smartgun) so it is shown
@@ -1857,6 +1868,7 @@ export class SR3EItem extends Item {
   if (_gmSit) tnBreakdownParts.push(`GM situational modifier ${_gmSit > 0 ? '+' : ''}${_gmSit}`);
   if (negotiation?.movementNote) tnBreakdownParts.push(negotiation.movementNote);   // no GM window (TODO 373)
 
+  game.sr3e.SR3ESurprise?.warnAction(actor, targetActor);   // SR3 p.109 — warns, never refuses (TODO 440)
   const weaponOpts = await SR3EItem._promptWeaponRollOptions(targetActor, rawDamage, actor, extraTNMod,
     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null, rangeInfo, calledShotAllowed,
     // Lock the attacker's TN field only when a GM actually adjudicated. `negotiation.mods`
@@ -2087,6 +2099,11 @@ export class SR3EItem extends Item {
     // Step 1: Target
     const targetActor = await SR3EItem._promptTarget(actor);
     if (!targetActor) return null;
+    // Surprise (SR3 p.109, TODO 440): the vehicle or its driver may be the one who was surprised. Warns, never refuses.
+    if (!game.sr3e.SR3ESurprise?.warnAction(actor, targetActor)) {
+      const driver = actorFrom(actor.system.driverActorId?.trim() ?? '');
+      if (driver) game.sr3e.SR3ESurprise?.warnAction(driver, targetActor);
+    }
 
     // Step 1b: Fire mode and RECOIL (SR3 p.151, p.153; TODO 282) — the mount's halving or compensation, a recoil adjuster, a gyro.
     // A laser and the water cannon have none (R3R p.88, SR3 p.307); a weapon of single shots has nothing to accumulate.
@@ -2381,7 +2398,7 @@ export class SR3EItem extends Item {
     const defaultTN       = Math.max(2, baseSig);
 
     // Signal-degradation modifiers on the firing vehicle's network: manual gunnery suffers the
-    // Simsense penalty, indirect fire the System penalty (R3 p.145). Folded into the TN live.
+    // Simsense penalty, indirect fire the System penalty (R3 pp.37-38). Folded into the TN live.
     const SR3EActor = game.sr3e.SR3EActor;
     const simMod = SR3EActor._signalTierMod(weapon.actor?.system?.signalMonitor?.simsense ?? 0);
     const sysMod = SR3EActor._signalTierMod(weapon.actor?.system?.signalMonitor?.system ?? 0);
@@ -3060,7 +3077,7 @@ export class SR3EItem extends Item {
    * @param {{woundMod?: number, armorQTN?: number}} o  woundMod is NEGATIVE, as everywhere
    * @returns {{mod: number, parts: string[]}}
    */
-  static throwPreTN({ woundMod = 0, armorQTN = 0, perceiving = 0 } = {}) {
+  static throwPreTN({ woundMod = 0, armorQTN = 0, perceiving = 0, ras = null } = {}) {
     const wound = Math.max(0, -Math.min(0, Number(woundMod) || 0));
     const armor = Math.max(0, Number(armorQTN) || 0);
     const parts = [];
@@ -3068,7 +3085,9 @@ export class SR3EItem extends Item {
     if (armor) parts.push(`Layered armour +${armor}`);
     const perc = Math.max(0, Number(perceiving) || 0);
     if (perc) parts.push(`Perceiving astrally +${perc}`);
-    return { mod: wound + armor + perc, parts };
+    const jacked = Math.max(0, Number(ras?.mod) || 0);
+    if (jacked) parts.push(ras.note);
+    return { mod: wound + armor + perc + jacked, parts };
   }
 
   /**
@@ -3246,6 +3265,7 @@ export class SR3EItem extends Item {
           ${missileRows}
           ${SR3EItem._aimRow(aimCtx)}
           ${game.sr3e.SR3EActor.karmaRollRow(actor)}
+          ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.actionNote(actor)) ?? ''}
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:bold">
               <input type="checkbox" id="salsa-toggle"/> 💥 Confined Space (Chunky Salsa)?
@@ -3424,6 +3444,7 @@ export class SR3EItem extends Item {
             </div>
           ` : ''}
           ${game.sr3e.SR3EActor.karmaRollRow(actor)}
+          ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.actionNote(actor, targetActor)) ?? ''}
           <div style="margin:10px 0;padding:8px;background:var(--sr-surface);border-radius:var(--r)">
             <label>🎲 Combat Pool dice:
               <input type="number" id="sr-pool" value="0" min="0" max="${availPool}"
@@ -4322,6 +4343,7 @@ export class SR3EItem extends Item {
         <p style="margin-bottom:12px;font-size:11px;color:var(--sr-muted)">
           ${PoolBadge.html(availPool)}
         </p>
+        ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(defender, actorFrom(opts.attackerRef))) ?? ''}
         <div style="display:flex;flex-direction:column;gap:10px">
           <label style="display:flex;align-items:center;gap:8px">
             <input type="radio" name="dodge-choice" value="none" checked/>
@@ -4418,6 +4440,7 @@ export class SR3EItem extends Item {
       content: `
         <p style="margin-bottom:8px">${attackerName} is attacking <strong>${vehicle.name}</strong>
           with <strong>${weaponName}</strong> — <strong>${opts.attackSuccesses ?? 0}</strong> to beat.</p>
+        ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(rigger.driver, actorFrom(opts.attackerRef))) ?? ''}
         <p style="margin-bottom:8px;font-size:11px;color:var(--sr-muted)">
           SR3 p.149: Control Pool instead of Combat Pool. TN ${parts.join(', ')}.
           ${rigger.skill > 0 ? '' : '<br/>No skill for this vehicle — cap the dice by hand (p.85).'}
@@ -5807,10 +5830,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     // Find Sorcery skill
     const sorcerySkill       = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorceryRating      = sorcerySkill?.system?.rating ?? 0;
-    const sorcerySpec        = sorcerySkill?.system?.specialisation ?? '';
-    const hasSpellcastingSpec = /spellcasting/i.test(sorcerySpec);
+    const castSpec           = SkillRules.specBonus(sorcerySkill?.system, /spellcasting/i);
+    const hasSpellcastingSpec = castSpec > 0;
     // Dice this spell may roll: all of Sorcery, or its share of a multi-spell action.
-    const allocated = multi ? multi.sorceryDice : sorceryRating + (hasSpellcastingSpec ? 2 : 0);
+    const allocated = multi ? multi.sorceryDice : sorceryRating + castSpec;
 
     // Area spells are encoded by an "(A)" suffix on the Range code (e.g. "LOS (A)").
     const isAoE     = /\(A\)/i.test(this.system.range ?? '');
@@ -5867,7 +5890,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         <div style="font-size:12px;margin-bottom:8px">
           Sorcery dice:
           <strong>${multi ? `${allocated} (this spell's share, ${multi.index + 1} of ${multi.count})` : hasSpellcastingSpec
-            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + 2})</span> — Spellcasting spec`
+            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + castSpec})</span> — Spellcasting spec`
             : (sorceryRating || '(none)')
           }</strong>
           <div style="color:var(--sr-muted);margin-top:4px">
@@ -6046,6 +6069,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
      * against spells, unless the target of the spell is willing."* A non-damaging spell offers the choice
      * per target — defaulted from self / an owned or friendly actor, always the caster's to change. */
     let willingTargetIds = [];
+    // A spell aimed at someone who surprised the caster is an action against them (SR3 p.109, TODO 440). Warns, never refuses.
+    if (targetActors.length) targetActors.forEach(t => game.sr3e.SR3ESurprise?.warnAction(actor, t));
+    else game.sr3e.SR3ESurprise?.warnAction(actor);
     const isFling = SpellTarget.kind(this.system.target, this.name) === 'fling';   // a ranged attack (p.197)
     if (WillingTarget.canBeWilling(this.system.category) && !isFling && !isClout && targetActors.length) {
       const picked = await SR3EItem._promptWillingTargets(actor, targetActors, this.name, this.system.category);
@@ -6221,7 +6247,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const targetNames  = targetActors.length ? targetActors.map(t => t.name).join(', ')
                        : (isAoE ? `area (${aoeRadius}m)` : '—');
     const sorceryLabel = hasSpellcastingSpec
-      ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Spellcasting`
+      ? `Sorcery ${sorceryRating} (${sorceryRating + castSpec}) — Spellcasting`
       : `Sorcery ${sorceryRating}`;
     const helped       = [...focusRoll.parts, ...aidRoll.parts];   // foci and an elemental's dice are named, as on the Drain card
     const label        = `🔮 ${this.name} [F${force}] ${sorceryLabel}${helped.length ? ` + ${helped.join(', ')}` : ''} → ${targetNames}`
@@ -6330,7 +6356,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   static async castSeveral(actor, { physicalDice = false } = {}) {
     const sorcery   = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const rating    = sorcery?.system?.rating ?? 0;
-    const bonus     = /spellcasting/i.test(sorcery?.system?.specialisation ?? '') ? 2 : 0;
+    const bonus     = SkillRules.specBonus(sorcery?.system, /spellcasting/i);
     const dice      = rating + bonus;
     const spells    = actor.items.filter(i => i.type === 'spell');
     if (!spells.length || rating < 1) {

@@ -368,13 +368,13 @@
     },
     "!actors.items!XOLmdhzKWv8IX1pe.4045a061e03dceef": {
       "_id": "4045a061e03dceef",
-      "name": "Data Compactor [2]",
+      "name": "Data Compactor [4]",
       "type": "cyberware",
       "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
-        "essenceCost": 0.15,
-        "cost": 19000,
+        "essenceCost": 0.25,
+        "cost": 38000,
         "availability": "6/60 hours",
         "streetIndex": 1,
         "legalCode": "Legal",
@@ -383,7 +383,7 @@
         "isReplacement": false,
         "bookPage": "mm.22",
         "grade": "Standard",
-        "rating": 2,
+        "rating": 4,
         "description": "Headware memory is +40% when compressed\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Implants in the skull — data links, memory, locks and chip sockets. They cost Essence and are the usual way a body talks to a machine. <em>(M&amp;M p.22)</em></p><p><strong>In this system:</strong> Automated: Essence 0.15 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "neurological": true
       },

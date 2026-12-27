@@ -63,6 +63,8 @@ const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordShe
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
 const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
 const SPIRITART = { module: '../scripts/data/spirit-art.mjs', klass: 'SpiritArt' };
+const TYPEDDICE = { suite: 'physical-dice', module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor' };
+const ROLLCLICKS = { suite: 'physical-dice', module: '../scripts/data/roll-mode.mjs', klass: 'RollClicks' };
 const ORTHOMODE = { module: '../scripts/data/orthodox-mode.mjs', klass: 'OrthodoxMode' };
 const GYRO368 = { module: '../scripts/data/gyro.mjs', klass: 'Gyro' };
 const SHOCKCH = { module: '../scripts/data/shock-charges.mjs', klass: 'ShockCharges' };
@@ -155,6 +157,7 @@ const CC_INTL   = { module: CC_MOD, klass: 'InternationalContacts' };
 const SALSA = { module: '../scripts/data/chunky-salsa.mjs', klass: 'ChunkySalsa' };
 const WALLBARRIER = { module: '../scripts/data/wall-barrier.mjs', klass: 'WallBarrier' };
 const LEGWORK = { module: '../scripts/data/legwork.mjs', klass: 'Legwork' };
+const DATASEARCH = { module: '../scripts/data/data-search.mjs', klass: 'DataSearch' };
 const GMONLY = { module: '../scripts/data/gm-only-fields.mjs', klass: 'GmOnlyFields' };
 const SPELLLIMITS = { module: '../scripts/data/spell-limits.mjs', klass: 'SpellLimits' };
 const AREAEFFECT = { module: '../scripts/data/area-effect.mjs', klass: 'AreaEffect' };
@@ -10128,11 +10131,11 @@ export const MUTANTS = [
   {
     id: 'orthoic-location-rounds-up', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
     was: 'the trace\'s location cycle rounded up instead of down (Matrix p.104: full Combat Turns)',
-    impl: ({ jackpointTrace = 0, carom = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + carom) / net)),
+    impl: ({ jackpointTrace = 0, camo = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + camo) / net)),
   },
   {
-    id: 'orthoic-location-ignores-carom', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
-    was: 'the Carom utility not lengthening the location cycle (Matrix p.104)',
+    id: 'orthoic-location-ignores-camo', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
+    was: 'the Camo utility not lengthening the location cycle (Matrix p.104)',
     impl: ({ jackpointTrace = 0, net }) => net < 1 ? null : Math.max(1, Math.floor((10 + jackpointTrace) / net)),
   },
   {
@@ -10182,7 +10185,7 @@ export const MUTANTS = [
   {
     id: 'orthoic-traced-decker-full-tn', suite: 'orthodox-ic',
     source: { file: 'scripts/documents/SR3EActor.js',
-              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"',
+              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + icOpts.tn + modsOf(a).tn, tracedOf(a))}"',
               from: 'data-tn="${atkTN + modsOf(a).tn}"' },
     was: 'proactive IC attacking a traced decker at the ordinary TN (Matrix p.105)',
   },
@@ -10332,7 +10335,7 @@ export const MUTANTS = [
   {
     id: 'orthoic430-scout-dice-not-prefilled', suite: 'orthodox-ic',
     source: { file: 'scripts/documents/SR3EActor.js',
-              to:   'data-dice="${OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))}"',
+              to:   'data-dice="${OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))}"',
               from: 'data-dice="${secVal}"' },
     was: 'the next IC attack not rolling the scout\'s extra Security Value dice (Matrix p.104)',
   },
@@ -10602,7 +10605,7 @@ export const MUTANTS = [
   },
   {
     id: 'comp-legwork-fof-tn-dropped', suite: 'companion-contacts',
-    source: { file: 'scripts/SR3ELegwork.js', to: "other: choice.other + (choice.comp?.tnMod ?? 0) });", from: "other: choice.other });" },
+    source: { file: 'scripts/SR3ELegwork.js', to: "other: choice.other + (choice.comp?.tnMod ?? 0) + (choice.matrix?.tnMod ?? 0) });", from: "other: choice.other + (choice.matrix?.tnMod ?? 0) });" },
     was: 'the Legwork roll ignored the Friends-of-a-Friend target number modifier the dialog showed (SRComp p.62)',
   },
   /* ── TODO 429 — the walk/run ruler (SR3 p.108, p.132) ── */
@@ -10913,6 +10916,28 @@ export const MUTANTS = [
     source: { file: 'scripts/SR3EMagicPlaces.js', to: "if (v) mesh.visible = !!tile.visible && v.show;", from: "if (v) { mesh.visible = !!tile.visible && v.show; tile.document.update({ hidden: !v.show }); }" },
     was: 'the per-viewer refresh writing the tile document instead of its local mesh (TODO 433)',
   },
+  {
+    id:     'typed-dice-setting-ignored',
+    ...TYPEDDICE, method: 'physicalMode',
+    was:    'the Physical dice setting did nothing - only Shift-click asked for typed successes (TODO 439)',
+    impl:   shift => !!shift,
+  },
+  {
+    id:     'typed-dice-cancel-rolls-anyway',
+    ...TYPEDDICE, method: 'firstDice', needsOriginal: '_firstDiceOriginal',
+    was:    'cancelling the typed-dice window rolled the dice for the player instead of cancelling the roll (TODO 439)',
+    impl:   async function (actor, pool, tn, o = {}) {
+      return (await this._firstDiceOriginal(actor, pool, tn, o))
+        ?? { dice: actor._rollWave(pool, tn, true), ones: 0, glitch: false, physical: false, successes: 0 };
+    },
+  },
+  {
+    id:     'typed-dice-confirm-drops-shift',
+    ...ROLLCLICKS, method: 'note', needsOriginal: '_noteOriginal',
+    was:    'the plain Confirm click in a roll window dropped the Shift that opened it, so Shift-click did not swap (TODO 439)',
+    impl:   function (c = {}) { return this._noteOriginal({ ...c, inDialog: false }); },
+  },
+
 ];
 
 /* ═══ TODO 434 — the Edges and Flaws that got a hook, the 0.10.0 migrations, the Nullsheen importer ═══ */
@@ -11058,7 +11083,7 @@ MUTANTS.push(
   },
   {
     id: 'ef434-perception-offers-unsummed', suite: EF434,
-    source: { file: 'scripts/SR3EPerception.js', to: ' + EdgesFlaws.senseTotal(offers) });', from: ' + 0 });' },
+    source: { file: 'scripts/SR3EPerception.js', to: ' + EdgesFlaws.senseTotal(offers) + ', from: ' + 0 + ' },
     was: 'the Perception Test showed Blind and Deaf but did not add them to the target number',
   },
   {
@@ -11214,7 +11239,7 @@ MUTANTS.push(
   },
   {
     id: 'ef436-vehicle-vcr-drops-vertigo', suite: EF434,
-    source: { file: 'scripts/documents/SR3EActor.js', to: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const rolls", from: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const rolls" },
+    source: { file: 'scripts/documents/SR3EActor.js', to: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const typed", from: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const typed" },
     was: 'a vehicle\'s VCR Initiative from a jumped-in rigger dropped the rigger\'s Simsense Vertigo -1',
   },
   {
@@ -11668,7 +11693,7 @@ MUTANTS.push(
   },
   {
     id: 'chase-init-drops-vertigo', suite: 'wu-fa',
-    source: { file: 'scripts/SR3EVehicleChase.js', to: 'base + vertigo.value + rolls.reduce((s, r) => s + r, 0) - dmgPenalty', from: 'base + rolls.reduce((s, r) => s + r, 0) - dmgPenalty' },
+    source: { file: 'scripts/SR3EVehicleChase.js', to: 'base + vertigo.value + sum - dmgPenalty', from: 'base + sum - dmgPenalty' },
     was: 'the chase window\'s Initiative roll ignored Simsense Vertigo (the maintainer, 2026-12-21)',
   },
   {
@@ -12103,7 +12128,7 @@ MUTANTS.push(
   {
     id: 'cancelled-physical-dice-keep-the-pool', suite: 'area-cloud',
     was: 'cancelling physical dice in melee or astral combat left both sides charged, and a retry charged them again (found 2026-12-24)',
-    source: { file: 'scripts/documents/SR3EActor.js', to: "if (atkSuccesses === null) return SR3EActor.refundPools(paid);", from: 'if (atkSuccesses === null) return;' },
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'for (const { actor, pool, n } of spends) await actor.refundPool(pool, n);', from: 'void spends;' },
   },
   {
     id: 'refund-as-an-absolute-total', suite: 'area-cloud',
@@ -12343,6 +12368,374 @@ MUTANTS.push(
     was:    'an attack rolled the first skill whose name contained the weapon skill, so Pistols B/R fired a pistol',
     impl(items, wanted) { return [...(items ?? [])].find(i => i.type === 'skill' && i.name.includes(wanted)); },
   },
+  /* ── Attack utilities (MDF pp.29-30) ──────────────────────────────────────────────────────────────────────── */
+  {
+    id:     'attack-utility-found-by-category',
+    suite:  'attack-utility',
+    module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'read',
+    was:    'the weapon was any program whose category said attack or offensive, at Serious damage: Browse attacked, the shipped Attack program (category Combat) was never found',
+    impl:   p => /attack|offensive/i.test(p?.system?.category ?? '') ? { level: 'S', biofeedback: false, stated: true } : null,
+  },
+  {
+    id:     'attack-utility-rolls-at-six',
+    suite:  'attack-utility',
+    module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'baseTN',
+    was:    'an attack program started at TN 6, where cybercombat starts at 4 (MDF p.26)',
+    impl:   () => 6,
+  },
+  {
+    id:     'av-rounds-ignored-against-people',
+    suite:  'apds',
+    ...APDSM, method: 'avActsAsApds',
+    was:    'AV rounds did nothing to armour on a person; CC p.36 gives them the APDS rules against non-vehicles',
+    impl:   () => false,
+  },
+  {
+    id:     'slow-rolls-both-sides-at-attack-tn',
+    suite:  'orthodox-maneuvers',
+    module: '../scripts/data/orthodox-maneuvers.mjs', klass: 'OrthodoxManeuvers', method: 'slowTest',
+    was:    'both sides of Slow rolled at the cybercombat attack TN; an Opposed Test sets each TN to the other side\'s Rating (SR3 p.222)',
+    impl:   ({ rating, securityValue, mods = 0 }) => ({ deckerDice: rating, deckerTN: 4 + mods, icDice: securityValue, icTN: 4 + mods }),
+  },
+  {
+    id:     'maneuver-opponent-pool-uncapped',
+    suite:  'orthodox-maneuvers',
+    source: { file: 'scripts/SR3EOrthoCyber.js', to: "ohp: HackingPool.cap(parseInt(q('#mv-ohp').value) || 0,", from: "ohp: Math.max(parseInt(q('#mv-ohp').value) || 0," },
+    was:    'the opponent of a maneuver could add any number of Hacking Pool dice, not no more than its Sensor dice (SR3 p.44)',
+  },
+  {
+    id:     'trace-looks-for-carom-not-camo',
+    suite:  'orthodox-ic',
+    source: { file: 'scripts/data/orthodox-ic.mjs', to: 'CAMO: /^\\s*ca(mo|rom)\\b/i,', from: 'CAMO: /^\\s*carom\\b/i,' },
+    was:    'the trace looked for a "Carom" utility, an OCR misreading, so a real Camo program was never found (Matrix p.70)',
+  },
+  {
+    id:     'initiative-ties-skip-unaugmented-reaction',
+    suite:  'initiative',
+    module: '../scripts/data/initiative-ties.mjs', klass: 'InitiativeTies', method: 'unaugmented',
+    was:    'combatants level on Reaction went straight to the 1D6, skipping unaugmented Reaction (SR3 p.102)',
+    impl:   () => 0,
+  },
+  {
+    id:     'chase-boat-defaults-to-car',
+    suite:  'chase-vehicles',
+    module: '../scripts/data/chase-vehicles.mjs', klass: 'ChaseVehicles', method: 'defaultKey',
+    was:    'the chase had no boat rows, so a boat actor started on the car (SR3 p.140)',
+    impl:   () => 'car',
+  },
+  {
+    id: 'contacts-doubled-attribute-stays', suite: 'johnson-corrections',
+    was: 'Contacts held the boosted figure as the base while their ware added it again: the Freedom Fighter had Quickness 7 for a printed 3 (5) (found 2026-12-25, LBB p.46)',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'actorUpdate', impl: () => null,
+  },
+  {
+    id: 'contacts-correction-ignores-the-ware', suite: 'johnson-corrections',
+    was: 'Lowering a base without checking that the implant still adds the bonus would take it off a copy whose ware was removed',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'bonus', impl: () => 99,
+  },
+  {
+    id: 'contacts-correction-overwrites-edits', suite: 'johnson-corrections',
+    was: 'A correction matched by name alone would rewrite a skill the GM had raised',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'itemUpdate',
+    impl: (item, rule) => (item.name === rule.name && item.type === rule.type ? { ...rule.set } : null),
+  },
+  {
+    id:     'book-numbers-overwrites-a-typed-figure',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc',
+    was:    'a correction of a printed figure replaced whatever the owned copy held, the GM\'s own number included',
+    impl(doc) {
+      const out = Object.fromEntries(this.ROWS.filter(r => r.name === doc.name && r.type === doc.type).map(r => [`system.${r.field}`, r.to]));
+      return Object.keys(out).length ? out : null;
+    },
+  },
+  {
+    id:     'book-numbers-ignore-a-rated-name',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc', needsOriginal: '__origRated',
+    was:    'a rated copy ("Data Compactor [1]") kept the 9,000 price: the row is under the family\'s name (M&M p.20)',
+    impl(doc) { return / \[\d+\]$/.test(doc.name) ? null : this.__origRated(doc); },
+  },
+  {
+    id:     'book-numbers-keep-the-old-note',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc', needsOriginal: '__origNote',
+    was:    'a corrected deck went on saying its old Response in the generated text (MDF p.35)',
+    impl(doc) {
+      const out = this.__origNote(doc);
+      if (out) { delete out['system.notes']; delete out['system.description']; }
+      return out;
+    },
+  },
+  // ── Surprise, TODO 440 (SR3 p.109) ──
+  {
+    id: 'surprise-tie-lets-you-act', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'computed', needsOriginal: 'computedOriginal',
+    was: 'Equal successes must not let either side act against the other',
+    impl(rec, cid) { const r = this.computedOriginal(rec, cid); const me = this.person(rec, cid); return { ...r, by: r.by.filter(o => this.person(rec, o).successes > me.successes) }; },
+  },
+  {
+    id: 'surprise-complete-on-a-tie', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'computed', needsOriginal: 'computedOriginal',
+    was: 'Completely surprised needs every opponent to have rolled MORE; a tie with all of them is not it',
+    impl(rec, cid) { const r = this.computedOriginal(rec, cid); return { ...r, complete: r.by.length > 0 && r.by.length === this.opponents(rec, cid).length }; },
+  },
+  {
+    id: 'surprise-outlasts-the-action', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'status', needsOriginal: 'statusOriginal',
+    was: 'The limits end with the surprised character\'s current or next action',
+    impl(rec, cid) { const r = this.statusOriginal(rec, cid); return { ...r, active: r.complete || r.by.length > 0 }; },
+  },
+  {
+    id: 'surprise-outlasts-the-turn', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'current',
+    was: 'Last Combat Turn\'s surprise must not warn in this one',
+    impl: (rec, round) => rec ?? { round, people: [] },
+  },
+  {
+    id: 'surprise-forbids-all-defence', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'blocksDefence', needsOriginal: 'blocksDefenceOriginal',
+    was: 'Combat Pool is lost only against whoever surprised you',
+    impl(rec, d, a) { return this.status(rec, d).active ? { complete: false } : this.blocksDefenceOriginal(rec, d, a); },
+  },
+  {
+    id: 'surprise-reaches-the-sidebar-goon', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'combatantFor',
+    was: 'An unlinked token shares its sidebar actor\'s id: matched by id, one goon\'s surprise reached another (TODO 260)',
+    impl: (rows, q) => rows.find(r => r.actorId === q.id)?.cid ?? null,
+  },
+  {
+    id: 'surprise-turn-end-forgotten', suite: 'surprise',
+    was: 'Ending a surprised character\'s turn left them warned for the rest of the Combat Turn',
+    source: { file: 'scripts/documents/SR3ECombat.js', to: 'actionOver(this, this.combatant?.id);', from: '' },
+  },
+  {
+    id: 'surprise-result-forgotten', suite: 'surprise',
+    was: 'The Surprise Test rolled and forgot the result',
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: 'followUp: game.sr3e.SR3ESurprise?.followUp(actor),', from: '' },
+  },
+  {
+    id:     'page-ref-replaces-the-tooltip',
+    suite:  'page-refs',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'merge',
+    was:    'guard for TODO 438: a page reference written over a control\'s own hover text would lose it',
+    impl:   (el, ref) => { if (ref) el.setAttribute('data-tooltip', ref); },
+  },
+  {
+    id:     'page-ref-doubled-on-rerender',
+    suite:  'page-refs',
+    was:    'guard for TODO 438: a re-rendered sheet, or a title that already cites a page, must not get a second reference',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'merge',
+    impl:   (el, ref) => {
+      const tip = el.getAttribute('data-tooltip') ?? el.getAttribute('title');
+      if (ref) el.setAttribute(el.getAttribute('title') ? 'title' : 'data-tooltip', tip ? `${tip} — ${ref}` : ref);
+    },
+  },
+  {
+    id:     'page-ref-wrong-ruleset-book',
+    suite:  'page-refs',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'resolve',
+    was:    'guard for TODO 438: an Orthodox table shown the Defragged page for the same button',
+    impl:   entry => {
+      let e = entry;
+      while (e && !Array.isArray(e)) e = e.defragged ?? e.character ?? Object.values(e)[0];
+      return !e ? [] : Array.isArray(e[0]) ? e : [e];
+    },
+  },
+  {
+    id: 'shutdown-rolls-full-security-value', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'rollTotal',
+    was: 'the countdown rolled Security Value dice instead of half (Matrix p.112)',
+    impl: (sv, rng = Math.random) => { const rolls = Array.from({ length: sv || 1 }, () => 1 + Math.floor(rng() * 6)); return { dice: rolls.length, rolls, total: rolls.reduce((a, b) => a + b, 0) }; },
+  },
+  {
+    id: 'shutdown-tn-ignores-monitor', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'testTN',
+    was: 'the secret Sensor Test ignored the icon Condition Monitor and had no floor of 2',
+    impl: left => left,
+  },
+  {
+    id: 'shutdown-never-warns', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'endTurn',
+    was: 'no final warning: users kept testing until the host went down (Matrix p.112)',
+    impl: state => { const next = { ...state, elapsed: state.elapsed + 1 }; const left = next.total - next.elapsed; return left <= 0 ? { state: { ...next, down: true }, event: 'down', remaining: 0 } : { state: next, event: 'tests', remaining: left }; },
+  },
+  {
+    id: 'shutdown-stale-button-counts', suite: 'orthodox-shutdown',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: 'if (pl.turn !== before.elapsed)', from: 'if (false)' },
+    was: 'two cards for one Combat Turn each counted it',
+  },
+  {
+    id: 'paydata-no-minus-on-low-codes', suite: 'orthodox-paydata', module: '../scripts/data/orthodox-paydata.mjs', klass: 'OrthodoxPaydata', method: 'rollPoints',
+    was: 'every code rolled 2D6 points, so a Blue host held as much as an Orange one (Matrix p.50)',
+    impl: (_code, rng = Math.random) => 2 + Math.floor(rng() * 6) + Math.floor(rng() * 6),
+  },
+  {
+    id: 'paydata-never-goes-stale', suite: 'orthodox-paydata', module: '../scripts/data/orthodox-paydata.mjs', klass: 'OrthodoxPaydata', method: 'unsold',
+    was: 'unsold paydata kept its full value however long it sat (Matrix p.50: 1 point a day)',
+    impl: points => ({ points, value: points * 5000 }),
+  },
+  {
+    id: 'sheaf-alert-one-column', suite: 'orthodox-sheaf-tables', module: '../scripts/data/orthodox-sheaf-tables.mjs', klass: 'OrthodoxSheafTables', method: 'alertResult',
+    was: 'every alert level read the no-alert column, so a sheaf never reached active alert (Matrix p.115)',
+    impl: (_level, total) => (total <= 3 ? 'reactiveWhite' : total <= 5 ? 'proactiveWhite' : total <= 7 ? 'reactiveGray' : 'passive'),
+  },
+  {
+    id: 'sheaf-step-crossing-counts-old-steps', suite: 'orthodox-sheaf-tables', module: '../scripts/data/orthodox-sheaf-tables.mjs', klass: 'OrthodoxSheafTables', method: 'crossedSteps',
+    was: 'the prompt listed every step under the tally each time, not the ones just passed',
+    impl: (steps, _before, after) => (steps ?? []).filter(s => s.tally <= after),
+  },
+  {
+    id: 'sheaf-alert-skips-the-deckers', suite: 'orthodox-sheaf-tables',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: "'system.orthodoxRunState.alertLevel': pl.level", from: "'system.orthodoxAlertLevel': pl.level" },
+    was: 'the alert button set only the host, so System Tests never got the +2',
+  },
+  {
+    id: 'sheaf-prompt-on-every-client', suite: 'orthodox-sheaf-tables',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: "if (game.users.activeGM?.id !== game.user.id || ruleset() !== 'orthodox') return;\n      await", from: "if (ruleset() !== 'orthodox') return;\n      await" },
+    was: 'every client posted its own trigger-step card',
+  },
+  {
+    id:     'data-search-specific-charged-hourly',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'cost',
+    was:    'guard: the hourly base cost charged on a one-database search too; Matrix p.130 puts it on general Matrix searches only',
+    impl:   (type, _area, time) => ({ simple: 0, standard: 10, detailed: 25 }[type] * (type === 'detailed' ? time * 24 : time)),
+  },
+  {
+    id:     'data-search-time-multipliers-stack',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'timeMultiplier',
+    was:    'guard: the Response Increase and Tortoise time multipliers multiplied together (Matrix p.130-131 reads as the larger one)',
+    impl:   ({ lowResponse, terminal, tortoise } = {}) => (lowResponse ? 2 : 1) * (terminal ? 2 : 1) * (tortoise ? 3 : 1),
+  },
+  {
+    id:     'data-search-every-success-cuts-time',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'extraSuccesses',
+    was:    'guard: the first success counted as an extra one, buying time AND the result (Matrix p.130: only extra successes)',
+    impl:   successes => Math.max(0, Math.trunc(Number(successes) || 0)),
+  },
+  {
+    id:     'data-search-wrong-party-low-profile-ignored',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'wrongPartyTN',
+    was:    'guard: a low profile bought nothing - the Wrong Party TN stayed 6 (Matrix p.130: 10)',
+    impl:   () => 6,
+  },
+  {
+    id: 'icopt-armor-forgets-area', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'armor',
+    was: 'armored IC ignoring the +2 it gets against an area utility (Matrix p.83)',
+    impl: o => (o.armor ? 2 : 0),
+  },
+  {
+    id: 'icopt-penetration-does-nothing', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'toHit',
+    was: 'shield and shift adding a flat +2 whatever the utility: penetration and chaser never counted (Matrix pp.83-86)',
+    impl: o => ({ mod: (o.shield ? 2 : 0) + (o.shift ? 2 : 0), lines: [] }),
+  },
+  {
+    id: 'icopt-expert-offense-keeps-soak', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'resistance',
+    was: 'expert offense costing the IC no Damage Resistance dice (Matrix p.86)',
+    impl: (o, sv) => ({ dice: sv + o.expertDefense, lines: [] }),
+  },
+  {
+    id: 'icopt-expert-defense-keeps-attack', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'attack',
+    was: 'expert defense costing the IC no Attack dice (Matrix p.86)',
+    impl: (o, sv) => ({ dice: sv + o.expertOffense, lines: [] }),
+  },
+  {
+    id: 'icopt-armor-not-on-the-card', suite: 'orthodox-ic-options',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'resistTN({ power: atkPower, armor: icOpts.armor })', from: 'resistTN({ power: atkPower })' },
+    was: 'armored IC resisting at the attack\'s full Power (Matrix p.85)',
+  },
+  {
+    id: 'icopt-cascade-no-maximum', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'cascadeCap',
+    was: 'cascading IC climbing past the Cascading IC Table (Matrix p.86)',
+    impl: () => null,
+  },
+  {
+    id: 'icopt-cascade-one-track', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'cascadeTrigger',
+    was: 'a resisted hit raising the attack dice as a miss does, instead of the IC\'s Rating (Matrix p.85)',
+    impl: ({ attackHits, neutralised }) => (!attackHits || neutralised ? 'dice' : null),
+  },
+  {
+    id: 'icopt-trap-never-offered', suite: 'orthodox-ic-options',
+    source: { file: 'scripts/SR3EOrthoCyber.js', to: 'await game.sr3e.SR3EOrthoIC.trapOffer(ic, pl.deckerName);', from: 'void 0;' },
+    was: 'trap IC crashed in cybercombat triggering nothing (Matrix p.86)',
+  },
+  {
+    id: 'icopt-party-attacks-unchanged', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'partyAttackTN',
+    was: 'party IC attacking with no penalty for the rest of its cluster (Matrix p.86)',
+    impl: () => 0,
+  },
+  {
+    id:     'matrix-filter-not-borrowed',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'matrixTN',
+    was:    'a reality filter made for someone else cost no target number (Matrix p.20)',
+    impl:   () => ({ mod: 0, note: '' }),
+  },
+  {
+    id:     'reality-filter-keeps-full-mpcp',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'effectiveMpcp',
+    was:    'a running reality filter left the MPCP alone, so the Hacking Pool was one deck point too high (Matrix p.20)',
+    impl:   m => m,
+  },
+  {
+    id:     'matrix-init-ignores-the-interface',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'initiative',
+    was:    'VR-Hot Matrix Initiative was Reaction plus Response only: no pure DNI, reality filter or trodes (Matrix pp.18-20)',
+    impl:   ({ reaction = 0, response = 0 } = {}) => ({ reaction: reaction + 2 * response, dice: 1 + response, lines: [] }),
+  },
+  {
+    id:     'iccm-no-help-jacking-out',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'jackOutTN',
+    was:    'an ICCM filter did nothing to the jack-out test (Matrix p.21: -2)',
+    impl:   ({ rating = 0, iconDown = false, extra = 0 } = {}) => ({ tn: Math.max(2, rating + (iconDown ? 2 : 0) + extra), lines: [] }),
+  },
+  {
+    id:     'iccm-one-resistance-test',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'resistAttrs',
+    was:    'an ICCM filter never offered the second Damage Resistance Test (Matrix p.21: Body and Willpower)',
+    impl:   usual => [usual],
+  },
+  {
+    id:     'ras-never-penalises',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'ras',
+    was:    'a jacked-in decker acted in the physical world at no penalty (Matrix p.19: +8)',
+    impl:   () => ({ mod: 0, note: '' }),
+  },
+  {
+    id:     'matrix-haven-counted-twice',
+    suite:  'matrix-contacts',
+    module: '../scripts/data/matrix-contacts.mjs', klass: 'MatrixContacts', method: 'plan',
+    was:    'Shadowland\'s -2 and the data haven\'s -2 stacked, one bonus printed twice (Matrix p.128, SRComp p.66)',
+    impl:   ({ haven = false } = {}) => ({ tnMod: haven ? -2 : 0, parts: [], wrongParty: haven ? { dice: 3, tn: 6 } : null }),
+  },
+  {
+    id:     'worm-hardening-ignored',
+    suite:  'orthodox-worms',
+    module: '../scripts/data/orthodox-worms.mjs', klass: 'OrthodoxWorms', method: 'infection',
+    was:    'one success infected a hardened deck: the successes must exceed the Hardening (Matrix p.92)',
+    impl:   ({ rating = 1, mpcp = 2 } = {}) => ({ dice: rating, tn: mpcp, needed: 1 }),
+  },
+  {
+    id:     'worm-deathworm-full-rating',
+    suite:  'orthodox-worms',
+    module: '../scripts/data/orthodox-worms.mjs', klass: 'OrthodoxWorms', method: 'deathwormTN',
+    was:    'a deathworm added its whole rating to every persona test, not half rounded down (Matrix p.93)',
+    impl:   worms => (worms ?? []).filter(w => w.type === 'deathworm').reduce((n, w) => Math.max(n, w.rating), 0),
+  },
+  {
+    id:     'worm-spawn-jumps-programs',
+    suite:  'orthodox-worms',
+    module: '../scripts/data/orthodox-worms.mjs', klass: 'OrthodoxWorms', method: 'spawnTarget',
+    was:    'a spawnworm moved to whatever was highest each turn instead of eating its program until it crashed (Matrix p.93)',
+    impl:   programs => [...programs].filter(p => !p.crashed).sort((a, b) => b.rating - a.rating)[0] ?? null,
+  },
+  {
+    id:     'computer-br-rolled-for-computer',
+    suite:  'weapon-skill',
+    module: '../scripts/data/weapon-skill.mjs', klass: 'WeaponSkill', method: 'computer',
+    was:    'a Matrix test rolled the first skill with "computer" in its name, so Computer B/R stood in for Computer',
+    impl:   items => [...(items ?? [])].find(i => i.type === 'skill' && /computer|decking/i.test(i.name)),
+  },
   {
     id: 'focus-priced-by-name-only', suite: 'foci-stack',
     source: { file: 'scripts/sheets/SR3EActorSheet.js', to: '        // A stacked focus\'s other purposes', from: "        if (!type || type.key === 'expendable') continue;\n        // A stacked focus\'s other purposes" },
@@ -12353,5 +12746,210 @@ MUTANTS.push(
     source: { file: 'scripts/documents/SR3EItem.js', to: 'force: Foci.resistForce(focusPick.focus)', from: 'force: Foci.currentForce(focusPick.focus)' },
     was: 'the resist button named the first purpose\'s Force while the roll used the highest (SR3 p.176)',
   },
+  // TODO 437 — the import report's creation rules check
+  {
+    id: 'creation-skill-cost-flat', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'skillCost',
+    was: 'a skill above its linked Attribute cost one point a rating, not two (SR3 p.57)',
+    impl: rating => Math.max(0, Math.trunc(Number(rating) || 0)),
+  },
+  {
+    id: 'creation-played-is-budgeted', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'played',
+    was: 'a character already played was held to the starting budgets',
+    impl: () => '',
+  },
+  {
+    id: 'creation-every-system-is-priority', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'method',
+    was: 'a point-based or Sum to Ten character got the priority system\'s errors',
+    impl: () => 'priority',
+  },
+  {
+    id: 'creation-magician-adept-read-as-adept', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'magicKind',
+    was: 'a magician adept was read as a plain adept, so Magic below Priority A passed (MitS p.22)',
+    impl: (cj, magicType) => (magicType === 'Full Magician' ? 'full' : magicType === 'Adept' ? 'adept' : magicType ? 'aspected' : 'none'),
+  },
+  {
+    id: 'creation-report-goes-public', suite: 'creation-check',
+    source: { file: 'scripts/macros/import-sr3-character.js', to: 'whisper: [...new Set([game.user.id,', from: 'flavor: [...new Set([game.user.id,' },
+    was: 'the creation check card named a character\'s faults to the whole table',
+  },
+  {
+    id: 'creation-clip-fits-any-gun', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: '_fitsSome',
+    was: 'a clip of another size counted as fitting a gun the character owns (SR3 p.281)',
+    impl: (ammo, guns) => guns.length > 0,
+  },
+  {
+    id: 'creation-standard-level-is-one', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'standardLevel',
+    was: 'the generator\'s power level 2, its book table, was taken for a house table, so every real export skipped its budgets',
+    impl: cj => !(Number(cj?.plevel) > 1),
+  },
+  {
+    id: 'creation-karma-in-hand-is-played', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'played',
+    was: 'Good Karma never spent marked a starting character as past creation, so no budget was checked',
+    impl: cj => (Number(cj?.karma) > 0 || Number(cj?.karmaSpent) > 0 ? 'Karma earned' : ''),
+  },
+  {
+    id: 'import-short-implant-names', suite: 'creation-check', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'augment',
+    was: 'an imported "Vehicle Ctrl Rig [2]" kept the generator\'s short name, so no rule knew it for a control rig',
+    impl: doc => ({ ...doc, system: { ...doc.system } }),
+  },
+  {
+    id: 'longhaul-second-dose-doubled', suite: 'drug-rules',
+    source: { file: 'scripts/data/drug-rules.mjs', to: 'adds 1D6 \u00f7 2 days', from: 'adds 1D6 \u00d7 2 days' },
+    was: 'the Long Haul dose card said a second dose adds 1D6 x 2 days; M&M p.120 prints 1D6 divided by 2',
+  },
+  {
+    id: 'stress-cosmetic-rolls-basic', suite: 'stress', module: '../scripts/data/stress.mjs', klass: 'Stress',
+    method: 'dice', needsOriginal: 'diceOriginal',
+    was: 'cosmetic bioware rolled the basic 2 Stress Test dice; M&M p.126 gives it 1',
+    impl(o = {}) { return this.diceOriginal({ ...o, category: '' }); },
+  },
+  {
+    id: 'stress-category-not-passed', suite: 'stress',
+    source: { file: 'scripts/SR3EStress.js', to: "category:  isItem ? (item.system?.biowareCategory ?? '') : '',", from: "category:  ''," },
+    was: '\u2699 Apply Stress never told the dice table an implant was cosmetic (M&M p.126)',
+  },
+  {
+    id: 'slots-bioware-overflow-lost', suite: 'cyber-slots',
+    source: { file: 'scripts/SR3EStress.js', to: "slotEntries(actor, 'bioware'),   { doubleUp: true }", from: "slotEntries(actor, 'bioware'),   { doubleUp }" },
+    was: 'bioware past six points of Bio Index fell off the slots and could never be hit (M&M p.128)',
+  },
+  {
+    id: 'electrical-without-cyberware-ignored', suite: 'cyber-slots',
+    source: { file: 'scripts/SR3EStress.js', to: 'const type = result.electrical && has.hasCyberware', from: 'const type = result.electrical' },
+    was: 'an electrical hit on someone with bioware and no cyberware had every wound effect ignored (M&M p.127)',
+  },
+  {
+    id: 'blast-soaked-on-ballistic', suite: 'chunky-salsa',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '|| payload.areaBlast === true;', from: ';' },
+    was: 'grenades and rockets were resisted on Ballistic armour; SR3 p.119 uses Impact',
+  },
+  {
+    id: 'salsa-sidebar-soak-wrong-fields', suite: 'chunky-salsa',
+    source: { file: 'scripts/sr3e.js', to: 'stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true', from: "power: t.power, level: t.level, isStun: false, armorType: 'ballistic', label: 'Confined Blast'" },
+    was: 'the sidebar Chunky Salsa soak button named fields the soak card never reads, so it had no Power',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
+
+/* ═══ TODO 130 — implant lookups by name ═══ */
+const IMPL130 = 'implant-name-lookups';
+MUTANTS.push(
+  {
+    id: 'impl130-ears-replace-eyes', suite: IMPL130,
+    source: { file: 'scripts/SR3ECombatModifiers.js', to: '/\\bcybereyes?\\b|^(?!.*\\bears?\\b).*cyber\\s*replacement/i', from: '/cyber\\s*replacement|\\bcybereyes?\\b/i' },
+    was: 'Ears Cyber Replacement counted as replacement eyes: racial vision lost, plain Invisibility seen through',
+  },
+  {
+    id: 'impl130-safety-is-a-smartlink', suite: IMPL130,
+    source: { file: 'scripts/SR3ECombatModifiers.js', to: 'hasItem(/^(?!.*safety).*smart\\s*(gun\\s*)?link/)', from: 'hasItem(/smart\\s*(gun\\s*)?link|smartlink/)' },
+    was: 'a Personalized Smartlink Safety alone was guessed as a smartlink (M&M p.32)',
+  },
+  {
+    id: 'impl130-improved-razors-no-blade', suite: IMPL130, module: '../scripts/data/hands.mjs', klass: 'Hands', method: 'isImplantBlade',
+    was: 'Improved Razors were not an implant blade: no matched-pair bonus (SR3 p.121-122)',
+    impl: item => item?.type === 'melee' && item.system?.category === 'CYB' && /hand\s?blades?|hand\s?razors?|\bspurs?\b/i.test(item.name),
+  },
+  {
+    id: 'impl130-partial-limbs-unseen', suite: IMPL130, module: '../scripts/data/concealment.mjs', klass: 'Concealment',
+    method: 'classifyImplant', needsOriginal: 'classifyImplantOriginal',
+    was: 'a cyber hand, foot, forearm or foreleg was not listed by a search',
+    impl(item) { return /Cyber (Hand|Foot|Forearm|Foreleg)/i.test(item?.name ?? '') ? null : this.classifyImplantOriginal(item); },
+  },
+  {
+    id: 'impl130-ecu-reads-field-only', suite: IMPL130, module: '../scripts/data/cyber-capacity.mjs', klass: 'CyberCapacity',
+    method: 'ecuOf', needsOriginal: 'ecuOfOriginal',
+    was: 'a built-in whose level was only in its name counted as level 0 for ECU',
+    impl(item) {
+      return this.ecuOfOriginal(Number(item?.system?.rating) ? item : { ...item, name: String(item?.name ?? '').replace(/\s*\[\d+\]/, '') });
+    },
+  },
+  {
+    id: 'impl130-legality-whole-name-only', suite: IMPL130, module: '../scripts/data/legality.mjs', klass: 'Legality',
+    method: 'fillDelta', needsOriginal: 'fillDeltaOriginal',
+    was: 'owned bioware named with its level found no Legality Code',
+    impl(item, table, names) { return /\[\d+\]$/.test(item?.name ?? '') ? null : this.fillDeltaOriginal(item, table, names); },
+  },
+  {
+    id: 'impl130-plus-rows-no-levels', suite: IMPL130, module: '../scripts/data/mod-ratings.mjs', klass: 'ModRatings', method: 'levelsOf',
+    was: '+Print Scanner and three other "+" implants offered no Level: the table key keeps the "+" the lookup drops',
+    needsOriginal: 'levelsOfOriginal',
+    impl(item, table) { return /^\+/.test(item?.name ?? '') ? null : this.levelsOfOriginal(item, table); },
+  },
+  {
+    id: 'magic-astral-tie-no-damage', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '= SR3EActor.meleeOutcome(atkSuccesses, defSuccesses);\n\n    const atk', from: '= { winnerIsAtk: atkSuccesses > defSuccesses, net: Math.abs(atkSuccesses - defSuccesses), tie: false };\n\n    const atk' },
+    was: 'an astral tie did no damage: it goes to the attacker (SR3 p.174, p.122)',
+  },
+  {
+    id: 'magic-astral-focus-no-sorcery', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'skill', needsOriginal: 'skillOriginal',
+    was: 'a weapon focus wielder could not use Sorcery in place of the armed skill (SR3 p.174)',
+    impl(o = {}) { return this.skillOriginal(o.weapon ? { ...o, sorcery: null } : o); },
+  },
+  {
+    id: 'magic-astral-spirit-defaults', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'skill', needsOriginal: 'skillOriginal',
+    was: 'a spirit in astral form was asked to default instead of rolling Force (SR3 p.174)',
+    impl(o = {}) { return this.skillOriginal({ ...o, spiritForce: null }); },
+  },
+  {
+    id: 'magic-astral-default-strength', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'strengthAttr', was: 'a projecting character defaulted on Strength, not Charisma (SR3 p.173)',
+    impl() { return 'strength'; },
+  },
+  {
+    id: 'magic-astral-focus-str-and-cha', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'focusReader', was: 'an astral weapon focus added Charisma AND Strength (SR3 p.191: Charisma instead)',
+    impl(actor) { return actor; },
+  },
+  {
+    id: 'magic-spelldefense-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'spl = SpellPoolCap.sorceryTest(splWant, sor);', from: 'spl = splWant;' },
+    was: 'Spell Defense took any number of Spell Pool dice (SR3 p.180: no more than the Sorcery dice)',
+  },
+  {
+    id: 'magic-reflect-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "spl: SpellPoolCap.sorceryTest(Math.min(n('#rf-spl'), spellAvail), n('#rf-sor'))", from: "spl: Math.min(n('#rf-spl'), spellAvail)" },
+    was: 'Reflecting took any number of Spell Pool dice (MitS p.78)',
+  },
+  {
+    id: 'magic-dispel-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'const maxSpell   = SpellPoolCap.sorceryTest(availSpell, sorceryDice);', from: 'const maxSpell   = availSpell;' },
+    was: 'Dispelling took the whole Spell Pool (SR3 p.180)',
+  },
+  {
+    id: 'magic-sorcery-spec-string-only', suite: 'rules-check-magic', module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules',
+    method: 'specBonus', was: 'a specialisation in the list added no dice: only the old single string was read',
+    impl(system, re) { return re.test(String(system?.specialisation ?? '').trim()) ? 2 : 0; },
+  },
+  {
+    id: 'magic-ritual-spell-uncapped', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'sorcerySpell', was: "the ritual Sorcery Test took any number of Spell Pool dice (SR3 p.182)",
+    impl(step, want) { return want; },
+  },
+  {
+    id: 'magic-ritual-leader-drain-pool', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'drainSpellPool', was: "the ritual leader used the Spell Pool on Drain after using it in the ritual (MitS p.38)",
+    impl(ref, ctx, left) { return left; },
+  },
+  {
+    id: 'magic-ritual-dl-drain-silent-m', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'takesDrainLevel', was: "a DL spell in ritual took Drain Level M without asking (SR3 pp.193-194)",
+    impl(drain, category) { return /combat/i.test(category ?? ''); },
+  },
+  {
+    id: 'magic-ritual-glitch-lost', suite: 'rules-check-magic',
+    source: { file: 'scripts/SR3ERitual.js', to: "castGlitch: !!ctx.glitch,", from: "castGlitch: false," },
+    was: "all ones on the ritual Sorcery Test did not make Drain +2 (SR3 p.182)",
+  },
+  {
+    id: 'magic-shielding-skips-elemental', suite: 'rules-check-magic', module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor', method: 'shieldingOn',
+    was: 'shielding dice were not added against elemental spells (MitS p.79)',
+    impl() { return { dice: 0, tn: 0 }; },
+  },
+  {
+    id: 'magic-metamagic-foci-unpriced', suite: 'foci-defense', module: '../scripts/data/foci.mjs', klass: 'Foci', method: 'price',
+    needsOriginal: 'priceOriginal', was: 'spell defense, shielding and centering foci had no price, though MitS p.169 prints one',
+    impl(kind, force, reach) { return ['spelldefense', 'shielding', 'centering'].includes(kind) ? null : this.priceOriginal(kind, force, reach); },
+  },
+);

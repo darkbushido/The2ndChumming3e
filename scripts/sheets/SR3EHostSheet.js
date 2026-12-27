@@ -2,6 +2,7 @@ import { actorFrom } from '../data/actor-ref.mjs';
 import { defaultSteps, isConvergence } from '../data/sheaf-steps.mjs';
 import { SheafRules } from '../data/sheaf-rules.mjs';
 import { HostRun } from '../data/host-run.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 const SEC_TIERS = ['Ivory','Blue','Green','Orange','Red','Black','Ultraviolet'];
 
 const TIER_DATA = {
@@ -230,6 +231,11 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
     div.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column;';
     div.innerHTML = this._buildSheet(this.actor, this.actor.system);
     return div;
+  }
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    PageRefs.apply(this.element, 'host');
   }
 
   _replaceHTML(result, content, _options) {

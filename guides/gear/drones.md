@@ -28,12 +28,12 @@ Drones in the system's compendium packs. 52 entries, generated from the packs; t
 | Cyberspace Designs Dalmatian | drone | 3 | 105 | 8 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/24hrs | 16,000¥ | SR3 p.312 · R3 p.178 |  |
 | Cyberspace Designs Wolfhound | drone | 3 | 210 | 12 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 3/72hrs | 60,000¥ | R3 p.177 |  |
 | Eireann-Tir Prospero | drone | 3 | 70 | 9 | 1 | 0 | 5 | 0 | 2 | 1 | 0 | 2/24hrs | 8,125¥ | R3 p.176 |  |
-| FMC TADS Salamander | drone | 4 | 60 | 6 | 2 | 0 | 4 | 0 | 2 | 3 | 0 | 2/48 hrs | 24,500¥ | R3 p.172 |  |
+| FMC TADS Salamander | drone | 4 | 60 | 6 | 2 | 0 | 4 | 0 | 2 | 3 | 0 | 8/8 days | 24,500¥ | R3 p.172 |  |
 | FMC-Stonebrooke TADS Firebird | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 3 | 0 | 9/9 days | 52,000¥ | R3 p.175 |  |
-| Ferret RPD-VI Perimeter Drone | drone | 3 | 30 | 2 | 1 | 0 | 8 | 0 | 3 | 4 | 0 | 9/9 days | 18,500¥ | R3 p.172 |  |
+| Ferret RPD-VI Perimeter Drone | drone | 3 | 30 | 2 | 1 | 0 | 8 | 0 | 3 | 4 | 0 | 2/24 hrs | 18,500¥ | R3 p.172 |  |
 | GM Mr Fix-It | drone | 4 | 10 | 2 | 1 | 0 | 8 | 0 | 3 | 1 | 0 | 2/24hrs | 27,000¥ | SSG p.122 |  |
 | GM-Nissan Doberman | drone | 3 | 70 | 8 | 2 | 6 | 2 | 0 | 2 | 1 | 0 | 8/8 days | 25,000¥ | SR3 p.311 · R3 p.174 |  |
-| GM-Nissan Spotter | drone | 3 | 200 | 35 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 3/72hrs | 45,250¥ | R3 p.175 |  |
+| GM-Nissan Spotter | drone | 4 | 200 | 35 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 3/72hrs | 45,250¥ | R3 p.175 |  |
 | GTE-Ford Retrans Unit | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/48hrs | 40,300¥ | R3 p.175 |  |
 | Gaz-Niki GNRD-71 BIS Snooper | drone | 4 | 75 | 3 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 8,500¥ | SR3 p.312 · R3 p.174 |  |
 | Generic Surv. Drone VTOL | drone | 3 | 70 | 9 | 1 | 0 | 5 | 0 | 2 | 1 | 0 | 2/24hrs | 8,125¥ | SR3 p.312 |  |

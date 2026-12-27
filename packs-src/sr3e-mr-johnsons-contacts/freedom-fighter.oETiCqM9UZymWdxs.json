@@ -18,8 +18,8 @@
           "force": 0
         },
         "quickness": {
-          "base": 5,
-          "value": 5,
+          "base": 3,
+          "value": 3,
           "mod": 0,
           "force": 0
         },
@@ -275,7 +275,8 @@
       "585c4bd9de725e95",
       "159788ad47d67fc9",
       "9461773dfcac94fb",
-      "fdf391fbb3293cdf"
+      "fdf391fbb3293cdf",
+      "1af360b29121a86c"
     ],
     "effects": [],
     "folder": "837acc16547f1aaf",
@@ -446,6 +447,38 @@
         "createdTime": 1788537621575,
         "modifiedTime": 1788537621575,
         "lastModifiedBy": null
+      }
+    },
+    "!actors.items!oETiCqM9UZymWdxs.1af360b29121a86c": {
+      "name": "Survival Kit",
+      "type": "gear",
+      "system": {
+        "quantity": 1,
+        "cost": 0,
+        "weight": 0,
+        "description": "",
+        "rating": null
+      },
+      "_id": "1af360b29121a86c",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1789435951595,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     "!actors.items!oETiCqM9UZymWdxs.23bbb170d03c4302": {

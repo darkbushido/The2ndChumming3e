@@ -1,5 +1,6 @@
 import { SR3E } from '../config.js';
 import { actorFrom } from '../data/actor-ref.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 
 export class SR3EAgentSheet extends foundry.applications.sheets.ActorSheetV2 {
 
@@ -38,6 +39,7 @@ export class SR3EAgentSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   _onRender(_context, _options) {
+    PageRefs.apply(this.element, 'agent');
     if (!this.isEditable) return;
     const html = this.element;
 

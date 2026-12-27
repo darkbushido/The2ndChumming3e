@@ -36,6 +36,7 @@ import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { VehicleMods } from '../data/vehicle-mods.mjs';
 import { ShockCharges } from '../data/shock-charges.mjs';
 import { keepValueOption } from '../data/select-keep.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 
 /** Where a spell's fetish or exclusive limit was taken · SR3 p.180 (TODO 223). Blank = the spell has no such limit. */
 const SPELL_LIMIT_SIDES = [
@@ -101,6 +102,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
   }
 
   _onRender(_context, _options) {
+    PageRefs.apply(this.element, 'item');
     this._wireMods(this.element);
     if (!this.isEditable) return;
     const html = this.element;

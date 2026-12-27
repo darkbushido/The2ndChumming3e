@@ -21,11 +21,11 @@ Projectile & Thrown Weapons in the system's compendium packs. 61 entries, genera
 | Flash-Pak | GR | 12 | 0 | Special | .2 | 3/36 hrs | 250¥ | SR3 p.283 | A blinding flash: +4 to the target numbers of anyone facing it (+2 with flare compensation); it also cancels bad-light modifiers while adding its own +2. |
 | Gas Grenade (Neuro-Stun VIII) | GR | 5 | 0 | Special | .25 | 8/4 days | 60¥ | SR3 p.283 | No blast: a gas cloud of 10 m radius that lasts 2 Combat Turns (less in wind). |
 | Heavy Crossbow | HCB | - | 5 | 6S | 4 | 6/36hrs | 750¥ | SR3 p.276 | Needs Strength 5; geared. |
-| IPE Concussion Grenade | GR | 6 | 0 | 16M Stun | .5 | 8/1wk | 70¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
-| IPE Defensive AP Grenade | GR | 6 | 0 | 15D(f) | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
-| IPE Defensive HE Grenade | GR | 6 | 0 | 15S | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
-| IPE Offensive AP Grenade | GR | 6 | 0 | 15D(f) | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
-| IPE Offensive HE Grenade | GR | 6 | 0 | 15S | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
+| IPE Concussion Grenade | GR | 5 | 0 | 16M Stun | .5 | 8/1wk | 70¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
+| IPE Defensive AP Grenade | GR | 5 | 0 | 15D(f) | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
+| IPE Defensive HE Grenade | GR | 5 | 0 | 15S | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
+| IPE Offensive AP Grenade | GR | 5 | 0 | 15D(f) | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
+| IPE Offensive HE Grenade | GR | 5 | 0 | 15S | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |
 | Light Crossbow | LCB | 2 | 3 | 6L | 2 | 4/36hrs | 300¥ | SR3 p.276 | Needs Strength 3; hand-cocked. |
 | Medium Crossbow | MCB | 2 | 4 | 6M | 3 | 5/36hrs | 500¥ | SR3 p.276 | Needs Strength 4; geared. |
 | Net | other | 2 | 0 | None | 4 | 5/48hrs | 500¥ | CC p.14 | A thrown net: a Throwing Test against Dodge; the target is trapped if successes reach half Quickness; Barrier 6 to cut free. |

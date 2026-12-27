@@ -211,7 +211,8 @@ export async function run(t) {
   t.ok('the batch dialog is wired through wait()\'s render option',
     /handleBlastBatch[\s\S]*?render: \(_event, dialog\) => wireDialog\(dialog, dialog\.element\)/.test(actor));
   t.ok('Combat Pool starts at 0 in the batch', /class="sr-batch-cp" value="0"/.test(actor));
-  t.ok('…and is charged after the roll through spendCombatPool', /_rollWave\(pool, choice\.tn, true\)[\s\S]{0,400}actor\.spendCombatPool\(useCP\)/.test(actor));
+  t.ok('…and is charged after every roll through spendCombatPool (a cancelled typed window charges nobody, TODO 439)',
+    /firstDice\(r\.actor, pool, choice\.tn[\s\S]{0,120}if \(!roll\) return false;[\s\S]{0,600}actor\.spendCombatPool\(useCP\)/.test(actor));
   t.ok('the batch step is recorded after the dialog, naming separate NPCs',
     /'sr3e\.card\.mark', \{\s*messageId, role: stepKey,[\s\S]{0,120}data: \{ separate:/.test(actor));
   const npcBtn = sr3e.slice(sr3e.indexOf("html.querySelectorAll('.sr-blast-npc-btn')"), sr3e.indexOf("html.querySelectorAll('.sr-blast-batch-explode-btn')"));

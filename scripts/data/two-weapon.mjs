@@ -23,7 +23,7 @@ const PRIMARY_ONLY = [
   /morning\s*star/i, /stun\s*baton/i, /\bsword\b/i,
 ];
 const SECONDARY = [
-  /\bclub\b/i, /hand\s?blades?|hand\s?razors?|\bspurs?\b|^razors?\b/i, /extend\w*\s+baton/i, /fine\s?blade/i,
+  /\bclub\b/i, /hand\s?blades?|hand\s?razors?|improved\s?razors?|\bspurs?\b|^razors?\b/i, /extend\w*\s+baton/i, /fine\s?blade/i,
   /snap\s+blades?/i, /\bkatar\b/i, /knife/i, /\bkris\b/i, /nunchaku/i, /rattan/i, /\bsai\b/i, /\bsap\b/i,
   /shock\s+glove/i, /tomahawk/i, /\bwhip\b/i,
 ];
@@ -73,7 +73,7 @@ export const TwoWeapon = {
    * Combat, Edged Weapons, Whips). An implant blade filed under another category still uses the Cyber-Implant one.
    */
   offHandSkillName(weapon, baseSkill) {
-    if (/hand\s?blades?|hand\s?razors?|\bspurs?\b/i.test(String(weapon?.name ?? ''))) return 'Off-Hand Cyber-Implant Combat';
+    if (/hand\s?blades?|hand\s?razors?|improved\s?razors?|^razors\b|\bspurs?\b/i.test(String(weapon?.name ?? ''))) return 'Off-Hand Cyber-Implant Combat';
     const base = String(baseSkill ?? '').replace(/cyber[ -]implant combat/i, 'Cyber-Implant Combat');
     return `Off-Hand ${base}`;
   },

@@ -15,6 +15,7 @@ import { VehicleTypes } from '../data/vehicle-types.mjs';
 import { VehicleIcons } from '../data/vehicle-icons.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { EdgesFlaws } from '../data/edges-flaws.mjs';   // ⚖ Vehicle Empathy (TODO 434)
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 
 /** The stats `vehicle-mods.mjs` changes, as the Mods tab names them. */
 const LABELS = { armor: 'Armor', handling: 'Handling', handlingOffRoad: 'Off-road Handling', speed: 'Speed', accel: 'Acceleration',
@@ -91,6 +92,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   // Called by Foundry after every render (initial open AND re-renders).
   _onRender(context, options) {
+    PageRefs.apply(this.element, 'vehicle');
     super._onRender?.(context, options);
     if (this._selfUpdateHookId) Hooks.off('updateActor', this._selfUpdateHookId);
     this._selfUpdateHookId = Hooks.on('updateActor', (updated) => {
