@@ -5817,3 +5817,9 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.
 - [ ] Generate a Matrix Defragged host at System Rating 4: its IC's damage reads 4L, 4M or 4S (Ripper also 4L Biofeedback).
 - [ ] Deploy a hand-stocked IC on a Red host: its sheet's tier reads Red and it rolls 4 Initiative dice. Change the tier by hand: it stays.
+## 262. 🩹 Healing by the book: patches, specialisations, Spell Pool (SR3 pp.82, 129, 181, 305; JS, **reload all clients**)
+
+1. A character with **Filter: Blood** (rating 2) and a Deadly wound: 🩹 Healing → Stabilize → Trauma patch. The card's TN is 4 + dermal armor + 2, and says so.
+2. Same character carrying an **Antidote Patch [5]**: the Stabilize window says the patch gives no dice. A troll without the filter gets +4 dice (5 less dermal armor 1).
+3. A medic with **Biotech 4 (First Aid 6)**: the first aid card shows 6 dice plus the medkit's, and names the specialisation.
+4. A caster with **Sorcery 3 (Spellcasting 5)** casts Heal asking for 9 Spell Pool dice: the card rolls 5 + 5 and says the pool was capped. Only 5 Spell Pool is spent on the roll.

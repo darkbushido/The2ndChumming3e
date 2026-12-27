@@ -12893,6 +12893,32 @@ MUTANTS.push(
     source: { file: 'scripts/SR3EMatrixGenerator.js', to: 'if (codes) Object.assign(data.system', from: 'if (false) Object.assign(data.system' },
     was: "a generated IC kept the pack's Rating 6 damage at any Rating (MDF pp.40-44)",
   },
+  {
+    id: 'trauma-patch-ignores-blood-filter', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'traumaPatchTN({ dermalArmor: dermal, bloodFilter: filter })', from: 'traumaPatchTN({ dermalArmor: dermal })' },
+    was: 'a trauma patch on someone with a blood filter rolled against 4 + dermal armor only (SR3 p.129)',
+  },
+  {
+    id: 'antidote-patch-through-dermal-armor', suite: 'healing', ...HEAL,
+    method: 'antidotePatchDice',
+    was: 'an antidote patch added its whole rating in dice through dermal armor and blood filters (SR3 p.305)',
+    impl({ rating = 0 } = {}) { return rating; },
+  },
+  {
+    id: 'first-aid-ignores-specialisation', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'firstAidDice({ biotech: sk.dice,', from: 'firstAidDice({ biotech: sk.rating,' },
+    was: 'a medic with the First Aid specialisation rolled base Biotech only (SR3 p.82)',
+  },
+  {
+    id: 'heal-spell-pool-uncapped', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'SpellPoolCap.sorceryTest(asked, cast.dice)', from: 'asked' },
+    was: 'a Heal or Treat test took any number of Spell Pool dice, past the Sorcery dice (SR3 p.181)',
+  },
+  {
+    id: 'heal-spell-ignores-spellcasting', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'pool: cast.dice + pooled', from: 'pool: sorc + pooled' },
+    was: 'Heal and Treat rolled base Sorcery for a caster with the Spellcasting specialisation (SR3 p.82)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

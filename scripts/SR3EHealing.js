@@ -35,6 +35,8 @@ import { PermanentSpell } from './data/permanent-spell.mjs';
 import { actorRef } from './data/actor-ref.mjs';
 import { Orders } from './data/orders.mjs';
 import { HealingTime } from './data/healing-time.mjs';
+import { SkillRules } from './data/skill-rules.mjs';
+import { SpellPoolCap } from './data/spell-pool-cap.mjs';
 import { EdgesFlaws } from './data/edges-flaws.mjs';   // ⚖ Quick Healer (SRComp p.21, TODO 432)
 
 const LEVEL_NAME = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
@@ -414,6 +416,24 @@ export class SR3EHealing {
     return r;
   }
 
+  /** Rating of an installed blood filter ("Filter: Blood", SR3 p.302), built into a limb or not; 0 without one. */
+  static bloodFilterRating(actor) {
+    let r = 0;
+    for (const i of CyberCapacity.flatten(actor?.items ?? [])) {
+      if ((i.type === 'cyberware' || i.type === 'bioware') && /^\s*(filter:\s*blood|blood\s+filter)/i.test(String(i.name ?? ''))) r += itemRating(i) || 1;
+    }
+    return r;
+  }
+
+  /**
+   * The dice an antidote patch adds to a stabilization test (SR3 p.305): its rating, less any dermal
+   * armor; a blood filtration implant makes every patch but the trauma patch ineffective.
+   */
+  static antidotePatchDice({ rating = 0, dermalArmor = 0, bloodFilter = 0 } = {}) {
+    if (Number(bloodFilter) > 0) return 0;
+    return Math.max(0, (Number(rating) || 0) - (Number(dermalArmor) || 0));
+  }
+
   /**
    * Dice from the `healing` situation — Rapid Healing (SR3 p.170: Body *"for Healing Tests, and
    * crippling-injury tests"*) and anything else a GM or item puts there. They ride the Wound
@@ -435,6 +455,24 @@ export class SR3EHealing {
     }
     return best;
   }
+
+  /**
+   * A skill for a test its specialisation covers (SR3 p.82): the specialisation's rating is the base plus
+   * its bonus. An unlearned skill (rating 0) gets none. `dice` is what is rolled.
+   */
+  static specSkill(actor, skillRe, specRe) {
+    let best = { rating: 0, bonus: 0, dice: 0 };
+    for (const i of (actor?.items ?? [])) {
+      if (i.type !== 'skill' || !skillRe.test(String(i.system?.skillName || i.name))) continue;
+      const rating = Number(i.system?.rating) || 0;
+      const bonus = rating > 0 ? SkillRules.specBonus(i.system, specRe) : 0;
+      if (rating + bonus > best.dice) best = { rating, bonus, dice: rating + bonus };
+    }
+    return best;
+  }
+
+  static firstAidSkill(actor) { return SR3EHealing.specSkill(actor, /^biotech/i, /^first\s*aid$/i); }
+  static spellSkill(actor)    { return SR3EHealing.specSkill(actor, /^sorcery/i, /spellcasting/i); }
 
   static _state(actor) {
     const w = actor.system?.wounds ?? {};
@@ -628,7 +666,7 @@ export class SR3EHealing {
     const chk = (f, label, on, note = '') => `<label style="display:flex;gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-f="${f}" ${on ? 'checked' : ''}/> ${label}${note ? ` <span style="font-size:11px;color:var(--sr-muted)">${note}</span>` : ''}</label>`;
     const sel = (f, opts) => `<select data-f="${f}">${opts.map(([v, l, on]) => `<option value="${v}" ${on ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
     const cond = f => sel(f, [['good', 'Good'], ['bad', 'Bad (+1) — a city street'], ['terrible', 'Terrible (+3) — street, rain, gunfire']]);
-    const biotechOf = a => H._skill(a, /^biotech/i)?.rating ?? -1;
+    const biotechOf = a => (H._skill(a, /^biotech/i) ? H.firstAidSkill(a).dice : -1);
 
     switch (step) {
       case 'stun': {
@@ -660,13 +698,14 @@ export class SR3EHealing {
           ${s.record.magicHealed ? '<div style="color:var(--sr-amber);font-size:11px">⚠ Magic has already been used on these injuries — Biotech cannot help (p.129).</div>' : ''}`);
         if (!f) return;
         const medic = SR3EHealing.actor(f.medicId);
-        const sk = H._skill(medic, /^biotech/i);
+        const sk = H.firstAidSkill(medic);
         const medkitNow = f.medkit ? (H.findEquipment([medic, patient], 'medkit') ?? medkit) : null;
         const kitRating = medkitNow ? (medkitNow.rating || H.MEDKIT_BIOTECH) : 0;
         const savior = /savior/i.test(medkitNow?.name ?? '');
         const tn = H.firstAidTN({ level: s.level, awakened: s.awakened, awakenedApplied: f.awakenedApplied !== false,
                                   conditions: f.conditions, body: s.body, medkit: f.medkit, savior });
-        const dice = H.firstAidDice({ biotech: sk?.rating ?? 0, medkitRating: f.medkit ? kitRating : 0 });
+        const dice = H.firstAidDice({ biotech: sk.dice, medkitRating: f.medkit ? kitRating : 0 });
+        if (sk.bonus) dice.note += ` (Biotech ${sk.rating}, First Aid specialisation ${sk.dice}, SR3 p.82)`;
         return H._post(patient, {
           step, rollerId: medic.id, pool: dice.dice, tn: tn.tn, level: s.level,
           defaulting: dice.defaulting, linkedAttr: 'intelligence', skillName: 'Biotech',
@@ -702,15 +741,18 @@ export class SR3EHealing {
           ${s.record.magicHealed ? '<div style="color:var(--sr-amber);font-size:11px">⚠ Already magically healed — a second healing spell has no effect (p.194).</div>' : ''}`);
         if (!f) return;
         const c = SR3EHealing.actor(f.casterId);
-        const sorc = H._skill(c, /^sorcery/i)?.rating ?? 0;
+        const cast = H.spellSkill(c);
+        const sorc = cast.rating;
         const force = Math.max(1, parseInt(f.force) || 1);
+        const asked = Math.max(0, parseInt(f.spellPool) || 0);
+        const pooled = SpellPoolCap.sorceryTest(asked, cast.dice);   // no more Spell Pool than Sorcery dice (SR3 p.181)
         return H._post(patient, {
-          step, rollerId: c.id, pool: sorc + Math.max(0, parseInt(f.spellPool) || 0), tn: H.healSpellTN(s.essence),
-          spell: f.spell, force, level: s.level, spellPool: Math.max(0, parseInt(f.spellPool) || 0), sorcery: sorc,
+          step, rollerId: c.id, pool: cast.dice + pooled, tn: H.healSpellTN(s.essence),
+          spell: f.spell, force, level: s.level, spellPool: pooled, sorcery: sorc,
           withinHour: f.withinHour,
           title: `✨ ${f.spell === 'treat' ? 'Treat' : 'Heal'} (Force ${force}) — ${c.name} on ${patient.name}`,
           rollLabel: `Roll Sorcery (${c.name})`,
-          lines: [`Sorcery ${sorc}${f.spellPool > 0 ? ` + ${f.spellPool} Spell Pool` : ''} vs TN <strong>${H.healSpellTN(s.essence)}</strong> (10 − Essence)`,
+          lines: [`Sorcery ${sorc}${cast.bonus ? ` (Spellcasting ${cast.dice})` : ''}${pooled > 0 ? ` + ${pooled} Spell Pool` : ''}${asked > pooled ? ` (capped at the Sorcery dice, p.181)` : ''} vs TN <strong>${H.healSpellTN(s.essence)}</strong> (10 − Essence)`,
                   `Up to ${force} box${force === 1 ? '' : 'es'} healed. Drain ${Math.max(2, Math.floor(force / 2) + (f.spell === 'treat' ? -1 : 0))}${s.level || 'L'} — the patient's wound level.`,
                   f.spell === 'treat' && !f.withinHour ? '⚠ Treat after an hour has no effect (p.194).' : '',
                   s.record.magicHealed ? '⚠ Already magically healed — no effect (p.194).' : ''],
@@ -815,18 +857,19 @@ export class SR3EHealing {
         const unit = H.findEquipment([patient], 'stabilization');
         const trauma = H.findEquipment([patient], 'trauma');
         const antidote = H.findEquipment([patient], 'antidote');
+        const dermal = H.dermalArmorRating(patient), filter = H.bloodFilterRating(patient);
+        const bonus = H.antidotePatchDice({ rating: antidote?.rating, dermalArmor: dermal, bloodFilter: filter });
         const f = await H._form(`🚑 Stabilize — ${patient.name}`, `
           <div style="font-size:12px;margin-bottom:4px">Overflow ${s.overflow} of ${s.bodyNatural} — a box every ${s.bodyNatural || 1} Combat Turns; death past Body (p.125).</div>
           ${row('How', sel('how', [
             ['unit', `Stabilization unit — automatic${unit ? ` (${esc(unit.name)})` : ' (none carried)'}`, !!unit],
             ['firstaid', 'First aid (Biotech, TN 10) — one success', !unit],
             ['self', 'The patient\'s own Body (natural, TN 10)'],
-            ['trauma', `Trauma patch — Body vs 4 + dermal armor${trauma ? ` (${esc(trauma.name)})` : ' (none carried)'}`],
+            ['trauma', `Trauma patch — Body vs 4 + dermal armor + blood filter${trauma ? ` (${esc(trauma.name)})` : ' (none carried)'}`],
             ['spell', 'Stabilize spell (Force ≥ overflow; TN 4 + minutes)']]))}
           ${row('Minutes since the Deadly damage', '<input type="number" data-f="minutes" value="1" min="0" style="width:60px"/>')}
-          ${antidote ? `<div style="font-size:11px;color:var(--sr-muted)">${esc(antidote.name)}: add its rating (${antidote.rating}) in dice to stabilization tests (p.305).</div>` : ''}`);
+          ${antidote ? `<div style="font-size:11px;color:var(--sr-muted)">${esc(antidote.name)}: ${filter ? 'no dice — a blood filter stops it' : `+${bonus} dice on stabilization tests (rating ${antidote.rating}${dermal ? ` − dermal armor ${dermal}` : ''})`} (p.305).</div>` : ''}`);
         if (!f) return;
-        const bonus = antidote?.rating ?? 0;
         if (f.how === 'unit') {
           return H._postAction(patient, `🚑 Stabilization unit — ${patient.name}`,
             ['Stabilization units automatically stabilize any person placed inside (p.305); healing tests while in it get −2.'],
@@ -843,7 +886,7 @@ export class SR3EHealing {
           const c = SR3EHealing.actor(g.casterId), force = Math.max(1, parseInt(g.force) || 1);
           const st = H.stabilizeSpell({ force, overflow: s.overflow, minutes: parseInt(f.minutes) || 0 });
           return H._post(patient, {
-            step: 'stabspell', rollerId: c.id, pool: H._skill(c, /^sorcery/i)?.rating ?? 0, tn: st.tn, force,
+            step: 'stabspell', rollerId: c.id, pool: H.spellSkill(c).dice, sorcery: H.spellSkill(c).rating, tn: st.tn, force,
             effective: st.effective, title: `✨ Stabilize (Force ${force}) — ${c.name} on ${patient.name}`, rollLabel: `Roll Sorcery (${c.name})`,
             lines: [`Sorcery vs TN <strong>${st.tn}</strong> (4 + ${parseInt(f.minutes) || 0} minutes)`,
                     st.effective ? `Force ${force} ≥ overflow ${s.overflow}: one success stabilizes; no Body Test for death is needed.`
@@ -851,13 +894,12 @@ export class SR3EHealing {
                     `Drain ${Math.max(2, Math.floor(force / 2) + 1)}M (+1(M)).`],
           });
         }
-        const dermal = H.dermalArmorRating(patient);
-        const tn = f.how === 'trauma' ? H.traumaPatchTN({ dermalArmor: dermal }) : 10;
+        const tn = f.how === 'trauma' ? H.traumaPatchTN({ dermalArmor: dermal, bloodFilter: filter }) : 10;
         return H._post(patient, {
           step: 'selfstab', rollerId: SR3EHealing.ref(patient), pool: s.bodyNatural + bonus, tn, skipWoundMod: true, trauma: f.how === 'trauma',
           title: `🚑 ${f.how === 'trauma' ? 'Trauma patch' : 'Self-stabilization'} — ${patient.name}`, rollLabel: 'Roll natural Body',
           lines: [`Natural Body ${s.bodyNatural}${bonus ? ` + antidote patch ${bonus}` : ''} vs TN <strong>${tn}</strong>`
-                    + (f.how === 'trauma' && dermal ? ` (4 + dermal armor ${dermal})` : ''),
+                    + (f.how === 'trauma' && (dermal || filter) ? ` (4${dermal ? ` + dermal armor ${dermal}` : ''}${filter ? ` + blood filter ${filter}` : ''})` : ''),
                   'Success: stabilized — no more boxes of overflow. Failure: dies once overflow exceeds Body (p.129).',
                   f.how === 'trauma' ? 'A trauma patch makes permanent damage likelier (+2 on that test).' : ''],
         });
@@ -1142,7 +1184,7 @@ export class SR3EHealing {
       case 'stabspell': {
         const caster = SR3EHealing.actor(ctx.rollerId);
         if (caster) await caster._postDrainCard({ drainTNOverride: Math.max(2, Math.floor(ctx.force / 2) + 1), drainLevel: 'M',
-          drainIsPhysical: ctx.force > (caster.system?.attributes?.magic?.value ?? 0), spellName: 'Stabilize', force: ctx.force, sorceryRating: ctx.pool });
+          drainIsPhysical: ctx.force > (caster.system?.attributes?.magic?.value ?? 0), spellName: 'Stabilize', force: ctx.force, sorceryRating: ctx.sorcery ?? ctx.pool });
         const ok = n > 0 && ctx.effective;
         return H._postAction(patient, `✨ Stabilize — ${ok ? 'stabilized' : 'no effect'}`,
           [ok ? 'Vital functions stabilized; no Body Test for death is needed (p.194).'

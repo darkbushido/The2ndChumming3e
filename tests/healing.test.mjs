@@ -5,6 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 installGame({});
 const { SR3EHealing: H } = await import('../scripts/SR3EHealing.js');
@@ -301,6 +302,32 @@ export async function run(t) {
   const lines = H._lines(['plain', H._timeBox('12 days', 'sub'), '']);
   t.ok('a time box goes onto the card as a block, text as a line, blanks dropped',
     lines.includes('<div class="sr-heal-line">plain</div>') && lines.includes('class="sr-heal-time"') && !lines.includes('sr-heal-line"></div>'));
+
+  /* ── Patches against dermal armor and blood filters (pp.129, 305) ────────────────── */
+  t.is('antidote patch: its rating in dice', H.antidotePatchDice({ rating: 5 }), 5);
+  t.is('…less the dermal armor', H.antidotePatchDice({ rating: 5, dermalArmor: 2 }), 3);
+  t.is('…never below 0', H.antidotePatchDice({ rating: 1, dermalArmor: 2 }), 0);
+  t.is('…and nothing through a blood filter', H.antidotePatchDice({ rating: 6, bloodFilter: 1 }), 0);
+  t.is('an installed "Filter: Blood" is read with its rating',
+    H.bloodFilterRating({ items: [{ type: 'cyberware', name: 'Filter: Blood', system: { rating: 3 } }, { type: 'cyberware', name: 'Filter: Air', system: { rating: 6 } }] }), 3);
+  {
+    const src = readSource('scripts/SR3EHealing.js');
+    t.ok('the trauma patch TN is given the blood filter', /traumaPatchTN\(\{ dermalArmor: dermal, bloodFilter: filter \}\)/.test(src));
+    t.ok('the stabilization dice go through antidotePatchDice', /const bonus = H\.antidotePatchDice\(\{/.test(src));
+  }
+
+  /* ── Specialisations (p.82) and the Spell Pool cap (p.181) ──────────────────────── */
+  const skilled = (name, rating, spec) => ({ items: [{ type: 'skill', name, system: { rating, specialisations: spec ? [{ name: spec, level: 2 }] : [] } }] });
+  t.is('Biotech 4 with First Aid rolls 6', H.firstAidSkill(skilled('Biotech', 4, 'First Aid')).dice, 6);
+  t.is('another Biotech specialisation adds nothing', H.firstAidSkill(skilled('Biotech', 4, 'Surgery')).dice, 4);
+  t.is('an unlearned skill gains nothing', H.firstAidSkill(skilled('Biotech', 0, 'First Aid')).dice, 0);
+  t.is('Sorcery 5 with Spellcasting casts Heal with 7', H.spellSkill(skilled('Sorcery', 5, 'Spellcasting')).dice, 7);
+  {
+    const src = readSource('scripts/SR3EHealing.js');
+    t.ok('the first aid card counts the specialisation', /firstAidDice\(\{ biotech: sk\.dice,/.test(src) && /const sk = H\.firstAidSkill\(medic\)/.test(src));
+    t.ok('Spell Pool on a healing spell is capped at the Sorcery dice', /const pooled = SpellPoolCap\.sorceryTest\(asked, cast\.dice\)/.test(src));
+    t.ok('Heal, Treat and Stabilize roll the Spellcasting specialisation', /pool: cast\.dice \+ pooled/.test(src) && /pool: H\.spellSkill\(c\)\.dice/.test(src));
+  }
 
   /* ── Wiring (source level — the sheets and hooks cannot be imported) ────────────── */
   const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
