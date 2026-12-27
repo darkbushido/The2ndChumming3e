@@ -29,4 +29,18 @@ export async function run(t) {
   t.is('a Biofeedback utility of the agent\'s is kept', agent([{ name: 'Attack: Blackout — Moderate (Biofeedback)', multiplier: 10 }], deck(8, 'D')), '4M bio');
   t.ok('blank IC damage falls back to the stat block, then (Rating)L', /IcDamage\.forType\(sys\.icType, rating\)\?\.damage \|\| `\$\{rating\}L`/.test(actor));
   t.ok('Firewall: the host the IC is running on, before the one it is stocked on', /if \(running\) return running\.system\.securityTierThreshold/.test(actor));
+
+  /* ── The decker ────────────────────────────────────────────────────────────── */
+  t.eq('Tortoise +2, no other mode (MDF pp.10, 15)', ['TRM', 'AR', 'VR-Cold', 'VR-Hot', ''].map(m => MdfRules.tortoisePenalty(m)), [2, 0, 0, 0, 0]);
+  t.ok('…part of the penalty every decker roll takes', /return this\._matrixDeckPenalty\(\) \+ this\._matrixTortoisePenalty\(\);/.test(actor));
+  t.ok('…and of log on / log off', /test\.tn \+= actor\._matrixTortoisePenalty/.test(readSource('scripts/SR3EHostRun.js')));
+  t.ok('a prompt with Overwatch on rolls Hacking', MdfRules.isHackingPrompt({ overwatchOnFail: true }));
+  t.ok('…as does the shipped Reboot Node (MDF p.19)', MdfRules.isHackingPrompt({ name: 'Reboot Node', test: 'Passcodes or Hacking vs Sys/Sec', overwatchOnFail: false }));
+  t.ok('…and a Computer prompt does not', !MdfRules.isHackingPrompt({ name: 'Host Services', test: 'Computer vs System' }));
+  t.ok('the host alert reaches Hacking tests only (MDF p.25)', /const alertPenalty = isHacking \? /.test(actor));
+  t.ok('the Hacking action rolls Hacking, never Computer outright (MDF p.11)', /const hackSkill = this\.items\.find\(i => i\.type === 'skill' && \/hacking\/i\.test/.test(actor));
+  t.ok('an attack utility that misses the Threshold adds no Overwatch (MDF p.23)', /if \(!pc\.isOffensive && pc\.hostActorId/.test(actor));
+  const rolls = [6, 2, 3, 6, 6, 1];
+  t.eq('an IC defence rolls its sixes again', MdfRules.iconDefence(3, 8, () => rolls.shift()), { faces: [8, 3, 12], hits: 2 });
+  t.ok('…against its own TN', /MdfRules\.iconDefence\(icRating, icTN,/.test(actor));
 }

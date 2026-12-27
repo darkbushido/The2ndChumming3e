@@ -246,11 +246,25 @@ export class SR3EActor extends Actor {
   /* ------------------------------------------------------------------ */
 
   _matrixTNPenalty() {
+    return this._matrixDeckPenalty() + this._matrixTortoisePenalty();
+  }
+
+  _matrixDeckPenalty() {
     const deckId = this.system.equippedCyberdeck ?? '';
     if (!deckId) return 0;
     const deck  = this.items.get(deckId);
     const boxes = deck?.system?.damage?.matrixConditionMonitor?.current ?? 0;
     return MdfRules.matrixCMPenalty(boxes);   // MDF p.12: +1 at box 1, +2 at 3, +3 at 6, +4 at 10
+  }
+
+  _matrixTortoisePenalty() {
+    return SR3EActor.matrixIsOrthodox() ? 0 : MdfRules.tortoisePenalty(this.system.matrixUserMode);
+  }
+
+  /** The penalty by name, for a dialog's note: "Deck damage +2, Tortoise +2". */
+  _matrixPenaltyLabel() {
+    const deck = this._matrixDeckPenalty(), tortoise = this._matrixTortoisePenalty();
+    return [deck ? `Deck damage +${deck}` : '', tortoise ? `Tortoise +${tortoise}` : ''].filter(Boolean).join(', ');
   }
 
   async rollCybercombat() {
@@ -272,7 +286,7 @@ export class SR3EActor extends Actor {
     let level = null;
     const mcmPenalty = this._matrixTNPenalty?.() ?? 0;
     const mcmNote = mcmPenalty > 0
-      ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN on all matrix rolls</p>`
+      ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ ${this._matrixPenaltyLabel()} TN on all matrix rolls</p>`
       : '';
 
     const targetOptions = targets.map(a => {
@@ -886,7 +900,7 @@ export class SR3EActor extends Actor {
         }).join('')
       : null;
     const mcmNote = mcmPenalty > 0
-      ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN penalty included in default TN</p>`
+      ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ ${this._matrixPenaltyLabel()} TN included in default TN</p>`
       : '';
     const alertNote = firstAlertPenalty > 0
       ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-amber)">⚠ Host alert: +${firstAlertPenalty} TN included in default TN</p>`
@@ -994,11 +1008,11 @@ export class SR3EActor extends Actor {
     const sys = this.system;
     const d   = sys.derived ?? {};
 
-    const hackSkill      = this.items.find(i => i.type === 'skill' && /hacking|computer/i.test(i.name));
+    const hackSkill = this.items.find(i => i.type === 'skill' && /hacking/i.test(i.name));   // Computer only by default (MDF p.11)
     const isDefaulting   = !hackSkill;
     const mcmPenalty     = this._matrixTNPenalty();
     const mcmNote        = mcmPenalty > 0
-      ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN penalty included in default TN</p>`
+      ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ ${this._matrixPenaltyLabel()} TN included in default TN</p>`
       : '';
 
     const hostActors = game.actors.filter(a => a.type === 'host' && game.sr3e.isLiveActor(a));
@@ -1019,7 +1033,7 @@ export class SR3EActor extends Actor {
       const def = await game.sr3e.SR3EItem.promptDefaultChoice(this, {
         linkedAttr: 'intelligence',
         title:      `Defaulting — ${this.name}`,
-        message:    `${this.name} has no <strong>Hacking/Computer</strong> skill — choose how to default:`,
+        message:    `${this.name} has no <strong>Hacking</strong> skill (it defaults to Computer) — choose how to default:`,
       });
       if (!def) return false;   // cancelled
       hackRating    = def.pool;
@@ -1148,7 +1162,7 @@ export class SR3EActor extends Actor {
     const sys = this.system;
     const d   = sys.derived ?? {};
 
-    const isHacking    = promptData.overwatchOnFail ?? false;
+    const isHacking    = MdfRules.isHackingPrompt(promptData);
     const grantsAccess = promptData.grantsAccess ?? false;
     const promptName   = promptData.name ?? 'Node Action';
     const requiresMark = promptData.requiresMark ?? false;
@@ -1162,8 +1176,8 @@ export class SR3EActor extends Actor {
       if (!proceed) return false;
     }
 
-    const skillName     = isHacking ? 'hacking' : 'computer';
-    const skill         = this.items.find(i => i.type === 'skill' && new RegExp(skillName, 'i').test(i.name));
+    const skill         = isHacking ? this.items.find(i => i.type === 'skill' && /hacking/i.test(i.name))
+      : WeaponSkill.computer(this.items);   // never Computer B/R
     const isDefaulting  = !skill;
     const skillLabel    = isHacking ? 'Hacking' : 'Computer';
     const mcmPenalty    = this._matrixTNPenalty?.() ?? 0;
@@ -1188,11 +1202,11 @@ export class SR3EActor extends Actor {
 
     const hostId     = sys.activeHostId ?? '';
     const hostActor  = hostId ? actorFrom(hostId) : null;
-    const alertPenalty = hostActor?.system?.derived?.alertTNPenalty ?? 0;
+    const alertPenalty = isHacking ? (hostActor?.system?.derived?.alertTNPenalty ?? 0) : 0;   // MDF p.25: Hacking tests
     const defaultTN  = (hostActor?.system?.systemRating ?? 6) + mcmPenalty + alertPenalty + defTnMod;   // defaulting TN modifier baked in
     const threshold  = isHacking ? (hostActor?.system?.securityTierThreshold ?? 0) : 0;
 
-    const mcmNote   = mcmPenalty > 0 ? `<p style="margin:0 0 6px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN</p>` : '';
+    const mcmNote   = mcmPenalty > 0 ? `<p style="margin:0 0 6px;font-size:11px;color:var(--sr-red)">⚠ ${this._matrixPenaltyLabel()} TN</p>` : '';
     const alertNote = alertPenalty > 0 ? `<p style="margin:0 0 6px;font-size:11px;color:var(--sr-amber)">⚠ Host alert: +${alertPenalty} TN</p>` : '';
 
     let hackPoolDice = 0;
@@ -4708,7 +4722,7 @@ _prepareCharacter(sys, attr) {
         const pc = state.programContext;
 
         // Overwatch check
-        if (pc.hostActorId && (pc.securityThreshold ?? 0) > 0 && successes < pc.securityThreshold) {
+        if (!pc.isOffensive && pc.hostActorId && (pc.securityThreshold ?? 0) > 0 && successes < pc.securityThreshold) {
           await SR3EActor._incrementOverwatch(pc.hostActorId, pc.actorId);
         }
 
@@ -4718,22 +4732,18 @@ _prepareCharacter(sys, attr) {
           const icRating = targetIC?.system?.rating ?? 1;
           const icName   = targetIC?.name ?? 'IC';
 
-          let icHits = 0;
-          const icFaces = [];
-          for (let i = 0; i < icRating; i++) {
-            const f = Math.floor(Math.random() * 6) + 1;
-            icFaces.push(f);
-            if (f >= state.tn) icHits++;
-          }
-
+          const icTN = SR3EActor.matrixIsOrthodox() ? state.tn : MdfRules.iconTN(targetIC?.system?.woundValue);
+          const { faces: icFaces, hits: icHits } = MdfRules.iconDefence(icRating, icTN, () => Math.floor(Math.random() * 6) + 1);
           const netHits = Math.max(0, successes - icHits);
           stagingHtml = `
             <div class="sr-staging-result" style="color:var(--sr-muted)">
-              💻 ${icName} defends: ${icRating}d6 vs TN ${state.tn} → [${icFaces.join(', ')}] = <strong>${icHits}</strong> hit${icHits !== 1 ? 's' : ''}
+              💻 ${icName} defends: ${icRating}d6 vs TN ${icTN} → [${icFaces.join(', ')}] = <strong>${icHits}</strong> hit${icHits !== 1 ? 's' : ''}
             </div>`;
 
           if (netHits <= 0) {
-            stagingHtml += '<div class="sr-staging-result sr-soak-blocked">✅ IC blocks all hits — no effect!</div>';
+            stagingHtml += icHits > successes
+              ? `<div class="sr-staging-result">⚠ ${icName} wins the exchange: its attack lands on you (MDF p.26). The GM resolves it.</div>`
+              : '<div class="sr-staging-result sr-soak-blocked">✅ IC blocks all hits — no effect!</div>';
           } else {
             const staged = SR3EItem.stageDamage(pc.damageBase, netHits);
             const trackLabel = pc.biofeedback ? 'Biofeedback' : 'Overload';

@@ -17,6 +17,31 @@ export const MdfRules = {
   /** Every icon's Matrix Condition Monitor has ten boxes, IC and agents included (MDF pp.12, 26, 36). */
   ICON_BOXES: 10,
 
+  /** Tortoise ('TRM') adds +2 to every test to run the Matrix or fight in it (MDF pp.10, 15). */
+  tortoisePenalty(userMode) {
+    return userMode === 'TRM' ? 2 : 0;
+  },
+
+  /**
+   * Does a node prompt roll Hacking (against the Threshold, with Overwatch) rather than Computer? The shipped
+   * Reboot Node prompt has its Overwatch flag off on existing hosts, so it is recognised by name (MDF p.19).
+   */
+  isHackingPrompt(prompt) {
+    if (prompt?.overwatchOnFail) return true;
+    return prompt?.name === 'Reboot Node' && /passcodes or hacking/i.test(prompt?.test ?? '');
+  },
+
+  /** Successes of an icon's Cybercombat dice against `tn`, sixes rolled again (MDF p.26). */
+  iconDefence(dice, tn, d6) {
+    const faces = [];
+    for (let i = 0; i < dice; i++) {
+      let face = d6(), total = face;
+      while (face === 6 && total < tn) { face = d6(); total += face; }
+      faces.push(total);
+    }
+    return { faces, hits: faces.filter(f => f >= tn).length };
+  },
+
   /** An IC's or agent's cybercombat TN: base 4 plus its own condition monitor (MDF pp.12, 26). */
   iconTN(boxes) {
     return 4 + MdfRules.matrixCMPenalty(boxes);

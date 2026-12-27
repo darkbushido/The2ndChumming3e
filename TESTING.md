@@ -5811,3 +5811,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] An agent with *Attack: Deadly (Overload)* attacks at (its Rating)D; with no utilities and no better deck utility, at (Rating)L.
 - [ ] An IC with its damage field cleared attacks with its stat block's code (Killer: Serious, ARis: Light).
 - [ ] An IC deployed but not listed as stocked resists with the host's Security Threshold as Firewall.
+- [ ] Tortoise mode: every matrix dialog names *Tortoise +2* and its TN is 2 higher; the log on card too.
+- [ ] A decker with Computer listed above Hacking: ⚡ Hacking rolls Hacking. With no Hacking skill the default window opens.
+- [ ] With a host alert up, a Computer node prompt's TN is unchanged and a Hacking one is +2. Reboot Node asks for Hacking.
+- [ ] Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.

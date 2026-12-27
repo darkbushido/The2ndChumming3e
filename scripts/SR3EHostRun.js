@@ -217,6 +217,7 @@ export class SR3EHostRun {
         test.tn += def.tnMod ?? 0;
       }
     }
+    test.tn += actor._matrixTortoisePenalty?.() ?? 0;   // MDF pp.10, 15
     game.sr3e.SR3EActionLedger?.begin(actor);
     game.sr3e.SR3EActionLedger?.charge(actor, 'matrixAction', test.label);
     await game.sr3e.SR3EActor.rollThen(actor, Math.max(1, pool), test.tn, {
