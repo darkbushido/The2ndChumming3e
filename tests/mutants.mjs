@@ -12828,6 +12828,31 @@ MUTANTS.push(
     source: { file: 'scripts/sr3e.js', to: 'stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true', from: "power: t.power, level: t.level, isStun: false, armorType: 'ballistic', label: 'Confined Blast'" },
     was: 'the sidebar Chunky Salsa soak button named fields the soak card never reads, so it had no Power',
   },
+  {
+    id: 'mdf-icon-tn-unhurt', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'iconTN',
+    was: "an IC's or agent's own Matrix damage never raised its cybercombat TN (MDF p.12)",
+    impl() { return 4; },
+  },
+  {
+    id: 'mdf-agent-attack-deck-only', suite: 'matrix-defragged-check', module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'forAgent',
+    was: "an agent's own Attack utility was ignored, and a weaker shared one replaced its (Rating)L (MDF p.36)",
+    impl(rating, _utilities, deck) { return deck ?? { item: { name: 'Attack' }, rating, level: 'L', biofeedback: false, stated: true }; },
+  },
+  {
+    id: 'mdf-icon-boxes-twice-rating', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: ': MdfRules.ICON_BOXES;\n    sys.derived.initiative', from: ': (sys.rating ?? 1) * 2;\n    sys.derived.initiative' },
+    was: "an agent's condition monitor had Rating x 2 boxes instead of ten (MDF pp.12, 36)",
+  },
+  {
+    id: 'mdf-ic-blank-damage-serious', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'IcDamage.forType(sys.icType, rating)?.damage || `${rating}L`', from: '`${rating}S`' },
+    was: 'an IC with a blank damage code attacked at Serious (MDF p.36)',
+  },
+  {
+    id: 'mdf-ic-firewall-stocked-only', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'if (running) return running.system.securityTierThreshold ?? 0;', from: '' },
+    was: 'an IC running on a host it was not stocked on had no Firewall (MDF p.36)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

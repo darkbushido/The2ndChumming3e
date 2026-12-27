@@ -173,11 +173,12 @@ export class SR3EActor extends Actor {
 
   _prepareIC(sys) {
     if (!sys.derived) sys.derived = {};
-    sys.derived.woundMax   = (sys.rating ?? 1) * 2;
     sys.derived.initiative = sys.rating ?? 1;
     // Orthodox SR3 (SR3 Core p.223): Blue=1d6 Green=2d6 Orange=3d6 Red=4d6
     // Defragged uses hostSecurityTier; orthodox uses linked host's orthodoxSecurityCode.
     const isOrthodox = (() => { try { return game.settings.get('The2ndChumming3e', 'matrixRuleset') === 'orthodox'; } catch { return false; } })();
+    // Defragged: ten boxes like every icon (MDF p.12). Orthodox keeps its own figure.
+    sys.derived.woundMax = isOrthodox ? (sys.rating ?? 1) * 2 : MdfRules.ICON_BOXES;
     if (isOrthodox) {
       const hostActor = (sys.activeHostId) ? actorFrom(sys.activeHostId) : null;
       const secCode   = hostActor?.system?.orthodoxSecurityCode ?? 'Green';
@@ -192,7 +193,7 @@ export class SR3EActor extends Actor {
 
   _prepareAgent(sys) {
     if (!sys.derived) sys.derived = {};
-    sys.derived.woundMax   = (sys.rating ?? 1) * 2;
+    sys.derived.woundMax   = SR3EActor.matrixIsOrthodox() ? (sys.rating ?? 1) * 2 : MdfRules.ICON_BOXES;
     sys.derived.initiative = sys.rating ?? 1;
     const tierDice = { Ivory: 0, Blue: 1, Green: 2, Orange: 3, Red: 4, Black: 4, Ultraviolet: 4 };
     sys.derived.initiativeDice = tierDice[sys.hostSecurityTier ?? 'Green'] ?? 2;
@@ -208,13 +209,20 @@ export class SR3EActor extends Actor {
   /*  Matrix combat — shared helpers                                     */
   /* ------------------------------------------------------------------ */
 
+  /** The world runs the Orthodox ruleset (the Defragged rules below then stay out of the way). */
+  static matrixIsOrthodox() {
+    try { return game.settings.get('The2ndChumming3e', 'matrixRuleset') === 'orthodox'; } catch { return false; }
+  }
+
   // Returns the Firewall rating that acts as armor when actorId soaks matrix damage:
-  //   IC   → host's Security Threshold (neither IC nor host has a Firewall stat)
-  //   Agent → operator's cyberdeck Firewall (agent runs on the operator's deck)
+  //   IC   → the Security Threshold of the host it is running on, else of the host it is stocked on
+  //   Agent → operator's cyberdeck Firewall, else its host's Security Threshold (MDF p.36)
   static _getMatrixFirewall(actorId) {
     const actor = actorFrom(actorId);
     if (!actor) return 0;
+    const running = actor.system.activeHostId ? actorFrom(actor.system.activeHostId) : null;
     if (actor.type === 'ic') {
+      if (running) return running.system.securityTierThreshold ?? 0;
       for (const host of game.actors.filter(a => a.type === 'host')) {
         if ((host.system.stockedIC ?? []).some(r => r.actorId === actorId)) {
           return host.system.securityTierThreshold ?? 0;
@@ -224,11 +232,11 @@ export class SR3EActor extends Actor {
     }
     if (actor.type === 'agent') {
       const operatorId = actor.system.operatorActorId ?? '';
-      const operator   = actorFrom(operatorId);
-      if (!operator) return 0;
-      const deckId = operator.system.equippedCyberdeck ?? '';
+      const operator   = operatorId ? actorFrom(operatorId) : null;
+      const deckId = operator?.system.equippedCyberdeck ?? '';
       const deck   = deckId ? operator.items.get(deckId) : null;
-      return deck?.system?.attributes?.firewall?.base ?? 0;
+      if (deck) return deck.system?.attributes?.firewall?.base ?? 0;
+      return running?.system.securityTierThreshold ?? 0;
     }
     return 0;
   }
@@ -383,11 +391,13 @@ export class SR3EActor extends Actor {
 
     if (actor.type === 'ic') {
       const rating   = sys.rating ?? 1;
-      const dmgCode  = sys.damage?.trim() || `${rating}S`;
+      // Blank damage: the stat block's (MDF pp.40-44), else the (Rating)L every agent has (p.36).
+      const dmgCode  = sys.damage?.trim() || IcDamage.forType(sys.icType, rating)?.damage || `${rating}L`;
+      const tn       = SR3EActor.matrixIsOrthodox() ? 4 : MdfRules.iconTN(sys.woundValue);
       const firewall = SR3EActor._getMatrixFirewall(actor.id);
       return {
         label: 'IC', skillName: `Cybercombat (Rating ${rating})`,
-        skillDice: rating, hackPoolAvail: 0, tn: 4,
+        skillDice: rating, hackPoolAvail: 0, tn,
         damageCode: dmgCode, damageBase: SR3EItem.parseDamageCode(dmgCode),
         firewall, soakPool: rating, userMode: '',
         programId: null, operatorActorId: null,
@@ -399,18 +409,19 @@ export class SR3EActor extends Actor {
       const firewall  = SR3EActor._getMatrixFirewall(actor.id);
       const opId      = sys.operatorActorId ?? '';
       const operator  = opId ? actorFrom(opId) : null;
-      // Only an Attack utility does damage, at the level it was bought at (MDF pp.29-30).
-      const util    = AttackUtility.best(operator?.items);
-      const dmgCode = util ? `${util.rating}${util.level}` : `${rating}L`;
+      // Only an Attack utility does damage (MDF pp.29-30); the agent's own, its (Rating)L, or a better shared one (p.36).
+      const util    = AttackUtility.forAgent(rating, sys.utilities, AttackUtility.best(operator?.items));
+      const dmgCode = `${util.rating}${util.level}`;
+      const tn      = SR3EActor.matrixIsOrthodox() ? 4 : MdfRules.iconTN(sys.woundValue);
 
       return {
         label: 'Agent', skillName: `Cybercombat (Rating ${rating})`,
-        skillDice: rating, hackPoolAvail: 0, tn: 4,
+        skillDice: rating, hackPoolAvail: 0, tn,
         damageCode: dmgCode, damageBase: SR3EItem.parseDamageCode(dmgCode),
         firewall, soakPool: rating, userMode: '',
-        programId: util?.item.id ?? null, operatorActorId: opId || null,
+        programId: util.item.id ?? null, operatorActorId: opId || null,
         utility: SR3EActor._utilityInfo(util),
-        biofeedback: !!util?.biofeedback,
+        biofeedback: !!util.biofeedback,
       };
     }
 

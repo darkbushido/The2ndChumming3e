@@ -1359,7 +1359,7 @@ Formula: `⌊(INT + MPCP) / 3⌋` — displayed on sheet when cyberdeck is equip
 ### IC wound track
 IC soak roll result → **💉 Assign \<Level\> Matrix Wound to [IC name]** button → updates IC `system.woundValue`.
 
-IC wound max = `rating × 2`. Hitting max = destroyed.
+IC and agent wound max = 10 boxes (Matrix Defragged). Hitting max = destroyed.
 
 ---
 
@@ -1404,12 +1404,13 @@ Firewall and soak pool shown read-only in each corner for reference.
 
 | MCM boxes | TN penalty |
 |---|---|
-| 0–2 | 0 |
-| 3–5 | +1 |
-| 6–7 | +2 |
-| 8+ | +3 |
+| 0 | 0 |
+| 1–2 | +1 |
+| 3–5 | +2 |
+| 6–9 | +3 |
+| 10 | +4 |
 
-**In:** 6 deck damage boxes → decker corner TN pre-filled **6** (4+2).
+**In:** 6 deck damage boxes → decker corner TN pre-filled **7** (4+3).
 
 ### Tri-state outcome (result card after the exchange resolves)
 
@@ -1460,18 +1461,18 @@ Flow: IC/Agent Attack button → **target dialog** (host-based list) → **two-c
 
 - Skill = IC/Agent `rating` dice, TN 4
 - Hacking Pool = 0 (IC/agents don't have hacking pool)
-- Damage = IC's `system.damage` field or `${rating}S` fallback
+- Damage = IC's `system.damage` field, else its stat block's code (`(Rating)L` for an unknown type)
 
 ### IC damage code
 
 | IC has `system.damage` set | Damage used |
 |---|---|
 | Yes (e.g. `6M`) | `6M` |
-| No | `${icRating}S` (e.g. Rating 5 → `5S`) |
+| No | the stat block's level at the IC's Rating, else `(Rating)L` (e.g. Killer 5 → `5S`, ARis 5 → `5L`) |
 
 ### Agent attack flow (auto-selects best program)
 
-Agent's Attack button → target dialog → boxing card. Agent's attack program is **auto-selected** as the highest-rating Attack/Offensive program from the operator's deck. Damage code pre-filled in the boxing card and editable by GM.
+Agent's Attack button → target dialog → boxing card. The agent attacks with its own Attack utility, else (Rating)L; a shared deck utility takes over only when it is at least as good in rating and level. Damage code pre-filled in the boxing card and editable by GM.
 
 **In:** Agent with operator whose deck has "Attack" (Rating 4) → boxing card damage pre-filled `4S`. GM can edit before rolling.
 
@@ -1497,7 +1498,7 @@ IC sheet shows **⚔ Deployed** badge and host name. **✕ Clear** button resets
 | Side | Firewall source (soak TN reduction) |
 |---|---|
 | IC | Host's Security Threshold |
-| Agent | Operator's cyberdeck Firewall attribute |
+| Agent | Operator's cyberdeck Firewall, else the host's Security Threshold |
 | Decker | Own cyberdeck Firewall attribute |
 
 ### Tri-state outcome (same result card as §19)
@@ -2340,11 +2341,11 @@ to toggle off (works like the wound track).
 
 | CM boxes filled | Penalty |
 |---|---|
-| 0–2 | 0 |
-| 3–5 | +1 |
-| 6–7 | +2 |
-| 8–9 | +3 |
-| 10 | Crashed |
+| 0 | 0 |
+| 1–2 | +1 |
+| 3–5 | +2 |
+| 6–9 | +3 |
+| 10 | +4, crashed |
 
 ### IC → Decker attack
 
@@ -5802,3 +5803,11 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A Spellcasting specialization bought with Karma adds its dice to a cast.
 - [ ] An elemental spell at a shielded target: the resist card has the shielding dice, named.
 - [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
+
+## 261. 🖧 Matrix Defragged by the book: IC, agents and the decker (MDF pp.10-36; JS, **reload all clients**; ruleset Matrix Defragged)
+*A decker with Hacking and Computer at different ratings and a cyberdeck; a host with a deployed IC and an agent.*
+
+- [ ] A Rating 2 IC and a Rating 8 IC both show ten damage boxes; so does the agent. With 3 boxes filled the IC's cybercombat card is at TN 6.
+- [ ] An agent with *Attack: Deadly (Overload)* attacks at (its Rating)D; with no utilities and no better deck utility, at (Rating)L.
+- [ ] An IC with its damage field cleared attacks with its stat block's code (Killer: Serious, ARis: Light).
+- [ ] An IC deployed but not listed as stocked resists with the host's Security Threshold as Firewall.

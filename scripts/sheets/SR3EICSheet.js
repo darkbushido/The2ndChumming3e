@@ -1,3 +1,4 @@
+import { IcDamage } from '../data/ic-damage.mjs';
 import { actorFrom } from '../data/actor-ref.mjs';
 import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 export class SR3EICSheet extends foundry.applications.sheets.ActorSheetV2 {
@@ -90,7 +91,8 @@ export class SR3EICSheet extends foundry.applications.sheets.ActorSheetV2 {
     const gradingColor = { White: 'var(--sr-text)', Gray: 'var(--sr-amber)', Black: 'var(--sr-red)' };
     const gradingStyle = `color:${gradingColor[grading] ?? 'var(--sr-text)'}`;
 
-    const damageCode = sys.damage && sys.damage.trim() ? sys.damage.trim() : `${sys.rating ?? 1}S`;
+    const damageCode = sys.damage && sys.damage.trim() ? sys.damage.trim()
+      : (IcDamage.forType(sys.icType, sys.rating ?? 1)?.damage ?? `${sys.rating ?? 1}L`);   // MDF p.36, pp.40-44
 
     return `
       <div class="sr3e-inner ic-sheet">

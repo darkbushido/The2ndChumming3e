@@ -55,6 +55,20 @@ export const AttackUtility = {
   },
 
   /**
+   * What an agent attacks with (MDF pp.36-37): it can always do (Rating)L Overload, a higher level is one of its own
+   * utilities (at its Rating). `deck` = `best()` of the shared deck, which takes over only when it is at least as
+   * good in rating and level, of the same kind, and better in one — anything else is left to the GM.
+   */
+  forAgent(rating, utilities, deck) {
+    const r = Number(rating) || 1;
+    const own = AttackUtility.best((utilities ?? []).map(u => ({ type: 'program', name: u.name, system: { multiplier: u.multiplier, rating: r } })))
+      ?? { item: { name: 'Attack' }, rating: r, level: 'L', biofeedback: false, stated: true };
+    if (!deck || deck.biofeedback !== own.biofeedback) return own;
+    const gain = [deck.rating - own.rating, 'LMSD'.indexOf(deck.level) - 'LMSD'.indexOf(own.level)];
+    return gain.every(g => g >= 0) && gain.some(g => g > 0) ? deck : own;
+  },
+
+  /**
    * The Attack utility to fight with: the highest rating; on a tie Overload before Biofeedback, then the higher level.
    * A program with no rating is not loaded with anything. null when there is none.
    */

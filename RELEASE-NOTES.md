@@ -170,6 +170,8 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
 - **Buying more of an owned rated item** opens at its rating's price (it asked ¥1,000 for a credstick [4]).
 - **Weapon accessories and vehicle mods** say what they do.
+- **Matrix Defragged IC and agents have ten Matrix damage boxes** (pp.12, 26), not twice their Rating, and their own damage now raises their cybercombat target number.
+- **Matrix Defragged agents attack with their own Attack utility**, never weaker than their (Rating)L (pp.36-37); an IC with no damage code uses its stat block. Both get the host's Threshold as Firewall when they have no deck.
 
 ### Guides
 

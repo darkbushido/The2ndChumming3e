@@ -14,6 +14,14 @@
 const whole = n => Math.max(0, Math.floor(Number(n) || 0));
 
 export const MdfRules = {
+  /** Every icon's Matrix Condition Monitor has ten boxes, IC and agents included (MDF pp.12, 26, 36). */
+  ICON_BOXES: 10,
+
+  /** An IC's or agent's cybercombat TN: base 4 plus its own condition monitor (MDF pp.12, 26). */
+  iconTN(boxes) {
+    return 4 + MdfRules.matrixCMPenalty(boxes);
+  },
+
   /** Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11). */
   hackingPool(intelligence, mpcp) {
     return whole(intelligence) + Math.floor(whole(mpcp) / 3);
