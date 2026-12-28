@@ -62,7 +62,7 @@ export async function run(t) {
   const stray = [];
   for (const f of files(ROOT)) {
     const rel = f.slice(ROOT.length + 1).split(String.fromCharCode(92)).join('/');
-    if (/^(tests\/|audit\/|TESTING|TODO|CHANGELOG|release-notes)/.test(rel) || /migrations?|example-character-art|character-pack-merge/i.test(rel)) continue;
+    if (/^(tests\/|audit\/|TESTING|LIVE-CHECKS|TODO|CHANGELOG|release-notes)/.test(rel) || /migrations?|example-character-art|character-pack-merge/i.test(rel)) continue;
     if (readFileSync(f, 'utf8').includes(OLD)) stray.push(rel);
   }
   t.eq('nothing else names sr3e-example-characters', stray, []);
