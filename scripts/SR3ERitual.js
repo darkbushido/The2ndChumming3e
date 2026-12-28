@@ -270,13 +270,14 @@ export const SR3ERitual = {
       clean.finished = true;
       const leaderMagic = attr(leader, 'magic');
       title = `Sorcery Test: ${s} success${s === 1 ? '' : 'es'}`;
-      body = `${allOnes ? '<b>All ones — a glitch</b>; Drain is +2 harder (p.182).<br>' : ''}The <b>🎯 button below</b> runs the standard Spell Resistance Test through the ordinary Resist Spell cards; allies may give Spell Defense if they learned of the sending in time (p.38). The <b>net successes</b> set the effect.
-        <br>An area spell's base radius is the leader's Magic, <b>${R.radius(leaderMagic)} m</b>, widened or narrowed by dice from the pool; it reaches only what the leader or spotter can see (p.38). A Detection spell reaches the target; with the target gaining the benefit its range is Force × Magic = ${R.detectionRange(F, leaderMagic)} m (p.38).
-        <br>Leftover Ritual Pool dice: <b>${clean.pool}</b> — they go to the members' Drain Tests, or to sustaining: each die holds a Sustained spell for ${leaderMagic} hour${leaderMagic === 1 ? '' : 's'} (p.38).`;
+      const works = R.sorceryWorks(s, allOnes);
+      body = `${allOnes ? '<b>All ones — a glitch</b>; Drain is +2 harder (p.182).<br>' : ''}${!works ? '<b>The spell fails</b>; the members still in resist Drain (p.38).' : `The <b>🎯 button below</b> runs the standard Spell Resistance Test through the ordinary Resist Spell cards; allies may give Spell Defense if they learned of the sending in time (p.38). The <b>net successes</b> set the effect.
+        <br>An area spell's base radius is the leader's Magic, <b>${R.radius(leaderMagic)} m</b>, widened or narrowed by dice from the pool; it reaches only what the leader or spotter can see (p.38). A Detection spell reaches the target; with the target gaining the benefit its range is Force × Magic = ${R.detectionRange(F, leaderMagic)} m (p.38).`}
+        <br>Leftover Ritual Pool dice: <b>${clean.pool}</b> — they go to the members' Drain Tests${works ? `, or to sustaining: each die holds a Sustained spell for ${leaderMagic} hour${leaderMagic === 1 ? '' : 's'}` : ''} (p.38).`;
       clean.hits = s;
       clean.glitch = allOnes;
-      extra = (s > 0 && !allOnes ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'resist', ctx: clean, who: ctx.leader })}'>🎯 Spell Resistance and Effect (${s} success${s === 1 ? '' : 'es'})</button>` : '')
-        + (clean.pool > 0 && R.holdable(leader.items.get(ctx.spell.id)?.system.duration) ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'hold', ctx: clean, who: ctx.leader })}'>🔒 Hold the spell with leftover pool dice…</button>` : '')
+      extra = (works ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'resist', ctx: clean, who: ctx.leader })}'>🎯 Spell Resistance and Effect (${s} success${s === 1 ? '' : 'es'})</button>` : '')
+        + (works && clean.pool > 0 && R.holdable(leader.items.get(ctx.spell.id)?.system.duration) ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'hold', ctx: clean, who: ctx.leader })}'>🔒 Hold the spell with leftover pool dice…</button>` : '')
         + SR3ERitual.drainButtons(clean);
     }
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: SR3ERitual.card(clean, title, body, extra) });

@@ -5653,7 +5653,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`; an earth elemental, the exchange not resolved)* A land spirit or earth elemental attacks from its sheet's **Natural attack** row: no Default window, its Reaction in dice, its Combat Pool on offer, (Force + 4)S, and +1 Reach for the elemental (SR3 pp.264-267).
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
-- [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
 
 ## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
 *Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): two unlinked copies, only the one that rolled tagged; a hidden token called *someone unseen*; the ranged attack window's warning, and none against someone he beat; successes typed in the GM window; a name ticked by hand for someone who never rolled (it was lost on Save until this date); tags going at the end of the turn and in a new round. Still not covered: exploding dice, the melee, vehicle and spell windows, sides and *action passed* in the GM window.*
@@ -5811,12 +5811,14 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
 
 - [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
-- [ ] The (f) grenade: the card uses the flechette armour (the higher of Ballistic and twice Impact), whichever row is chosen.
+- [x] *(live 2026-12-28, `tests/e2e/grenades-prone.spec.mjs`)* The (f) grenade: the card uses the flechette armour (the higher of Ballistic and twice Impact), whichever row is chosen.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
 - [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
 
 ## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
+*Seen live 2026-12-28 (`tests/e2e/ritual-sorcery.spec.mjs`): a ritual whose Sorcery Test failed says the spell fails, and offers neither a resistance test nor holding it (until this date it did).*
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): the cast window rolls a Spellcasting specialization's dice (Sorcery 3 as 5); buying it with Karma first was not tried.*
 *Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): 2 Sorcery and 5 Spell Pool dice declared for Spell Defense: the warning, and 2 used. Dispelling was not tried.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): 9M projecting and 7M perceiving with a (STR+3)M weapon focus. The rest is not covered.*
 *Seen live 2026-12-28 (`tests/e2e/astral-pool-and-objects.spec.mjs`): the equal roll — to the attacker, base damage, the other side resists.*
@@ -5828,9 +5830,10 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Spell Defense with 2 Sorcery and 5 Spell Pool dice: a warning, and 2 Spell Pool dice are used. Dispelling offers no more than the Sorcery dice.
 - [ ] A Spellcasting specialization bought with Karma adds its dice to a cast.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs` — the card posted directly, no spell cast)* An elemental spell at a shielded target: the resist card has the shielding dice, named.
-- [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
+- [x] *(live 2026-12-28, `tests/e2e/ritual-sorcery.spec.mjs`)* A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
 
 ## 261. 🖧 Matrix Defragged by the book: IC, agents and the decker (MDF pp.10-36; JS, **reload all clients**; ruleset Matrix Defragged)
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): an Attack program with no successes leaves Overwatch at 0 and a Browse adds one; the IC defends at TN 4 plus its damage (sixes rolled on not seen); a deployed IC on no host's stock list counts its host's Threshold (read from the code's own figure, no resist card posted); *Tortoise +2* in the program and Hacking Action windows.*
 *Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): a host generated at System Rating 4: every IC with a damage code reads 4 and a level.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): ten boxes and the TN from an icon's own damage; an agent's own Attack and the plain (Rating)L; a blank IC damage field; Firewall and tier from the host it runs on, and a tier changed by hand staying; Tortoise and alerts in the node prompts; Reboot Node on Hacking. Not covered: Overwatch, the generator, logging on.*
 *A decker with Hacking and Computer at different ratings and a cyberdeck; a host with a deployed IC and an agent.*
@@ -5840,7 +5843,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] An IC with its damage field cleared attacks with its stat block's code (Killer: Serious, ARis: Light).
 - [ ] An IC deployed but not listed as stocked resists with the host's Security Threshold as Firewall.
 - [ ] Tortoise mode: every matrix dialog names *Tortoise +2* and its TN is 2 higher; the log on card too.
-- [ ] A decker with Computer listed above Hacking: ⚡ Hacking rolls Hacking. With no Hacking skill the default window opens.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* A decker with Computer listed above Hacking: ⚡ Hacking rolls Hacking. With no Hacking skill the default window opens.
 - [ ] With a host alert up, a Computer node prompt's TN is unchanged and a Hacking one is +2. Reboot Node asks for Hacking.
 - [ ] Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.
 - [ ] Generate a Matrix Defragged host at System Rating 4: its IC's damage reads 4L, 4M or 4S (Ripper also 4L Biofeedback).

@@ -3,7 +3,7 @@
  * leaves, a reload in the middle, the Spell Resistance cards, holding a spell, and a broken ritual. The whole chain across seats is in magic-shared.spec.mjs.
  */
 import { test, expect } from './fixtures.mjs';
-import { CHAT_LOG, SYSTEM, fireAndForget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
+import { CHAT_LOG, SYSTEM, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 
 const LEAD = '__TEST Rite Leader', MATE = '__TEST Rite Mate', SPOT = '__TEST Rite Spotter', GOON = '__TEST Rite Goon', PAL = '__TEST Rite Pal';
 const flat = s => s.replace(/\s+/g, ' ').trim();
@@ -23,8 +23,8 @@ test.describe('ritual sorcery', () => {
     await closeDialogs(player2.page, janitor.page); await clearChatAll(janitor.page); await sweepTestActors(janitor.page); created = []; combat = null;
     gmWas = await janitor.page.evaluate(async s => { const w = game.settings.get(s, 'gmApprovesTN'); await game.settings.set(s, 'gmApprovesTN', 'off'); return w; }, SYSTEM);
   });
-  test.afterEach(async ({ janitor, player2 }) => {
-    for (const p of [janitor.page, player2.page]) await p.evaluate(() => { if (window.__random) Math.random = window.__random; delete window.__random; delete window.__faces; }).catch(() => {});
+  test.afterEach(async ({ janitor, player2, player3 }) => {
+    for (const p of [janitor.page, player2.page, player3.page]) await p.evaluate(() => { if (window.__random) Math.random = window.__random; delete window.__random; delete window.__faces; }).catch(() => {});
     await closeDialogs(player2.page, janitor.page);
     await janitor.page.evaluate(async ({ s, w, c }) => { await game.settings.set(s, 'gmApprovesTN', w); await game.combats.get(c)?.delete(); }, { s: SYSTEM, w: gmWas, c: combat });
     await deleteActors(janitor.page, created); await sweepTestActors(janitor.page); await clearChatAll(janitor.page);
@@ -138,5 +138,15 @@ test.describe('ritual sorcery', () => {
 
     // An elemental never aids a Health spell.
     await gm.evaluate(i => game.actors.get(i).setFlag('The2ndChumming3e', 'aidSorcery', { element: 'fire', force: 4, spiritName: '__TEST Rite Elemental' }), ids.lead); await clearChatAll(gm); w = await open(page, ids.lead, 'Heal'); await go(w); await card(page, /The ritual begins/); expect(await titled(page, /Aid Sorcery for the ritual/).count()).toBe(0);
+  });
+
+  test('a Heal ritual: the wound level sets its Drain; Spell Pool spent leaves none for Drain; all ones is +2 (MitS pp.37-38, SR3 p.182)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page, ids = await team(gm);
+    const w = await open(page, ids.lead, 'Heal', []); expect(await w.locator('#rs-level-row').isVisible(), 'asks for the wound level').toBe(true); await change(w, '#rs-seen', true); await change(w, '#rs-level', 'S'); await go(w); await card(page, /The ritual begins/);
+    await tap(page, /Sending Test/); const t = titled(page, /Sending Test — /); await t.waitFor(); 
+    await t.locator('#rt-pool').fill('2'); await t.locator('#rt-spell').fill('1'); await forceFaces(page, [6, 5, 5, 6, 6]); await go(t); await card(page, /Sending Test: \d success/);
+    await step(page, /Sorcery Test/, 2, [1, 1, 1, 1, 1]); const c = await card(page, /spell aborts|All ones/); expect(c).toMatch(/[Aa]ll ones/);
+    expect(c).toMatch(/The spell fails/); expect(c).not.toMatch(/button below/);
+    await tap(page, /Rite Leader: Resist Drain/); const d = await card(page, /Rite Leader — Resist Drain/); expect(d).toMatch(/Drain: S Stun .*TN 4\)/); expect(d, 'the leader\'s Spell Pool went into the sending').not.toMatch(/Spell Pool/);
   });
 });

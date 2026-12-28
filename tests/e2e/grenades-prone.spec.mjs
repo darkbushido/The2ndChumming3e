@@ -103,6 +103,12 @@ test.describe('grenades, prone and a dodging rigger (TODO 373)', () => {
     const card = player3.page.locator(`${CHAT_LOG} .message`, { has: player3.page.locator('.sr-soak-tn') }).last();
     console.log('THROWN', said.slice(0, 500), '##', (await card.innerText()).replace(/\s+/g, ' ').slice(0, 500), 'TN', await tn.inputValue());
     expect(await card.locator('select option:checked').allInnerTexts().then(x => x.join(' '))).toMatch(/Impact/);
+    // The (f) grenade: the better of Ballistic 5 and twice Impact 6, whichever row is chosen (SR3 p.116).
+    await gm.evaluate(id => game.actors.get(id).items.getName('Test Grenade').update({ 'system.damage': '10S(f)' }), t.id); await toss(true);
+    const boxF = player3.page.locator(`${CHAT_LOG} .message`, { has: player3.page.locator('.sr-soak-btn') }).last(); await boxF.locator('.sr-soak-btn', { hasText: MARK }).last().evaluate(e => e.click());
+    const tnF = player3.page.locator(`${CHAT_LOG} .sr-soak-tn`).last(); await tnF.waitFor({ state: 'attached' }); const rows = player3.page.locator(`${CHAT_LOG} .sr-soak-armor-type`).last(), seen = [];
+    for (const row of ['impact', 'ballistic']) { await rows.selectOption(row); seen.push(Number(await tnF.inputValue())); }
+    const power = Number(/Incoming: (\d+)/.exec(await player3.page.locator(`${CHAT_LOG} .message`, { has: player3.page.locator('.sr-soak-tn') }).last().innerText())?.[1]); expect(seen).toEqual([power - 6, power - 6]);
   });
 
   test('a mini-grenade under five metres does not arm, unless its safety is off; the optional rule rolls half the Power (SR3 pp.118-119)', async ({ janitor }) => {

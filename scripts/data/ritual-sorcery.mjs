@@ -149,6 +149,9 @@ export const RitualSorcery = {
   /** Is the leader barred from the Spell Pool on Drain? · MitS p.38: "except the leader, if she used hers during the ritual". */
   drainSpellPool: (memberRef, ctx, left) => (memberRef === ctx?.leader && ctx?.leaderSpellUsed ? 0 : nat(left)),
 
+  /** Did the Sorcery Test bring the spell off? No successes, or all ones, is a failed spell: nothing to resist or hold (SR3 p.182). */
+  sorceryWorks(successes, allOnes = false) { return nat(successes) > 0 && !allOnes; },
+
   /** Does the leader name a Damage Level for this spell? A Combat spell, or a "DL" Drain Code (SR3 pp.193-194). */
   takesDrainLevel: (drain, category) => /^\s*combat\s*$/i.test(String(category ?? '')) || !!PermanentSpell.drainLevelSource(drain, category),
 

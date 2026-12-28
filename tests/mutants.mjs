@@ -12477,6 +12477,11 @@ MUTANTS.push(
   },
   // ── Surprise, TODO 440 (SR3 p.109) ──
   {
+    id: 'ritual-failed-spell-held', suite: 'ritual-sorcery',
+    was: 'a ritual whose Sorcery Test failed offered to hold the spell that never took',
+    source: { file: 'scripts/SR3ERitual.js', to: '(works && clean.pool > 0 && R.holdable', from: '(clean.pool > 0 && R.holdable' },
+  },
+  {
     id: 'surprise-hand-tick-lost', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'fromRows', needsOriginal: 'fromRowsOriginal',
     was: 'a GM ticking "surprised by" for someone who had not rolled saw it dropped on Save',
     impl(round, rows) { return this.fromRowsOriginal(round, (rows ?? []).filter(r => r.successes !== '' && r.successes != null)); },

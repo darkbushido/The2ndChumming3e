@@ -162,4 +162,34 @@ test.describe('the rest of 0.10.0', () => {
     await gm.evaluate(async i => { const a = game.actors.get(i); await a.update({ 'system.shieldingDice': 3, 'system.shieldingSubjects': [i], 'system.initiateGrade': 1 }); await a._postSoakCard({ targetActorId: i, stagedPower: 6, stagedLevel: 'M', isStun: false, rawDamage: '6M', elemental: true }); }, id);
     const c = lastCard(gm, /Rest Hero — Resist Damage/); await c.waitFor({ state: 'attached' }); const said = flat(await c.innerText()); expect(said).toMatch(/Shielding \+3 dice/);
   });
+
+  test('an Attack program that misses leaves Overwatch alone, a Browse adds one; stray IC takes its host\'s Threshold; Computer listed first, Hacking rolled (MDF pp.10-36)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page; await gm.evaluate(s => game.settings.set(s, 'matrixRuleset', 'defragged'), SYSTEM); await page.waitForFunction(s => game.settings.get(s, 'matrixRuleset') === 'defragged', SYSTEM);
+    const n = await gm.evaluate(async () => { const host = await Actor.create({ name: '__TEST Host', type: 'host', ownership: { default: 1 }, system: { systemRating: 5, securityTierName: 'Red', securityTierThreshold: 4 } });
+      const ic = await Actor.create({ name: '__TEST Stray IC', type: 'ic', ownership: { default: 1 }, system: { rating: 5, icType: 'Killer' } }); await ic.update({ 'system.activeHostId': host.id, 'system.deployed': true, 'system.woundValue': 3 });
+      return { host: host.id, ic: ic.id, stocked: (host.system.stockedIC ?? []).length, fw: game.sr3e.SR3EActor._getMatrixFirewall(ic.id) }; });
+    created.push(n.ic, n.host); expect([n.stocked, n.fw]).toEqual([0, 4]);
+    const id = await make(gm, { name: HERO, ownerUserName: 'Player2', x: 1500, y: 1500, system: { attributes, matrixUserMode: 'TRM', activeHostId: n.host }, items: [skill('Computer', 4, { linkedAttribute: 'intelligence' }), skill('Hacking', 6, { linkedAttribute: 'intelligence' }), skill('Cybercombat', 3, { linkedAttribute: 'intelligence' }),
+      { name: 'Attack: Serious (Overload)', type: 'program', system: { category: 'Offensive', rating: 6 } }, { name: 'Browse', type: 'program', system: { category: 'Operational', rating: 4 } }] });
+    await page.waitForFunction(i => game.actors.get(i)?.items.size === 5, id);
+    const lose = p => p.evaluate(() => { const was = Math.random; Math.random = () => 0.2; window.__undo = () => { Math.random = was; }; });
+    const run = async name => { await clearChatAll(gm); await fireAndForget(page, `const a = game.actors.get('${id}'); await a.rollProgram(a.items.getName(${JSON.stringify(name)}));`); const d = box(page, /Roll Program/); await d.waitFor(); const said = flat(await d.innerText()), tn = await d.locator('#prog-tn').inputValue();
+      if (await d.locator('#prog-target').count()) await d.locator('#prog-target').selectOption(n.ic); await d.locator('#prog-host').selectOption(n.host); await lose(page); await press(d.locator('footer button').first()); const c = lastCard(page, new RegExp(name.split(':')[0])); await c.waitFor({ state: 'attached' }); await page.waitForTimeout(1200); await page.evaluate(() => window.__undo());
+      return { said, tn, card: flat(await c.innerText()), ow: await gm.evaluate(h => game.actors.get(h).system.overwatchCurrent, n.host) }; };
+    const hit = await run('Attack: Serious (Overload)'); expect(hit.said).toMatch(/Tortoise \+2/); expect(hit.tn).toBe('6'); expect(hit.card).toMatch(/Stray IC defends: 5d6 vs TN 6/); expect(hit.ow).toBe(0);
+    const look = await run('Browse'); expect(look.ow).toBe(1);
+    await fireAndForget(page, `await game.actors.get('${id}').rollHackingAction();`); const h = box(page, /Hacking Action/); await h.waitFor(); const said = flat(await h.innerText()); expect(said).toMatch(/Hacking: 6/); expect(said).toMatch(/Tortoise \+2/); await closeDialogs(page);
+    // No Hacking skill: the default window.
+    await gm.evaluate(i => game.actors.get(i).items.getName('Hacking').delete(), id); await page.waitForFunction(i => !game.actors.get(i).items.getName('Hacking'), id); await fireAndForget(page, `await game.actors.get('${id}').rollHackingAction();`); await box(page, /Default/).waitFor();
+  });
+
+  test('a Spellcasting specialization adds its dice; an old Security Guard takes the printed figures, a changed one is left (SR3 p.82, LBB p.38)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page; const id = await make(gm, { name: HERO, ownerUserName: 'Player2', x: 1500, y: 1500, system: { attributes: { ...attributes, magic: { base: 6 } }, magicType: 'Full Magician' },
+      items: [skill('Sorcery', 3, { linkedAttribute: 'willpower', category: 'Magical skills', specialisations: [{ name: 'Spellcasting', level: 2 }] }), { name: 'Test Bolt', type: 'spell', system: { category: 'Combat', type: 'Mana', target: 'W', drain: '(DL)', range: 'LOS', duration: 'Instant', force: 4 } }] });
+    await fireAndForget(page, `await game.actors.get('${id}').items.getName('Test Bolt').rollSpell();`); const d = box(page, /— Cast /); await d.waitFor(); const said = flat(await d.innerText()); expect(said).toMatch(/3 \(5\) — Spellcasting/); await closeDialogs(page);
+    const r = await gm.evaluate(async () => { const pack = game.packs.get('The2ndChumming3e.sr3e-mr-johnsons-contacts'), e = [...pack.index].find(x => x.name === 'Corporate Security Guard'), o = (await pack.getDocument(e._id)).toObject(), src = `Compendium.${pack.collection}.Actor.${o._id}`; delete o._id; o._stats = { compendiumSource: src };
+      const now = [o.system.attributes.willpower.base, o.system.attributes.charisma.base], out = []; for (const [w, c] of [[2, 3], [2, 5]]) { const a = await Actor.create({ ...o, name: 'Corporate Security Guard' }); await a.update({ 'system.attributes.willpower.base': w, 'system.attributes.charisma.base': c }); out.push(a); }
+      await game.sr3e.SR3EMigrations.force(); return { ids: out.map(a => a.id), now, got: out.map(a => [a.system.attributes.willpower.base, a.system.attributes.charisma.base]) }; });
+    created.push(...r.ids); expect(r.now).toEqual([3, 2]); expect(r.got).toEqual([[3, 2], [2, 5]]);
+  });
 });

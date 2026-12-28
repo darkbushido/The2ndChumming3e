@@ -61,6 +61,8 @@ export async function run(t) {
   t.is('a focus adds its dice once over the whole ritual', R.focusOnce(false, 3) + '/' + R.focusOnce(true, 3), '3/0');
   t.eq('one who left owes no second Drain, nor a share of the pool', R.drainTeam([{ ref: 'L' }, { ref: 'M', out: true }, { ref: 'S' }]).map(x => x.ref), ['L', 'S']);
   t.eq('only a sustained spell is offered to be held', ['Sustained', 'S', '', 'Instant', 'I', 'Permanent'].map(R.holdable), [true, true, true, false, false, false]);
+  t.eq('a Sorcery Test with no successes, or all ones, brings no spell off', [R.sorceryWorks(1), R.sorceryWorks(0), R.sorceryWorks(2, true)], [true, false, false]);
+  t.ok('…so its card offers neither a resistance test nor holding', /extra = \(works \? /.test(readSource('scripts/SR3ERitual.js')) && /\(works && clean\.pool > 0 && R\.holdable/.test(readSource('scripts/SR3ERitual.js')));
   t.ok('the Drain buttons are for those still in', /const team = R\.drainTeam\(ctx\.team\)/.test(readFileSync(new URL('../scripts/SR3ERitual.js', import.meta.url), 'utf8')));
   t.ok('a cancelled ritual window gives the button back', /await _runOrRevive\(btn, mid, 'ritual', i, \(\) => SR3ERitual\[pl\.action\]\?\.\(pl\)\);/.test(readSource('scripts/sr3e.js'))
     && (readSource('scripts/SR3ERitual.js').match(/return false;/g) ?? []).length >= 8);
