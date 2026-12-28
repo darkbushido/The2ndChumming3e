@@ -1,0 +1,23 @@
+{
+  "_key": "!items!sr3e-armor-0113",
+  "doc": {
+    "img": "systems/The2ndChumming3e/styles/icons/armor-jacket.svg",
+    "_id": "sr3e-armor-0113",
+    "name": "V-Island \"Sleeping Tiger\" Jacket",
+    "type": "armor",
+    "system": {
+      "concealability": "8",
+      "ballistic": 0.5,
+      "impact": 1.5,
+      "weight": 1.25,
+      "availability": "5/48hrs",
+      "cost": 1000,
+      "streetIndex": ".75",
+      "bookPage": "cc.49",
+      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.49): Body armour: Ballistic 0.5 / Impact 1.5. Concealability 8. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
+      "legality": "Legal"
+    },
+    "effects": []
+  },
+  "embedded": {}
+}

@@ -348,7 +348,7 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | AV Assault Cannon Rnds | (As Weapon) | 3 | rounds | 0.15 | 16/2wks | 1,000¥ | CC p.40 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Mortar Round B | 16D | 3 | rounds | 4 | 18/3wks | 250¥ | CC p.43 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Rnds | (See Rules) | 8 | rounds | 0.1 | 16/2wks | 200¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
-| Anti-Personnel Mine | As grenade | 8 | rounds | 2 | As grenade | 10¥ | CC p.42 | A mine whose charge equals any grenade type. |
+| Anti-Personnel Mine | As grenade | 8 | rounds | 2 | As grenade | 0¥ | CC p.42 | A mine whose charge equals any grenade type. |
 | Anti-Personnel Missile | 16D |  | rounds | 2.25 | 12/14 days | 2,500¥ | SR3 p.281 | An anti-personnel charge follows the flechette rules: the Damage Level goes up one step against an unarmoured target, but armour counts the higher of double Impact or normal Ballistic. |
 | Anti-Personnel Rocket | 16D |  | rounds | 2 | 8/14 days | 1,000¥ | SR3 p.281 | An anti-personnel charge follows the flechette rules: the Damage Level goes up one step against an unarmoured target, but armour counts the higher of double Impact or normal Ballistic. |
 | Anti-Vehicle Mine | 12D | 6 | rounds | 5 | 10/1wk | 500¥ | CC p.42 | A mine using the anti-vehicle ammunition rules. |
@@ -362,7 +362,7 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | Ballista Mk II Missile | 14D |  | rounds | 2.75 | 14/28 days | 2,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Ballista Mk III Missile | 14D |  | rounds | 2.75 | 18/28 days | 2,500¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Barret Model 121 Rnds | 1/2 Ballistic and Barrier Ratings | 6 | rounds | 0.075 | 14/30days | 200¥ | CC p.21 | Custom Barret rounds that work like APDS: half Ballistic armour and barrier rating. |
-| Big D (Cost 200¥) | (See Rules) | 8 | rounds | 1 | 16/14days | 200¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
+| Big D (Cost 200¥) | (See Rules) | 8 | rounds | 0.1 | 16/14days | 200¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
 | Big D (Cost 20¥) | (See Rules) | 8 | rounds | 0.1 | 16/14days | 20¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
 | Blowgun Needles (20) | (See Rules) | 8 | rounds | 0.0125 | 2/24hrs | 5¥ | CC p.31 | A pinprick used to deliver toxins; Impact armour counts double against it. |
 | Bola Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 5/72hrs | 10¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
@@ -370,16 +370,16 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | Bolts | (As crossbow) | 4 | rounds | 0.05 | 5/36hrs | 5¥ | SR3 p.276 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Capsule Rnds | (See Rules) | 8 | rounds | 0.025 | 4/48hrs | 10¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | Concussion Mini-grenade | 12M Stun | 8 | rounds | 0.1 | 7/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
-| Dart, Atropine | 6D | 8 | rounds | 0.01 | 5/48hrs | 620¥ | M&M p.116 | A dart loaded with atropine, a lethal toxin. |
-| Dart, Cyanide | 7D | 8 | rounds | 0.01 | 4/48hrs | 380¥ | M&M p.116 | A dart loaded with cyanide, a lethal toxin. |
-| Dart, Empty | as toxin | 8 | rounds | 0.01 | 4/48hrs | 20¥ | M&M p.116 | A bare dart, to be filled with any toxin. |
+| Dart, Atropine | 7D | 8 | rounds | 0.015 | 5/48hrs | 620¥ | M&M p.116 | A dart loaded with atropine, a lethal toxin. |
+| Dart, Cyanide | 7D | 8 | rounds | 0.015 | 4/48hrs | 380¥ | M&M p.116 | A dart loaded with cyanide, a lethal toxin. |
+| Dart, Empty | as toxin | 8 | rounds | 0.015 | 4/48hrs | 20¥ | M&M p.116 | A bare dart, to be filled with any toxin. |
 | Dart, Fugu 5 | 3D | 8 | rounds | 0.01 | 4/72hrs | 10,020¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
 | Dart, Fugu 6 | 6D | 8 | rounds | 0.01 | 5/1week | 20,020¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
 | Dart, Fugu 8 | 8D | 8 | rounds | 0.01 | 8/2weeks | 30,020¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
 | Dart, Gamma-Scopolamine | 10D stun | 8 | rounds | 0.01 | 8/2weeks | 320¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
-| Dart, Hyper | 6S stun | 8 | rounds | 0.01 | 4/48hrs | 200¥ | M&M p.119 | No damage: raises the target numbers of the victim (+4 for concentration tasks) and adds Stun if hurt. |
-| Dart, Insecticide | Special | 8 | rounds | 0.01 | 4/48hrs | 25¥ | M&M p.113 | A dart of insecticide: hurts creatures with Vulnerability (Insecticides), and is toxic to metahumans in a high dose. |
-| Dart, MAO | Special | 8 | rounds | 0.01 | 5/48hrs | 300¥ | M&M p.119 | A dart of MAO inhibitor: lowers the victim's Reaction for 10 turns less its successes. |
+| Dart, Hyper | 6S stun | 8 | rounds | 0.015 | 4/48hrs | 200¥ | M&M p.119 | No damage: raises the target numbers of the victim (+4 for concentration tasks) and adds Stun if hurt. |
+| Dart, Insecticide | Special | 8 | rounds | 0.015 | 4/48hrs | 25¥ | M&M p.113 | A dart of insecticide: hurts creatures with Vulnerability (Insecticides), and is toxic to metahumans in a high dose. |
+| Dart, MAO | 12L Stun | 8 | rounds | 0.015 | 5/48hrs | 300¥ | M&M p.120 | A dart of MAO inhibitor: lowers the victim's Reaction for 10 turns less its successes. |
 | Dart, Narcoject | 6D stun | 8 | rounds | 0.01 | 4/48hrs | 170¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
 | Defensive AP Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
 | Defensive HE Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
@@ -410,8 +410,8 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | M79B1 LAW Rocket | 12D |  | rounds | 2.5 | 6/36 hrs | 750¥ | CC p.28 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Mercury Rnds | (See Rules) | 8 | rounds | 0.075 | 6/48hrs | 50¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | Micro Flares | 4M | 10 | rounds | 0 | Always | 75¥ | SR3 p.295 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
-| Net Rnds (Large) | (See Rules) | 5 | rounds | 7.5 | 4/48hrs | 3,000¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
-| Net Rnds (Normal) | (See Rules) | 7 | rounds | 5 | 4/48hrs | 1,500¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
+| Net Rnds (Large) | (See Rules) | 5 | rounds | 0.75 | 4/48hrs | 300¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
+| Net Rnds (Normal) | (See Rules) | 7 | rounds | 0.5 | 4/48hrs | 150¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
 | Offensive AP Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
 | Offensive HE Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
 | Pistol Bolts | (As pistol crossbow) | 6 | rounds | 0.04 | 4/36hrs | 3¥ | CC p.13 | Standard rounds — the Damage Code printed for the gun already assumes them. |
@@ -425,15 +425,15 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | Smoke Mini-grenade | -- | 8 | rounds | 0.1 | 5/24 hrs | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
 | Smoke Mortar Round | - | 3 | rounds | 3.5 | 18/2wks | 175¥ | CC p.43 | A mortar round that lays a 15 m smoke cloud for about 4 minutes. |
 | Solar Mortar Round B | (Special) | 3 | rounds | 3.5 | 18/2wks | 200¥ | CC p.43 | A mortar flare: +8 to vision target numbers at impact (−1 per 5 m), and it cancels darkness modifiers to 40 m for about 5 minutes. |
-| Speargun Spears | (As Weapon) | 8 | rounds | 10 | 2/24hrs | 500¥ | CC p.40 | Metal javelins with a line ring for retrieval; also good against Awakened sea creatures. |
+| Speargun Spears | (As Weapon) | 3 | rounds | 1 | 2/24hrs | 50¥ | CC p.40 | Metal javelins with a line ring for retrieval; also good against Awakened sea creatures. |
 | Splash Mortar Round B | (Special) | 3 | rounds | 5 | 18/1wk | 300¥ | CC p.43 | A mortar round that sprays 3 L of chemical (30 doses) over 10 m; the chemical is bought separately. |
 | Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 3¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
 | Stun Rnds (10) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 25¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
 | Taser Darts | special | 3 | rounds | 0.05 | 6/36hrs | 5¥ | SR3 p.281 | Replacement darts for a taser (a dart on a 15 m wire). |
 | Tracer Rnds (10) | (see rules) | 8 | rounds | 0.05 | 3/24hrs | 75¥ | SR3 p.281 | Tracer rounds go one in three in a full-auto-only weapon's clip. |
 | Tracker AOD | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 200¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
-| Tracker Rnds (AOD) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
-| Tracker Rnds (Standard) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
+| Tracker Rnds (AOD) | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 200¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
+| Tracker Rnds (Standard) | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 300¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
 | Tracker Standard | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 300¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
 | Trapdoor Smart Mine | 14D | 8 | rounds | 15 | 14/21days | 10,000¥ | CC p.42 | A smart mine (Sensor 4, Pilot 2, 500 m scan) that fires one anti-vehicle submunition up to 100 m, Pilot standing in for Gunnery. |
 | Vogeljager Missile (anti-air) | 14D |  | rounds | 17 | 18/28 days | 5,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |

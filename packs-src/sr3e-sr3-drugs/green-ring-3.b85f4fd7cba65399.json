@@ -18,16 +18,16 @@
       "addiction": "",
       "tolerance": "",
       "edge": "",
-      "damage": "8D",
+      "damage": "8S",
       "speed": "Immediate",
       "vector": "Contact/Inhalation",
       "cost": 500,
       "availability": "14/2weeks",
       "streetIndex": "5",
-      "bookPage": "sr3.250",
+      "bookPage": "mm.119",
       "notes": "",
       "legality": "2-K",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An industrial or military chemical used as a weapon — a dose is an attack rolled against Body. <em>(SR3 p.250)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 8D by Contact/Inhalation, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An industrial or military chemical used as a weapon — a dose is an attack rolled against Body. <em>(M&amp;M p.119)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 8S by Contact/Inhalation, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     }
   },
   "embedded": {}

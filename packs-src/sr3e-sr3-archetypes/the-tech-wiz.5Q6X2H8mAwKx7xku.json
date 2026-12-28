@@ -1364,16 +1364,21 @@
     },
     "!actors.items!5Q6X2H8mAwKx7xku.hJtAZ8NiE0SHjbDC": {
       "_id": "hJtAZ8NiE0SHjbDC",
-      "name": "Vehicle Tools Kit",
+      "name": "Vehicle Kit",
       "type": "gear",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-camera.svg",
       "system": {
         "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "<p>dwarf-modified</p>",
+        "category": "Surveillance and Security",
+        "concealability": "3",
         "rating": null,
-        "bookPage": "sr3.329"
+        "cost": 1000,
+        "weight": 5,
+        "availability": "5/48hrs",
+        "streetIndex": "2",
+        "bookPage": "sr3.288",
+        "description": "<p>dwarf-modified</p>",
+        "legality": "Legal"
       },
       "effects": [],
       "folder": null,
@@ -1383,7 +1388,7 @@
       },
       "flags": {},
       "_stats": {
-        "compendiumSource": null,
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.e38dcc8ac07860c6",
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",

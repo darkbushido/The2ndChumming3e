@@ -36,7 +36,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Ares Redline | HPist | 3 | 10 | SA | 12M | 5 | 18/3wks | 75,000¥ | CC p.30 | A heavy pistol: hard-hitting, harder to hide. |
 | Ares Sonic Beam Rifle | Las | 3 | 15 | SS | 10S stun | 6 | 24/3 wks | 120,000¥ | SOTA 2064 p.35 | A non-lethal sound beam: Stun resisted with Willpower, armour ignored. |
 | Ares SuperSquirt II | LPist | 7 | 20 | SA | (Special)Gel Weapon use DMSO ammo | 2 | 9/14days | 800¥ | M&M p.115 |  |
-| Ares Thunderer | ShtG | 0 | 10(c)/10(c) | SA/BF | 10S | 6.1 | 8/1month | 2,925¥ | CC p.78 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Ares Thunderer | ShtG | 1 | 10(c)/10(c) | SA/BF | 10S | 6.1 | 8/1month | 2,925¥ | CC p.78 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Ares Tommy Gun | SMG | 2 | 60(c) | BF/FA | 7M | 5.5 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
 | Ares Tommy Gun Heavy | SMG | - | 160(c) | BF/FA | 7M | 6.4 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
 | Ares Tommy Gun Lite | SMG | 2 | 15(c) | BF/FA | 7M | 4.6 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
@@ -51,7 +51,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Beretta Model 200ST | LPist | 4 | 26(c) | SA/BF | 6L | 2 | 5/24hrs | 750¥ | CC p.18 | A light pistol: concealable, light Power. |
 | Blowgun | BG | 7 | 1(b) | SS | - | .25 | 4/12hrs | 10¥ | CC p.31 | Silent; Impact armour counts double against its darts, which mostly carry drugs. |
 | Bracer | HOPist | 7 | 1(b) | SS | 6L | .3 | 12/7days | 1,300¥ | CC p.31 | A hold-out pistol: tiny, easy to hide, low Power. |
-| Briefcase Rocket | MisLn | 6 | 1 | SS | (As Briefcase Rocket) | 2.5 | 8/96hrs | 1,400¥ | SOTA 2064 p.35 | A briefcase holding one HE rocket, armed by twisting the handle and fired from the nameplate, on M79B1 LAW stats at half range. |
+| Briefcase Rocket | MisLn | 6 | 1 | SS | 12D | 2.5 |  | 1,400¥ | SOTA 2064 p.35 | A briefcase holding one HE rocket, armed by twisting the handle and fired from the nameplate, on M79B1 LAW stats at half range. |
 | Browning Max-Power | HPist | 6 | 10(c) | SA | 9M | 2 | 3/24hrs | 450¥ | SR3 p.278 | A heavy pistol: hard-hitting, harder to hide. |
 | Browning Ultra-Power | HPist | 6 | 10(c) | SA | 9M | 2.25 | 4/24hrs | 525¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | Cavalier Deputy | HPist | 4 | 7(cy) | SA | 9M | 2.25 | 3/24hrs | 300¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
@@ -110,11 +110,11 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | M79B1 LAW | MisLn | 4/- | 1 | SS | (As M79B1 LAW Rocket) | 2.5 | 6/36hrs | 700¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
 | Morrissey Alta | HPist | 6 | 12(c) | SA | 9M | 1 | 8/48hrs | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | Morrissey Elan | HOPist | 8 | 5(c) | SA | 5L | .5 | 8/7days | 500¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
-| Morrissey Elite | LPist | 7 | 5(c) | SA | 9M | 1 | 6/48hrs | 550¥ | CC p.19 | A light pistol: concealable, light Power. |
+| Morrissey Elite | LPist | 7 | 12(c) | SA | 9M | 1 | 6/48hrs | 550¥ | CC p.19 | A light pistol: concealable, light Power. |
 | Mossberg CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.25 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
-| Mossberg CMDT | ShtG | 4 | 8(c) | SA/BF | 8S | 4.25 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Mossberg CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.25 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Mossberg SM-CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.5 | 12/8days | 1,500¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
-| Mossberg SM-CMDT | ShtG | 4 | 8(c) | SA/BF | 8S | 4.5 | 12/8days | 1,500¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Mossberg SM-CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.5 | 12/8days | 1,500¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Neostead Combat | ShtG | 8 | 12(c) | SS | 12S | 3.5 | 8/10days | 1,450¥ | TSS p.2 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Neostead Home Defense | ShtG | 8 | 6(c) | SS | 11S(f) | 3.25 | 3/6days | 850¥ | TSS p.2 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Nostal. Ind. Gentleman | LPist | 7 | 8(c) | SS | 6L | 2.5 | 8/48hrs | 250¥ | TSS p.2 | A light pistol: concealable, light Power. |
@@ -144,7 +144,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Sandler TMP | SMG | 4 | 20(c) | BF/FA | 6M | 3.25 | 5/36hrs | 500¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
 | Savage Model 77E | ShtG | 4 | 5(m) | SA | 12S | 4.5 | 8/12days | 1,100¥ | TSS p.3 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Savalette Guardian | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 900¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
-| Savalette Guardian SL2 | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 2,250¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Savalette Guardian SL2 | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 900¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | Seco LD-120 | LPist | 5 | 12(c) | SA | 6L | 1 | 3/12hrs | 400¥ | CC p.18 | A light pistol: concealable, light Power. |
 | Semopal vz/88V | AsRf | 2 | 35(c) | SA/BF/FA | 8M | 5.5 | 5/36hrs | 1,800¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | Shadow Arms Bullpup AR | AsRf | 4 | 40(c) | SA/BF/FA | 8M | 3.5 | 8/7days | 3,700¥ | TSS p.7 | An assault rifle: the standard burst/full-auto military and corporate long arm. |

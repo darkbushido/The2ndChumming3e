@@ -2,6 +2,7 @@ import { Purchasing } from './data/purchasing.mjs';
 import { GearSearch } from './data/gear-search.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { ContactLevels } from './data/contacts.mjs';
+import { BookFormulas } from './data/book-formulas.mjs';
 import { ModRatings } from './data/mod-ratings.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { Legality } from './data/legality.mjs';
@@ -208,6 +209,10 @@ export const SR3EPurchase = {
     const isChipEntry = e => VirtualInstructor.isChip({ type: e?.type, name: e?.name });
     const viInstr = el => (el.querySelector('#sr-buy-instr-row')?.style.display === 'none' ? null
       : Math.max(0, Math.trunc(Number(el.querySelector('#sr-buy-instr')?.value) || 0)));
+    // A price the book prints as a formula over a number only the buyer knows (`BookFormulas`): its box shows only for those.
+    const pricedAs = f => ({ name: f?.name ?? '', type: f?.type ?? '', system: { rating: f?.rating ?? null } });
+    let formulaItem = item ? { name: item.name, type: item.type, system: { rating: item.system?.rating, cost: item.system?.cost } } : null;
+    const formulaIn = el => (BookFormulas.of(formulaItem) ? (el.querySelector('#sr-buy-formula')?.value ?? '') : '');
     const readLine = el => {
       const n = id => Number(el.querySelector(id)?.value) || 0;
       const lvl = el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null);
@@ -217,7 +222,7 @@ export const SR3EPurchase = {
       const permitted = !!Permits.find(actor.system?.permits, name) && !!el.querySelector('#sr-buy-permit')?.checked;
       return { name, cost: n('#sr-buy-cost'), quantity: Cart.qty(n('#sr-buy-qty')), index: n('#sr-buy-index') || 1,
         tn: Permits.streetTN(n('#sr-buy-tn'), permitted), time: n('#sr-buy-time'), unit: el.querySelector('#sr-buy-unit')?.value || 'day',
-        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), gunClass: crit && !misfit ? crit.gunClass : '', gunModel: crit && !misfit ? crit.model : '',
+        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), formula: formulaIn(el), gunClass: crit && !misfit ? crit.gunClass : '', gunModel: crit && !misfit ? crit.model : '',
         legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '', always: curAlways };
     };
     const override = () => (howTouched ? (storeMode ? 'store' : 'contact') : '');
@@ -252,6 +257,10 @@ export const SR3EPurchase = {
         <label id="sr-buy-instr-row" style="display:${isChipEntry(levelEntry) ? 'block' : 'none'};margin-bottom:6px">Instruction
           <input type="number" id="sr-buy-instr" min="0" step="1" style="width:60px" value="${item && isChipEntry(levelEntry) ? VirtualInstructor.instructionOf({ system: { ...item.system, rating: level } }) : VirtualInstructor.instructionFor(level ?? 1)}"/>
           <span style="font-size:11px;color:var(--sr-muted)"> — skill (Level) + Instruction sets the chip's Mp, price and Availability (SR3 p.95, p.296)</span>
+        </label>
+        <label id="sr-buy-formula-row" style="display:${BookFormulas.of(formulaItem) ? 'block' : 'none'};margin-bottom:6px"><span id="sr-buy-formula-label">${esc(BookFormulas.of(formulaItem)?.label ?? '')}</span>
+          <input type="number" id="sr-buy-formula" min="0" step="any" style="width:90px" value="${BookFormulas.inputOf(formulaItem) ?? ''}"/>
+          <span id="sr-buy-formula-text" style="font-size:11px;color:var(--sr-muted)">${BookFormulas.of(formulaItem) ? `— ${esc(BookFormulas.line(BookFormulas.of(formulaItem)))}` : ''}</span>
         </label>
         ${crit ? `<p id="sr-buy-forgun" style="font-size:12px;margin:0 0 6px">${esc(AmmoShop.describe(gun.name, crit))}
           <span style="color:var(--sr-muted);font-size:11px">— only what it loads is listed; the box is stamped for it.</span></p>` : ''}
@@ -335,6 +344,7 @@ export const SR3EPurchase = {
               itemUuid: picked?.uuid || item?.uuid || '',
               level: el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null),
               instruction: viInstr(el),
+              formula: formulaIn(el),
               how: storeMode ? 'store' : 'contact',
               legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '',
               // stamped on the box (`AmmoShop.stamp`) — bought from the gun, unless a drop it cannot load
@@ -439,9 +449,25 @@ export const SR3EPurchase = {
           sync();
         };
         el.querySelector('#sr-buy-instr')?.addEventListener('change', viReprice);
+        // The formula box: shown for the picked item's formula, and typing in it fills the base cost.
+        const showFormula = f => {
+          formulaItem = f ? pricedAs(f) : null;
+          const formula = BookFormulas.of(formulaItem);
+          const row = el.querySelector('#sr-buy-formula-row');
+          if (row) row.style.display = formula ? 'block' : 'none';
+          set('#sr-buy-formula', '');
+          if (!formula) return;
+          el.querySelector('#sr-buy-formula-label').textContent = formula.label;
+          el.querySelector('#sr-buy-formula-text').textContent = `— ${BookFormulas.line(formula)}`;
+        };
+        el.querySelector('#sr-buy-formula')?.addEventListener('input', () => {
+          const got = BookFormulas.fields(formulaItem, formulaIn(el));
+          if (got) { set('#sr-buy-cost', got.cost); sync(); }
+        });
         const take = f => {
           picked = f; type = f.type; misfit = false; curAlways = !!f.always;   // a drop re-checks after this
           showLevels(f);
+          showFormula(f);
           if (legalIn) legalIn.value = f.legality ?? '';
           set('#sr-buy-name', f.name); set('#sr-buy-tn', f.tn); set('#sr-buy-time', f.time);
           set('#sr-buy-unit', f.unit); set('#sr-buy-cost', f.cost); set('#sr-buy-index', f.index);
@@ -500,7 +526,7 @@ export const SR3EPurchase = {
           const l = readLine(el);
           if (l.name === 'gear' && !l.cost) { ui.notifications.warn('Pick or name an item first.'); return; }
           cart.push(l);
-          picked = null; curAlways = false; showLevels(null);
+          picked = null; curAlways = false; showLevels(null); showFormula(null);
           set('#sr-buy-name', ''); set('#sr-buy-qty', 1); set('#sr-buy-cost', 0);
           sync();
         });
@@ -528,6 +554,7 @@ export const SR3EPurchase = {
           ev.preventDefault();
           picked = null; curAlways = false;   // supplies refill a medkit; they are not a catalogue item
           showLevels(null);
+          showFormula(null);
           set('#sr-buy-name', supplies.name);
           set('#sr-buy-tn', suppliesAvail.tn);
           set('#sr-buy-time', suppliesAvail.time);
@@ -826,6 +853,8 @@ export const SR3EPurchase = {
       if (line.level) data = ModRatings.withLevel(data, line.level);
       // A Virtual Instructor chip at the Instruction picked in the dialog (TODO 352).
       if (line.instruction != null && VirtualInstructor.isChip(data)) data = VirtualInstructor.withInstruction(data, line.instruction);
+      // The number typed for a formula price: the item keeps the figures it gives (Memory's Essence too).
+      if (line.formula) data = BookFormulas.apply(data, line.formula);
       // Bought from a gun's sheet: the box is stamped with that gun's class, while it states none (SR3 p.279).
       const cls = data.type === 'ammunition' ? AmmoShop.stamp(data.system, { gunClass: line.gunClass }) : null;
       if (cls) data.system = { ...data.system, gunClass: cls };

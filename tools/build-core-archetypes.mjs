@@ -100,6 +100,7 @@ const ALIASES = {
   'Stealth Grapple Line': 'Stealth Grapple Line (100m)', 'Ration Bars': 'Ration Bars (10 Days)', 'Shamanic Lodge': 'Shaman Lodge',
   'Elemental Conjuring Supplies': 'Elemental Conjuring Materials', 'Arrow': 'Arrows', 'Micro Flare': 'Micro Flares', 'Flash-Pak': 'Flash-Pak',
   'Lead Pipe': 'Pipe', 'BTL Simdeck': 'BTL-modified simdeck', 'Armor Clothing': 'Armor Clothing',
+  'Vehicle Tools Kit': 'Vehicle Kit',
 };
 const find = (kind, rawName) => {
   const name = ALIASES[rawName] ?? rawName;
@@ -169,7 +170,8 @@ function generic(a, it) {
 
 /** A resolved or generic item → { name, type, img, system, id } (not yet an embedded doc). */
 export function resolve(a, it) {
-  const hit = find(it.t, it.n);
+  // The bows are one name at twelve Strength Minimums (SR3 p.276): `str` says which one the sheet carries.
+  const hit = it.str ? INDEX.get(`projectile|${norm(it.n)}`)?.find(h => Number(h.doc.system.strMin) === it.str) : find(it.t, it.n);
   if (!hit) {
     describeUnresolved(a, it);
     const g = generic(a, it);

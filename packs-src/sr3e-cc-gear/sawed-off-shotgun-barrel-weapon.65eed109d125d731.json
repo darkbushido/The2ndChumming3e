@@ -20,10 +20,10 @@
       "rating": null,
       "cost": 64,
       "weight": 1,
-      "availability": "1/2hrs",
+      "availability": "",
       "streetIndex": "1",
       "bookPage": "cc.83",
-      "description": "<p><strong>Notes:</strong> -1 power, use heavy pistol ranges, max choke 6, Available at GM option<br><strong>Source:</strong> Design Points +8 × 8 (Cannon Companion p.80, p.83).</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.83): A shortened shotgun: heavy-pistol ranges, less Power, choke 6 at most, +2 Concealability.</p><p><strong>In this system:</strong> Automated: price and Legality. By hand: edit the gun's ranges, Damage and Concealability.</p></div>",
+      "description": "<p><strong>Notes:</strong> -1 power, use heavy pistol ranges, max choke 6, Available at GM option<br><strong>Source:</strong> Design Points +8 × 8 (Cannon Companion p.80, p.83).<br><strong>Installation (TN/base time):</strong> 3/2 hours</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.83): A shortened shotgun: heavy-pistol ranges, less Power, choke 6 at most, +2 Concealability.</p><p><strong>In this system:</strong> Automated: price and Legality. By hand: edit the gun's ranges, Damage and Concealability.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

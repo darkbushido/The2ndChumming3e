@@ -157,11 +157,11 @@ const FIELD_ROWS = [
  * our own words, with the page. The generator's gear rows read this table (`docFor`), so a regeneration keeps it.
  */
 export const FORMULA_NOTES = {
-  'Scanner — Finger/Thumbprint (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 200¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
-  'Scanner — Palmprint (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 300¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
-  'Scanner — Retinal (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
-  'Signal Locator — Simlink (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — 25,000¥ plus 5,000¥ for each point of Rating (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
-  'Vid-link Transmitter (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 2,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
+  'Scanner — Finger/Thumbprint (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 200¥ (Matrix p.169). Pick the Rating as the item\'s Level and the price follows.</p>',
+  'Scanner — Palmprint (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 300¥ (Matrix p.169). Pick the Rating as the item\'s Level and the price follows.</p>',
+  'Scanner — Retinal (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Pick the Rating as the item\'s Level and the price follows.</p>',
+  'Signal Locator — Simlink (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — 25,000¥ plus 5,000¥ for each point of Rating (Matrix p.169). Pick the Rating as the item\'s Level and the price follows.</p>',
+  'Vid-link Transmitter (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 2,000¥ (Matrix p.169). Pick the Rating as the item\'s Level and the price follows.</p>',
   'Credstick Reader Rating 6+': '<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (Matrix p.169), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>',
   'SIN CredStick Checker Rating 6-7': '<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (SR3 p.287), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>',
   'SIN CredStick Checker Rating 8-9': '<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (SR3 p.287), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>',
@@ -179,9 +179,9 @@ const OLD_COST_NOTES = {
 /** Hand-kept cyberware whose price is a formula (the pack stores 0). Name → the note. */
 export const WARE_FORMULA_NOTES = {
   ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map(r => [`Skillwires [${r}] MP ->`,
-    '<p><strong>Price:</strong> by formula, not a flat figure — the largest total MP of the skill chips the wires will run × the highest chip Rating × 500¥ (SR3 p.302). Cost is left at 0; work it out for the wires you buy.</p>'])),
-  'Memory (Varies)': '<p><strong>Price and Essence:</strong> by formula, not flat figures — Essence is the Mp ÷ 300 and the price is Mp × 150¥ (SR3 p.298). Both are left at 0; work them out for the memory you buy.</p>',
-  'Builtin Device': '<p><strong>Price:</strong> by formula — four times the normal price of the device built in (SR3 p.303). Availability, Street Index and Legality are the device\'s and vary. Cost is left at 0.</p>',
+    '<p><strong>Price:</strong> by formula, not a flat figure — the largest total MP of the skill chips the wires will run × the highest chip Rating × 500¥ (SR3 p.302). Type the total MP in the box above Cost and the price follows.</p>'])),
+  'Memory (Varies)': '<p><strong>Price and Essence:</strong> by formula, not flat figures — Essence is the Mp ÷ 300 and the price is Mp × 150¥ (SR3 p.298). Type the Mp in the box above Cost and both follow.</p>',
+  'Builtin Device': '<p><strong>Price:</strong> by formula — four times the normal price of the device built in (SR3 p.303). Availability, Street Index and Legality are the device\'s and vary. Type the device\'s price in the box above Cost and this price follows.</p>',
 };
 
 /** The cyber-melee weapons priced on the matching cyberware item (SR3 p.302), so a purchase is not charged twice. */

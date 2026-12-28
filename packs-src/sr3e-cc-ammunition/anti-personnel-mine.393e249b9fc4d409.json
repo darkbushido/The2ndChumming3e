@@ -23,7 +23,7 @@
       "reloads": 0,
       "roundsPerReload": 0,
       "weight": 2,
-      "cost": 10,
+      "cost": 0,
       "availability": "As grenade",
       "streetIndex": "2",
       "bookPage": "cc.42",

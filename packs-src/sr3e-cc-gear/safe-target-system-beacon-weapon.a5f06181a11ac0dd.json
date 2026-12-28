@@ -17,13 +17,13 @@
       "quantity": 1,
       "category": "Firearms Accessories",
       "concealability": "10",
-      "rating": null,
-      "cost": 0,
+      "rating": 1,
+      "cost": 200,
       "weight": 0.25,
-      "availability": "Rating/48hrs",
+      "availability": "1/48hrs",
       "streetIndex": "2",
       "bookPage": "cc.33",
-      "description": "<p>Cost Rating x 200¥ — by rating; set the cost for the rating bought.</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC pp.33-34): Worn beacon for the Safe Target System. Its rating sets the test; Flux is rating −1, ECM applies.</p><p><strong>In this system:</strong> Automated: price, availability and Legality only. By hand: everything it does at the table — the GM applies it.</p></div>",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC pp.33-34): Worn beacon for the Safe Target System. Its rating sets the test; Flux is rating −1, ECM applies.</p><p><strong>In this system:</strong> Automated: price, availability and Legality only. By hand: everything it does at the table — the GM applies it.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

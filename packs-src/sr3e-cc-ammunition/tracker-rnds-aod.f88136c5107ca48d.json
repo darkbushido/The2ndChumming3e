@@ -23,11 +23,12 @@
       "reloads": 0,
       "roundsPerReload": 0,
       "weight": 0.1,
-      "cost": 0,
-      "availability": "Rating/1wk",
+      "cost": 200,
+      "availability": "1/1wk",
       "streetIndex": "1",
       "bookPage": "cc.38",
-      "notes": "<p>Cost 200 x Rating¥ — by rating; set the cost for the rating bought.</p><p>Not one of the types this system models, or a combination of them — its rules are the GM's.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
+      "notes": "<p>Not one of the types this system models, or a combination of them — its rules are the GM's.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
+      "rating": 1,
       "legality": "6-U",
       "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): Lodges a transponder in the target so it can be followed. Damage that gets through lets it pass armour; otherwise a 1 or 6 on 1D6 lodges it in the armour. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> By hand: the tracking itself. Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }

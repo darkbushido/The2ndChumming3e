@@ -108,9 +108,14 @@ export const ArmorMods = {
     return { value, base };
   },
 
-  /** Weight with mods (kg): its own, each mod's own, and gel packs +25% of the armour's own. */
-  weight(item) {
-    const base = Math.max(0, num(item?.system?.weight));
+  /** The armour's own weight (kg): its figure, plus the wearer's Body where the book prints "13 + Body" (`weightPlusBody`). */
+  baseWeight(item, body = 0) {
+    return Math.max(0, num(item?.system?.weight)) + (item?.system?.weightPlusBody === true ? Math.max(0, num(body)) : 0);
+  },
+
+  /** Weight with mods (kg): its own on this wearer, each mod's own, and gel packs +25% of the armour's own. */
+  weight(item, body = 0) {
+    const base = ArmorMods.baseWeight(item, body);
     const mods = ArmorMods._plainMods(item).reduce((s, m) => s + Math.max(0, num(m?.system?.weight)), 0);
     return round2(base + mods + (ArmorMods.gelPacked(item) ? base * 0.25 : 0));
   },

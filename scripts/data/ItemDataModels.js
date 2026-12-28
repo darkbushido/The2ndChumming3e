@@ -319,12 +319,17 @@ export class ArmorData extends foundry.abstract.TypeDataModel {
       // What this mod is a mod FOR — '' (not a mod) | 'armor' | 'weapon' | 'cyberlimb' | 'vehicle' (TODO 266). The truth the
       // name tag mirrors ("Chemical Seal (Armor)"); TODO 263's attach logic warns on it. Read it with ?? ''.
       modFor:         new StringField({ initial: '', blank: true, choices: MOD_FOR_CHOICES }),
-      ballistic:      new NumberField({ integer: true, initial: 0, min: 0 }),
-      impact:         new NumberField({ integer: true, initial: 0, min: 0 }),
+      // Fractions are the book's: an outfit's pieces print .25/.5/.75 and add up (CC pp.45-49, `ArmorOutfits`).
+      ballistic:      new NumberField({ initial: 0, min: 0 }),
+      impact:         new NumberField({ initial: 0, min: 0 }),
+      // The line of clothes it is a piece of; '' = read from the shipped name (`ArmorOutfits.lineOf`).
+      outfit:         new StringField({ initial: '' }),
       // Hardened armour (CC p.51 — the Cannon Companion's military armour): deflects an attack whose Power before any
       // burst bonus does not exceed its rating. Gel packs make any armour hardened too (ArmorMods.hardened, TODO 276).
       hardened:       new BooleanField({ initial: false }),
       weight:         new NumberField({ initial: 0, min: 0 }),
+      // The printed weight is "13 + Body" (security armour SR3 p.284, military armour CC p.51): `weight` holds the 13.
+      weightPlusBody: new BooleanField({ initial: false }),
       availability:   new StringField({ initial: '' }),
       legality:       new StringField({ initial: '' }),   // as printed: "Legal", "6P-V", "As Weapon" · SR3 p.273 (2026-10-25)
       cost:           new NumberField({ integer: true, initial: 0, min: 0 }),

@@ -9,14 +9,14 @@
       "weaponType": "Piranha Launcher",
       "mode": "SS",
       "damage": "As rocket/missle",
-      "ammunition": "8",
+      "ammunition": "NA",
       "weight": 120,
       "cost": 15000,
       "availability": "16/21days",
       "streetIndex": "3",
       "bookPage": "r3.88",
       "notes": "",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R pp.88-89): Underwater only; hydrostatic shock on HE and AP; an ink cloud 25 m wide (+4 visibility); not anti-vehicle; needs a medium launch control and an internal mount bought separately. A vehicle-mounted piranha launcher: Damage As rocket/missle; mode SS; 8 rounds/charges; 120 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R pp.88-89): Underwater only; hydrostatic shock on HE and AP; an ink cloud 25 m wide (+4 visibility); not anti-vehicle; needs a medium launch control and an internal mount bought separately. A vehicle-mounted piranha launcher: Damage As rocket/missle; mode SS; NA rounds/charges; 120 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

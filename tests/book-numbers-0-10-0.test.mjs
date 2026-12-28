@@ -133,6 +133,116 @@ const PRINTED = [
   ['sr3e-mits-spells', 'Intoxication', { 'target': 'B(R)' }],   // p.166
   ['sr3e-mits-spells', 'Flame Aura', { 'range': 'LOS' }],   // p.168
   ['sr3e-mits-spells', 'Glue', { 'range': 'LOS' }],   // p.168
+  // Rangefinder — CC p.33: top mount
+  ['sr3e-cc-gear', 'Rangefinder (Weapon)', { mount: 'Top' }],
+  // Cannon Companion pp.38-40 — tables priced per 10; one round is a tenth
+  ['sr3e-cc-ammunition', 'Net Rnds (Large)', { cost: 300, weight: 0.75 }],
+  ['sr3e-cc-ammunition', 'Net Rnds (Normal)', { cost: 150, weight: 0.5 }],
+  ['sr3e-cc-ammunition', 'Speargun Spears', { cost: 50, weight: 1, concealability: '3' }],
+  ['sr3e-cc-ammunition', 'Big D (Cost 200¥)', { weight: 0.1 }],
+  ['sr3e-cc-ammunition', 'Anti-Personnel Mine', { cost: 0 }],
+  // Man & Machine p.116 (dart .15 per 10), pp.118-120 (toxins)
+  ['sr3e-mm-ammunition', 'Dart, Atropine', { weight: 0.015, damage: '7D' }],
+  ['sr3e-mm-ammunition', 'Dart, Cyanide', { weight: 0.015 }],
+  ['sr3e-mm-ammunition', 'Dart, Empty', { weight: 0.015 }],
+  ['sr3e-mm-ammunition', 'Dart, Hyper', { weight: 0.015 }],
+  ['sr3e-mm-ammunition', 'Dart, Insecticide', { weight: 0.015 }],
+  ['sr3e-mm-ammunition', 'Dart, MAO', { weight: 0.015, damage: '12L Stun', bookPage: 'mm.120' }],
+  ['sr3e-sr3-drugs', 'Arsenic', { vector: 'Ingestion', bookPage: 'mm.118' }],
+  ['sr3e-sr3-drugs', 'Green Ring 3', { damage: '8S', bookPage: 'mm.119' }],
+  ['sr3e-sr3-drugs', 'Green Ring 8', { damage: '10S', bookPage: 'mm.119' }],
+  ['sr3e-sota-drugs', 'Ebola Plus (1 dose)', { vector: 'Air, contact, injection', speed: 'Varies' }],
+  ['sr3e-sota-drugs', 'Gamma-Anthrax (1 dose)', { vector: 'Air, contact, injection', speed: 'Special' }],
+  // Outfit components — CC pp.46, 49: the printed fractions
+  ['sr3e-cc-armor', 'Armante "Dallas" Shirt', { ballistic: 0.75, weight: 0.1 }],
+  ['sr3e-cc-armor', 'Armante "Dallas" Short Jacket', { concealability: '13', impact: 0.5, weight: 0.5 }],
+  ['sr3e-cc-armor', 'Armante "Dallas" Slacks', { ballistic: 0.75, impact: 0.25, weight: 0.1 }],
+  ['sr3e-cc-armor', 'Armante "Dallas" Vest', { ballistic: 0.5, impact: 0.25, weight: 0.5 }],
+  ['sr3e-cc-armor', 'V-Island "Actioneer" Jacket', { ballistic: 1.5 }],
+  ['sr3e-cc-armor', 'V-Island "Actioneer" Shirt', { ballistic: 1.5, impact: 0.5 }],
+  ['sr3e-cc-armor', 'V-Island "Actioneer" Slacks', { impact: 0.5 }],
+  ['sr3e-cc-armor', 'V-Island "Sleeping Tiger" Vest', { ballistic: 0.5 }],
+  // Weight N + the wearer's Body — SR3 p.284, CC p.51
+  ['sr3e-sr3-armor', 'Light Security Armor', { weight: 9, weightPlusBody: true }],
+  ['sr3e-sr3-armor', 'Medium Security Armor', { weight: 11, weightPlusBody: true }],
+  ['sr3e-sr3-armor', 'Heavy Security Armor', { weight: 13, weightPlusBody: true }],
+  ['sr3e-cc-armor', 'Light Military Armor', { weight: 12, weightPlusBody: true }],
+  ['sr3e-cc-armor', 'Medium Military Armor', { weight: 14, weightPlusBody: true }],
+  ['sr3e-cc-armor', 'Heavy Military Armor', { weight: 16, weightPlusBody: true }],
+  ['sr3e-mm-armor', 'Smart Goggles 2 (Armor)', { weight: 0.1, availability: '4/36hrs' }],
+  // Implants — M&M pp.18-28, 65-77, 92, 154; SR3 pp.296, 302
+  ['sr3e-mm-bioware', 'Chemical Gland template', { cost: 30000 }],
+  ['sr3e-mm-bioware', 'Chloroplast Skin', { bookPage: 'mm.076' }],
+  ['sr3e-mm-bioware', 'Cultured Tailored Pheromones', { availability: '14/70 days' }],
+  ['sr3e-mm-cyberware', '+DS Scanner', { availability: '', legalCode: '' }],
+  ['sr3e-mm-cyberware', '+High Frequency Modification', { legalCode: '6P-Q' }],
+  ['sr3e-mm-cyberware', '+Low Frequency Modification', { legalCode: '6P-Q' }],
+  ['sr3e-mm-cyberware', 'Chiplack, Multi-slot 3', { streetIndex: 0.9 }],
+  ['sr3e-mm-cyberware', 'Dermal Sheath Ruthenium', { essenceCost: 0.9, streetIndex: 1.75 }],
+  ['sr3e-mm-cyberware', 'Induction Datajack', { availability: '5/4 days' }],
+  ['sr3e-mm-cyberware', 'Router', { availability: 'Always' }],
+  ['sr3e-mm-cyberware', 'Router Port (Headware)', { availability: 'Always' }],
+  ['sr3e-mm-cyberware', 'Router Port (Non-Headware)', { availability: 'Always' }],
+  ['sr3e-mm-cyberware', 'Nano Cyberware Repair Unit-> 1', { cost: 0 }],
+  ['sr3e-sr3-cyberware', 'Optical Memory Chip (Cyberlimb)', { cost: 50 }],
+  ['sr3e-sr3-cyberware', 'Wired Reflexes [2](step)', { bookPage: 'sr3.302,mm.154' }],
+  ['sr3e-sr3-cyberware', 'Wired Reflexes [3](step)', { bookPage: 'sr3.302,mm.154' }],
+  // Firearms — CC pp.19, 23, 78; SotA2064 p.35
+  ['sr3e-cc-firearms', 'Morrissey Elite', { ammunition: '12(c)' }],
+  ['sr3e-cc-firearms', 'Mossberg CMDT', { concealability: '2', damage: '9S' }],
+  ['sr3e-cc-firearms', 'Mossberg SM-CMDT', { concealability: '2', damage: '9S' }],
+  ['sr3e-cc-firearms', 'Savalette Guardian SL2', { cost: 900 }],
+  ['sr3e-cc-firearms', 'Ares Thunderer', { concealability: '1' }],
+  ['sr3e-sota2-firearms', 'Briefcase Rocket', { damage: '12D', availability: '' }],
+  // Melee — CC p.11 (improvised weapons), M&M pp.17, 32, 42
+  ['sr3e-cc-melee', 'Chain', { damage: '(STR)S' }],
+  ['sr3e-cc-melee', 'Chainsaw', { damage: '(STR+2)M' }],
+  ['sr3e-mm-melee', 'Oral Dart', { damage: 'Special', concealability: '10' }],
+  ['sr3e-mm-melee', 'Oral Gun', { concealability: '9' }],
+  ['sr3e-mm-melee', 'Oral Slasher', { concealability: '10' }],
+  ['sr3e-mm-melee', 'Venom Sack', { damage: '' }],
+  ['sr3e-mm-melee', 'Retract. Climbing Claws', { bookPage: 'mm.32' }],
+  // Gear — Matrix p.169, SR3 pp.282, 290, CC p.53, M&M pp.32, 96, 111, MitS p.170
+  ['sr3e-sr3-gear', 'Broadcast Decryption', { availability: '' }],
+  ['sr3e-sr3-gear', 'ECCM [1] (base, free)', { availability: '' }],
+  ['sr3e-cc-gear', 'Gel Packs (See Rules) (Armor)', { cost: 0, weight: 0 }],
+  ['sr3e-mm-gear', 'Monowire (per meter)', { bookPage: 'mm.96' }],
+  ['sr3e-mm-gear', 'Nanoscanner', { bookPage: 'mm.96' }],
+  ['sr3e-mm-gear', 'Savior Adv. Medkit', { bookPage: 'mm.96' }],
+  ['sr3e-sr3-gear', 'Smartgun, internal (Weapon)', { weight: 0.5 }],
+  ['sr3e-mm-gear', 'Smartlink-2 Modification, Internal (Weapon)', { weight: 0.25 }],
+  // Gunsmithing changes — CC pp.80-83 print an installation test and no Availability
+  ['sr3e-cc-gear', 'Custom Finish (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Embossing (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Extended Clip (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Full-Auto (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Personalized Grip (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Remove Safety (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Remove Trigger (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Sawed-Off Shotgun Barrel (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Secondary Weapon (trap) (Weapon)', { availability: '' }],
+  ['sr3e-cc-gear', 'Voice Activation (Weapon)', { availability: '' }],
+  // Vehicle customization — R3R pp.127-153; SR3 p.312
+  ['sr3e-r3-vehicle-mods', 'Ablative Armor (Vehicle)', { installTime: '6 hrs/Vehicle B/R(4)' }],
+  ['sr3e-r3-vehicle-mods', 'Adjusted Controls(Dwarf) (Vehicle)', { installEquipment: 'Vehicle Facility', installTime: '40 hrs/Vehicle B/R(4)' }],
+  ['sr3e-r3-vehicle-mods', 'Adjusted Controls(Other) (Vehicle)', { installEquipment: 'Vehicle Facility', installTime: '40 hrs/Vehicle B/R(4)' }],
+  ['sr3e-r3-vehicle-mods', 'Adjusted Controls(Troll) (Vehicle)', { installEquipment: 'Vehicle Facility', installTime: '40 hrs/Vehicle B/R(4)' }],
+  ['sr3e-r3-vehicle-mods', 'Bench Seat (Vehicle)', { installEquipment: 'Vehicle Facility', load: '150kg' }],
+  ['sr3e-r3-vehicle-mods', 'Folding Bench Seat (Vehicle)', { installEquipment: 'Vehicle Facility', load: '150kg' }],
+  ['sr3e-r3-vehicle-mods', 'Bucket Seat (Vehicle)', { installEquipment: 'Vehicle Facility' }],
+  ['sr3e-r3-vehicle-mods', 'Bike Gyro-Stabilization Gear (Vehicle)', { cost: 0 }],
+  ['sr3e-r3-vehicle-mods', 'Concealed Armor (Vehicle)', { installTime: 'Armor*8 hrs/Vehicle B/R(Armor/3)' }],
+  ['sr3e-r3-vehicle-mods', 'Vehicle Armor (Vehicle)', { installTime: 'Armor*8 hrs/Vehicle B/R(Armor/3)' }],
+  ['sr3e-r3-vehicle-mods', 'External Missile Mount (Vehicle)', { installEquipment: 'Aircraft Facility' }],
+  ['sr3e-r3-vehicle-mods', 'Internal Missile Mount (Vehicle)', { installEquipment: 'Aircraft Facility' }],
+  ['sr3e-sr3-vehicle-mods', 'Mini-Turret (Vehicle)', { availability: '12/30days' }],
+  ['sr3e-sr3-vehicle-mods', 'Small Turret (Vehicle)', { availability: '12/30days' }],
+  ['sr3e-r3-vehicle-mods', 'Power Amplifier (Vehicle)', { installEquipment: 'Vehicle Facility' }],
+  ['sr3e-r3-vehicle-mods', 'Smart Armor System (Vehicle)', { installTime: 'Body*40 hrs/Dem(4)+Elec(4)+Comp(4)' }],
+  ['sr3e-r3-vehicle-weapons', 'Medium Naval Gun', { mode: 'SS', damage: '11MN' }],
+  ['sr3e-r3-vehicle-weapons', 'Piranha Launcher', { ammunition: 'NA' }],
+  // Vehicles — SR3 pp.309-310, R3R pp.182-186
+  ['sr3e-r3-vehicles', 'MF Akihito-Class Supercarrier', { cost: 9000000000 }],
 ];
 
 const docs = new Map();
@@ -211,7 +321,33 @@ export async function run(t) {
   t.eq('an owned copy of the old document ends up as the shipped one now is, text included', unfixed, []);
   t.eq('a second run, and a fresh copy, change nothing', again, []);
   t.eq('a figure the GM typed is left alone', overwritten, []);
-  t.eq('every row has a pinned figure', ROWS.filter(r => !PAGE_ROWS.includes(r) && !PRINTED.some(([, n, w]) => n === r.name && (r.field.replace(/\.base$/, '.value') in w || r.field in w))).map(r => `${r.name}.${r.field}`), []);
+  // A renamed copy ends up as the shipped document of its new name (the outfit pieces and three more).
+  const renames = ROWS.filter(r => r.field === 'name');
+  t.ok('there are renames to check', renames.length >= 8);
+  const misnamed = [];
+  for (const r of renames) {
+    const now = every.find(d => d?.name === r.to && d.type === r.type);
+    if (!now) { misnamed.push(`${r.to} does not ship`); continue; }
+    if (every.some(d => d?.name === r.from && d.type === r.type)) misnamed.push(`${r.from} still ships`);
+    const old = structuredClone(now);
+    for (const x of ROWS.filter(y => y.name === r.name && y.field !== 'name')) put(old.system, x.field, x.from);
+    const delta = fixDoc({ name: r.from, type: r.type, system: old.system });
+    if (delta?.name !== r.to) misnamed.push(`${r.from} is not renamed`);
+    if (/Slac$/.test(r.from)) continue;   // the Gown's twin: a rename only, its figures were already the Gown's
+    for (const f of ['ballistic', 'impact', 'cost', 'weight']) {
+      if (String(delta?.[`system.${f}`] ?? old.system[f]) !== String(now.system[f])) misnamed.push(`${r.to}.${f}`);
+    }
+  }
+  t.eq('a renamed copy is renamed and carries the printed figures', misnamed, []);
+  t.is('a rated copy keeps its level through a rename', fixDoc({ name: 'Supplies 21 [6]', type: 'gear', system: { bookPage: 'mm.96' } })?.name, 'Savior Supplies [6]');
+  const { INSTALL_ROWS } = BookNumbers0100;
+  t.eq('the gunsmithing changes ship their installation test, and an owned copy gains it once', INSTALL_ROWS.filter(r => {
+    const d = every.find(x => x?.name === r.name && x.type === 'gear');
+    const old = { ...d, system: { ...d.system, description: d.system.description.replace(r.with, () => r.find) } };
+    return old.system.description === d.system.description || fixDoc(old)?.['system.description'] !== d.system.description || fixDoc(d) !== null;
+  }).map(r => r.name), []);
+  const renamed = new Set(renames.map(r => r.name));
+  t.eq('every row has a pinned figure', ROWS.filter(r => !PAGE_ROWS.includes(r) && !renamed.has(r.name) && !PRINTED.some(([, n, w]) => n === r.name && (r.field.replace(/\.base$/, '.value') in w || r.field in w))).map(r => `${r.name}.${r.field}`), []);
 
   // Text: rebuilt where it is still the pack's own, kept where it was edited.
   const deck = load('sr3e-mdf-cyberdecks', 'Sony CTY-360');

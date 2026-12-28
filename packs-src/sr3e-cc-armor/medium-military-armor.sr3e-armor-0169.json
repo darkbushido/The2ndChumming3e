@@ -9,14 +9,15 @@
       "concealability": "-",
       "ballistic": 8,
       "impact": 7,
-      "weight": 0,
+      "weight": 14,
       "availability": "24/1mth",
       "cost": 45000,
       "streetIndex": "3",
       "bookPage": "cc.51",
       "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.51): Heavy protective armour: Ballistic 8 / Impact 7. It is hardened: an attack whose Power (before any burst bonus) does not exceed its rating is deflected, and it counts at half against APDS and anti-vehicle rounds.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes. The soak card announces \"Deflected (hardened)\" — nothing is applied.</p></div>",
       "legality": "2-L",
-      "hardened": true
+      "hardened": true,
+      "weightPlusBody": true
     },
     "effects": []
   },

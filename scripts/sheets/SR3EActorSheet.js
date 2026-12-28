@@ -43,6 +43,7 @@ import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
+import { ArmorOutfits } from '../data/armor-outfits.mjs';
 import { ModFor } from '../data/mod-for.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { Gunsmithing } from '../data/gunsmithing.mjs';
@@ -1966,7 +1967,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     ].filter(Boolean).join(' · ');
     // Armour mods (TODO 276): what is wrong with what is worn together, and what the worn mods protect against.
     const wornItems  = SA.wornArmorItems(actor);
-    const wornWarn   = ArmorMods.wornWarnings(wornItems, i => SA.isArmorAccessory(i));
+    const wornWarn   = [...ArmorMods.wornWarnings(wornItems, i => SA.isArmorAccessory(i)), ...ArmorOutfits.warnings(wornItems)];
     const protection = ArmorMods.protections(wornItems)
       .map(p => `${p.short} ${p.target === 'thermalMasking' ? '+' : '−'}${p.value}`).join(' · ');
     const hardTag    = wornItems.some(i => ArmorMods.hardened(i)) ? ' <span style="color:var(--sr-gold);font-size:10px">(hardened — CC p.51)</span>' : '';
@@ -2009,7 +2010,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <span class="item-name">${a.name}${SR3EActorSheet.modsChip(a)}${ArmorMods.hardened(a) ? ' <span style="color:var(--sr-gold);font-size:10px" title="Hardened armour (CC p.51)">H</span>' : ''}</span>
           <span class="item-cell col-narrow">${ArmorMods.ratings(a).ballistic}B / ${ArmorMods.ratings(a).impact}I</span>
           <span class="item-cell col-xs">${ArmorMods.concealability(a).value ?? a.system.concealability ?? '—'}</span>
-          <span class="item-cell col-xs">${ArmorMods.weight(a)}</span>
+          <span class="item-cell col-xs">${ArmorMods.weight(a, actor.system?.attributes?.body?.value ?? 0)}</span>
           <div class="item-controls">
             <i class="fas fa-home" data-action="toggleStored" data-item-id="${a.id}"
                style="color:var(--sr-dim)" title="Put in storage"></i>
@@ -3084,7 +3085,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     // ⚖ What the character is carrying · SR3 p.274 (TODO 126). The book's Encumbrance rules are the GM's
     // to impose — shown here, never enforced, and stored gear is not on the character (TODO 113).
     const carried = actor.items.filter(i => !i.getFlag('The2ndChumming3e', 'stored'));
-    const kg      = CarriedLoad.total(carried);
+    const kg      = CarriedLoad.total(carried, actor.system?.attributes?.body?.value ?? 0);
     const enc     = CarriedLoad.encumbrance(actor.system?.attributes?.strength?.value ?? 0, kg,
                                             actor.system?.attributes?.body?.value ?? 0);
     const encColour = enc.key === 'free' ? 'var(--sr-muted)' : enc.key === 'light' ? 'var(--sr-amber)' : 'var(--sr-red)';

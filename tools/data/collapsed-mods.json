@@ -2191,7 +2191,7 @@
           "bonusBod": 2,
           "cost": 174000,
           "description": "+2BOD, +1IMP, change color",
-          "essenceCost": 0.7,
+          "essenceCost": 0.9,
           "mods": "+2BOD,+1IMP,"
         },
         "2": {
@@ -2199,7 +2199,7 @@
           "bonusBod": 3,
           "cost": 210000,
           "description": "+3BOD, +1IMP, change color",
-          "essenceCost": 1.4,
+          "essenceCost": 1.6,
           "mods": "+3BOD,+1IMP,"
         },
         "3": {
@@ -2207,7 +2207,7 @@
           "bonusBod": 4,
           "cost": 270000,
           "description": "+4BOD, +2IMP, change color",
-          "essenceCost": 2.1,
+          "essenceCost": 2.3,
           "mods": "+4BOD,+2IMP,"
         }
       },

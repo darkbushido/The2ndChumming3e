@@ -64,7 +64,7 @@ export async function run(t) {
   /* ── The wiring, source-level ─────────────────────────────────────────────── */
   const sheet = read('scripts/sheets/SR3EActorSheet.js');
   t.ok('the Gear tab totals what is NOT stored', /const carried = actor\.items\.filter\(i => !i\.getFlag\('The2ndChumming3e', 'stored'\)\)/.test(sheet)
-    && /CarriedLoad\.total\(carried\)/.test(sheet));
+    && /CarriedLoad\.total\(carried, /.test(sheet));
   t.ok('…and shows the tier, as the GM\'s call', /CarriedLoad\.encumbrance\(/.test(sheet) && /the GM's call/.test(sheet));
   t.ok('the builder stores ammunition weight per round', /Ammunition weight is PER ROUND/.test(read('tools/build-default-gear.mjs')));
 }

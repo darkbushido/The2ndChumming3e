@@ -24,15 +24,15 @@ Bioware in the system's compendium packs. 70 entries, generated from the packs; 
 | Cerebral Booster | Cultured | 1 | 0.4 | Legal | 6/14 days | 50,000¥ | M&M p.72 |  |
 | Chemical Gland GammaScopo | Standard |  | 0.6 | 5-Q | 10/4 days | 60,000¥ | M&M p.64 |  |
 | Chemical Gland NarcoJet | Standard |  | 0.6 | 5-Q | 10/4 days | 45,000¥ | M&M p.64 |  |
-| Chemical Gland template | Standard |  | 0.6 | 5-Q | 10/4 days | 1,000,000¥ | M&M p.64 |  |
-| Chloroplast Skin | Cosmetic |  | 0.2 | Legal | 6/8 days | 10,000¥ | M&M p.75 |  |
+| Chemical Gland template | Standard |  | 0.6 | 5-Q | 10/4 days | 30,000¥ | M&M p.64 |  |
+| Chloroplast Skin | Cosmetic |  | 0.2 | Legal | 6/8 days | 10,000¥ | M&M p.76 |  |
 | Clean Metabolism | Cosmetic |  | 0.2 | Legal | 4/4 days | 10,000¥ | M&M p.76 |  |
 | Cold | Genetech |  | 0.4 | Legal | 6/30 days | 60,000¥ | SOTA 2063 p.27 |  |
 | Correction (extreme) | Genetech |  | 0.5 | Legal | 6/21 days | 60,000¥ | SOTA 2063 p.26 |  |
 | Correction (moderate) | Genetech |  | 0.3 | Legal | 6/21 days | 40,000¥ | SOTA 2063 p.26 |  |
 | Correction (significant) | Genetech |  | 0.4 | Legal | 6/21 days | 50,000¥ | SOTA 2063 p.26 |  |
 | Correction (small) | Genetech |  | 0.2 | Legal | 6/21 days | 30,000¥ | SOTA 2063 p.26 |  |
-| Cultured Tailored Pheromones | Cultured | 1 | 0.3 | Legal | 12/14 days | 80,000¥ | M&M p.70 |  |
+| Cultured Tailored Pheromones | Cultured | 1 | 0.3 | Legal | 14/70 days | 80,000¥ | M&M p.70 |  |
 | DNA Masking | Genetech | 1 | 0 | 2-Z | 8/14 days | 7,500¥ | SOTA 2063 p.28 |  |
 | Damage Compensators | Cultured | 1 | 0.2 | 6P-N | 6/6 days | 25,000¥ | M&M p.72 |  |
 | Dietware | Cosmetic |  | 0.2 | Legal | 4/4 days | 10,000¥ | M&M p.76 |  |

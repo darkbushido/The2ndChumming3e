@@ -22,7 +22,7 @@
       "rounds": 1,
       "reloads": 0,
       "roundsPerReload": 0,
-      "weight": 0.01,
+      "weight": 0.015,
       "cost": 380,
       "availability": "4/48hrs",
       "streetIndex": "1",

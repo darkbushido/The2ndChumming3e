@@ -22,7 +22,7 @@ Medical Gear in the system's compendium packs. 23 entries, generated from the pa
 | Bio-Monitor | Biotech | 2 | 1 | 6/72hrs | 1,000¥ | SR3 p.304 |  |
 | Delta Hospital | Biotech | 1 | - | 11/1mo | 76,832,000¥ | M&M p.138 |  |
 | Delta Medical Clinic | Biotech | 1 | - | 12/1wk | 200,000¥ | M&M p.138 |  |
-| Dikote TM (100 cm^3) | Biotech |  | - | 6/14days | 1,000¥ | M&M p.111 |  |
+| Dikote TM (100 cm^2) | Biotech |  | - | 6/14days | 1,000¥ | M&M p.111 |  |
 | DocWagon Basic | Biotech |  | - | On Payment | 5,000¥ | SR3 p.304 |  |
 | DocWagon Gold | Biotech |  | - | On Payment | 25,000¥ | SR3 p.304 |  |
 | DocWagon Platinum | Biotech |  | - | On Payment | 50,000¥ | SR3 p.304 |  |

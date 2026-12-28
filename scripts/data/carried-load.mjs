@@ -43,12 +43,12 @@ export const CarriedLoad = {
     { key: 'serious',  mult: 20, label: 'Serious Wound',  wound: 'Serious',  note: 'cannot run; movement quartered' },
   ],
 
-  /** How much one item adds to the load, in kilograms. */
-  itemWeight(item) {
+  /** How much one item adds to the load, in kilograms. `body` — the carrier's: some armour weighs "13 + Body" (SR3 p.284). */
+  itemWeight(item, body = 0) {
     const type = item?.type ?? '';
     if (WEIGHTLESS.includes(type)) return 0;
     // Armour weighs what its mods make it: Insulation +.5 kg a point, gel packs +25% (CC p.53, TODO 276).
-    if (type === 'armor') return r3(ArmorMods.weight(item));
+    if (type === 'armor') return r3(ArmorMods.weight(item, body));
     const w = Number(item?.system?.weight) || 0;
     if (!(w > 0)) return 0;
     if (type === 'ammunition') {
@@ -64,8 +64,8 @@ export const CarriedLoad = {
   },
 
   /** The load from a list of items already filtered to what is on the character. */
-  total(items) {
-    return r3((items ?? []).reduce((a, i) => a + CarriedLoad.itemWeight(i), 0));
+  total(items, body = 0) {
+    return r3((items ?? []).reduce((a, i) => a + CarriedLoad.itemWeight(i, body), 0));
   },
 
   /** The kilogram bounds for a Strength: `{ free, light, moderate, serious }`. */

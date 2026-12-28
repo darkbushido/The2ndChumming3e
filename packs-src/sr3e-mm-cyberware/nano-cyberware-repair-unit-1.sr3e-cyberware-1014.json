@@ -8,7 +8,7 @@
     "system": {
       "cyberwareCategory": "Nanoware",
       "essenceCost": 0,
-      "cost": 10,
+      "cost": 0,
       "availability": "8/2 weeks",
       "streetIndex": 1.5,
       "legalCode": "Legal",

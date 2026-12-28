@@ -292,7 +292,8 @@
       "JftbJlUzquDOeTlP",
       "8hjyVr0tkaVgG5Fj",
       "kvkp8FA4X6A4bzED",
-      "G82fBSC954hEyV9q"
+      "G82fBSC954hEyV9q",
+      "umQBGMaLW9IcimVU"
     ],
     "effects": [],
     "folder": "c34592825d58b994",
@@ -1797,6 +1798,42 @@
       },
       "_stats": {
         "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0431",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!Q3D27XkxcRLTlgH6.umQBGMaLW9IcimVU": {
+      "_id": "umQBGMaLW9IcimVU",
+      "name": "Vehicle Kit",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-camera.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Surveillance and Security",
+        "concealability": "3",
+        "rating": null,
+        "cost": 1000,
+        "weight": 5,
+        "availability": "5/48hrs",
+        "streetIndex": "2",
+        "bookPage": "sr3.288",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
+        "legality": "Legal"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.e38dcc8ac07860c6",
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",

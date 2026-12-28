@@ -18,8 +18,8 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Ares Monosword | EDG | 3 | 1 | (STR+3)M | 2 | 4/24hrs | 1,000¥ | CC p.8 | A broadsword with a monofilament edge that never needs sharpening. |
 | Black Whistle Butterfly Knife | other | 3/4 | 0 | (STR+2)L | .75 | 7/65ays | 350¥ | TSS p.2 |  |
 | Bo Staff | POL | 2 | 2 | (STR+3)M Stun | 2 | 4/48hrs | 50¥ | CC p.10 | A pole arm or staff: long Reach, so it is harder to get inside. |
-| Chain | WHP | 10 | 1 | (STR+2)M Stun | 5 | 2/6hrs | 10¥ | CC p.11 | A whip or flail: flexible, with reach and awkward to parry. |
-| Chainsaw | other | - | 1 | (STR+2)S | 4 | 3/6hrs | 500¥ | CC p.11 | Listed only in the improvised-weapon table. |
+| Chain | WHP | 10 | 1 | (STR)S | 5 | 2/6hrs | 10¥ | CC p.11 | A whip or flail: flexible, with reach and awkward to parry. |
+| Chainsaw | other | - | 1 | (STR+2)M | 4 | 3/6hrs | 500¥ | CC p.11 | Listed only in the improvised-weapon table. |
 | Claymore | POL | - | 2 | (STR+1)S | 6 | 4/48hrs | 1,000¥ | CC p.10 | A two-handed sword: great reach, very heavy, Minimum Strength 4. |
 | Club | CLB | 5 | 1 | (STR+1)M Stun | 1 | 2/6hrs | 10¥ | SR3 p.275 | Any bat or length of timber: (STR+1)M Stun, Reach 1. |
 | Combat Axe | POL | 2 | 2 | (STR)S | 2 | 3/24hrs | 750¥ | SR3 p.275 | A pole arm or staff: long Reach, so it is harder to get inside. |
@@ -52,14 +52,14 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Morning Star | WHP | 4 | 2 | (STR+2)M | 2 | 5/48hrs | 250¥ | CC p.11 | A spiked ball on a chain: its momentum makes it Physical damage, and it entangles like a whip. |
 | No-Dachi | POL | - | 2 | (STR+1)S | 5 | 8/72hrs | 3,000¥ | CC p.10 | A two-handed katana-like sword, Minimum Strength 3. |
 | Nunchaku | WHP | 7 | 1 | (STR+1)M Stun | .75 | 4/48hrs | 100¥ | CC p.11 | A whip or flail: flexible, with reach and awkward to parry. |
-| Oral Dart | CYB |  | 0 | DAM |  |  | 0¥ | M&M p.17 | Toxin darts in the roof of the mouth at hold-out range, fired with Oral Gun skill; reloading is a Biotech (4) job taking 10 turns. |
-| Oral Gun | CYB |  | 0 | 4L |  |  | 0¥ | M&M p.17 | A hold-out pistol built into the mouth: 4 shots, Oral Gun skill. |
-| Oral Slasher | CYB |  | 0 | 6M |  |  | 0¥ | M&M p.17 | An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip. |
+| Oral Dart | CYB | 10 | 0 | Special |  |  | 0¥ | M&M p.17 | Toxin darts in the roof of the mouth at hold-out range, fired with Oral Gun skill; reloading is a Biotech (4) job taking 10 turns. |
+| Oral Gun | CYB | 9 | 0 | 4L |  |  | 0¥ | M&M p.17 | A hold-out pistol built into the mouth: 4 shots, Oral Gun skill. |
+| Oral Slasher | CYB | 10 | 0 | 6M |  |  | 0¥ | M&M p.17 | An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip. |
 | Pipe | other | 5 | 1 | (STR+1)M Stun | 5 | 2/6hrs | 10¥ | SR3 p.328 | A melee weapon. |
 | Pole Arm | POL | 2 | 2 | (STR+3)S | 4 | 4/48hrs | 500¥ | SR3 p.275 | A pole arm or staff: long Reach, so it is harder to get inside. |
 | Rattan Stick | CLB | 5 | 1 | (STR+1)M Stun | .2 | 2/6hrs | 10¥ | CC p.10 | Damage is treated like flechette: against armour it is (STR+1)M Stun, resisted with Ballistic or double Impact. |
 | Razors(CYB) 1 | CYB |  | 0 | (STR+2)L |  |  | 0¥ | SR3 p.302 | A cyber-implant weapon: part of the body, cannot be dropped or disarmed. |
-| Retract. Climbing Claws | CYB |  | 0 | (STR-1)L |  |  | 0¥ | M&M p.31 | Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack. |
+| Retract. Climbing Claws | CYB |  | 0 | (STR-1)L |  |  | 0¥ | M&M p.32 | Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack. |
 | Sai | CLB | 6 | - | (STR+2)L Stun | 1 | 4/48hrs | 100¥ | CC p.10 | A forked parrying weapon: +2 dice to disarm a firearm or a Reach 1-or-less weapon. |
 | Sap | CLB | 8 | - | (STR+2)M Stun | 0 | 2/6hrs | 10¥ | SR3 p.275 | A small springy, concealable club. |
 | Shock Glove | UNA | 9 | 0 | (STR-1)M Stun | .5 | 5/48hrs | 950¥ | SR3 p.275 | The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. |
@@ -75,7 +75,7 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Telescoping Staff | POL | 5/2 | 2 | (STR+2)M Stun | 3 | 4/48hrs | 100¥ | CC p.10 | Collapses to club size and extends to triple the length. |
 | Three-section Staff | WHP | 4 | 2 | (STR+2)M Stun | 2 | 5/72hrs | 200¥ | CC p.11 | A whip or flail: flexible, with reach and awkward to parry. |
 | Tomahawk | EDG | 6 | 1 | (STR)M | .5 | 4/48hrs | 200¥ | CC p.8 | An edged weapon: cuts for Physical damage. |
-| Venom Sack | CYB |  | 0 | (STR)M |  |  | 0¥ | M&M p.42 | A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). |
+| Venom Sack | CYB |  | 0 |  |  |  | 0¥ | M&M p.42 | A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). |
 | Vibro Knife | EDG | 7 | - | (STR)M | 1 | 5/72hrs | 1,000¥ | CC p.8 | A vibrating blade that hums audibly, so no stealth attacks; a two-hour battery, an hour to recharge. |
 | Vibro Sword | EDG | 3 | 1 | (STR)S | 2 | 5/72hrs | 2,000¥ | CC p.8 | A vibrating blade that hums audibly, so no stealth attacks; a two-hour battery, an hour to recharge. |
 | Whip | WHP | 5 | 2 | (STR)L | 1 | 4/48hrs | 300¥ | SR3 p.275 | A whip or flail: flexible, with reach and awkward to parry. |

@@ -10,7 +10,7 @@
       "availability": "6/12days",
       "streetIndex": "2.5",
       "installEquipment": "Vehicle Facility",
-      "installTime": "8 hrs/Vehicle B/R(1)",
+      "installTime": "Armor*8 hrs/Vehicle B/R(Armor/3)",
       "cfCost": "0",
       "load": "Body^2*5kg",
       "bookPage": "r3.131",

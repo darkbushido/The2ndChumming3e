@@ -242,8 +242,8 @@ function _gearItems(gear, weapons = []) {
         type: 'armor',
         system: {
           concealability: _str(g.Concealability),
-          ballistic:      Math.round(_num(balStr)),
-          impact:         Math.round(_num(impStr)),
+          ballistic:      _num(balStr),
+          impact:         _num(impStr),
           weight:         _num(g.Weight),
           availability:   _str(g.Availability),
           cost:           _int(g.Cost),

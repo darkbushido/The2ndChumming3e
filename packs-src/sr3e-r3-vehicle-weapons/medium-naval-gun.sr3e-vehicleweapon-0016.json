@@ -7,8 +7,8 @@
     "img": "systems/The2ndChumming3e/styles/icons/vehicle-weapon-cannon.svg",
     "system": {
       "weaponType": "Medium Naval Gun",
-      "mode": "SA",
-      "damage": "11LN",
+      "mode": "SS",
+      "damage": "11MN",
       "ammunition": "500",
       "weight": 600,
       "cost": 475000,
@@ -16,7 +16,7 @@
       "streetIndex": "GM",
       "bookPage": "r3.88",
       "notes": "",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R p.88): A remote autoloader firing high-explosive shells with naval damage (the N in its code); 10 weapon slots; 1 CF holds 5 shells. A vehicle-mounted medium naval gun: Damage 11LN; mode SA; 500 rounds/charges; 600 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R p.88): A remote autoloader firing high-explosive shells with naval damage (the N in its code); 10 weapon slots; 1 CF holds 5 shells. A vehicle-mounted medium naval gun: Damage 11MN; mode SS; 500 rounds/charges; 600 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

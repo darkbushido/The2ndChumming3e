@@ -32,6 +32,8 @@ export const PICTURES = new Set([
   'v-island-actioneer-long-coat', 'v-island-actioneer-shirt', 'v-island-actioneer-slacks', 'v-island-grand-dame-gown',
   'v-island-sleeping-tiger-jack', 'v-island-sleeping-tiger-jack8', 'v-island-sleeping-tiger-shir8',
   'v-island-sleeping-tiger-slac', 'v-island-sleeping-tiger-slac8', 'v-island-sleeping-tiger-vest',
+  // The same three under the names the book prints; the cut-off names above stay for gear already in a world.
+  'v-island-sleeping-tiger-jacket', 'v-island-sleeping-tiger-shirt', 'v-island-sleeping-tiger-slacksskirt',
   'victory-industrious-coverall', 'victory-industrious-hardhat', 'victory-industrious-jumpsuit',
   'victory-industrious-winter', 'victory-rapid-transit-helmet', 'victory-rapid-transit-hvy-j',
   'victory-rapid-transit-lgt-j', 'victory-wild-hunt-cjacket', 'victory-wild-hunt-cjumpsuit', 'victory-wild-hunt-cvest',

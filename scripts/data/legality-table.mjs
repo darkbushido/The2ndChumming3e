@@ -257,8 +257,6 @@ export const LEGALITY = {
   },
   "sr3e-cc-armor": {
     "59c76e1d46735239": ["Legal","cc.46"],
-    "5aff278c02771c44": ["Legal","cc.49"],
-    "c895b85c3d5d76c8": ["Legal","cc.49"],
     "cf3a7579e7079ce1": ["Legal","cc.51"],
     "sr3e-armor-0032": ["Legal","cc.46"],
     "sr3e-armor-0033": ["Legal","cc.46"],

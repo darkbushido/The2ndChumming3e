@@ -312,6 +312,14 @@ card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `
   ceiling) — never refused, nuyen still one figure. Upkeep and other writes do not check it.
   `tests/purchasing.test.mjs` pins Cheshire: 38 days, 19 days, ¥12,600, ¥10,080.
 
+### Prices the books print as a formula  · 0.10.0 (the maintainer, 2026-12-27: *"Work it out for me"*)
+
+- **By Rating** (Matrix p.169 scanners, CC p.33 STS, CC p.38 tracker rounds): levels in `tools/data/extra-levels.json`, so the Level dropdown prices them.
+- **By a number typed in** (an Mp, another item's price): `scripts/data/book-formulas.mjs`; one box on the item sheet and in 🛒 Buy gear fills Cost
+  (and Essence). Nothing is stored for the box; the number is read back from the price. Cost stays editable.
+- **By the wearer** ("13 + Body" kg, SR3 p.284, CC p.51): `weightPlusBody` on armour, `ArmorMods.weight(item, body)`.
+- **By the vehicle**: `VehicleMods.price` (the bike gyro is in `PRICED_ONLY`, R3R p.129). "Restricted" prices stay 0 for the GM.
+
 ### The street  · *SR3 pp.237-239, 273-274* — TODO 374
 Rules `scripts/data/street.mjs` (pure); flows `scripts/SR3EStreet.js` (sheet → **⚖ Street**). ⚠ Nothing is applied without a click.
 - **Officer check** (GM): Security / Police Procedures vs the restriction level, area ±3, floor 2; Perception first if concealed;

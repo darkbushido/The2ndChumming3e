@@ -91,6 +91,8 @@ export const PRICES = {
   // p.134: the engine customization's cost × 2 for the first level, +0.25 for each more — the turbocharging on this vehicle.
   masking:    (v, level) => (v.turboCost > 0 ? v.turboCost * (2 + 0.25 * (level - 1)) : null),
 };
+/** Priced from the vehicle but changing none of its numbers, so not in EFFECTS: a bike's balancing gear (R3R p.129, original cost × 0.25). */
+const PRICED_ONLY = { 'Bike Gyro-Stabilization Gear': v => 0.25 * v.cost };
 const EW = ['ecm', 'eccm'];
 
 const baseName = name => String(name ?? '').replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\(Vehicle\)\s*$/i, '').trim();
@@ -287,13 +289,13 @@ export const VehicleMods = {
    */
   price(mod, vehicle, items = []) {
     const fx = VehicleMods.effectOf(mod);
-    const fn = fx && PRICES[fx.kind];
+    const fn = PRICED_ONLY[baseName(mod?.name)] ?? (fx && PRICES[fx.kind]);
     if (!fn) return null;
     const sys = vehicle?.system ?? {};
     const turbo = [...(items ?? [])].find(i => VehicleMods.effectOf(i)?.kind === 'turbo');
     const v = { cost: num(sys.cost), body: num(sys.attributes?.body?.base), type: String(sys.vehicleType ?? ''),
       turboCost: turbo ? 0.1 * num(sys.cost) * ratingOf(turbo) : 0 };
-    if (fx.kind !== 'ram' && fx.kind !== 'baffles' && fx.kind !== 'masking' && v.cost <= 0) return null;
+    if (!['ram', 'baffles', 'masking'].includes(fx?.kind) && v.cost <= 0) return null;
     const p = fn(v, ratingOf(mod));
     return Number.isFinite(p) && p > 0 ? Math.round(p) : null;
   },

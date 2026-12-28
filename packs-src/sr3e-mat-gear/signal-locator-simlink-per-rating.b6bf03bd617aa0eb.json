@@ -17,13 +17,13 @@
       "quantity": 1,
       "category": "Miscellaneous Components",
       "concealability": "",
-      "rating": null,
-      "cost": 0,
+      "rating": 1,
+      "cost": 30000,
       "weight": 0,
       "availability": "8/2 wks",
       "streetIndex": "2",
       "bookPage": "mat.169",
-      "description": "<p><strong>Price:</strong> by formula, not a flat figure — 25,000¥ plus 5,000¥ for each point of Rating (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p><p><strong>Legal:</strong> 8P-L</p>",
+      "description": "<p><strong>Price:</strong> by formula, not a flat figure — 25,000¥ plus 5,000¥ for each point of Rating (Matrix p.169). Pick the Rating as the item's Level and the price follows.</p><p><strong>Legal:</strong> 8P-L</p>",
       "legality": "8P-U"
     }
   },

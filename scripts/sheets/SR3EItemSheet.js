@@ -28,6 +28,8 @@ import { Rocket } from '../data/rocket.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { ItemMods, TARGETS } from '../data/item-mods.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
+import { ArmorOutfits } from '../data/armor-outfits.mjs';
+import { BookFormulas } from '../data/book-formulas.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
@@ -118,6 +120,8 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       ?.addEventListener('change', ev => SR3EItemSheet._onModRatingChange.call(this, ev));
     html.querySelector('.vi-instruction-input')
       ?.addEventListener('change', ev => SR3EItemSheet._onInstructionChange.call(this, ev));
+    html.querySelector('.book-formula-input')
+      ?.addEventListener('change', ev => SR3EItemSheet._onFormulaChange.call(this, ev));
 
 
     const specAddBtn = html.querySelector('#spec-add-btn');
@@ -369,7 +373,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     const bits = [
       `${r.ballistic}B / ${r.impact}I${ArmorMods.hardened(item) ? ' <strong>hardened</strong>' : ''}`,
       conceal === null ? '' : `Conceal ${conceal}`,
-      `${ArmorMods.weight(item)} kg`,
+      `${ArmorMods.weight(item, item.actor?.system?.attributes?.body?.value ?? 0)} kg`,
       `${ArmorMods.cost(item).toLocaleString()}¥`,
       ArmorMods.availability(item) ? `Avail ${esc(ArmorMods.availability(item))}` : '',
       ArmorMods.streetIndex(item) === null ? '' : `SI ${ArmorMods.streetIndex(item)}`,
@@ -573,6 +577,28 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     </label>`;
   }
 
+  /**
+   * The box for a price the book prints as a formula over a number only the buyer knows (`BookFormulas`): the Mp, the price of
+   * the device built in. Typing it fills Cost (and Essence), which stay ordinary editable fields. No `name`: never saved itself.
+   */
+  _formulaField() {
+    const f = BookFormulas.of(this.document);
+    if (!f) return '';
+    return `<label class="form-field">
+      <span class="field-label">${foundry.utils.escapeHTML(f.label)}</span>
+      <input type="number" class="book-formula-input" min="0" step="any" value="${BookFormulas.inputOf(this.document) ?? ''}" placeholder="type it to price this"
+             title="${foundry.utils.escapeHTML(BookFormulas.line(f))} — fills in the cost; you can still type over it."/>
+      <span class="sr-mod-marking">${foundry.utils.escapeHTML(BookFormulas.line(f))}</span>
+    </label>`;
+  }
+
+  static async _onFormulaChange(ev) {
+    const set = BookFormulas.fields(this.item, ev.currentTarget.value);
+    if (!set) return;
+    const delta = Object.fromEntries(Object.entries(set).map(([k, v]) => [`system.${k}`, v]));
+    return SR3EItemSheet._updateRegraded.call(this, delta);
+  }
+
   static async _onInstructionChange(ev) {
     const value = Number(ev.currentTarget.value);
     if (!(value >= 0) || !Number.isFinite(value)) return;
@@ -693,10 +719,21 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
   static async _onModRatingChange(ev) {
     const value = Number(ev.currentTarget.value);
     if (!(value > 0)) return;
-    const delta = ModRatings.ratingChange(this.item, value);
+    return SR3EItemSheet._updateRegraded.call(this, ModRatings.ratingChange(this.item, value));
+  }
+
+  /**
+   * Write Standard-grade figures, then re-apply the item's grade to them (graded cyberware and bioware).
+   * ⚠ Only a figure IN the update gives up its stored base: the others are already graded, and grading them again would
+   * charge the grade twice (a formula sets the price but not the Essence).
+   */
+  static async _updateRegraded(delta) {
     const grade = this.item.system.grade ?? 'Standard';
     if ((this.item.type === 'cyberware' || this.item.type === 'bioware') && grade !== 'Standard') {
-      Object.assign(delta, { 'system.costBase': 0, [this.item.type === 'bioware' ? 'system.bioIndexBase' : 'system.essenceCostBase']: 0, 'system.availabilityBase': '' });
+      const ess = this.item.type === 'bioware' ? 'bioIndex' : 'essenceCost';
+      if ('system.cost' in delta) delta['system.costBase'] = 0;
+      if (`system.${ess}` in delta) delta[`system.${ess}Base`] = 0;
+      if ('system.availability' in delta) delta['system.availabilityBase'] = '';
       await this.item.update(delta);
       return SR3EItemSheet._onGradeChange.call(this, { currentTarget: { value: grade } });
     }
@@ -1071,6 +1108,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Concealability', 'concealability', s.concealability)}
           ${this._f('Weight (kg)', 'weight', s.weight, 'number', 'min="0" step="0.1"')}
           ${this._f('Availability', 'availability', s.availability)}${this._legalityField(s)}
+          ${this._formulaField()}
           ${this._f('Cost (¥)', 'cost', s.cost, 'number')}
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
           ${this._bookPageField(s)}
@@ -1084,10 +1122,12 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._levelField(s)}
           ${this._modForField(s)}
           ${this._f('Concealability', 'concealability', s.concealability)}
-          ${this._f('Ballistic', 'ballistic', s.ballistic, 'number', 'min="0"')}
-          ${this._f('Impact', 'impact', s.impact, 'number', 'min="0"')}
+          ${this._f('Ballistic', 'ballistic', s.ballistic, 'number', 'min="0" step="any"')}
+          ${this._f('Impact', 'impact', s.impact, 'number', 'min="0" step="any"')}
+          ${this._f('Outfit line (pieces add up, CC p.45)', 'outfit', s.outfit ?? '', 'text', `placeholder="${foundry.utils.escapeHTML(ArmorOutfits.lineOf(this.document)) || '—'}"`)}
           ${this._check('Hardened (CC p.51)', 'hardened', s.hardened)}
           ${this._f('Weight (kg)', 'weight', s.weight, 'number', 'min="0" step="0.1"')}
+          ${this._check('+ wearer\'s Body kg (SR3 p.284)', 'weightPlusBody', s.weightPlusBody ?? false)}
           ${this._f('Availability', 'availability', s.availability)}${this._legalityField(s)}
           ${this._f('Cost (¥)', 'cost', s.cost, 'number')}
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
@@ -1376,6 +1416,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._modRatingField(s)}
           ${isBio ? '' : this._modForField(s)}
           ${isBio ? '' : this._capacityFields(s)}
+          ${this._formulaField()}
           ${this._f('Cost (¥)', 'cost', s.cost, 'number')}
           ${this._f('Availability', 'availability', availEff, 'text', 'placeholder="8/36 hrs"')}
           ${this._f('Street Index', 'streetIndex', s.streetIndex, 'number', 'step="0.1" min="0"')}
@@ -1467,6 +1508,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._focusFields(s)}
           ${this._f('Quantity', 'quantity', s.quantity, 'number', 'min="0"')}
           ${this._f('Concealability', 'concealability', s.concealability)}
+          ${this._formulaField()}
           ${this._f('Cost (¥)', 'cost', s.cost, 'number')}
           ${this._f('Weight (kg)', 'weight', s.weight, 'number', 'min="0" step="0.1"')}
           ${this._f('Availability', 'availability', s.availability)}${this._legalityField(s)}

@@ -240,8 +240,8 @@ function rowDoc(row, category, edition) {
       vector: String(row.Vector ?? ''), cost, ...common, notes: `${costNote}${more ? `<p>${more}</p>` : ''}` } };
   }
   if (type === 'armor') {
-    return { ...base, book, system: { concealability: String(row.Concealability ?? ''), ballistic: Math.round(cellNumber(row.Ballistic)),
-      impact: Math.round(cellNumber(row.Impact)), weight: cellNumber(row.Weight), cost, ...common, notes: costNote } };
+    return { ...base, book, system: { concealability: String(row.Concealability ?? ''), ballistic: cellNumber(row.Ballistic),
+      impact: cellNumber(row.Impact), weight: cellNumber(row.Weight), cost, ...common, notes: costNote } };
   }
   // Ammunition — the loading mechanism is the clip's (`c`); a GM changes it for a cylinder or tube.
   const clip = /^(\d+)\s*-?\s*rnd\s+clip\s*\(([^)]*)\)?/i.exec(name);
@@ -353,7 +353,74 @@ export const DROPPED_ARMOR_ROWS = [
   { re: /^\+(?:Elec\. |Optical )Vis\. Mag 38$/, pages: ['sr3.284'] },
   { re: /^\+(?:Electric|Optical) Vision Mag 3$/, pages: ['cc.51'] },
   { re: /^\+Therm Vision$/, pages: ['cc.51'] },
+  // Cut-off names carrying the "Sleeping Tiger" Vest's and the "Grand Dame" Gown's figures, which ship under their own names (CC p.49).
+  { re: /^V-Island "Sleeping Tiger" (?:Jack|Slac)$/, pages: ['cc.49'] },
 ];
+
+/**
+ * Finished documents corrected against the printed tables (0.10.0 rules check, 2026-12-27) — `pack|name` as the document ships. `set`
+ * writes fields, `name` renames (the id stays the upstream name's, so an owned copy keeps its link), `install` adds the installation
+ * test CC pp.80-83 prints. The same figures for owned copies are in `scripts/data/book-numbers-0-10-0.mjs`; `tests/default-gear.test.mjs`
+ * compares what this builds with what ships.
+ */
+export const PRINTED_FIXES = {
+  'sr3e-cc-ammunition|Tracker Rnds (AOD)': { set: { rating: 1, cost: 200, availability: '1/1wk' } },
+  'sr3e-cc-ammunition|Tracker Rnds (Standard)': { set: { rating: 1, cost: 300, availability: '1/1wk' } },
+  'sr3e-cc-ammunition|Big D (Cost 200¥)': { set: { rounds: 10, weight: 0.1 } },
+  'sr3e-cc-ammunition|Net Rnds (Normal)': { set: { weight: 0.5, cost: 150 } },
+  'sr3e-cc-ammunition|Net Rnds (Large)': { set: { weight: 0.75, cost: 300 } },
+  'sr3e-cc-ammunition|Speargun Spears': { set: { concealability: '3', weight: 1, cost: 50 } },
+  'sr3e-cc-ammunition|Anti-Personnel Mine': { set: { cost: 0 } },
+  'sr3e-sr3-gear|Broadcast Decryption': { set: { availability: '' } },
+  'sr3e-sr3-gear|ECCM [1] (base, free)': { set: { availability: '' } },
+  'sr3e-mm-ammunition|Dart, Empty': { set: { weight: 0.015 } },
+  'sr3e-mm-ammunition|Dart, Atropine': { set: { damage: '7D', weight: 0.015 } },
+  'sr3e-mm-ammunition|Dart, Cyanide': { set: { weight: 0.015 } },
+  'sr3e-mm-ammunition|Dart, Hyper': { set: { weight: 0.015 } },
+  'sr3e-mm-ammunition|Dart, Insecticide': { set: { weight: 0.015 } },
+  'sr3e-mm-ammunition|Dart, MAO': { set: { damage: '12L Stun', weight: 0.015, bookPage: 'mm.120' } },
+  'sr3e-cc-gear|Custom Finish (Weapon)': { set: { availability: '' }, install: '4/24 hours' },
+  'sr3e-cc-gear|Embossing (Weapon)': { set: { availability: '' }, install: '4/12 hours' },
+  'sr3e-cc-gear|Secondary Weapon (trap) (Weapon)': { set: { availability: '' }, install: '8/48 hours' },
+  'sr3e-cc-gear|Voice Activation (Weapon)': { set: { availability: '' }, install: '6/24 hours' },
+  'sr3e-cc-gear|Extended Clip (Weapon)': { set: { availability: '' }, install: '3/8 hours' },
+  'sr3e-cc-gear|Full-Auto (Weapon)': { set: { availability: '' }, install: '9/72 hours' },
+  'sr3e-cc-gear|Personalized Grip (Weapon)': { set: { availability: '' }, install: '5/24 hours' },
+  'sr3e-cc-gear|Remove Safety (Weapon)': { set: { availability: '' }, install: '5/18 hours' },
+  'sr3e-cc-gear|Remove Trigger (Weapon)': { set: { availability: '' }, install: '5/24 hours' },
+  'sr3e-cc-gear|Sawed-Off Shotgun Barrel (Weapon)': { set: { availability: '' }, install: '3/2 hours' },
+  'sr3e-cc-gear|Safe Target System (Gun Mod.) (Weapon)': { set: { rating: 1, cost: 1000, availability: '1/48hrs' } },
+  'sr3e-cc-gear|Safe Target System (Beacon) (Weapon)': { set: { rating: 1, cost: 200, availability: '1/48hrs' } },
+  'sr3e-cc-gear|Gel Packs (See Rules) (Armor)': { set: { cost: 0, weight: 0 } },
+  'sr3e-mm-gear|Monowire (per meter)': { set: { bookPage: 'mm.96' } },
+  'sr3e-mm-gear|Nanoscanner': { set: { bookPage: 'mm.96' } },
+  'sr3e-mm-gear|Savior Adv. Medkit': { set: { bookPage: 'mm.96' } },
+  'sr3e-mm-gear|Supplies 21': { name: 'Savior Supplies' },
+  'sr3e-mm-medical|Dikote TM (100 cm^3)': { name: 'Dikote TM (100 cm^2)' },
+  'sr3e-mits-gear|Biofiber Nutrient Solution per meter': { name: 'Biofiber Nutrient Solution per square meter' },
+  'sr3e-sr3-drugs|Green Ring 3': { set: { damage: '8S', bookPage: 'mm.119' } },
+  'sr3e-sr3-drugs|Green Ring 8': { set: { damage: '10S', bookPage: 'mm.119' } },
+  'sr3e-sr3-drugs|Arsenic': { set: { vector: 'Ingestion', bookPage: 'mm.118' } },
+  'sr3e-mat-gear|Scanner — Finger/Thumbprint (per Rating)': { set: { rating: 1, cost: 200, availability: '1/72 hrs' } },
+  'sr3e-mat-gear|Scanner — Palmprint (per Rating)': { set: { rating: 1, cost: 300, availability: '2/72 hrs' } },
+  'sr3e-mat-gear|Scanner — Retinal (per Rating)': { set: { rating: 1, cost: 1000, availability: '3/72 hrs' } },
+  'sr3e-mat-gear|Signal Locator — Simlink (per Rating)': { set: { rating: 1, cost: 30000 } },
+  'sr3e-mat-gear|Vid-link Transmitter (per Rating)': { set: { rating: 1, cost: 2000 } },
+};
+
+/** Apply PRINTED_FIXES to one finished document of a pack, in place. */
+export function applyPrinted(pack, doc) {
+  const fix = PRINTED_FIXES[`${pack}|${doc.name}`];
+  if (!fix) return doc;
+  Object.assign(doc.system, fix.set ?? {});
+  if (fix.name) doc.name = fix.name;
+  if (fix.install) doc.system.description = doc.system.description.replace('</p>', `<br><strong>Installation (TN/base time):</strong> ${fix.install}</p>`);
+  // A price by Rating is the Level's now, so the generic "set the cost" line would send the reader the wrong way.
+  if (fix.set?.rating) for (const f of ['description', 'notes']) {
+    if (typeof doc.system[f] === 'string') doc.system[f] = doc.system[f].replace(/<p>Cost [^<]* — by rating; set the cost for the rating bought\.<\/p>/, '');
+  }
+  return doc;
+}
 
 /** The upstream rows without DROPPED_ARMOR_ROWS. Pure. */
 export const dropArmorRows = rows => rows.filter(({ row }) => !DROPPED_ARMOR_ROWS.some(d => d.re.test(row.Name) && d.pages.includes(row.BookPage)));
@@ -633,6 +700,8 @@ export async function plan(manifest, shippedNames) {
       g.docs = [...entries.values()];
     }
   }
+  // Before the generated descriptions below, which quote the figures.
+  for (const [pack, g] of byPack) for (const d of g.docs) applyPrinted(pack, d);
   // Belted ammunition: the loose rounds' Availability plus rounds/100 (SR3 p.281's footnote, the maintainer's 0.9.2 ruling).
   // The base is the sibling "… Rnds" document of the same pack; the `beltAvail` flag tells the migration the copy is done.
   for (const [, g] of byPack) for (const d of g.docs) {

@@ -5849,5 +5849,17 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 1. A decker in Tortoise mode logged on to a host: ⚡ Dumpshock posts a card that says a tortoise user cannot be hurt, with no Resist button. The same decker in VR-Hot gets the button.
 2. Fill the Tortoise decker's Matrix Condition Monitor from an IC hit: the crash card says the icon crashes, with no dump shock to resist.
 3. Hit the Tortoise decker with lethal black IC: the icon takes its damage; the card offers no test for the decker's own body.
-4. Drag an **Imaging Scope** onto a gun with a top accessory: it warns that the top mount is taken and does not go under. A **Rangefinder** still goes under.
+4. Drag an **Imaging Scope** onto a gun with a top accessory: it warns that the top mount is taken and does not go under. A **Rangefinder** is top only too (CC p.33, ruled 2026-12-27).
 5. The compendium has the **Aeroquip Redball Express** and the **Saeder-Krupp D.J. Locker**, and the Steel Lynx reads R3 p.175.
+
+## 264. 💴 Prices by formula, outfits that add up, and corrected gear (SR3 pp.284, 298, 302-303; CC pp.33-53; data model: **full Foundry restart**; the packs need `npm run packs:install` with Foundry closed)
+*Not seen live yet.*
+
+1. Drop **Memory (Varies)** on a character and open it: a *Memory (Mp)* box sits above Cost. Type 300: Cost becomes 45,000 and Essence 1. Set the grade to Alpha, type 150: the price is Alpha's, once. Type over Cost by hand: it stays.
+2. 🛒 Buy gear, search **Builtin Device**: the box asks for the device's normal price; 1,500 makes the base cost 6,000. Add it to the cart, pay, receive: the item costs 6,000. Pick another item: the box goes away.
+3. 🛒 Buy gear, **Scanner — Retinal**: a Level list; Level 4 is 4,000¥, 6/72 hrs. The same for **Safe Target System** and **Tracker Rnds**.
+4. **Heavy Security Armor** on a Body 6 character: the armour row and the carried load say 19 kg. Raise Body: the load follows.
+5. Wear the Armante "Dallas" Shirt, Slacks and Vest: one line, *outfit (3 pieces)*, 2/0. The shirt alone is 0/0. Add an Armor Jacket: 6/3 (the outfit is one layer). Wear both Dallas jackets: the sheet warns about the pieces marked *.
+6. Add **Bike Gyro-Stabilization Gear** to a 12,000¥ bike: 3,000¥.
+7. A **Rangefinder** on a gun with a top accessory warns that the top mount is taken.
+8. The world update: an old Net Rnds (Large) at 3,000¥ is 300¥, an old "Supplies 21" is *Savior Supplies*, and a price you typed yourself is unchanged.

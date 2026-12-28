@@ -8,7 +8,7 @@
       "category": "CYB",
       "skill": "Unarmed Combat",
       "attribute": "strength",
-      "concealability": "",
+      "concealability": "10",
       "reach": "0",
       "damage": "6M",
       "weight": "",
@@ -20,7 +20,7 @@
       "notes": "",
       "hands": 0,
       "legality": "6P-Q",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M p.17): An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage 6M; Reach 0.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M p.17): An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage 6M; Reach 0; Concealability 10.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg"

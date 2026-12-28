@@ -20,10 +20,10 @@
       "rating": null,
       "cost": 3600,
       "weight": 0.5,
-      "availability": "1/48hrs",
+      "availability": "",
       "streetIndex": "1",
       "bookPage": "cc.81",
-      "description": "<p><strong>Notes:</strong> Available at GM option</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.81): Needs a biometric safety: a wrong palm print triggers spikes (6M), a shock (6S Stun) or a chemical. Resisted with Body.</p><p><strong>In this system:</strong> Automated: price, availability and Legality only. By hand: everything it does at the table — the GM applies it.</p></div>",
+      "description": "<p><strong>Notes:</strong> Available at GM option<br><strong>Installation (TN/base time):</strong> 8/48 hours</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.81): Needs a biometric safety: a wrong palm print triggers spikes (6M), a shock (6S Stun) or a chemical. Resisted with Body.</p><p><strong>In this system:</strong> Automated: price, availability and Legality only. By hand: everything it does at the table — the GM applies it.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

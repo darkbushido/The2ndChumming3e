@@ -17,13 +17,13 @@
       "quantity": 1,
       "category": "Miscellaneous Components",
       "concealability": "",
-      "rating": null,
-      "cost": 0,
+      "rating": 1,
+      "cost": 1000,
       "weight": 0,
-      "availability": "(Rating+2)/72 hrs",
+      "availability": "3/72 hrs",
       "streetIndex": "3",
       "bookPage": "mat.169",
-      "description": "<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p><p><strong>Legal:</strong> Legal</p>",
+      "description": "<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Pick the Rating as the item's Level and the price follows.</p><p><strong>Legal:</strong> Legal</p>",
       "legality": "Legal"
     }
   },

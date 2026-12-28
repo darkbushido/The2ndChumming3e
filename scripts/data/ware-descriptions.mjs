@@ -85,7 +85,7 @@ const FAMILY = [
 
 /* ── 1c. At the table: explicit entries for drugs the book describes (type|name, base name before any "(...)") ─────────── */
 const DRUGS = {
-  'Arsenic': 'A slow poison taken by injection: a heavy damage code, but it works over hours.',
+  'Arsenic': 'A slow poison that has to be swallowed: a heavy damage code, but it works over hours.',
   'Fugu 5': 'A neurotoxin from puffer-fish: injected or swallowed, it hits at once and hard.',
   'Narcoject': 'A knockout agent delivered by a dart or injection: an unprotected victim is dropped by Stun damage.',
   'Green Ring 3': 'A nerve agent used in military chemical weapons: a dose is rolled against Body for heavy damage.',
@@ -116,7 +116,7 @@ const MEDICAL = {
   'Medkit': 'A medic\'s kit: with it a medic treats a wound; without any kit the target number is +4.',
   'Hospital': 'A hospital stay: full medical care with the best equipment.',
   'Medical Clinic': 'A clinic stay: care for ordinary wounds, a step below a hospital.',
-  'Dikote TM (100 cm^3)': 'A liquid bandage used to cover and seal wounds on armour or skin.',
+  'Dikote TM (100 cm^2)': 'A diamond film laid on a hard surface: +2 to a Barrier Rating, +1 Ballistic and Impact on armour, +1 Power on a melee, throwing or projectile weapon and one Damage Level more on an edged one. Priced per 100 square centimetres, 1,000¥ at least.',
 };
 
 const baseName = n => String(n ?? '').replace(/\s*\(\s*\d+\s*dose[s]?\s*\)/i, '').replace(/\s+\d+$/, '').trim();

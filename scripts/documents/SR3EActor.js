@@ -47,6 +47,7 @@ import { VehicleDamage } from '../data/vehicle-damage.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
+import { ArmorOutfits } from '../data/armor-outfits.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';
 import { OrthodoxICOptions } from '../data/orthodox-ic-options.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
@@ -2730,7 +2731,7 @@ _prepareCharacter(sys, attr) {
   // Gel-packed armour counts 50% higher for the Combat Pool only (CC p.54, TODO 276): `pool*`.
   const armorBurden = SR3EActor.layeredArmor(
     SR3EActor.wornArmorItems(this).map(i => ({
-      name: i.name, ...ArmorMods.ratings(i),
+      name: i.name, ...ArmorMods.ratings(i), outfit: ArmorOutfits.lineOf(i),
       poolBallistic: ArmorMods.poolRatings(i).ballistic, poolImpact: ArmorMods.poolRatings(i).impact,
       accessory: SR3EActor.isArmorAccessory(i),
     })),
@@ -9420,7 +9421,7 @@ _prepareCharacter(sys, attr) {
     }
     // Each piece's own ratings — gel packs on unarmoured clothing make it 1/1 (CC p.53, TODO 276).
     const pieces = SR3EActor.wornArmorItems(actor).map(i => ({
-      name: i.name, ...ArmorMods.ratings(i),
+      name: i.name, ...ArmorMods.ratings(i), outfit: ArmorOutfits.lineOf(i),
       accessory: SR3EActor.isArmorAccessory(i),
     }));
     const lay  = SR3EActor.layeredArmor(pieces);
@@ -9594,14 +9595,15 @@ _prepareCharacter(sys, attr) {
    * make it layering; a helmet or shield does not, but its Ballistic still counts toward the
    * total. So a coat and a helmet alone carry no Quickness penalty.
    *
-   * @param {{name:string, ballistic:number, impact:number, accessory?:boolean}[]} pieces
+   * @param {{name:string, ballistic:number, impact:number, accessory?:boolean, outfit?:string}[]} pieces
    * @param {number} [quickness]   omit to skip the two burdens
    */
   static layeredArmor(pieces = [], quickness = null) {
     const n    = v => Math.max(0, Number(v) || 0);
     // `poolBallistic` / `poolImpact`, where a piece has them, are what the Combat Pool reads — gel packs count 50% higher
     // there only (CC p.54, TODO 276). Everything else reads the real ratings.
-    const all  = (pieces ?? []).map(p => ({ ...p, ballistic: n(p.ballistic), impact: n(p.impact),
+    // The pieces of one outfit are ONE piece first, added and rounded down (CC pp.45-46) — so nothing here is a fraction.
+    const all  = ArmorOutfits.combine(pieces).map(p => ({ ...p, ballistic: n(p.ballistic), impact: n(p.impact),
       poolBallistic: n(p.poolBallistic ?? p.ballistic), poolImpact: n(p.poolImpact ?? p.impact) }));
     const body = all.filter(p => !p.accessory);
     const acc  = all.filter(p => p.accessory);
@@ -11350,7 +11352,7 @@ _prepareCharacter(sys, attr) {
       const hard = ArmorMods.hardenedRating(worn, {
         useImpact: usesImpact,
         armorPiercing: ammoRules.armorEffect === 'apds' || ammoRules.armorEffect === 'antiVehicle',
-        layer: ps => SR3EActor.layeredArmor(ps.map(i => ({ name: i.name, ...ArmorMods.ratings(i), accessory: SR3EActor.isArmorAccessory(i) }))),
+        layer: ps => SR3EActor.layeredArmor(ps.map(i => ({ name: i.name, ...ArmorMods.ratings(i), outfit: ArmorOutfits.lineOf(i), accessory: SR3EActor.isArmorAccessory(i) }))),
       });
       if (hard !== null && VehicleArmor.deflects(hardPower, hard)) {
         ammoNote = [ammoNote, `🛡 Deflected (hardened): Power ${hardPower} (without any burst/full-auto bonus) does not exceed the hardened armour's ${hard} — no damage (CC p.51)`]

@@ -16,14 +16,14 @@ Weapon Accessories & Mods in the system's compendium packs. 66 entries, generate
 | Biometric Safety (Weapon) |  |  | - | 3.1 | 3/36hrs | 2,250¥ | CC p.33 | A palm-print grip: the safety stays on for anyone but the owner (Encryption 8). |
 | Bipod (Weapon) | Under | 2 | - | 2 | 6/12hrs | 400¥ | SR3 p.282 | Under-barrel legs. |
 | Concealable Holster (Weapon) |  |  | (+2) | 0.1 | 2/24hrs | 100¥ | SR3 p.282 | A hidden pistol holster: +2 to the pistol's Concealability. |
-| Custom Finish (Weapon) |  |  | - | 0 | 1/24hrs | 160¥ | CC p.80 | Cosmetic plating. |
-| Embossing (Weapon) |  |  | - | 0 | 1/12hrs | 160¥ | CC p.80 | Cosmetic engraving. |
-| Extended Clip (Weapon) |  |  | - | 0 | 1/8hrs | 16¥ | CC p.81 | More rounds in a clip weapon, to a maximum of 50. |
+| Custom Finish (Weapon) |  |  | - | 0 |  | 160¥ | CC p.80 | Cosmetic plating. |
+| Embossing (Weapon) |  |  | - | 0 |  | 160¥ | CC p.80 | Cosmetic engraving. |
+| Extended Clip (Weapon) |  |  | - | 0 |  | 16¥ | CC p.81 | More rounds in a clip weapon, to a maximum of 50. |
 | Flash Light (Infrared) (Weapon) | Top/Under |  | (-1) | 0.25 | 2/24hrs | 450¥ | CC p.35 | An infrared flashlight for thermographic vision users. |
 | Flash Light (Low-Light) (Weapon) | Top/Under |  | (-1) | 0.25 | 2/24hrs | 250¥ | CC p.35 | A red flashlight for low-light vision users. |
 | Flash Light (Standard) (Weapon) | Top/Under |  | (-1) | 0.25 | 2/24hrs | 50¥ | CC p.35 | Lights a narrow cone to 20 m: lit targets count as partial light; looking into it causes glare. |
 | Fore Grip (Weapon) | Under | 1 | (-1) | 0.5 | 2/24hrs | 100¥ | CC p.35 | RC 1 when held two-handed. |
-| Full-Auto (Weapon) |  |  | - | 0 | 1/72hrs | 960¥ | CC p.82 | Converts a burst-fire machine pistol or SMG to full-auto: it loses burst fire and takes +1 recoil when firing full-auto. |
+| Full-Auto (Weapon) |  |  | - | 0 |  | 960¥ | CC p.82 | Converts a burst-fire machine pistol or SMG to full-auto: it loses burst fire and takes +1 recoil when firing full-auto. |
 | Gas Vent (Weapon) | Barrel | 1 | (-1) | 0.5 | 2/24hrs | 250¥ | SR3 p.282 | Barrel vents that bleed off recoil: RC equal to its level (II = 2, III = 3, IV = 4). |
 | Grapple Gun (Weapon) | Under |  | (-1) | 2 | 5/48hrs | 500¥ | CC p.33 | An under-barrel grapple gun for SMG-sized and larger guns, using the grapple gun rules. |
 | Grenade Link (Weapon) |  |  | - | 0.1 | 8/48hrs | 750¥ | CC p.33 | Times mini-grenades from rangefinder data: scatter 1D6 instead of 3D6, and they burst in the phase fired. |
@@ -42,19 +42,19 @@ Weapon Accessories & Mods in the system's compendium packs. 66 entries, generate
 | Laser Sight, Low-Power (Weapon) | Top/Under |  | (-1) | 0.25 |  | 800¥ | CC p.82 | A gunsmith's low-power laser sight: the same −1, not with a smartlink. |
 | Microwave Designator (Weapon) | Hand |  | 4 | 4.5 | 24/1month | 12,500¥ | CC p.35 | A hand-held microwave designator; chaff adds +4 to +12 to the spotting test. |
 | Pers. Safety Modification (Weapon) |  |  | - | 0.1 | 3/36hrs | 1,000¥ | M&M p.33 | The safety stays on unless the gun touches a smartlink with a matching serial (Encryption 8). |
-| Personalized Grip (Weapon) |  |  | - | 0 | 1/24hrs | 200¥ | CC p.82 | A grip fitted to one person: −1 recoil for them, nothing for anyone else. |
+| Personalized Grip (Weapon) |  |  | - | 0 |  | 200¥ | CC p.82 | A grip fitted to one person: −1 recoil for them, nothing for anyone else. |
 | Quick Draw Holster (Conc.) (Weapon) |  |  | (+2) | 0.1 | 5/72hrs | 150¥ | CC p.33 | A concealable quick-draw holster: +2 Concealability, and a proper holster for Quick Draw (SR3 p.107). |
 | Quick Draw Holster (Stand.) (Weapon) |  |  | - | 0.1 | 4/48hrs | 100¥ | CC p.33 | A quick-draw holster: a proper holster for Quick Draw (SR3 p.107). |
 | Radar Designator (Weapon) | Tripod |  | - | 25 | 24/3months | 48,000¥ | CC p.35 | A tripod radar designator (a Complex Action to set up); chaff works as for microwave. |
-| Rangefinder (Weapon) | Top/Under |  | - | 0.1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |
-| Remove Safety (Weapon) |  |  | - | 0 | 1/18hrs | 240¥ | CC p.82 | A ready gun fires on a tie in a surprise draw; a hard knock may set it off (GM's call). |
-| Remove Trigger (Weapon) |  |  | - | 0 | 1/24hrs | 400¥ | CC p.82 | The smartgun fires only through a smartlink. |
+| Rangefinder (Weapon) | Top |  | - | 0.1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |
+| Remove Safety (Weapon) |  |  | - | 0 |  | 240¥ | CC p.82 | A ready gun fires on a tie in a surprise draw; a hard knock may set it off (GM's call). |
+| Remove Trigger (Weapon) |  |  | - | 0 |  | 400¥ | CC p.82 | The smartgun fires only through a smartlink. |
 | STS (Beacon) (Weapon) |  | 1 | 10 | 0.25 | 1/48hrs | 200¥ | CC p.33 | Worn beacon for the Safe Target System. |
 | STS (Gun Mod.) (Weapon) |  | 1 | (-1) | 1 | 1/48hrs | 1,000¥ | CC p.33 | Locks the safety when the gun points within 2 m of a friendly beacon: a Rating Test at TN 5, lower of gun and beacon rating. |
-| Safe Target System (Beacon) (Weapon) |  |  | 10 | 0.25 | Rating/48hrs | 0¥ | CC p.33 | Worn beacon for the Safe Target System. |
-| Safe Target System (Gun Mod.) (Weapon) |  |  | (-1) | 1 | Rating/48hrs | 0¥ | CC p.33 | Locks the safety when the gun points within 2 m of a friendly beacon: a Rating Test at TN 5, lower of gun and beacon rating. |
-| Sawed-Off Shotgun Barrel (Weapon) |  |  | (+2) | 1 | 1/2hrs | 64¥ | CC p.83 | A shortened shotgun: heavy-pistol ranges, less Power, choke 6 at most, +2 Concealability. |
-| Secondary Weapon (trap) (Weapon) |  |  | - | 0.5 | 1/48hrs | 3,600¥ | CC p.81 | Needs a biometric safety: a wrong palm print triggers spikes (6M), a shock (6S Stun) or a chemical. |
+| Safe Target System (Beacon) (Weapon) |  | 1 | 10 | 0.25 | 1/48hrs | 200¥ | CC p.33 | Worn beacon for the Safe Target System. |
+| Safe Target System (Gun Mod.) (Weapon) |  | 1 | (-1) | 1 | 1/48hrs | 1,000¥ | CC p.33 | Locks the safety when the gun points within 2 m of a friendly beacon: a Rating Test at TN 5, lower of gun and beacon rating. |
+| Sawed-Off Shotgun Barrel (Weapon) |  |  | (+2) | 1 |  | 64¥ | CC p.83 | A shortened shotgun: heavy-pistol ranges, less Power, choke 6 at most, +2 Concealability. |
+| Secondary Weapon (trap) (Weapon) |  |  | - | 0.5 |  | 3,600¥ | CC p.81 | Needs a biometric safety: a wrong palm print triggers spikes (6M), a shock (6S Stun) or a chemical. |
 | Shock Pads (RC (Weapon) |  | 1 | - | 0.25 | 2/24hrs | 200¥ | SR3 p.282 | RC 1 for a rigid stock on a rifle, assault rifle or shotgun, or a heavy weapon's hip brace. |
 | Silencer (Weapon) | Barrel |  | (-2) | 0.2 | 4/48hrs | 500¥ | SR3 p.282 | Muffles single-shot and semi-auto fire (not revolvers): +2 to notice the shot or find the shooter. |
 | Sling (Weapon) |  |  | - | 0.1 | 2/12hrs | 20¥ | CC p.33 | Keeps an SMG, rifle or shotgun from being dropped. |
@@ -66,10 +66,10 @@ Weapon Accessories & Mods in the system's compendium packs. 66 entries, generate
 | Smart Shades I (Cost 8000¥) (Weapon) |  |  | - | 0.1 | 3/36hrs | 8,000¥ | SR3 p.281 | Smart goggles built into mirrored sunglasses, at double the price. |
 | Smart Shades II (Cost 7000¥) (Weapon) |  |  | - | 0.1 | 4/36hrs | 7,000¥ | M&M p.32 | Smartlink-2 goggles built into sunglasses, at double the price. |
 | Smart Shades II (Cost 9000¥) (Weapon) |  |  | - | 0.1 | 4/36hrs | 9,000¥ | M&M p.32 | Smartlink-2 goggles built into sunglasses, at double the price. |
-| Smartgun, internal (Weapon) | Internal |  |  | 0 |  | 0¥ | SR3 p.282 | A smartgun system built into the gun (doubles the gun's cost if added later): −2 to Firearms target numbers once linked. |
+| Smartgun, internal (Weapon) | Internal |  |  | 0.5 |  | 0¥ | SR3 p.282 | A smartgun system built into the gun (doubles the gun's cost if added later): −2 to Firearms target numbers once linked. |
 | Smartlink level I (Weapon) | Top/Under |  | -2 | 1 | 4/48hrs | 600¥ | SR3 p.282 | An external smartgun system: −2 to Firearms target numbers once linked to smart goggles or a smartlink. |
 | Smartlink level II (Weapon) | Top/Under |  | -2 | 0.75 | 6/48hrs | 800¥ | M&M p.32 | The Smartlink-2 external system: as a smartgun, plus called shots at +2 instead of +4 and −1 with linked grenade and rocket launchers — only with a Smartlink-2 receiver. |
-| Smartlink-2 Modification, Internal (Weapon) | Internal |  |  | 0 |  | 0¥ | M&M p.32 | A Smartlink-2 system built into the gun (×1.5 the gun's cost). |
+| Smartlink-2 Modification, Internal (Weapon) | Internal |  |  | 0.25 |  | 0¥ | M&M p.32 | A Smartlink-2 system built into the gun (×1.5 the gun's cost). |
 | Sound Suppresser (Weapon) | Barrel |  | (-2) | 0.5 | 6/48hrs | 750¥ | SR3 p.282 | The burst and full-auto version of a silencer: +2 to notice or locate. |
 | Standard Holster (Weapon) |  |  | - | 0.1 | 2/12hrs | 40¥ | CC p.33 | An ordinary pistol holster — a proper holster for Quick Draw, no Concealability change. |
 | Stock (Rigid (Weapon) |  | 1 | (-1) | 0.5 | 2/24hrs | 200¥ | CC p.35 | RC 1 for SMG-sized and smaller guns. |
@@ -78,4 +78,4 @@ Weapon Accessories & Mods in the system's compendium packs. 66 entries, generate
 | Ultrasound Shades (Weapon) | NA |  | - | 0 | 3/36hrs | 2,200¥ | SR3 p.282 | Ultrasound goggles built into sunglasses. |
 | Ultrasound Sight (Weapon) | Top/Under |  | (-2) | 0.25 | 8/4days | 1,300¥ | SR3 p.282 | Halves (round up) the lighting and invisibility modifiers for the shooter. |
 | Under Barrel Weight (Weapon) | Under | 1 | (-1) | 1 | 2/24hrs | 50¥ | CC p.35 | RC 1. |
-| Voice Activation (Weapon) |  |  | - | 0.1 | 1/24hrs | 400¥ | CC p.81 | Needs an internal smartlink: the gun fires on a spoken phrase from a known voice. |
+| Voice Activation (Weapon) |  |  | - | 0.1 |  | 400¥ | CC p.81 | Needs an internal smartlink: the gun fires on a spoken phrase from a known voice. |

@@ -9,16 +9,16 @@ nav_order: 6
 # Armour
 {: .no_toc }
 
-Armour in the system's compendium packs. 123 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+Armour in the system's compendium packs. 121 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Ballistic | Impact | Conceal | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Armante "Ancien" Shawl | 1 | 0 | 14 | 0.3 | 2/48hrs | 750¥ | CC p.46 |  |
 | Armante "Dallas" Jacket | 2 | 2 | 12 | 1.5 | 2/48hrs | 1,000¥ | CC p.46 |  |
-| Armante "Dallas" Shirt | 1 | 0 | 14 | 0.3 | 2/48hrs | 600¥ | CC p.46 |  |
-| Armante "Dallas" Short Jacket | 1 | 1 | 14 | 0.3 | 2/48hrs | 600¥ | CC p.46 |  |
-| Armante "Dallas" Slacks | 1 | 0 | 14 | 0.3 | 2/48hrs | 400¥ | CC p.46 |  |
-| Armante "Dallas" Vest | 3 | 1 | 14 | 0.3 | 2/48hrs | 250¥ | CC p.46 |  |
+| Armante "Dallas" Shirt | 0.75 | 0 | 14 | 0.1 | 2/48hrs | 600¥ | CC p.46 |  |
+| Armante "Dallas" Short Jacket | 1 | 0.5 | 13 | 0.5 | 2/48hrs | 600¥ | CC p.46 |  |
+| Armante "Dallas" Slacks | 0.75 | 0.25 | 14 | 0.1 | 2/48hrs | 400¥ | CC p.46 |  |
+| Armante "Dallas" Vest | 0.5 | 0.25 | 14 | 0.5 | 2/48hrs | 250¥ | CC p.46 |  |
 | Armante "Executive Suite" Tux | 3 | 1 | 12 | 1 | 4/48hrs | 1,100¥ | CC p.46 |  |
 | Armante "London Fog" Chairman | 2 | 2 | 11 | 2 | 4/48hrs | 5,000¥ | CC p.46 |  |
 | Armante "London Fog" Count | 2 | 2 | 12 | 1 | 4/48hrs | 600¥ | CC p.46 |  |
@@ -56,16 +56,16 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Heads Up Disp/100MP (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | CC p.51 |  |
 | Heads Up Disp/100MP (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | SR3 p.284 |  |
 | Heads Up Display - 100 MPs (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | CC p.51 |  |
-| Heavy Military Armor | 9 | 8 | - | 0 | 28/2mth | 70,000¥ | CC p.51 |  |
-| Heavy Security Armor | 7 | 5 | - | 0 | 16/14days | 12,000¥ | SR3 p.284 |  |
+| Heavy Military Armor | 9 | 8 | - | 16 | 28/2mth | 70,000¥ | CC p.51 |  |
+| Heavy Security Armor | 7 | 5 | - | 13 | 16/14days | 12,000¥ | SR3 p.284 |  |
 | Helmet/Wrist Transceiver (Armor) | 0 | 0 | - | 0 | - | 250¥ | CC p.51 |  |
-| Light Military Armor | 7 | 6 | - | 0 | 18/1mth | 25,000¥ | CC p.51 |  |
-| Light Security Armor | 6 | 4 | - | 0 | 12/10days | 7,500¥ | SR3 p.284 |  |
+| Light Military Armor | 7 | 6 | - | 12 | 18/1mth | 25,000¥ | CC p.51 |  |
+| Light Security Armor | 6 | 4 | - | 9 | 12/10days | 7,500¥ | SR3 p.284 |  |
 | Lined Coat | 4 | 2 | 8 | 1 | 2/24hrs | 700¥ | SR3 p.284 |  |
 | Low-light Vision (Armor) | 0 | 0 | - | 0 | - | 700¥ | CC p.51 |  |
 | Massaging Liners - Accessory | 0 | 0 | - | 0.5 | +2/+1wk | 1,000¥ | CC p.50 |  |
-| Medium Military Armor | 8 | 7 | - | 0 | 24/1mth | 45,000¥ | CC p.51 |  |
-| Medium Security Armor | 6 | 5 | - | 0 | 14/10days | 9,000¥ | SR3 p.284 |  |
+| Medium Military Armor | 8 | 7 | - | 14 | 24/1mth | 45,000¥ | CC p.51 |  |
+| Medium Security Armor | 6 | 5 | - | 11 | 14/10days | 9,000¥ | SR3 p.284 |  |
 | Military Helmet | 2 | 3 | - | 3 | 18/1mth | 2,500¥ | CC p.51 |  |
 | Mortimer "Crimson Sky" Jacket | 2 | 2 | 12 | 2 | 6/48hrs | 1,500¥ | CC p.48 |  |
 | Mortimer "Greatcoat" Coat | 4 | 2 | 11 | 3 | 6/48hrs | 2,000¥ | CC p.48 |  |
@@ -96,8 +96,8 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Signal Locator (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | SR3 p.284 |  |
 | Smart Goggles 1 (Armor) | 0 | 0 | - | 0 | - | 3,000¥ | CC p.51 |  |
 | Smart Goggles 1 (Armor) | 0 | 0 | - | 0 | - | 3,000¥ | SR3 p.284 |  |
-| Smart Goggles 2 (Armor) | 0 | 0 | - | 0 | - | 3,500¥ | M&M p.32 |  |
-| Smart Goggles 2 (Armor) | 0 | 0 | - | 0 | - | 3,500¥ | M&M p.32 |  |
+| Smart Goggles 2 (Armor) | 0 | 0 | - | 0.1 | 4/36hrs | 3,500¥ | M&M p.32 |  |
+| Smart Goggles 2 (Armor) | 0 | 0 | - | 0.1 | 4/36hrs | 3,500¥ | M&M p.32 |  |
 | Synth Leather Jacket | 0 | 1 | - | 1 | Always | 250¥ | SR3 p.284 |  |
 | Synth Leather Pants | 0 | 1 | - | 1 | Always | 250¥ | SR3 p.284 |  |
 | Thermo Vision (Armor) | 0 | 0 | - | 0 | - | 700¥ | CC p.51 |  |
@@ -107,17 +107,15 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Tres Chic Clothing | 0 | 0 | - | 1 | Always | 1,000¥ | SR3 p.284 |  |
 | Ultrasound Vision (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | CC p.51 |  |
 | Ultrasound Vision (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | SR3 p.284 |  |
-| V-Island "Actioneer" Jacket | 2 | 1 | 13 | 1 | 5/48hrs | 500¥ | CC p.49 |  |
+| V-Island "Actioneer" Jacket | 1.5 | 1 | 13 | 1 | 5/48hrs | 500¥ | CC p.49 |  |
 | V-Island "Actioneer" Long Coat | 2 | 2 | 13 | 2 | 5/48hrs | 1,500¥ | CC p.49 |  |
-| V-Island "Actioneer" Shirt | 2 | 1 | 14 | 0.75 | 5/48hrs | 300¥ | CC p.49 |  |
-| V-Island "Actioneer" Slacks | 1 | 1 | 14 | 1 | 5/48hrs | 350¥ | CC p.49 |  |
+| V-Island "Actioneer" Shirt | 1.5 | 0.5 | 14 | 0.75 | 5/48hrs | 300¥ | CC p.49 |  |
+| V-Island "Actioneer" Slacks | 1 | 0.5 | 14 | 1 | 5/48hrs | 350¥ | CC p.49 |  |
 | V-Island "Grand Dame" Gown | 1 | 1 | 15 | 2 | 5/48hrs | 7,500¥ | CC p.49 |  |
-| V-Island "Sleeping Tiger" Jack | 1 | 1 | 10 | 0.75 | 5/48hrs | 500¥ | CC p.49 |  |
-| V-Island "Sleeping Tiger" Jack.8 | 1 | 1 | 10 | 1 | 5/48hrs | 300¥ | CC p.49 |  |
-| V-Island "Sleeping Tiger" Shir.8 | 1 | 1 | 12 | 1 | 5/48hrs | 400¥ | CC p.49 |  |
-| V-Island "Sleeping Tiger" Slac | 1 | 1 | 15 | 2 | 5/48hrs | 7,500¥ | CC p.49 |  |
-| V-Island "Sleeping Tiger" Slac.8 | 1 | 2 | 8 | 1.25 | 5/48hrs | 1,000¥ | CC p.49 |  |
-| V-Island "Sleeping Tiger" Vest | 1 | 1 | 10 | 0.75 | 5/48hrs | 500¥ | CC p.49 |  |
+| V-Island "Sleeping Tiger" Jacket | 0.5 | 1.5 | 8 | 1.25 | 5/48hrs | 1,000¥ | CC p.49 |  |
+| V-Island "Sleeping Tiger" Shirt | 0.5 | 1 | 10 | 1 | 5/48hrs | 300¥ | CC p.49 |  |
+| V-Island "Sleeping Tiger" Slacks/Skirt | 0.5 | 0.5 | 12 | 1 | 5/48hrs | 400¥ | CC p.49 |  |
+| V-Island "Sleeping Tiger" Vest | 0.5 | 1 | 10 | 0.75 | 5/48hrs | 500¥ | CC p.49 |  |
 | Victory "Industrious" Coverall | 4 | 2 | 9 | 3 | 2/24hrs | 800¥ | CC p.50 |  |
 | Victory "Industrious" Hardhat | 0 | 1 | - | 0.5 | 2/24hrs | 25¥ | CC p.50 |  |
 | Victory "Industrious" Jumpsuit | 2 | 0 | 11 | 1 | 2/24hrs | 400¥ | CC p.50 |  |

@@ -14,7 +14,7 @@
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "3",
       "damage": "(As Weapon)",
       "ammoType": "regular",
       "loadMechanism": "c",
@@ -22,8 +22,8 @@
       "rounds": 1,
       "reloads": 0,
       "roundsPerReload": 0,
-      "weight": 10,
-      "cost": 500,
+      "weight": 1,
+      "cost": 50,
       "availability": "2/24hrs",
       "streetIndex": "2",
       "bookPage": "cc.40",

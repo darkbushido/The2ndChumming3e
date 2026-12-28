@@ -2,7 +2,7 @@
   "_key": "!items!0d23ca69c12cae89",
   "doc": {
     "_id": "0d23ca69c12cae89",
-    "name": "Dikote TM (100 cm^3)",
+    "name": "Dikote TM (100 cm^2)",
     "type": "medical",
     "img": "systems/The2ndChumming3e/styles/icons/medical-medkit.svg",
     "effects": [],
@@ -21,7 +21,7 @@
       "availability": "6/14days",
       "streetIndex": "2",
       "bookPage": "mm.111",
-      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A liquid bandage used to cover and seal wounds on armour or skin. <em>(M&amp;M p.111)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked. By hand: everything else it does at the table — the GM applies it.</p></div>",
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A diamond film laid on a hard surface: +2 to a Barrier Rating, +1 Ballistic and Impact on armour, +1 Power on a melee, throwing or projectile weapon and one Damage Level more on an edged one. Priced per 100 square centimetres, 1,000¥ at least. <em>(M&amp;M p.111)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked. By hand: everything else it does at the table — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

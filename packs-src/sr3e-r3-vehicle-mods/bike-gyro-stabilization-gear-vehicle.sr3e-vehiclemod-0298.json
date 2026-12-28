@@ -6,7 +6,7 @@
     "type": "vehiclemod",
     "img": "systems/The2ndChumming3e/styles/textures/vehicles-default.webp",
     "system": {
-      "cost": 125,
+      "cost": 0,
       "availability": "6/10days",
       "streetIndex": "1.5",
       "installEquipment": "Vehicle Facility",

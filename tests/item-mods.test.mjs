@@ -92,9 +92,10 @@ export async function run(t) {
   const laser = mod('Laser Sight', [], { description: '<p><strong>Mount:</strong> Top/Under</p>', modFor: 'weapon' });
   const sil   = mod('Silencer', [], { description: '<p><strong>Mount:</strong> Barrel</p>', modFor: 'weapon' });
   t.eq('mountsOf reads the description', [ItemMods.mountsOf(scope), ItemMods.mountsOf(laser), ItemMods.mountsOf(mod('Bipod', [], { description: 'Mount:</strong> Tripod' }))], [['Top'], ['Top', 'Under'], []]);
-  // The maintainer, 2026-12-27: an imaging scope goes on top only (SR3 p.280), replacing ruling Q3 for scopes; the rangefinder keeps it.
+  // The maintainer, 2026-12-27: an imaging scope goes on top only (SR3 p.280), replacing ruling Q3 for scopes.
   t.eq('an imaging scope is top only, whatever the text says (SR3 p.280)', ['Imaging Scope', 'Imaging Scope, Low-Light (Weapon)', 'Imaging Scope (Weapon) [2]'].map(n => ItemMods.mountsOf(mod(n, [], { description: 'Mount:</strong> Top/Under' }))), [['Top'], ['Top'], ['Top']]);
-  t.eq('the rangefinder: Top or Under (CC p.82)', ItemMods.mountsOf(mod('Rangefinder (Weapon)', [], { description: 'Mount:</strong> Top' })), ['Top', 'Under']);
+  t.eq('the Rangefinder is top only (CC p.33), a copy still holding the old "Top/Under" too', [{ description: 'Mount:</strong> Top/Under' }, { mount: 'Top/Under' }].map(s => ItemMods.mountsOf(mod('Rangefinder (Weapon)', [], s))), [['Top'], ['Top']]);
+  t.eq('…a mount the GM typed on it wins', ItemMods.mountsOf(mod('Rangefinder (Weapon)', [], { mount: 'Under' })), ['Under']);
   t.eq('…a mount field still wins', ItemMods.mountsOf(mod('Imaging Scope', [], { mount: 'Top' })), ['Top']);
   t.eq('…a mount field wins over the text', ItemMods.mountsOf(mod('X', [], { mount: 'Barrel', description: 'Mount:</strong> Top' })), ['Barrel']);
   t.eq('an either-or laser goes under when the scope is on top', ItemMods.mountsInUse([laser, scope]), { Top: 'Ultrasound Top Sight', Under: 'Laser Sight' });

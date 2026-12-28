@@ -4,6 +4,7 @@
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { BookCorrections092, LEVEL_ROWS, avClipCost, FORMULA_NOTES, WARE_FORMULA_NOTES, CYBER_MELEE, CYBER_MELEE_NOTE, RANGER_NOTE, ATTACK_NOTE } from '../scripts/data/book-corrections-092.mjs';
+import { ModRatings } from '../scripts/data/mod-ratings.mjs';
 import { penalty } from '../scripts/data/clip-conceal.mjs';
 
 export const name = 'book-corrections-092';
@@ -48,7 +49,9 @@ export async function run(t) {
   const table = n => Object.values(Object.entries(levels).find(([k]) => k === `gear|${n}`)?.[1]?.levels ?? {});
   t.eq('every other level of a rated family is corrected in the level table',
     LEVEL_ROWS.filter(r => !table(r.name).some(l => l.cost === r.to)).map(r => `${r.name} → ${r.to}`), []);
-  for (const r of ROWS.filter(x => !LEVEL_ROWS.includes(x) && !x.op && !x.gate)) {
+  // (Its Availability is "3/72 hrs", Level 1's, since 0.10.0 — checked below with the scanner's levels.)
+  const nowLevel = r => r.name === 'Scanner — Retinal (per Rating)' && r.field === 'availability';
+  for (const r of ROWS.filter(x => !LEVEL_ROWS.includes(x) && !x.op && !x.gate && !nowLevel(x))) {
     const named = docs.filter(d => d.type === r.type && d.name === (r.field === 'name' ? r.to : (renamed.get(r.name) ?? r.name)));
     if (!named.some(d => String(valueAt(d, r.field)) === String(r.to))) missing.push(`${r.name}.${r.field} → ${r.to}`);
     if (r.field !== 'name' && named.some(d => String(valueAt(d, r.field)) === String(r.from))) stale.push(`${r.name}.${r.field} still ${r.from}`);
@@ -144,13 +147,16 @@ export async function run(t) {
   // Formula / Restricted rows: Cost stays 0, the formula is in the description (own words, with the page).
   for (const [n, note] of Object.entries(FORMULA_NOTES)) {
     const d = find('gear', n);
-    t.ok(`${n}: pack has Cost 0 and the formula note`, d.length > 0 && d.every(x => x.system.cost === 0 && x.system.description.includes(note)));
+    // Since 0.10.0 a price by Rating is a Level (the pack carries Level 1's figure); only a "Restricted" one is still 0.
+    const byLevel = note.includes("the item's Level");
+    t.ok(`${n}: pack has ${byLevel ? "Level 1's price" : 'Cost 0'} and the formula note`,
+      d.length > 0 && d.every(x => (byLevel ? x.system.cost === ModRatings.levelsOf(x)?.[1]?.cost && x.system.cost > 0 : x.system.cost === 0) && x.system.description.includes(note)));
   }
   for (const [n, note] of Object.entries(WARE_FORMULA_NOTES)) {
     const d = find('cyberware', n);
     t.ok(`${n}: pack has Cost 0 and the formula note`, d.length > 0 && d.every(x => x.system.cost === 0 && x.system.description.includes(note)));
   }
-  t.eq('the retinal scanner is (Rating+2)/72 hrs', sys('gear', 'Scanner — Retinal (per Rating)')[0].availability, '(Rating+2)/72 hrs');
+  t.eq('the retinal scanner is (Rating+2)/72 hrs: 3 at Level 1, 8 at Level 6', [1, 6].map(l => ModRatings.levelsOf(find('gear', 'Scanner — Retinal (per Rating)')[0])[l].availability), ['3/72 hrs', '8/72 hrs']);
   t.eq('an owned retinal scanner at the shipped (Rating+1)/72 hrs is corrected',
     BookCorrections092.fixItem({ name: 'Scanner — Retinal (per Rating)', type: 'gear', system: { availability: '(Rating+1)/72 hrs' } }), { 'system.availability': '(Rating+2)/72 hrs' });
   const oldScan = '<p>Cost Rating×200¥ — by rating; set the cost for the rating bought.</p><p><strong>Legal:</strong> Legal</p>';

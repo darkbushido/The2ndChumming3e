@@ -9,7 +9,7 @@
       "cyberwareCategory": "Headware",
       "essenceCost": 0.01,
       "cost": 200,
-      "availability": "0/0",
+      "availability": "Always",
       "streetIndex": 1,
       "legalCode": "Legal",
       "mods": "",

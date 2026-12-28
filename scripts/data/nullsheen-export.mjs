@@ -185,8 +185,8 @@ export const NullsheenExport = {
           Damage: str(s.damage), Weight: txt(s.weight), ...common(), Accessories: str(s.accessories),
           weaponMods: NullsheenExport.weaponMods(s), Type: 'Firearms', Amount: 1 };
       case 'armor':
-        return { Name: item.name, Concealability: str(s.concealability), Ballistic: String(int(s.ballistic)),
-          Impact: String(int(s.impact)), Weight: txt(s.weight), ...common(), Type: 'Clothing and Armor', Amount: 1 };
+        return { Name: item.name, Concealability: str(s.concealability), Ballistic: String(Number(s.ballistic) || 0),   // .75 stays .75: the outfit pieces (CC p.46)
+          Impact: String(Number(s.impact) || 0), Weight: txt(s.weight), ...common(), Type: 'Clothing and Armor', Amount: 1 };
       case 'projectile':
         return { Name: item.name, Concealability: str(s.concealability), Damage: str(s.damage), Weight: txt(s.weight),
           ...common(), Type: 'Bow and crossbow', Amount: 1 };

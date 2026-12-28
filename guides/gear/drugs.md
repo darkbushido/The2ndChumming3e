@@ -17,8 +17,8 @@ Drugs & Toxins in the system's compendium packs. 46 entries, generated from the 
 | Altyerre | Magical Compounds | Contact |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
 | Anabolic Steroids | Stimulants | Ingestion, Injection | - | 3P |  | 4/12hrs | 40¥ | M&M p.117 |  |
 | Animal Tongue | Magical Compounds | Ingestion | Immediate |  |  |  | 0¥ | M&M p.123 |  |
+| Arsenic | Toxins | Ingestion | 1D6 Hours |  |  | 4/12hrs | 40¥ | M&M p.118 |  |
 | Arsenic | Pharmaceutical Compounds | Ingestion | 1D6 hrs |  | 1 | 4/12 hrs | 40¥ | M&M p.118 |  |
-| Arsenic | Toxins | Injection | 1D6 Hours |  |  | 4/12hrs | 40¥ | SR3 p.250 |  |
 | Atropine | Pharmaceutical Compounds | Injection | Immediate/15 min |  |  | 5/12 hrs | 600¥ | M&M p.118 |  |
 | Bliss | Narcotics | Inhalation, injection | 1 Turn | 5M/5P | 2 | 5/48 hrs | 15¥ | M&M p.121 |  |
 | Burn | Depressants | Ingestion | 10 min | 2M | 2 | 2/30min | 5¥ | M&M p.121 |  |
@@ -26,16 +26,16 @@ Drugs & Toxins in the system's compendium packs. 46 entries, generated from the 
 | Cram | Stimulants | Ingestion, inhalation | 10 min | 4M | 2 | 4/12hrs | 20¥ | M&M p.121 |  |
 | Cyanide | Pharmaceutical Compounds | Ingestion, inhalation, injection | Immediate or 1 min |  |  | 3/48 hrs | 360¥ | M&M p.119 |  |
 | Deepweed | Magical Compounds | Ingestion, inhalation | Immediate | 7P | 2 |  | 0¥ | M&M p.123 |  |
-| Ebola Plus (1 dose) | Pharmaceutical Compounds |  |  |  |  | 20/30days | 5,000¥ | SOTA 2063 p.30 |  |
+| Ebola Plus (1 dose) | Pharmaceutical Compounds | Air, contact, injection | Varies |  |  | 20/30days | 5,000¥ | SOTA 2063 p.30 |  |
 | Fugu 5 | Toxins | Injection/Ingestion | Immediate |  |  | 4/72hrs | 10,000¥ | SR3 p.250 |  |
 | Fugu 6 | Toxins | Injection/Ingestion | Immediate |  |  | 5/1week | 20,000¥ | SR3 p.250 |  |
 | Fugu 8 | Toxins | Injection/Ingestion | Immediate |  |  | 8/2weeks | 30,000¥ | SR3 p.250 |  |
-| Gamma-Anthrax (1 dose) | Pharmaceutical Compounds |  |  |  |  | 16/30days | 1,250¥ | SOTA 2063 p.30 |  |
+| Gamma-Anthrax (1 dose) | Pharmaceutical Compounds | Air, contact, injection | Special |  |  | 16/30days | 1,250¥ | SOTA 2063 p.30 |  |
 | Gamma-Scopolamine | Toxins | Injected | Immediate |  |  | 8/2weeks | 300¥ | SR3 p.250 |  |
 | Green Ring 3 | Pharmaceutical Compounds | Contact or Inhalation | Immediate |  |  | 14/2 wks | 500¥ | M&M p.119 |  |
-| Green Ring 3 | Chemicals | Contact/Inhalation | Immediate |  |  | 14/2weeks | 500¥ | SR3 p.250 |  |
+| Green Ring 3 | Chemicals | Contact/Inhalation | Immediate |  |  | 14/2weeks | 500¥ | M&M p.119 |  |
+| Green Ring 8 | Chemicals | Contact/Inhalation | Immediate |  |  | 16/2weeks | 800¥ | M&M p.119 |  |
 | Green Ring 8 | Pharmaceutical Compounds | Contact or Inhalation | Immediate |  |  | 16/2 wks | 800¥ | M&M p.119 |  |
-| Green Ring 8 | Chemicals | Contact/Inhalation | Immediate |  |  | 16/2weeks | 800¥ | SR3 p.250 |  |
 | Hyper | Pharmaceutical Compounds | Inhalation or Injection | Immediate |  |  | 4/24 hrs | 180¥ | M&M p.119 |  |
 | Immortal Flower | Magical Compounds | Ingestion | Immediate |  |  |  | 0¥ | M&M p.123 |  |
 | Jazz | Stimulants | Inhalation | Immediate | 4M/5P | 2 | 8/4days | 40¥ | M&M p.119 |  |

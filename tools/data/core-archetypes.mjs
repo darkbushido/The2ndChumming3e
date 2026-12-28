@@ -187,7 +187,7 @@ export const CORE_ARCHETYPES = [
       ge('GM-Nissan Doberman Drone', { d: 'with Ingram Valiant LMG (smartlinked, 100 rounds) and Defiance Supershock (smartlinked, 10 taser darts)' }),
       ge('MCT-Nissan Roto-Drone', { d: 'with Internal Firmpoint and Laser Microphone (Rating 6)' }),
       ge('Remote Control Deck', { r: 6, d: 'with AV Screen Display, Intercom, and 4 Hitcher Jacks' }),
-      ge('Pocket Secretary'), ge('Vehicle Shop'),
+      ge('Pocket Secretary'), ge('Vehicle Shop'), ge('Vehicle Tools Kit'),
     ],
     notes: ['Lost natural thermographic vision due to cyberware', 'Resistance (+2 Body) to any Disease or Toxin'],
   },
@@ -419,7 +419,7 @@ export const CORE_ARCHETYPES = [
     ],
     items: [
       sp('Confusion', 5), sp('Heal', 5, 'Fetish'), sp('Ignite', 4), sp('Influence', 4), sp('Lightning Bolt', 4), sp('Physical Barrier', 4),
-      pr('Standard Bow', { d: '6M, STR min 4' }), am('Arrow', { rounds: 10 }),
+      pr('Standard Bow', { str: 4 }), am('Arrow', { rounds: 10 }),
       ml('Survival Knife', { d: '6L' }),
       ar('Real Leathers', { b: 0, i: 2 }),
       ge('Fetish (Heal)'), ge('Medkit'), ge('Shamanic Lodge', { r: 5 }), ge('Survival Kit'),
@@ -449,8 +449,9 @@ export const CORE_ARCHETYPES = [
       ge('Micro Flare', { q: 4, d: 'with Launcher' }), ge('Nav-Dat GPS'),
       ge('Northrup Wasp Rotorcraft', { d: 'rigged, remote controllable, with AK-97 assault rifle (smartlinked, 100 rounds)' }),
       ge('Remote Control Deck', { r: 4 }), ge('Scanner', { r: 5 }), ge('Vehicle Shop', { d: 'dwarf-modified' }),
+      ge('Vehicle Tools Kit', { d: 'dwarf-modified' }), am('Offensive HE Mini-grenade', { rounds: 10 }),
     ],
-    extras: ['Underbarrel Grenade Launcher with 10 Offensive HE Mini-Grenades [10S]'],
+    extras: ['Underbarrel Grenade Launcher (for the 10 Offensive HE Mini-Grenades [10S])'],
     notes: ['Natural thermographic vision', '+2 Body dice for resisting Diseases and Toxins'],
   },
   {

@@ -34,7 +34,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**44 open.** 398 done — see [TODO-DONE.md](TODO-DONE.md).
+**45 open.** 398 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -45,7 +45,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[327](#327) Import one real generator export per metatype |
-| 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number) |
+| 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[443](#443) Go over every ruling the maintainer has made and compare each one with the book |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -1411,6 +1411,23 @@ maintainer's call: whether it ships as a GM tool, how it is reached, and whether
 
 
 **Ruled 2026-12-06 (maintainer): run it once on the play world, then drop it** — the bug cannot recur after #260, so nothing ships. As GM, click **🧹 Reset shared NPCs** in the GM tools (`sr3e.js`, `sr3e-npc-reset-btn`). Then remove that button, `scripts/SR3ENpcReset.js` and `tests/npc-reset.test.mjs`, and close this item.
+
+## 443. Go over every ruling the maintainer has made and compare each one with the book
+
+**Group:** 🧹 Housekeeping · **Systems:** books, gear
+
+The maintainer, 2026-12-27: *"later I'd like to go over what I've ruled on and see what the book diff is"*. A review, not a fix: list each
+ruling beside what the book prints (book, page, the difference), and the maintainer keeps it or changes it.
+
+- **Where the rulings are:** `audit/maintainer-rulings-2026-11.md`; the 0.9.2 rulings in `audit/rules-check-0.9.2.md` and
+  `scripts/data/book-corrections-092.mjs`; "ruled" and "the maintainer" in `.claude/rules/` and the code comments; the rows the 0.10.0 ledger
+  calls `diverges` with a ruling in the note (`audit/rules-ledger-0.10.0.json`).
+- **Known in the gear:** the Firing Mode Table rows (about 17), cyber-melee weapons at 0¥ (about 17), Gas Vent I at 250¥, per-round prices
+  rounded to whole nuyen, the Defragged Attack multiplier.
+- **Already changed on a second look:** imaging scopes and the Rangefinder are top mount only (SR3 p.280, CC p.33; were top or under).
+
+**Done when:** every ruling is in one table with the book's wording in our own words, the page and the difference, and the maintainer has marked
+each one keep or change. A "ruled" verdict for the ledger, so kept rulings stop counting as differences, is worth deciding then.
 
 ### 📌 Notes & parked
 

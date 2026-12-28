@@ -14,15 +14,15 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Name | Category | Rating | Essence | Legality | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | +Built in Program | Senseware | 1 | 0 | Legal | 4/6 days | 600¥ | M&M p.13 |  |
-| +DS Scanner | Bodyware |  | 0.05 | 4P-N | 1/1 hours | 8,000¥ | M&M p.28 |  |
+| +DS Scanner | Bodyware |  | 0.05 |  |  | 8,000¥ | M&M p.28 |  |
 | +External Clip Port(CYB) | Cyberweapons |  | 0.1 | As gun | 8/7 days | 100¥ | M&M p.41 |  |
 | +External Program | Senseware | 1 | 0 | Legal | 5/4 days | 450¥ | M&M p.13 |  |
-| +High Frequency Modification | Communications |  | 0 | Legal | 6/48 hours | 8,000¥ | M&M p.18 |  |
+| +High Frequency Modification | Communications |  | 0 | 6P-Q | 6/48 hours | 8,000¥ | M&M p.18 |  |
 | +Improved Razors(CYB) | Cyberweapons |  | 0 | 3-N | 6/72 hours | 8,500¥ | SR3 p.302 |  |
 | +Injector | Bodyware |  | 0 | 6P-N | 4/72 hours | 500¥ | M&M p.23 |  |
 | +Lockpick Gun /rating | Bodyware |  | 0 | 6P-Q | 8/2 weeks | 250¥ | M&M p.23 |  |
 | +Lockpicks | Bodyware |  | 0 | 6P-Q | 8/2 weeks | 500¥ | M&M p.23 |  |
-| +Low Frequency Modification | Communications |  | 0 | Legal | 6/48 hours | 8,000¥ | M&M p.18 |  |
+| +Low Frequency Modification | Communications |  | 0 | 6P-Q | 6/48 hours | 8,000¥ | M&M p.18 |  |
 | +Print Scanner | Bodyware | 1 | 0 | 6P-V | 1/72 hours | 500¥ | M&M p.23 |  |
 | +Replacement Modification | Cyberlimbs |  | 0 | Legal | 5/6 days | 2,500¥ | M&M p.39 |  |
 | +Replacement Modification | Cyberlimbs |  | 0 | Legal | 5/6 days | 2,500¥ | M&M p.39 |  |
@@ -120,7 +120,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Datajack | Headware |  | 0.2 | Legal | Always | 1,000¥ | SR3 p.298 |  |
 | Dermal Plating | Bodyware | 1 | 0.5 | 6P-N | 4/12 days | 6,000¥ | SR3 p.302 |  |
 | Dermal Sheath | Bodyware | 1 | 0.7 | 6P-N | 6/14 days | 24,000¥ | M&M p.28 |  |
-| Dermal Sheath Ruthenium | Bodyware | 1 | 0.7 | 4P-N | 8/18 days | 174,000¥ | M&M p.28 |  |
+| Dermal Sheath Ruthenium | Bodyware | 1 | 0.9 | 4P-N | 8/18 days | 174,000¥ | M&M p.28 |  |
 | Direct Neural Interface (Cyberlimb) | Cyberlimb Mods |  | 0.1 | 5P-Q | 4/6 days | 4,500¥ | SR3 p.303 |  |
 | Each Dedicated Port | Headware |  | 0.1 | 2P-R | 12/60 days | 10,000¥ | M&M p.22 |  |
 | Each Dedicated Port (Cyberlimb) | Cyberlimb Mods |  | 0.1 | 2P-R | 12/60 days | 10,000¥ | M&M p.22 |  |
@@ -198,7 +198,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Hydraulic Jack | Bodyware | 1 | 1 | Legal | 5/6 days | 5,000¥ | M&M p.29 |  |
 | Hydraulic Jack (Cyberlimb) | Cyberlimb Mods | 1 | 0.25 | Legal | 5/6 days | 5,000¥ | M&M p.29 |  |
 | Improved Razors(CYB) (Cyberlimb) | Cyberlimb Mods |  | 0 | 3-N | 6/72 hours | 8,500¥ | SR3 p.302 |  |
-| Induction Datajack | Headware |  | 0.3 | Legal | 0/0 | 3,000¥ | M&M p.21 |  |
+| Induction Datajack | Headware |  | 0.3 | Legal | 5/4 days | 3,000¥ | M&M p.21 |  |
 | Induction Datajack | Matrixware |  | 0.3 | Legal | 5/4 days | 3,000¥ | M&M p.21 |  |
 | Induction Pad | Bodyware |  | 0.1 | 5P-N | 4/48 hours | 200¥ | M&M p.31 |  |
 | Induction Pad | Cyberlimbs |  | 0 | 5P-N | 4/48 hours | 200¥ | M&M p.31 |  |
@@ -228,7 +228,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Muscle Replacement | Bodyware | 1 | 1 | 5P-Q | 4/4 days | 20,000¥ | SR3 p.302 |  |
 | Nanite Facilitator | Nanoware |  | 0.3 | Legal | 10/1 month | 9,000¥ | M&M p.91 |  |
 | Nanite Hive | Nanoware |  | 0.7 | 4P-R | 18/2 months | 80,000¥ | M&M p.91 |  |
-| Nano Cyberware Repair Unit-&gt; 1 | Nanoware |  | 0 | Legal | 8/2 weeks | 10¥ | M&M p.92 |  |
+| Nano Cyberware Repair Unit-&gt; 1 | Nanoware |  | 0 | Legal | 8/2 weeks | 0¥ | M&M p.92 |  |
 | Nano-biomonitor, CrashCart | Nanoware |  | 1 | Legal | 8/2 weeks | 100,000¥ | M&M p.91 |  |
 | Nano-biomonitor, Guardian | Nanoware |  | 1.2 | 4P-R | 12/1 month | 130,000¥ | M&M p.91 |  |
 | Obvious Cyber Foot | Cyberlimbs |  | 0.35 | Legal | 3/4 days | 20,000¥ | M&M p.39 |  |
@@ -240,7 +240,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Obvious Cyberskull | Cyberlimbs |  | 0.75 | Legal | 6/4 days | 35,000¥ | M&M p.28 |  |
 | Obvious Cybertorso | Cyberlimbs |  | 1.5 | Legal | 6/4 days | 90,000¥ | M&M p.28 |  |
 | Olfactory Boost | Senseware | 1 | 0.2 | Legal | 6/8 days | 1,000¥ | M&M p.17 |  |
-| Optical Memory Chip (Cyberlimb) | Cyberlimb Mods | 100 | 0 | Legal | Always | 750¥ | SR3 p.296 |  |
+| Optical Memory Chip (Cyberlimb) | Cyberlimb Mods | 100 | 0 | Legal | Always | 50¥ | SR3 p.296 |  |
 | Oral Dart(CYB) | Cyberweapons |  | 0.25 | 6P-Q | 6/1 week | 3,600¥ | M&M p.17 |  |
 | Oral Gun(CYB) | Cyberweapons |  | 0.4 | 6P-Q | 6/72 hours | 5,600¥ | M&M p.17 |  |
 | Oral Slasher(CYB) | Cyberweapons |  | 0.25 | 6P-Q | 8/1 week | 10,500¥ | M&M p.17 |  |
@@ -290,9 +290,9 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Retractable Climbing Claws(CYB) 1 | Cyberweapons |  | 0.3 | 6P-N | 5/72 hours | 10,000¥ | M&M p.31 |  |
 | Rigger Decryption Module | Rigger | 1 | 0.2 | 8P-W | 3/1 day | 17,500¥ | M&M p.23 |  |
 | Rigger Decryption Module (Cyberlimb) | Cyberlimb Mods | 1 | 0 | 8P-W | 3/1 day | 17,500¥ | M&M p.23 |  |
-| Router | Headware |  | 0.1 | Legal | 0/0 | 1,000¥ | M&M p.22 |  |
-| Router Port (Headware) | Headware |  | 0.01 | Legal | 0/0 | 200¥ | M&M p.22 |  |
-| Router Port (Non-Headware) | Headware |  | 0.01 | Legal | 0/0 | 500¥ | M&M p.22 |  |
+| Router | Headware |  | 0.1 | Legal | Always | 1,000¥ | M&M p.22 |  |
+| Router Port (Headware) | Headware |  | 0.01 | Legal | Always | 200¥ | M&M p.22 |  |
+| Router Port (Non-Headware) | Headware |  | 0.01 | Legal | Always | 500¥ | M&M p.22 |  |
 | Ruthenium Hair Implants | Bodyware |  | 0 | Legal | 2/24 hours | 1,000¥ | TSS p.5 |  |
 | Ruthenium Occular Mods | Bodyware | 1 | 0.1 | Legal | 3/24 hours | 2,000¥ | TSS p.5 |  |
 | Ruthenium Skin Implants | Bodyware | 1 | 0.2 | Legal | 2/24 hours | 5,000¥ | TSS p.5 |  |
@@ -382,5 +382,5 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Voice Modulator, Second Pattern | Communications | 1 | 0 | 3-Q | 6/7 days | 50,000¥ | SR3 p.302 |  |
 | Voice Modulator, Tonal Shift | Communications |  | 0 | Legal | 2/24 hours | 25,000¥ | SR3 p.302 |  |
 | Wired Reflexes | Bodyware | 1 | 2 | 5P-Q | 4/8 days | 55,000¥ | SR3 p.302 |  |
-| Wired Reflexes \[2\](step) | Bodyware | 2 | 3.2 | 4P-Q | 4/8 days | 206,250¥ | SR3 p.302 |  |
-| Wired Reflexes \[3\](step) | Bodyware | 3 | 5.2 | 3-R | 8/14 days | 625,000¥ | SR3 p.302 |  |
+| Wired Reflexes \[2\](step) | Bodyware | 2 | 3.2 | 4P-Q | 4/8 days | 206,250¥ | SR3 p.302 · M&M p.154 |  |
+| Wired Reflexes \[3\](step) | Bodyware | 3 | 5.2 | 3-R | 8/14 days | 625,000¥ | SR3 p.302 · M&M p.154 |  |

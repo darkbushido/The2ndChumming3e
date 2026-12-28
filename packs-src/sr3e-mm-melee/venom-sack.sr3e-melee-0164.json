@@ -10,7 +10,7 @@
       "attribute": "strength",
       "concealability": "",
       "reach": "0",
-      "damage": "(STR)M",
+      "damage": "",
       "weight": "",
       "availability": "",
       "cost": 0,
@@ -20,7 +20,7 @@
       "notes": "",
       "hands": 0,
       "legality": "4P-Q",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M pp.42-43): A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). It has no damage of its own. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage (STR)M; Reach 0.</p><p><strong>In this system:</strong> By hand: the toxin. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M pp.42-43): A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). It has no damage of its own. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage —; Reach 0.</p><p><strong>In this system:</strong> By hand: the toxin. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg"

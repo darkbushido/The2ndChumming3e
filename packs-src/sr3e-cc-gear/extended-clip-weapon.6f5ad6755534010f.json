@@ -20,10 +20,10 @@
       "rating": null,
       "cost": 16,
       "weight": 0,
-      "availability": "1/8hrs",
+      "availability": "",
       "streetIndex": "1",
       "bookPage": "cc.81",
-      "description": "<p><strong>Notes:</strong> Maximum clip size of 50, Available at GM option</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.81): More rounds in a clip weapon, to a maximum of 50.</p><p><strong>In this system:</strong> Automated: price and Legality. By hand: raise the gun's ammunition capacity on its sheet.</p></div>",
+      "description": "<p><strong>Notes:</strong> Maximum clip size of 50, Available at GM option<br><strong>Installation (TN/base time):</strong> 3/8 hours</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.81): More rounds in a clip weapon, to a maximum of 50.</p><p><strong>In this system:</strong> Automated: price and Legality. By hand: raise the gun's ammunition capacity on its sheet.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

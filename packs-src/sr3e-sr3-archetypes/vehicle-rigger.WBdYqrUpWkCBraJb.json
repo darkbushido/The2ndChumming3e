@@ -9,7 +9,7 @@
       "karma": 0,
       "totalKarma": 0,
       "karmaPool": 1,
-      "notes": "<p>Shadowrun, Third Edition, p.79 (record sheet p.329). Stats as printed; the book's race, not converted.</p><p>Priorities: Race D, Attributes C, Skills B, Resources A. Resources 1,000,000¥ (spent in creation).</p><p>Starting nuyen: 0¥ + (3D6 × 100¥). Lifestyle: 2 Middle Lifestyles (2 months each).</p><p>Contacts:</p><ul><li>Seattle DMV Worker (Level 1)</li><li>Fixer (Level 1)</li><li>Technician (Level 2)</li></ul><p>Also carried: Underbarrel Grenade Launcher with 10 Offensive HE Mini-Grenades [10S].</p><p>Record-sheet notes:</p><ul><li>Natural thermographic vision</li><li>+2 Body dice for resisting Diseases and Toxins</li></ul>",
+      "notes": "<p>Shadowrun, Third Edition, p.79 (record sheet p.329). Stats as printed; the book's race, not converted.</p><p>Priorities: Race D, Attributes C, Skills B, Resources A. Resources 1,000,000¥ (spent in creation).</p><p>Starting nuyen: 0¥ + (3D6 × 100¥). Lifestyle: 2 Middle Lifestyles (2 months each).</p><p>Contacts:</p><ul><li>Seattle DMV Worker (Level 1)</li><li>Fixer (Level 1)</li><li>Technician (Level 2)</li></ul><p>Also carried: Underbarrel Grenade Launcher (for the 10 Offensive HE Mini-Grenades [10S]).</p><p>Record-sheet notes:</p><ul><li>Natural thermographic vision</li><li>+2 Body dice for resisting Diseases and Toxins</li></ul>",
       "attributes": {
         "body": {
           "base": 4,
@@ -286,7 +286,9 @@
       "3JR3JDochUxrfBKm",
       "lLHatYV6V3Mva9hM",
       "7528ZYktUq7dWXvn",
-      "tIAcQ71gQ9EqhyUj"
+      "tIAcQ71gQ9EqhyUj",
+      "W0tlmGrFeUfZawAu",
+      "dEPxuu19ZkuchMzF"
     ],
     "effects": [],
     "folder": "c34592825d58b994",
@@ -1049,6 +1051,42 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!WBdYqrUpWkCBraJb.W0tlmGrFeUfZawAu": {
+      "_id": "W0tlmGrFeUfZawAu",
+      "name": "Vehicle Kit",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-camera.svg",
+      "system": {
+        "quantity": 1,
+        "category": "Surveillance and Security",
+        "concealability": "3",
+        "rating": null,
+        "cost": 1000,
+        "weight": 5,
+        "availability": "5/48hrs",
+        "streetIndex": "2",
+        "bookPage": "sr3.288",
+        "description": "<p>dwarf-modified</p>",
+        "legality": "Legal"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.e38dcc8ac07860c6",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
     "!actors.items!WBdYqrUpWkCBraJb.XbXFiqLt6PHIgaYq": {
       "_id": "XbXFiqLt6PHIgaYq",
       "name": "Rotor Aircraft B/R",
@@ -1108,6 +1146,49 @@
       "flags": {},
       "_stats": {
         "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!WBdYqrUpWkCBraJb.dEPxuu19ZkuchMzF": {
+      "_id": "dEPxuu19ZkuchMzF",
+      "name": "Offensive HE Mini-grenade",
+      "type": "ammunition",
+      "img": "systems/The2ndChumming3e/styles/icons/ammo-minigrenade.svg",
+      "system": {
+        "concealability": "8",
+        "damage": "10S",
+        "ammoType": "regular",
+        "loadMechanism": "m",
+        "countedIn": "rounds",
+        "gunClass": "GrLn",
+        "rounds": 10,
+        "reloads": 0,
+        "roundsPerReload": 0,
+        "weight": 0.1,
+        "availability": "6/4 days",
+        "cost": 60,
+        "streetIndex": "3",
+        "legality": "3-J",
+        "bookPage": "sr3.283",
+        "notes": "<p>A mini-grenade for a grenade launcher (SR3 p.283): the Offensive HE Grenade's effects, fired rather than thrown. It does not arm until it has travelled about five metres (SR3 p.118).</p><p>SR3 p.283, the Mini-grenade row applied to the Offensive HE Grenade row: Conceal 8, Weight .1, Availability 4/4 days +2, Cost 30¥ ×2, Street Index 2 +1. Legality 3-J. Blast –1/m.</p>",
+        "blast": "-1/m",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a magazine swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-ammunition.Item.3a474c9d7ca7018f",
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",

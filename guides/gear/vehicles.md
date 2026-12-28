@@ -155,7 +155,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Luftschiffbau LA-2051-C | airship | 3 | 140 | 8 | 8 | 1 | 3 | 3 | 0 | 1 | 3 | 16/16 days | 310,000¥ | R3 p.192 |  |
 | M-K Sperber Military Variant | helicopter | 4 | 350 | 32 | 5 | 9 | 5 | 3 | 0 | 6 | 2 | - | 1,380,000¥ | SOTA 2063 p.78 |  |
 | M-K Sperber Security Variant | helicopter | 4 | 350 | 32 | 5 | 5 | 4 | 3 | 0 | 5 | 2 | - | 1,123,250¥ | SOTA 2063 p.78 |  |
-| MF Akihito-Class Supercarrier | ship | 5 | 45 | 3 | 9 | 12 | 1 | 4 | 0 | 10 | 0 | - | 999,999,999¥ | R3 p.186 |  |
+| MF Akihito-Class Supercarrier | ship | 5 | 45 | 3 | 9 | 12 | 1 | 4 | 0 | 10 | 0 | - | 9,000,000,000¥ | R3 p.186 |  |
 | Marine Technologies Dolphin II | boat | 3 | 45 | 4 | 8 | 0 | 2 | 4 | 0 | 1 | 1 | 11/11days | 125,000¥ | R3 p.163 |  |
 | Mitsubishi Citycab | car | 3 | 90 | 5 | 2 | 3 | 6 | 4 | 3 | 2 | 1 | 2/24hrs | 75,000¥ | TSS p.6 |  |
 | Mitsubishi Nightsky | car | 4 | 120 | 8 | 4 | 2 | 2 | 4 | 0 | 1 | 8 | 13/13days | 171,200¥ | R3 p.164 |  |

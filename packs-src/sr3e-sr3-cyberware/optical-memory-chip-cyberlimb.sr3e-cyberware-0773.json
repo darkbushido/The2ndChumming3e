@@ -8,7 +8,7 @@
     "system": {
       "cyberwareCategory": "Cyberlimb Mods",
       "essenceCost": 0,
-      "cost": 750,
+      "cost": 50,
       "availability": "Always",
       "streetIndex": 1,
       "legalCode": "Legal",

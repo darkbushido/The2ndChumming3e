@@ -9,13 +9,14 @@
       "concealability": "-",
       "ballistic": 6,
       "impact": 5,
-      "weight": 0,
+      "weight": 11,
       "availability": "14/10days",
       "cost": 9000,
       "streetIndex": "2.5",
       "bookPage": "sr3.284",
       "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Heavy protective armour: Ballistic 6 / Impact 5.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
-      "legality": "3P-L"
+      "legality": "3P-L",
+      "weightPlusBody": true
     },
     "effects": []
   },

@@ -15,13 +15,13 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` efef37b93ca8
 - `essence-and-cyberware.md` a7314171a6c5
 - `initiative-and-vehicles.md` 46a78551b1c2
-- `karma-and-economy.md` d4ee4ee9de1c
+- `karma-and-economy.md` 65d1595beac6
 - `magic.md` 0eb757e7235b
 - `matrix.md` 287fbb0f7871
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 6e4c3bf1ebee
+- `ranged-combat.md` b35edb1d64dd
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 
@@ -101,6 +101,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The ledger  · TODO 79** — *(no citation: not audited)* — scripts/data/ledger.mjs, tests/ledger.test.mjs
 - **± Funds and giving money  · TODO 192** — *(no citation: not audited)* — scripts/data/funds.mjs
 - **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240, SR3 p.239 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, scripts/data/credsticks.mjs, tests/purchasing.test.mjs
+- **Prices the books print as a formula  · 0.10.0 (the maintainer, 2026-12-27: "Work it out for me")** — MAT p.169, CC p.33, CC p.38, SR3 p.284, CC p.51, ? p.129 — tools/data/extra-levels.json, scripts/data/book-formulas.mjs
 - **The street — TODO 374** — SR3 p.237-239, SR3 p.274 — scripts/data/street.mjs, scripts/SR3EStreet.js
 - **Carried load and Encumbrance — TODO 126** — SR3 p.274 — scripts/data/carried-load.mjs
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
@@ -182,7 +183,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **⚠ The defender declares AFTER the attack roll — RAW (SR3 p.113 steps 3-5)** — SR3 p.113
 - **⚠ Resolving the Dodge Test** — SR3 p.113, SR3 p.122 — tests/dodge-resolution.test.mjs
 - **The Dodge Test target number** — SR3 p.113
-- **Armour on the soak** — SR3 p.300, MM p.27, MM p.28, MM p.68, SR3 p.303, SR3 p.285, CC p.51, CC p.52-53, CC p.52 — scripts/data/armor-mods.mjs
+- **Armour on the soak** — SR3 p.300, MM p.27, MM p.28, MM p.68, SR3 p.303, SR3 p.285, CC p.45-46, CC p.51, CC p.52-53, CC p.52 — scripts/data/armor-outfits.mjs, scripts/data/armor-mods.mjs
 - **Firearms — fire modes, recoil** — SR3 p.111, SR3 p.115, SR3 p.116 — tests/fire-modes.test.mjs, phase-targets.mjs
 - **Shotgun shot, choke and spread — TODO 57** — SR3 p.117, SR3 p.113 — scripts/data/shotgun.mjs
 - **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, CC p.38, SR3 p.119, CC p.36, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, data/hollow-point.mjs, scripts/data/thrown-weapons.mjs

@@ -119,6 +119,8 @@ The declaration dialog shows the TN and breakdown.
   (`SR3E.armorAccessories`).
   ⚠ **Armour costs Combat Pool dice, not Quickness**: −1 die per 2 full points over Quickness, off the
   full ratings, **rounded up** (Twitch, 3 over, loses 2). Never lower Quickness itself.
+  **Outfits** (CC pp.45-46, 0.10.0): pieces of one (c) line are FIRST added and rounded down into one piece (`ArmorOutfits.combine`,
+  `scripts/data/armor-outfits.mjs`; `system.outfit`, else the name), then layered with the rest. Ratings may be fractions; totals never are.
   **Layering** (2+ body pieces) adds +(worn Ballistic − Quickness) TN to Quickness tests and linked skills
   (`derived.armorQuicknessTN`); coat + helmet is not layering. Movement reduction not modelled.
 - **Armour with mods** (TODO 276, `scripts/data/armor-mods.mjs`; the maintainer's rulings 2026-10-27). Every armour reader

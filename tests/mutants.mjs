@@ -836,12 +836,12 @@ export const MUTANTS = [
       .split('/').map(s => s.trim()).map(s => ['Top', 'Under', 'Barrel'].find(m => m.toLowerCase() === s.toLowerCase())).filter(Boolean)),
   },
   {
-    id:     'rangefinder-top-only',
+    id:     'rangefinder-under-barrel',
     suite:  'item-mods',
     ...ITEMMODS, method: 'mountsOf',
-    was:    'a rangefinder went on top only, as its text says; ruled 2026-11-07: top or under (CC p.82)',
-    impl:   mod => String(mod?.system?.mount || /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1] || '')
-      .split('/').map(s => s.trim()).map(s => ['Top', 'Under', 'Barrel'].find(m => m.toLowerCase() === s.toLowerCase())).filter(Boolean),
+    was:    'a rangefinder went on top or under; CC p.33 prints Top (the maintainer, 2026-12-27)',
+    impl:   mod => (/^rangefinder/i.test(mod?.name ?? '') ? ['Top', 'Under'] : /^imaging scope/i.test(mod?.name ?? '') ? ['Top'] : String(mod?.system?.mount || /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1] || '')
+      .split('/').map(s => s.trim()).map(s => ['Top', 'Under', 'Barrel'].find(m => m.toLowerCase() === s.toLowerCase())).filter(Boolean)),
   },
   {
     id:     'integral-rc-whole-bracket',
@@ -12949,6 +12949,34 @@ MUTANTS.push(
     id: 'vehicle-type-restore-exact-page', suite: 'vehicle-types', ...VEHTYPES, method: 'restoredType',
     was: 'once the packs carried the corrected pages, an owned copy with the old page would not have got its type back',
     impl: (actor, entries) => entries.find(e => e.name === actor.name && e.bookPage === actor.system?.bookPage)?.type ?? '',
+  },
+  {
+    id: 'outfit-pieces-layered', suite: 'armor-outfits', module: '../scripts/data/armor-outfits.mjs', klass: 'ArmorOutfits', method: 'combine',
+    was: 'the pieces of an outfit were layered (highest + half the next), not added (CC p.45)',
+    impl: pieces => (pieces ?? []).map(p => ({ ...p, parts: [p.name] })),
+  },
+  {
+    id: 'outfit-rounds-nearest', suite: 'armor-outfits',
+module: '../scripts/data/armor-outfits.mjs', klass: 'ArmorOutfits', method: 'combine',
+    impl: pieces => { const g = {}; for (const p of pieces ?? []) { const k = p.outfit || p.name; const x = g[k] ??= { ...p, ballistic: 0, impact: 0, parts: [] }; x.ballistic += Number(p.ballistic) || 0; x.impact += Number(p.impact) || 0; x.parts.push(p.name); }
+      return Object.values(g).map(x => ({ ...x, ballistic: Math.round(x.ballistic), impact: Math.round(x.impact) })); },
+    was: 'an outfit fraction was rounded to the nearest whole; CC p.46 rounds down',
+  },
+  {
+    id: 'plus-body-weight-ignored', suite: 'book-formulas', module: '../scripts/data/armor-mods.mjs', klass: 'ArmorMods', method: 'baseWeight',
+    was: 'security and military armour ("13 + Body" kg, SR3 p.284, CC p.51) weighed 0',
+    impl: item => Number(item?.system?.weight) || 0,
+  },
+  {
+    id: 'formula-price-zero', suite: 'book-formulas', module: '../scripts/data/book-formulas.mjs', klass: 'BookFormulas', method: 'fields',
+    was: 'a price printed as a formula was stored as 0 and stayed 0',
+    impl: () => ({ cost: 0 }),
+  },
+  {
+    id: 'bike-gyro-flat-price', suite: 'book-formulas',
+    module: '../scripts/data/vehicle-mods.mjs', klass: 'VehicleMods', method: 'price',
+    impl: () => 125,
+    was: "a bike's gyro-stabilization cost a flat 125 (R3R p.129: a quarter of the bike's price)",
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
