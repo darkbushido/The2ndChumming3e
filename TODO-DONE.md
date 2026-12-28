@@ -11974,6 +11974,14 @@ TODO 49 built the core rules (SR3 p.106, p.107, p.112, p.121). Left, all from CC
 > nothing (CC p.33: it is a proper holster, which the dialog already asks; there is no "-2"). CC p.94's general
 > off-hand penalty (+1 to +4, the GM's call) stays with the situational box.
 
+## 376. TODO 49's live pass — Foundry was not running when it was built (provisional number) — **filed 2026-12-09** ✅ 58f669c2
+
+**Group:** 🧪 Live checks · **Systems:** ranged, melee, e2e
+
+Unit tests, source checks and mutants are green; no live client was available. Walk TESTING §40's new steps (two guns, recoil both ways,
+Quick Draw two, matched blades, Equip = in hand) and run `tests/e2e/action-ledger.spec.mjs` and `accessories.spec.mjs`. Needs the
+0.10.0 migration to have run (a world already on it: re-run through the GM's Migrate button). Add a Playwright step for Fire both.
+
 ## 377. ✅ What each skill does — ab2c3202
 
 All 438 skills in `packs-src/sr3e-skills` shipped with an empty `system.description`. Filled in our own words with the
