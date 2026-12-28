@@ -531,18 +531,20 @@ export async function deleteActors(gmPage, ids) {
 export async function sweepTestActors(gmPage, prefix = '__TEST') {
   const res = await gmPage.evaluate(async p => {
     if (!game.user.isGM) return { error: `${game.user.name} is not a GM — cannot sweep.` };
+    // Ours by name, or a spirit a test actor summoned: "Fire Elemental F4 [__TEST Circle Mage]".
+    const ours = n => (n ?? '').startsWith(p) || (n ?? '').includes(`[${p}`);
     const dead = game.combats.filter(c => (c.started || c.combatants.size)
-      && c.combatants.every(x => !x.actor || (x.actor.name ?? '').startsWith(p))).map(c => c.id);
+      && c.combatants.every(x => !x.actor || ours(x.actor.name))).map(c => c.id);
     if (dead.length) await Combat.deleteDocuments(dead);
     let tokens = 0;
     for (const scene of game.scenes) {
-      const doomed = scene.tokens.filter(t => (t.name ?? '').startsWith(p)).map(t => t.id);
+      const doomed = scene.tokens.filter(t => ours(t.name)).map(t => t.id);
       if (doomed.length) {
         await scene.deleteEmbeddedDocuments('Token', doomed);
         tokens += doomed.length;
       }
     }
-    const actors = game.actors.filter(a => (a.name ?? '').startsWith(p)).map(a => a.id);
+    const actors = game.actors.filter(a => ours(a.name)).map(a => a.id);
     if (actors.length) await Actor.deleteDocuments(actors);
     return { actors: actors.length, tokens, combats: dead.length };
   }, prefix);

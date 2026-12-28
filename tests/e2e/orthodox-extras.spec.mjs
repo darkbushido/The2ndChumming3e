@@ -145,4 +145,24 @@ test.describe('Orthodox extras', () => {
     d = await open(page); await d.locator('#ow-mode').selectOption('remove'); await d.locator('#ow-rating').fill('4'); console.log('REMOVE', flat(await d.locator('#ow-out').innerText()), await d.locator('#ow-tn').inputValue()); expect(await d.locator('#ow-tn').inputValue()).toBe('10');
     await d.locator('#ow-tn').fill('2'); await d.locator('#ow-dice').fill('12'); await press(d.locator('button[data-action="go"]')); await card(page, /The worms are removed/); await press(cardLoc(gm, /cleaned the deck's MPCP/).locator('.sr-worm-clear-btn')); await expect.poll(() => gm.evaluate(i => game.actors.get(i).getFlag('The2ndChumming3e', 'orthoWorms').length, id)).toBe(0);
   });
+
+  test('a tortoise is not hurt by dump shock, a crash or lethal black IC; a VR-Hot user is (SR3 p.208)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page;
+    const mode = m => gm.evaluate(({ id, m }) => game.actors.get(id).update({ 'system.matrixUserMode': m, 'system.orthodoxMatrixCM.value': 0 }), { id, m });
+    const shock = async m => { await mode(m); await clearChatAll(gm); await fireAndForget(gm, `await game.actors.get('${id}').rollDumpshock();`);
+      const w = box(gm, /Dumpshock/); await w.waitFor(); await press(w.locator('button[data-action="confirm"]')); return card(gm, /Dumpshock —/); };
+    expect(await shock('VR-Hot')).toMatch(/6M Stun.*Resist Dumpshock/);
+    const safe = await shock('TRM'); expect(safe).toMatch(/cannot be hurt by black IC or dump shock/); expect(safe).not.toMatch(/Resist/);
+    await clearChatAll(gm);
+    await gm.evaluate(h => game.actors.get(h).update({ 'system.orthodoxSecurityValue': 20 }), host);
+    const black = await ic(gm, 'Black', { orthodoxIcType: 'Lethal Black IC' });
+    await fireAndForget(gm, `await game.actors.get('${black}').rollOrthodoxICAttack();`); const w = box(gm, /Attack Decker/); await w.waitFor(); await w.locator('#icia-target').selectOption(id); await press(w.locator('button[data-action="ok"]'));
+    const corner = (p, role) => p.locator(`${CHAT_LOG} [data-twocorner] .sr-corner-submit-btn[data-role="${role}"]`).last(); await corner(page, 'defender').waitFor({ state: 'attached' });
+    await press(corner(gm, 'attacker')); await page.waitForTimeout(1200); await press(corner(page, 'defender'));
+    const hit = await card(page, /IC Attack Result/); console.log('TORTOISE', hit.slice(0, 600)); expect(hit).toMatch(/Only the icon takes this hit/); expect(hit).not.toMatch(/Resist the black IC/);
+    // Nine boxes already: the hit's own button fills the monitor.
+    await gm.evaluate(i => game.actors.get(i).update({ 'system.orthodoxMatrixCM.value': 9 }), id);
+    const assign = cardLoc(gm, /IC Attack Result/).locator('button').filter({ hasText: /Matrix CM|box/i }).first(); await press(assign);
+    const crash = await card(gm, /icon crashes/); console.log('CRASH', crash); expect(crash).toMatch(/cannot be hurt/); expect(crash).not.toMatch(/Resist Dumpshock|forcibly/);
+  });
 });

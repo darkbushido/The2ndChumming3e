@@ -94,4 +94,17 @@ test.describe('💴 prices by formula and corrected gear (§264)', () => {
     const [g] = await giveItems(gm, BIKE, [(await packRef(gm, ['sr3e-r3-vehicle-mods'], '/^Bike Gyro-Stab/')).uuid]);
     await expect.poll(() => gm.evaluate(({ n, g }) => Number(game.actors.getName(n).items.get(g).system.cost), { n: BIKE, g })).toBe(3000);
   });
+
+  test('the added vehicles and the Steel Lynx page are in the installed packs (§263)', async ({ janitor }) => {
+    const got = await janitor.page.evaluate(async () => {
+      const out = {};
+      for (const p of game.packs.filter(p => /vehicle|drone/.test(p.metadata.name) && ['Actor', 'Item'].includes(p.documentName))) {
+        for (const e of (await p.getDocuments()).filter(d => /Redball Express|D\.? ?J\.? Locker|Steel Lynx/i.test(d.name))) out[`${p.metadata.name}: ${e.name}`] = String(e.system.bookPage ?? e.system.page ?? e.system.source ?? '');
+      }
+      return out;
+    });
+    console.log('VEH', JSON.stringify(got));
+    expect(Object.keys(got).join()).toMatch(/Redball Express/); expect(Object.keys(got).join()).toMatch(/Locker/);
+    expect(Object.entries(got).filter(([k]) => /r3.*Steel Lynx/.test(k)).map(([, v]) => v).join()).toMatch(/175/);
+  });
 });

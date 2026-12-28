@@ -162,4 +162,19 @@ test.describe('the initiate\'s pool and astral objects', () => {
     await forceFaces(page, [6, 1, 1, 1, 1]); await press(last(page).locator('.sr-object-destroy-btn')); await expect(await cardText(page, /Test Ring is destroyed/)).toMatch(/vs 6/);
     await press(foe.locator(`${CHAT_LOG} .sr3e-focus-strike-btn`, { hasText: /Destroy/ }).last()); await expect.poll(async () => (await ring())[1]).toBe(true);
   });
+
+  test('an astral tie goes to the attacker at base damage, with a resist button (SR3 p.123, §260)', async ({ janitor, player2, player3 }) => {
+    const page = player2.page, def = player3.page, gm = janitor.page;
+    for (const n of [HERO, FOE]) await set(gm, n, { 'system.astralMode': 'astral' });
+    await page.waitForFunction(ns => ns.every(n => game.actors.getName(n).system.astralMode === 'astral'), [HERO, FOE]);
+    await clearChatAll(gm); await fireAndForget(page, `await game.actors.getName('${HERO}').rollAstralCombat();`); await selectTarget(page, FOE);
+    const c = page.locator(`${CHAT_LOG} .message:has([data-twocorner="astral"])`).last(); await c.waitFor(); const card = `${CHAT_LOG} .message[data-message-id="${await c.getAttribute('data-message-id')}"] [data-twocorner="astral"]`;
+    await def.locator(card).waitFor();
+    for (const p of [page, def, gm]) await forceFaces(p, [5, 1, 1, 1, 1, 5, 1, 1, 1, 1]);   // five dice each, one success each, whoever's client rolls
+    await clickCardButton(page, card, '.sr-corner-submit-btn[data-role="attacker"]'); await expect(def.locator(`${card} .sr-acted-strip`)).toBeVisible();
+    await clickCardButton(def, card, '.sr-corner-submit-btn[data-role="defender"]');
+    const resist = def.locator(`${CHAT_LOG} .sr-astral-soak-btn`).last(); await resist.waitFor({ timeout: 20_000 });
+    const said = await cardText(page, /Astral Result/); console.log('TIE', said);
+    expect(said).toMatch(/1 vs 1/); expect(said).toMatch(new RegExp(`goes to the attacker, ${HERO}`)); expect(said).toMatch(/5M/); await expect(resist).toContainText(FOE); await expect(resist).toBeEnabled();
+  });
 });

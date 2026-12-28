@@ -5810,6 +5810,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 ## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): 9M projecting and 7M perceiving with a (STR+3)M weapon focus. The rest is not covered.*
+*Seen live 2026-12-28 (`tests/e2e/astral-pool-and-objects.spec.mjs`): the equal roll — to the attacker, base damage, the other side resists.*
 *A projecting magician with a bonded, active (STR+3)M weapon focus, Charisma 6, Strength 4, Sorcery 6 and an Astral Combat specialization; a second magician; a spirit in astral form.*
 
 - [ ] The projector's armed attack is 9M (Charisma + 3). Perceiving instead of projecting, it is 7M (Strength + 3).
@@ -5844,7 +5845,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 4. A caster with **Sorcery 3 (Spellcasting 5)** casts Heal asking for 9 Spell Pool dice: the card rolls 5 + 5 and says the pool was capped. Only 5 Spell Pool is spent on the roll.
 
 ## 263. 🐢 Tortoise users, scope mounts and corrected pages (SR3 pp.208, 280; JS, **reload all clients**; the packs need `npm run packs:install` with Foundry closed)
-*Ruleset Orthodox for steps 1-3. Not seen live yet.*
+*Ruleset Orthodox for steps 1-3. Seen live on 14.371, 2026-12-28 (`E2E_ORTHODOX=1`, `orthodox-extras.spec.mjs`; `gear-prices.spec.mjs`), but for an Imaging Scope onto a gun whose top mount is taken: the Rangefinder was the one tried.*
 
 1. A decker in Tortoise mode logged on to a host: ⚡ Dumpshock posts a card that says a tortoise user cannot be hurt, with no Resist button. The same decker in VR-Hot gets the button.
 2. Fill the Tortoise decker's Matrix Condition Monitor from an IC hit: the crash card says the icon crashes, with no dump shock to resist.
