@@ -3713,7 +3713,7 @@ JS only — F5 is enough. Every one of these installs; only the shotgun stock is
       100% of Ares Predator's price"; its Cost is 450. Named "Smartlink-2 Modification, Internal (Weapon)" → 675¥. With a Cost typed
       first → left alone.
 - [ ] **Scope:** an Imaging Scope onto an Ingram Smartgun Mod 20T → warned (SR3 p.280). With a scope already on top, a second Imaging Scope
-      goes Under (CC p.82, Top or Under).
+      goes Under (CC p.82, Top or Under). A second imaging scope shows ⚠ Top instead (top only, SR3 p.280).
 
 ### 77m. The bracketed RC is the GM's call (TODO 276 — SR3 p.276; the maintainer's ruling of 2026-11-07)
 
@@ -5842,3 +5842,12 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 2. Same character carrying an **Antidote Patch [5]**: the Stabilize window says the patch gives no dice. A troll without the filter gets +4 dice (5 less dermal armor 1).
 3. A medic with **Biotech 4 (First Aid 6)**: the first aid card shows 6 dice plus the medkit's, and names the specialisation.
 4. A caster with **Sorcery 3 (Spellcasting 5)** casts Heal asking for 9 Spell Pool dice: the card rolls 5 + 5 and says the pool was capped. Only 5 Spell Pool is spent on the roll.
+
+## 263. 🐢 Tortoise users, scope mounts and corrected pages (SR3 pp.208, 280; JS, **reload all clients**; the packs need `npm run packs:install` with Foundry closed)
+*Ruleset Orthodox for steps 1-3. Not seen live yet.*
+
+1. A decker in Tortoise mode logged on to a host: ⚡ Dumpshock posts a card that says a tortoise user cannot be hurt, with no Resist button. The same decker in VR-Hot gets the button.
+2. Fill the Tortoise decker's Matrix Condition Monitor from an IC hit: the crash card says the icon crashes, with no dump shock to resist.
+3. Hit the Tortoise decker with lethal black IC: the icon takes its damage; the card offers no test for the decker's own body.
+4. Drag an **Imaging Scope** onto a gun with a top accessory: it warns that the top mount is taken and does not go under. A **Rangefinder** still goes under.
+5. The compendium has the **Aeroquip Redball Express** and the **Saeder-Krupp D.J. Locker**, and the Steel Lynx reads R3 p.175.

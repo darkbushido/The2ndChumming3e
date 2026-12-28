@@ -350,7 +350,8 @@ no attribute). Either way, the system only announces the damage; the GM still ap
 
 {: .note }
 > **Hardening** comes off the Power of black IC damage, for both the icon's test and the decker's own
-> *(SR3 p.206, p.230)*. It doesn't yet raise gray IC's attack TN; adjust that on the card.
+> *(SR3 p.206, p.230)*. It also raises the target number of gray IC's test
+> against the MPCP, which the system works out for you.
 
 ---
 

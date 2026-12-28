@@ -39,7 +39,7 @@
             "bookPage": "sr3.282",
             "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Low-light Scope\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Top</p>",
             "modifiers": [],
-            "mount": "Top/Under"
+            "mount": "Top"
           },
           "flags": {
             "The2ndChumming3e": {

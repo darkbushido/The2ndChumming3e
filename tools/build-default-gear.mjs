@@ -56,6 +56,7 @@ import { replaceFamilies } from './lib/collapsed-mods.mjs';
 import { fillLegality } from './lib/legality-fill.mjs';
 import { ModEffects } from '../scripts/data/mod-effects.mjs';
 import { ItemMods } from '../scripts/data/item-mods.mjs';
+import { PAGE_ROWS } from '../scripts/data/book-pages-0-10-0.mjs';
 import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
@@ -646,6 +647,9 @@ export async function plan(manifest, shippedNames) {
   for (const [pack, g] of byPack) for (const d of g.docs) fillLegality(pack, d);
   // What the mods change (TODO 276, `scripts/data/mod-effects.mjs`) — here too, for the same reason. Fills blanks.
   for (const [, g] of byPack) for (const d of g.docs) {
+    // The book page the row is really on, where upstream cites another (0.10.0 rules check).
+    const paged = PAGE_ROWS.find(r => r.name === d.name && r.type === d.type && r.from === d.system?.bookPage);
+    if (paged) d.system.bookPage = paged.to;
     const delta = ModEffects.fillDelta(d);
     if (delta) for (const [path, value] of Object.entries(delta)) setPath(d, path, value);
     // The book's Mount column into the `mount` field (TODO 259) — blanks only, after the description is written below.

@@ -4,6 +4,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { BookNumbers0100, generated } from '../scripts/data/book-numbers-0-10-0.mjs';
+import { PAGE_ROWS } from '../scripts/data/book-pages-0-10-0.mjs';
 import { VmDescriptions } from '../scripts/data/vehicle-matrix-descriptions.mjs';
 import { WareDescriptions } from '../scripts/data/ware-descriptions.mjs';
 import { describeSpell } from '../scripts/data/spell-descriptions.mjs';
@@ -51,7 +52,7 @@ const PRINTED = [
   // Rigger 3 Revised
   ['sr3e-r3-vehicles', 'USS New Hampshire Attack Sub', { 'bookPage': 'r3.188', 'attributes.speed.value': 50, 'attributes.accel.value': 4, 'attributes.sig.value': 7, 'attributes.autonav.value': 4, 'streetIndex': 0 }],   // p.188
   ['sr3e-r3-vehicles', 'KM Triton Class Submarine', { 'attributes.speed.value': 30, 'attributes.accel.value': 1, 'attributes.sig.value': 5, 'attributes.autonav.value': 3 }],   // p.189
-  ['sr3e-r3-vehicles', 'Saeder-Kruppp D.J. Locker', { 'attributes.sig.value': 8, 'attributes.autonav.value': 2 }],   // p.189
+  ['sr3e-r3-vehicles', 'Saeder-Krupp D.J. Locker', { 'attributes.sig.value': 8, 'attributes.autonav.value': 2 }],   // p.189
   ['sr3e-r3-vehicles', 'Vulkan Delphin RQ7(standard)', { 'attributes.sig.value': 8, 'attributes.autonav.value': 2 }],   // p.189
   ['sr3e-r3-vehicles', 'Vulkan Delphin RQ7(patrol)', { 'attributes.sig.value': 7, 'attributes.autonav.value': 2 }],   // p.189
   ['sr3e-r3-vehicles', 'KS Vaneyev Class Patrol Sub', { 'attributes.speed.value': 45, 'attributes.accel.value': 3, 'attributes.sig.value': 6, 'attributes.autonav.value': 3, 'streetIndex': 0 }],   // p.190
@@ -168,6 +169,12 @@ export async function run(t) {
   t.eq('no row changes nothing', ROWS.filter(r => String(r.from) === String(r.to)).map(r => `${r.name}.${r.field}`), []);
   t.eq('every row is pinned by a page or a deck era', ROWS.filter(r => !r.bookPage && !r.gate).map(r => r.name), []);
 
+  // Every corrected page is in the packs, and an owned copy with the old one is moved to it.
+  const every = readdirSync(PACKS).flatMap(p => { try { return readdirSync(new URL(`${p}/`, PACKS)).map(f => JSON.parse(readFileSync(new URL(`${p}/${f}`, PACKS), 'utf8')).doc); } catch { return []; } });
+  t.ok('the page table is loaded', PAGE_ROWS.length > 100);
+  t.eq('no shipped document still has the wrong page', PAGE_ROWS.filter(r => !every.some(d => d?.name === r.name && d.type === r.type && d.system.bookPage === r.to)).map(r => r.name), []);
+  t.eq('an owned copy with the old page is moved to the printed one', PAGE_ROWS.filter(r => fixDoc({ name: r.name, type: r.type, system: { bookPage: r.from, attributes: {} } })?.['system.bookPage'] !== r.to).map(r => r.name), []);
+
   const wrong = [], unfixed = [], again = [], overwritten = [];
   let rewritten = 0;
   for (const [pack, docName, want] of PRINTED) {
@@ -204,7 +211,7 @@ export async function run(t) {
   t.eq('an owned copy of the old document ends up as the shipped one now is, text included', unfixed, []);
   t.eq('a second run, and a fresh copy, change nothing', again, []);
   t.eq('a figure the GM typed is left alone', overwritten, []);
-  t.eq('every row has a pinned figure', ROWS.filter(r => !PRINTED.some(([, n, w]) => n === r.name && (r.field.replace(/\.base$/, '.value') in w || r.field in w))).map(r => `${r.name}.${r.field}`), []);
+  t.eq('every row has a pinned figure', ROWS.filter(r => !PAGE_ROWS.includes(r) && !PRINTED.some(([, n, w]) => n === r.name && (r.field.replace(/\.base$/, '.value') in w || r.field in w))).map(r => `${r.name}.${r.field}`), []);
 
   // Text: rebuilt where it is still the pack's own, kept where it was edited.
   const deck = load('sr3e-mdf-cyberdecks', 'Sony CTY-360');

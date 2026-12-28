@@ -26,7 +26,8 @@ export const R3_VEHICLE_FIXES = [
   { from: 'Lockheed', page: 'r3.178', to: 'Lockheed Arrow HSCT', type: ['car', 'fixedwing'] },
   { from: 'Lockheed C-260 Transport', page: 'r3.178', type: ['car', 'fixedwing'] },
   { from: 'P', page: 'r3.176', to: 'Pratt & Whitney Sundowner' },
-  { from: 'Aeroquip', page: 'r3.177', to: 'Aeroquip Redback Express' },
+  { from: 'Aeroquip', page: 'r3.177', to: 'Aeroquip Redball Express' },
+  { from: 'Saeder-Kruppp D.J. Locker', page: 'r3.188', to: 'Saeder-Krupp D.J. Locker' },
   { from: 'Biohm', page: 'r3.161', to: 'Blohm & Voss River Commander' },
   { from: 'Harland', page: 'r3.162', to: 'Harland & Wolff Classique' },
   // A road train on wheels ("Loco., Non-Rail"), not an aircraft.

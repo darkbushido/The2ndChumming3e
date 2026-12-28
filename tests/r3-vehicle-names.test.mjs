@@ -3,6 +3,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { PackFixes0100, R3_VEHICLE_FIXES } from '../scripts/data/pack-corrections-0-10-0.mjs';
+import { PAGE_ROWS } from '../scripts/data/book-pages-0-10-0.mjs';
 import { VmDescriptions } from '../scripts/data/vehicle-matrix-descriptions.mjs';
 
 export const name = 'r3-vehicle-names';
@@ -23,7 +24,7 @@ export async function run(t) {
     const d = byName.get(r.to ?? r.from);
     t.ok(`${r.to ?? r.from} is in the pack`, !!d);
     if (r.type) t.eq(`${d.name} is typed ${r.type[1]}`, d.system.vehicleType, r.type[1]);
-    t.eq(`${d.name} keeps its book page`, d.system.bookPage, r.page);
+    t.eq(`${d.name} carries the page its row is printed on`, d.system.bookPage, PAGE_ROWS.find(p => p.name === d.name)?.to ?? r.page);
   }
   t.eq('an aircraft with a stall speed is never typed car, boat or ship',
     docs.filter(d => d.system.stallSpeed > 0 && ['car', 'boat', 'ship', 'submarine', 'motorcycle'].includes(d.system.vehicleType)).map(d => d.name), []);

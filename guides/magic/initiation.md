@@ -257,13 +257,13 @@ the Karma and writes what you confirm.
 - **✦ Initiate to grade N…** works out the Good Karma from the table above (alone or group, with or without an
   ordeal) and shows what you'll have left. If you're short it warns and lets the GM decide. Then pick one option:
   - **Learn a technique**: Magic +1, and the technique goes on the sheet (only ones you may learn). The learning
-    test and the days it takes (pp.69-70) are played at the table.
+    test and the days it takes (pp.69-70) are under **🎲 Initiation tests…** on the same tab.
   - **Alter the signature**: Magic +1. The dialog states the target number (6 + the grade, +1 per earlier
     failure); record whether it worked. A failure raises the next try.
   - **Shed a geas**: the geas goes and the point it offset becomes real. No new Magic.
   - Ordeals: **Asceticism** lowers the Physical Attribute you pick by 1 (lower its racial limit by hand); **Geas**
-    adds a geas that can never be removed, sitting on the new point. The other ordeals change the cost only, and
-    their tests and time are yours to play.
+    adds a geas that can never be removed, sitting on the new point. The other ordeals change the cost only. The
+    meditation and thesis tests are under **🎲 Initiation tests…**; play the rest at the table.
   - The Karma, grade, Magic and the record are all one ledger line, so the GM's ↺ puts them back.
 - **⬇ Lose a Magic point…** drops Magic by one and offers a geas for it, there and then, as the book says. The
   Magic on the sheet is what's left after losses.
@@ -279,6 +279,5 @@ the Karma and writes what you confirm.
 - **Magical groups** *(MitS p.62–65)*: the GM keeps them under **🔮 Magical Groups** (Rollable Tables tab), which
   runs the joining and link tests; your Magic tab shows your group and records broken strictures. Initiation through a
   linked group asks for the stricture test, and Sacrifice is pre-ticked on Karma awards.
-- **Not tracked yet**: what each technique does once learned (Centering and the rest), finding a group, group
-  resources and patrons, geasa on adept powers (the 75% cost, p.33), and rolling the ordeal and learning tests. Apply them at
-  the table.
+- **Also built**: the learned techniques, finding a group, group resources and patrons, geasa on adept powers
+  (the 75% cost, p.33), and the ordeal and learning tests.

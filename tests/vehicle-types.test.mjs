@@ -40,6 +40,7 @@ export async function run(t) {
   const back = (...a) => VehicleTypes.restoredType(veh(...a), entries);
   t.eq('a "car" goes back to its own entry\'s type, renamed or not', [back('Dodge Scoot', 'sr3.308', 'C.v.Actor.1'), back('My ride', '', 'C.v.Actor.1')], ['motorcycle', 'motorcycle']);
   t.is('a copy with no source is matched by exact name and book page', back('Dodge Scoot', 'sr3.308', null), 'motorcycle');
+  t.is('…a page corrected since still finds its entry', back('Dodge Scoot', 'sr3.307', null), 'motorcycle');
   t.eq('…not by name alone, and not when the entries disagree', [back('Dodge Scoot', '', null), back('Dodge Scoot', 'r3.5', null), back('Twin', 'r3.1', null)], ['', '', '']);
   t.eq('a real car, a type the GM chose, and a non-vehicle are left alone', [back('Westwind', 'sr3.309', 'C.v.Actor.2'), back('Dodge Scoot', 'sr3.308', 'C.v.Actor.1', 'truck'),
     VehicleTypes.restoredType({ type: 'npc', name: 'Dodge Scoot', system: {} }, entries)], ['', '', '']);

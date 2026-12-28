@@ -169,7 +169,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Vehement A-V Standard | AsRf | 2 | 8(c) | SA/BF | 8S | 6 | 12/7days | 8,000¥ | TSS p.6 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | Vigorous Assault Cannon | ACan | - | 20(c)/Belt | SS | 18D | 20 | 16/14days | 6,500¥ | SR3 p.279 | Fires shells like explosive bullets; belt capable. |
 | Vindicator Minigun | MinG | - | 50(c)/Belt | FA | 7S | 15 | 24/14days | 2,500¥ | CC p.26 | A minigun with a Turn of spin-up and a fixed 15 rounds per Complex Action; its battery lasts 10 minutes and it takes no barrel accessories. |
-| Vogeljager Man Portable | MisLn | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.27 | A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets. |
+| Vogeljager Man Portable | MisLn | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.28 | A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets. |
 | WW Infiltrator | HPist | 5 | 15(c) | SA | 9M | 2 | 9/1wk | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | Walther MA-2100 | Snip | - | 10(m) | SA | 14S | 4.5 | 12/7days | 6,500¥ | CC p.21 | A sniper rifle: a long-range, high-Power semi-automatic. |
 | Walther PB-120 | LPist | 8(6) | 10(15)(c) | SA | 6L | .75 | 6/36hrs | 700¥ | CC p.18 | A light pistol: concealable, light Power. |

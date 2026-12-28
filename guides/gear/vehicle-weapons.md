@@ -25,7 +25,7 @@ Vehicle Weapons in the system's compendium packs. 21 entries, generated from the
 | Aztech Xicohtencatl L. Railgun | Railgun | SS | 6LN | Belt | 135 | GM | 135,000¥ | R3 p.91 | Fires once every other Turn from 20 shots; recharges from an alternator and never draws vehicle battery power. |
 | EXOCET Omega (Missile) | Missile | SS | 19F | 1(m) | 0 | GM | 950,000¥ | France p.141 |  |
 | Harpoon Gun | Ship | SS | (Harpoon) | 1 | 20 | 3/24hrs | 6,500¥ | R3 p.88 | Range limited to the tether; not anti-vehicle; attaching or detaching the tether is a Complex Action. |
-| Hydrostatic Pulse Bafflers | Hydrostatic Pulse Bafflers | SS | 22D(AV) | 200 | 500 | NA | 15,000¥ | Target: Wastelands p.130 | An explosive-compression pulse, armour-piercing against vehicles, Power −1 per metre; four range bands out to 70 m. |
+| Hydrostatic Pulse Bafflers | Hydrostatic Pulse Bafflers | SS | 22D(AV) | 200 | 500 | NA | 15,000¥ | Target: Wastelands p.131 | An explosive-compression pulse, armour-piercing against vehicles, Power −1 per metre; four range bands out to 70 m. |
 | Light Naval Gun | Light Naval Gun | SA | 8LN | 500 | 250 | GM | 225,000¥ | R3 p.88 | A remote autoloader firing high-explosive shells with naval damage (the N in its code); 7 weapon slots; 1 CF holds 25 shells. |
 | Lure Launcher AM-56 | Lure Launcher | SS | - | 2 | 1 | 9/12 days | 20,000¥ | France p.141 |  |
 | Medium Naval Gun | Medium Naval Gun | SA | 11LN | 500 | 600 | GM | 475,000¥ | R3 p.88 | A remote autoloader firing high-explosive shells with naval damage (the N in its code); 10 weapon slots; 1 CF holds 5 shells. |

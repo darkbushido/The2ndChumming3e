@@ -31,13 +31,13 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Binoculars | S+S Vision Enhancers |  | 5 | 1 | Always | 100¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Binoculars - Low Light | S+S Vision Enhancers |  | 5 | 1 | 4/48hrs | 300¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Binoculars - Thermographic | S+S Vision Enhancers |  | 5 | 1 | 4/48hrs | 350¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
-| Biofiber 1 per m | Magical Equipment |  |  | 0 | 1/1wk | 100¥ | MitS p.169 |  |
-| Biofiber 2 per m | Magical Equipment |  |  | 0 | 2/1wk | 200¥ | MitS p.169 |  |
-| Biofiber 3 per m | Magical Equipment |  |  | 0 | 3/1wk | 300¥ | MitS p.169 |  |
-| Biofiber 4 per m | Magical Equipment |  |  | 0 | 4/1wk | 400¥ | MitS p.169 |  |
-| Biofiber 5 per m | Magical Equipment |  |  | 0 | 5/1wk | 500¥ | MitS p.169 |  |
-| Biofiber 6 per m | Magical Equipment |  |  | 0 | 6/1wk | 600¥ | MitS p.169 |  |
-| Biofiber 7 per m | Magical Equipment |  |  | 0 | 7/1wk | 700¥ | MitS p.169 |  |
+| Biofiber 1 per m | Magical Equipment |  |  | 0 | 1/1wk | 100¥ | MitS p.170 |  |
+| Biofiber 2 per m | Magical Equipment |  |  | 0 | 2/1wk | 200¥ | MitS p.170 |  |
+| Biofiber 3 per m | Magical Equipment |  |  | 0 | 3/1wk | 300¥ | MitS p.170 |  |
+| Biofiber 4 per m | Magical Equipment |  |  | 0 | 4/1wk | 400¥ | MitS p.170 |  |
+| Biofiber 5 per m | Magical Equipment |  |  | 0 | 5/1wk | 500¥ | MitS p.170 |  |
+| Biofiber 6 per m | Magical Equipment |  |  | 0 | 6/1wk | 600¥ | MitS p.170 |  |
+| Biofiber 7 per m | Magical Equipment |  |  | 0 | 7/1wk | 700¥ | MitS p.170 |  |
 | Biofiber Nutrient Solution per meter | Magical Equipment |  |  | 0 | 6/1wk | 5¥ | MitS p.170 |  |
 | Breathing Regulator | Surveillance and Security |  | 7 | 2.5 | 4/12hrs | 720¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Broadcast Decryption | Stuff With Ratings | 1 | - | 0 | 1 | 2,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
@@ -206,10 +206,10 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Radio Detonator | Explosives |  | 8 | 0.25 | 4/48hrs | 250¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |
 | Rappelling Gloves | Surveillance and Security |  | 9 | 0 | always | 70¥ | SR3 p.295 · Fields of Fire p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Ration Bars (10 Days) | Surveillance and Security |  | - | 1 | 2/48hrs | 30¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
-| Receiver Component | Surveillance and Security |  | 4 | 1 | 12/3wks | 10,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Receiver Component | Surveillance and Security |  | 4 | 1 | 12/3wks | 10,000¥ | CC p.54 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Remote Control Deck | Stuff With Ratings | 1 | - | 3 | 4/72hrs | 5,000¥ | SR3 p.306 | Radio, link or sensor gear. |
 | Remote Control ECCM | Stuff With Ratings | 1 |  | 1.5 | 4/7 days | 7,500¥ | SR3 p.306 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
-| Remote Trigger System (Weapon) | Surveillance and Security |  | -2 | 1 | 12/1mth | 2,500¥ | CC p.55 | A BattleTac member fires a stationary gun remotely, indirectly, in the direction it faces. |
+| Remote Trigger System (Weapon) | Surveillance and Security |  | -2 | 1 | 12/1mth | 2,500¥ | CC p.54 | A BattleTac member fires a stationary gun remotely, indirectly, in the direction it faces. |
 | Restraints (Cost 20¥) | Surveillance and Security |  | 3 | 0.5 | 4/48hrs | 20¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Restraints (Cost 50¥) | Surveillance and Security |  | 3 | 0 | 4/48hrs | 50¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Ritual Sorcery Materials - Combat | Ritual Sorcery Materials | 1 |  | 0 | 3/24hrs | 1,000¥ | MitS p.170 |  |

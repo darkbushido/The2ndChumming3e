@@ -698,5 +698,5 @@ function weaponCategorySkills(t, fs) {
   const actorSrc = fs.readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
   const crash = actorSrc.slice(actorSrc.indexOf('Cyberdeck just crashed'), actorSrc.indexOf('Cyberdeck just crashed') + 2500);
   t.ok('the Orthodox deck-crash card uses the table, on the Stun track',
-    /SR3EActor\.orthoDumpShock\(secCode,/.test(crash) && /isStun:\s+true/.test(crash) && !/matrixUserMode/.test(crash));
+    /SR3EActor\.orthoDumpShock\(secCode,/.test(crash) && /isStun:\s+true/.test(crash) && !/matrixUserMode/.test(crash.replace('OrthodoxMode.isShockImmune(deckerActor.system.matrixUserMode)', '')));   // the mode decides immunity only (SR3 p.208)
 }

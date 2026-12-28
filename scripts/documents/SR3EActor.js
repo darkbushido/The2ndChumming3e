@@ -76,6 +76,7 @@ import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 import { OrthodoxWorms } from '../data/orthodox-worms.mjs';   // TODO 441
 import { OrthodoxAsist } from '../data/orthodox-asist.mjs';
+import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
 import { TokenNudge } from '../data/token-nudge.mjs';   // TODO 313 — the cornered +2 (SR3 p.124)
 
@@ -1438,6 +1439,7 @@ export class SR3EActor extends Actor {
    */
   async _postOrthoDumpshock(code, value) {
     const ds = SR3EActor.orthoDumpShock(code, value);
+    const immune = OrthodoxMode.isShockImmune(this.system.matrixUserMode);
     const soakCtx = JSON.stringify({
       attackerActorId: null,
       targetActorId:   actorRef(this),
@@ -1455,12 +1457,12 @@ export class SR3EActor extends Actor {
       content: `
         <div class="sr-roll-card">
           <div class="sr-roll-header" style="color:var(--sr-red)">⚡ Dumpshock — ${this.name}</div>
-          <div class="sr-staging-result">
+          ${immune ? `<div class="sr-staging-result">${OrthodoxMode.IMMUNE_NOTE}</div>` : `<div class="sr-staging-result">
             Dump shock (${code} host): <strong>${ds.power}${ds.level} Stun</strong> (SR3 p.226-227)
           </div>
           <div class="sr-soak-action">
             <button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${this.name}: Resist Dumpshock (Willpower)</button>
-          </div>
+          </div>`}
         </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     });
@@ -16002,6 +16004,11 @@ _prepareCharacter(sys, attr) {
     const listed = OrthodoxBlackIC.kind(ctx.icType);
     if (!listed) return '';
     const decker = actorFrom(ctx.deckerActorId);
+    // A tortoise's icon takes the hit; its user cannot be hurt, so no second test, last shot or side effect (SR3 p.208).
+    if (OrthodoxMode.isShockImmune(decker?.system?.matrixUserMode)) {
+      return `<div class="sr-staging-result">${OrthodoxMode.IMMUNE_NOTE} Only the icon takes this hit.</div>
+        ${game.sr3e.SR3EOrthoAsist.jackOutButton(ctx.deckerActorId, ctx.icRating, ctx.deckerName)}`;
+    }
     const hardening = SR3EActor.hardeningOf(decker);
     // Lethal black IC only kills a user on a HOT ASIST; on a cold one it acts as non-lethal (Matrix p.109).
     const kind = OrthodoxIC.effectiveBlack(listed, decker?.system?.matrixUserMode);
@@ -16155,6 +16162,7 @@ _prepareCharacter(sys, attr) {
         noArmorNote:     'Dump shock — no armour applies',
       }).replace(/'/g, '&#39;');
 
+      const immune = OrthodoxMode.isShockImmune(deckerActor.system.matrixUserMode);
       // What the crashing IC adds (TODO 404): a blaster's or sparky's shot at the MPCP; black IC leaves the connection UP (SR3 p.230).
       const extras = game.sr3e.SR3EOrthoIC.crashExtras(ctx);
       await ChatMessage.create({
@@ -16162,19 +16170,19 @@ _prepareCharacter(sys, attr) {
         content: `<div class="sr-roll-card">
           <div class="sr-roll-header" style="color:var(--sr-red)">${extras.iconDown ? '☠ Icon Down' : '⚡ Cyberdeck Crashed'} — ${ctx.deckerName}</div>
           <div class="sr-staging-result">
-            ${extras.iconDown
+            ${immune ? `Matrix CM full — ${ctx.deckerName}'s icon crashes. ${OrthodoxMode.IMMUNE_NOTE}` : `${extras.iconDown
               ? `Matrix CM full. Dump shock (${secCode} host) waits for the moment ${ctx.deckerName} jacks out or the connection is cut:`
               : `Matrix CM full — ${ctx.deckerName} is forcibly disconnected.
-            Dump shock (${secCode} host):`} <strong>${ds.power}${ds.level} Stun</strong> (SR3 p.226-227)
+            Dump shock (${secCode} host):`} <strong>${ds.power}${ds.level} Stun</strong> (SR3 p.226-227)`}
           </div>
           ${extras.html}
-          ${ds.onTable ? '' : `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">
+          ${ds.onTable || immune ? '' : `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">
             ${secCode} is not on the Dump Shock Damage Levels table (Blue–Red) — Serious shown; adjust by hand.</div>`}
-          <div class="sr-soak-action">
+          ${immune ? '' : `<div class="sr-soak-action">
             <button class="sr-soak-btn" data-payload='${soakCtx}'>
               🛡 ${ctx.deckerName}: Resist Dumpshock (Willpower)
             </button>
-          </div>
+          </div>`}
         </div>`,
         style: CONST.CHAT_MESSAGE_STYLES.ROLL,
       });

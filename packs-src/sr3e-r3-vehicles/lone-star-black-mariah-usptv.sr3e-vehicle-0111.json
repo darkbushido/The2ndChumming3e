@@ -10,9 +10,9 @@
       "cost": 115000,
       "streetIndex": 2,
       "availability": "12/12days",
-      "bookPage": "r3.170",
+      "bookPage": "r3.171",
       "seating": 3,
-      "notes": "Gas Enviroseal, Life Support(12 man-hrs), 2 Mini-Turrets(1 CF Ammo Bin each) | Seating: 2+1b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.170): A military or heavy armoured vehicle. As printed: Handling 4 (off-road 6), Speed 100, Accel 4, Body 4, Armor 9, Signature 2, Autonav 2, Cargo 50, Load 1255. Seats 3. Cost 115,000¥, availability 12/12days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
+      "notes": "Gas Enviroseal, Life Support(12 man-hrs), 2 Mini-Turrets(1 CF Ammo Bin each) | Seating: 2+1b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.171): A military or heavy armoured vehicle. As printed: Handling 4 (off-road 6), Speed 100, Accel 4, Body 4, Armor 9, Signature 2, Autonav 2, Cargo 50, Load 1255. Seats 3. Cost 115,000¥, availability 12/12days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -49,4 +49,14 @@ export async function run(t) {
   t.ok('Log On asks for the mode and applies logOnUpdate', sheet.includes('id="ortho-mode-sel"') && sheet.includes('OrthodoxMode.logOnUpdate('));
   t.ok('Log Off applies logOffUpdate', sheet.includes('OrthodoxMode.logOffUpdate()'));
   t.ok('the migration is registered, 0.9.0, actors and unlinked tokens through fixActor', mig.includes('OrthodoxMode.migrationDelta(actor)') && mig.includes("version: '0.9.0'"));
+
+  /* ── A tortoise user cannot be hurt by black IC or dump shock (SR3 p.208) ── */
+  t.eq('only a tortoise is immune', ['TRM', 'AR', 'VR-Cold', 'VR-Hot', '', undefined].map(m => M.isShockImmune(m)), [true, false, false, false, false, false]);
+  const src = readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
+  const between = (from, to) => { const i = src.indexOf(from); return src.slice(i, src.indexOf(to, i)); };
+  for (const [what, body] of [['the hand-fired dump shock card', between('async _postOrthoDumpshock(', "A rigger's dump shock")],
+    ['the crash card', between('Cyberdeck just crashed', '} else if (newVal > cur)')], ['the black IC hit', between('static _orthoBlackICHtml(', 'static async _postOrthoICAttackResult')]]) {
+    t.ok(`${what} asks whether the user is immune`, body.includes('OrthodoxMode.isShockImmune('));
+    t.ok(`${what} says why there is no damage`, body.includes('OrthodoxMode.IMMUNE_NOTE'));
+  }
 }

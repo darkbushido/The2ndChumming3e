@@ -12,7 +12,7 @@ const BY_CATEGORY = {
   'Interests': 'A hobby or interest: what your character knows about {name}. Intelligence. (SR3 p.90)',
   'Street knowledge': 'Street-level knowledge of {name}: who, where and how, usually tied to one sprawl. Intelligence. (SR3 p.90)',
   '6th World knowledge': 'Knowledge of the Awakened, wired world: {name}. Intelligence. (SR3 p.90)',
-  'Area knowledge': 'Knowing your way around {name}: streets, places and who runs them. Intelligence. (SR3 p.90)',
+  'Area knowledge': 'Knowing your way around {name}: streets, places and who runs them. Intelligence. (Our own category; Knowledge Skills are SR3 p.89-90)',
   'Program design': 'The theory and design of programs and code ({name}): used to plan a program before writing it. Intelligence. (Matrix p.25)',
   'System familiarity': '{name}: knowing how this kind of Matrix system works; one test on entering one can grant extra Hacking Pool there. Intelligence. (Matrix p.24)',
   'Language': 'Speaking {name}. Roll only when understanding matters; defaults to Intelligence (+4, or +2 from a close language). (SR3 p.91)',

@@ -37,6 +37,9 @@ const SKILLS = Object.freeze({
   other:      [],
 });
 
+/** The books a page field names, without the page numbers: a corrected page is still the same entry ("r3.188" → "r3"). */
+const books = page => str(page).replace(/\.\d+/g, '');
+
 export const VehicleTypes = {
   /** The current name for a stored type; blank is a car (the data model's default). */
   norm(type) { const t = str(type).toLowerCase(); return ALIASES[t] ?? (t || 'car'); },
@@ -59,7 +62,7 @@ export const VehicleTypes = {
     const source = str(actor._stats?.compendiumSource);
     const page = str(actor.system?.bookPage);
     const own = source ? entries.filter(e => e.uuid === source) : [];
-    const from = own.length ? own : page ? entries.filter(e => e.name === actor.name && str(e.bookPage) === page) : [];
+    const from = own.length ? own : page ? entries.filter(e => e.name === actor.name && books(e.bookPage) === books(page)) : [];
     const types = [...new Set(from.map(e => str(e.type)))];
     return types.length === 1 && types[0] !== 'car' ? types[0] : '';
   },

@@ -13,8 +13,8 @@
       "availability": "(As Jumpsuit)",
       "cost": 50,
       "streetIndex": "1",
-      "bookPage": "cc.49",
-      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.49): Everyday clothing with no real protection (Ballistic 0 / Impact 0) — style or a status item. It can be worn under armour; armour mods on it are held to the low clothing limit.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
+      "bookPage": "cc.50",
+      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.50): Everyday clothing with no real protection (Ballistic 0 / Impact 0) — style or a status item. It can be worn under armour; armour mods on it are held to the low clothing limit.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
       "legality": "5-U"
     },
     "effects": []

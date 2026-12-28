@@ -23,7 +23,7 @@
       "blast": "-1/.5m",
       "flechette": true,
       "intelligence": 3,
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a break swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.120): An anti-personnel charge follows the flechette rules: the Damage Level goes up one step against an unarmoured target, but armour counts the higher of double Impact or normal Ballistic. Dermal armour cancels the Level rise. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> Automated: the flechette rule is applied when the target resists. Counted as a stock item: loading a break swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     },
     "effects": [],
     "flags": {

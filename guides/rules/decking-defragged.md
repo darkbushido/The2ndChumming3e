@@ -577,8 +577,9 @@ character's nuyen (recorded in their ledger) and puts the deck in their inventor
 summary]({{ '/assets/images/matrix/deck-designer.jpg' | relative_url }})
 
 **📀 Programming calculator.** Open it from the same places. Choose a utility or an agent and its
-rating; it shows the memory size, the TN and the base time *(MDF p.33, p.37)*, with the program
-plan, the memory option and mainframe help as modifiers. **🎲 Roll Programming** rolls the
+rating; it shows the memory size, the TN and the base time *(agents: MDF p.37; a utility's size: MDF
+p.33)*, with the program plan, the memory option and mainframe help as modifiers. MDF prints no TN or
+base time for a utility, so those two come from the Matrix sourcebook *(Matrix p.78–79)*. **🎲 Roll Programming** rolls the
 programmer's dice (Programming, or Computer if they lack it, *MDF p.11*) and posts a card. The
 card shows the successes and the time it takes to write, and offers the GM **📀 Create program**
 once that time has passed. **Post numbers** posts the figures without rolling.

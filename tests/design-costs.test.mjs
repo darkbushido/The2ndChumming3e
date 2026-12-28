@@ -45,6 +45,7 @@ export async function run(t) {
     for (const f of readdirSync(new URL(`../packs-src/${p}/`, import.meta.url)))
       if (f.endsWith('.json')) docs.push(JSON.parse(readFileSync(new URL(`../packs-src/${p}/${f}`, import.meta.url), 'utf8')).doc);
   const mods = docs.filter(d => d?.type === 'vehiclemod');
+  t.ok('a copy still citing the page the packs had before 0.10.0 finds its row', !!D.rowFor({ type: 'vehiclemod', name: 'Ejection Seat(Standard) (Vehicle)', system: { bookPage: 'r3.150' } }));
   t.eq('every row matches a shipped mod', DESIGN_COSTS.filter(r => !mods.some(d => D.rowFor(d) === r)).map(r => r[0]), []);
   t.eq('the packs are filled (run tools/fill-design-costs.mjs)', mods.filter(d => D.fillDelta(d)).map(d => d.name), []);
 }

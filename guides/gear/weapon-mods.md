@@ -32,9 +32,9 @@ Weapon Accessories & Mods in the system's compendium packs. 66 entries, generate
 | Gyro Mount (Weapon) | Under | 7 | (-7) | 7 | 6/48hrs | 7,800¥ | CC p.35 | A worn harness that cancels recoil and movement modifiers up to its rating (5 standard, 6 deluxe, 7 Max-Gyro). |
 | Gyro Mount (Weapon) | Under | 5 | (-5) | 6 | 4/48hrs | 2,500¥ | SR3 p.282 | A worn harness that cancels recoil and movement modifiers up to its rating (5 standard, 6 deluxe, 7 Max-Gyro). |
 | Hip Pad Bracing System (Weapon) |  | 1 | (-4) | 2 | 4/48hrs | 250¥ | CC p.35 | Lets a troll or other large shooter brace a heavy weapon on the hip; RC 1. |
-| Imaging Scope (Weapon) | Top/Under | 1 | (-1) | 0.25 | 3/36hrs | 500¥ | SR3 p.282 | A magnifying scope (1-3): each level moves the target one range band closer. |
-| Imaging Scope, Low-Light (Weapon) | Top/Under |  | (-2) | 0.25 | 3/36hrs | 1,500¥ | SR3 p.282 | A scope with low-light vision for its user. |
-| Imaging Scope, Thermographic (Weapon) | Top/Under |  | (-2) | 0.25 | 3/36hrs | 1,500¥ | SR3 p.282 | A scope with thermographic vision for its user. |
+| Imaging Scope (Weapon) | Top | 1 | (-1) | 0.25 | 3/36hrs | 500¥ | SR3 p.282 | A magnifying scope (1-3): each level moves the target one range band closer. |
+| Imaging Scope, Low-Light (Weapon) | Top |  | (-2) | 0.25 | 3/36hrs | 1,500¥ | SR3 p.282 | A scope with low-light vision for its user. |
+| Imaging Scope, Thermographic (Weapon) | Top |  | (-2) | 0.25 | 3/36hrs | 1,500¥ | SR3 p.282 | A scope with thermographic vision for its user. |
 | Laser Designator (Hand) (Weapon) | Hand |  | 8 | 0.5 | 12/2wks | 3,000¥ | CC p.35 | A hand-held laser designator (Concealability 8). |
 | Laser Designator (Weapon) | Top/Under |  | (-2) | 0.5 | 12/2wks | 3,000¥ | CC p.35 | Marks a target for seeker weapons; only thermographic vision sees it, and smoke counts double on the spotting test. |
 | Laser Sight (Extended) (Weapon) | Top/Under |  | (-1) | 0.25 | 8/48hrs | 1,500¥ | CC p.35 | A laser sight with a longer reach (about 150 m by day, 500 m at night); still −1 and fails in mist, smoke or rain. |

@@ -44,8 +44,8 @@ Vehicle Modifications in the system's compendium packs. 123 entries, generated f
 | ECD (Vehicle) | 1 | 2 | 25kg | Vehicle Facility | 16 hrs/Electronics B/R(4) | 8/30days | 10,000¥ | R3 p.145 | Electronic counter-deception: defeats electronic deception, rated. |
 | ECM (Vehicle) | 1 | 1 | 5kg | Vehicle Facility | 16 hrs/Electronics B/R(4) | 5/7days | 10,000¥ | R3 p.143 | Electronic countermeasures, rated. |
 | ED (Vehicle) | 1 | 2 | 10kg | Vehicle Facility | 16 hrs/Electronics B/R(4) | 8/30days | 15,000¥ | R3 p.145 | Electronic deception: feeds enemy sensors false range, position and heading, rated. |
-| Ejection Seat(Reinforced) (Vehicle) |  | 7 | 250kg | Vehicle Facility | 16 hrs/Vehicle B/R(4) | 5/10days | 6,000¥ | R3 p.150 | A bucket seat with a rocket and parasail; the reinforced one is for big metahumans. |
-| Ejection Seat(Standard) (Vehicle) |  | 7 | 110kg | Vehicle Facility | 16 hrs/Vehicle B/R(4) | 5/10days | 3,000¥ | R3 p.150 | A bucket seat with a rocket and parasail; the reinforced one is for big metahumans. |
+| Ejection Seat(Reinforced) (Vehicle) |  | 7 | 250kg | Vehicle Facility | 16 hrs/Vehicle B/R(4) | 5/10days | 6,000¥ | R3 p.151 | A bucket seat with a rocket and parasail; the reinforced one is for big metahumans. |
+| Ejection Seat(Standard) (Vehicle) |  | 7 | 110kg | Vehicle Facility | 16 hrs/Vehicle B/R(4) | 5/10days | 3,000¥ | R3 p.151 | A bucket seat with a rocket and parasail; the reinforced one is for big metahumans. |
 | Electric Shock System (Vehicle) |  | 0 |  | Vehicle Facility | 40 hrs/Vehicle B/R(4) |  | 2,000¥ | R3 p.150 | Anti-theft option: shocks an intruder (as a Super Shock taser). |
 | Electronics Port (Vehicle) |  | 0 |  | Vehicle Shop | 8 hrs/Electronics B/R(3) | 3/6days | 1,000¥ | R3 p.145 | Ties radios, cameras and decks into the vehicle's power and computer. |
 | Enhanced Sensors (Vehicle) | 1 | 1 | 12kg | Vehicle Facility | 16 hrs/Electronics B/R(4) | 4/7days | 5,000¥ | SOTA 2064 p.39 | Raises sensor magnification (Sensor × 500) and adds audio; vision upgrades allowed up to the Sensor rating. |
@@ -85,7 +85,7 @@ Vehicle Modifications in the system's compendium packs. 123 entries, generated f
 | Nitrous Oxide Injectors (Vehicle) | 1 | 2 | 15kg | Vehicle Facility | 48 hrs/Vehicle B/R(4) | 4/48hrs | 3,500¥ | R3 p.126 | Gasoline or diesel only: dice equal to its level on Accelerating tests, and a charge lets Speed reach 2.5× standard (slowing by Acceleration each turn after). |
 | Noisemaker Dispenser (Vehicle) |  | 16+8/noisemaker | 150kg+25kg/noisemaker | Ship Facility | 48 hrs/Submarine B/R(4) | 8/21 days | 350,000¥ | R3 p.134 | Boats and subs: a released noisemaker makes the vessel harder to detect for three turns. |
 | Off-Road Suspension (Vehicle) | 1 | 0 |  | Vehicle Facility | Level x 40 hrs/Vehicle B/R(4) | 6/12 days | 0¥ | R3 p.129 | Off-road Handling −1 and on-road +1 a level (to 2); Speed −15 once. |
-| Photovoltaic Chameleon Paint (Vehicle) |  | 0 |  | Vehicle Shop | 72 hrs/Electronics(6) | 6/14days | 5,000¥ | R3 p.152 | Changes colour and pattern on command (a Complex Action at least). |
+| Photovoltaic Chameleon Paint (Vehicle) |  | 0 |  | Vehicle Shop | 72 hrs/Electronics(6) | 6/14days | 5,000¥ | R3 p.153 | Changes colour and pattern on command (a Complex Action at least). |
 | Pintle Mount (Vehicle) |  | 0 | 0 | - | 0/0 | 4/96hrs | 50¥ | SR3 p.312 | A swivel mount for a firmpoint-sized weapon (counts as a firmpoint): RC 2; not remote-controlled. |
 | Pintle Mount (Vehicle) |  | 0 |  | Vehicle Shop | 12 hrs/Vehicle B/R(2) | 4/96hrs | 50¥ | SR3 p.312 · R3 p.138 | A swivel mount for a firmpoint-sized weapon (counts as a firmpoint): RC 2; not remote-controlled. |
 | Pistol Customization Kit (Vehicle) |  | 0 |  | Weapon Kit | 12 hrs/Weapon B/R(4) | 4/36hrs | 150¥ | R3 p.136 | Weapon customization kit: lets a personal firearm of this kind go on a fixed mount or turret (pintle and ring mounts need none); a smartgun must be internal. |

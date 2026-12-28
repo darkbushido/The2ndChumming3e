@@ -63,7 +63,7 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Light Security Armor | 6 | 4 | - | 0 | 12/10days | 7,500¥ | SR3 p.284 |  |
 | Lined Coat | 4 | 2 | 8 | 1 | 2/24hrs | 700¥ | SR3 p.284 |  |
 | Low-light Vision (Armor) | 0 | 0 | - | 0 | - | 700¥ | CC p.51 |  |
-| Massaging Liners - Accessory | 0 | 0 | - | 0.5 | +2/+1wk | 1,000¥ | CC p.49 |  |
+| Massaging Liners - Accessory | 0 | 0 | - | 0.5 | +2/+1wk | 1,000¥ | CC p.50 |  |
 | Medium Military Armor | 8 | 7 | - | 0 | 24/1mth | 45,000¥ | CC p.51 |  |
 | Medium Security Armor | 6 | 5 | - | 0 | 14/10days | 9,000¥ | SR3 p.284 |  |
 | Military Helmet | 2 | 3 | - | 3 | 18/1mth | 2,500¥ | CC p.51 |  |
@@ -76,7 +76,7 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Optical Magnification (Armor) | 0 | 0 | - | 0 | - | 1,200¥ | CC p.51 |  |
 | Optical Magnification (Armor) | 0 | 0 | - | 0 | - | 1,200¥ | SR3 p.284 |  |
 | Ordinary Clothing | 0 | 0 | - | 1 | Always | 50¥ | SR3 p.284 |  |
-| Plastic Restraint Melters-Acc | 0 | 0 | - | 0 | (As Jumpsuit) | 50¥ | CC p.49 |  |
+| Plastic Restraint Melters-Acc | 0 | 0 | - | 0 | (As Jumpsuit) | 50¥ | CC p.50 |  |
 | Real Leather Jacket | 0 | 2 | - | 1 | Always | 750¥ | SR3 p.284 |  |
 | Real Leather Pants | 0 | 2 | - | 1 | Always | 750¥ | SR3 p.284 |  |
 | Respirator (Armor) | 0 | 0 | - | 0 | - | 500¥ | CC p.51 |  |
@@ -118,19 +118,19 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | V-Island "Sleeping Tiger" Slac | 1 | 1 | 15 | 2 | 5/48hrs | 7,500¥ | CC p.49 |  |
 | V-Island "Sleeping Tiger" Slac.8 | 1 | 2 | 8 | 1.25 | 5/48hrs | 1,000¥ | CC p.49 |  |
 | V-Island "Sleeping Tiger" Vest | 1 | 1 | 10 | 0.75 | 5/48hrs | 500¥ | CC p.49 |  |
-| Victory "Industrious" Coverall | 4 | 2 | 9 | 3 | 2/24hrs | 800¥ | CC p.49 |  |
-| Victory "Industrious" Hardhat | 0 | 1 | - | 0.5 | 2/24hrs | 25¥ | CC p.49 |  |
-| Victory "Industrious" Jumpsuit | 2 | 0 | 11 | 1 | 2/24hrs | 400¥ | CC p.49 |  |
-| Victory "Industrious" Winter. | 4 | 4 | 10 | 5 | 2/24hrs | 1,000¥ | CC p.49 |  |
-| Victory "Rapid Transit" Helmet | 0 | 2 | - | 0.5 | 4/24hrs | 50¥ | CC p.49 |  |
-| Victory "Rapid Transit" Hvy J. | 2 | 4 | 6 | 2 | 4/24hrs | 500¥ | CC p.49 |  |
-| Victory "Rapid Transit" Lgt J. | 1 | 2 | 8 | 1 | 4/24hrs | 250¥ | CC p.49 |  |
-| Victory "Wild Hunt" C.Jacket | 4 | 2 | 6 | 2 | 4/24hrs | 1,000¥ | CC p.49 |  |
-| Victory "Wild Hunt" C.Jumpsuit | 3 | 2 | 9 | 1.5 | 4/24hrs | 750¥ | CC p.49 |  |
-| Victory "Wild Hunt" C.Vest | 2 | 2 | 8 | 1 | 4/24hrs | 400¥ | CC p.49 |  |
-| Victory "Wild Hunt" Fatigues | 2 | 0 | 10 | 2 | 4/24hrs | 500¥ | CC p.49 |  |
-| Victory "Wild Hunt" Hvy Armor | 4 | 0 | 10 | 3 | 4/24hrs | 600¥ | CC p.49 |  |
-| Victory "Wild Hunt" Lgt Armor | 1 | 0 | 12 | 1 | 4/24hrs | 400¥ | CC p.49 |  |
+| Victory "Industrious" Coverall | 4 | 2 | 9 | 3 | 2/24hrs | 800¥ | CC p.50 |  |
+| Victory "Industrious" Hardhat | 0 | 1 | - | 0.5 | 2/24hrs | 25¥ | CC p.50 |  |
+| Victory "Industrious" Jumpsuit | 2 | 0 | 11 | 1 | 2/24hrs | 400¥ | CC p.50 |  |
+| Victory "Industrious" Winter. | 4 | 4 | 10 | 5 | 2/24hrs | 1,000¥ | CC p.50 |  |
+| Victory "Rapid Transit" Helmet | 0 | 2 | - | 0.5 | 4/24hrs | 50¥ | CC p.50 |  |
+| Victory "Rapid Transit" Hvy J. | 2 | 4 | 6 | 2 | 4/24hrs | 500¥ | CC p.50 |  |
+| Victory "Rapid Transit" Lgt J. | 1 | 2 | 8 | 1 | 4/24hrs | 250¥ | CC p.50 |  |
+| Victory "Wild Hunt" C.Jacket | 4 | 2 | 6 | 2 | 4/24hrs | 1,000¥ | CC p.50 |  |
+| Victory "Wild Hunt" C.Jumpsuit | 3 | 2 | 9 | 1.5 | 4/24hrs | 750¥ | CC p.50 |  |
+| Victory "Wild Hunt" C.Vest | 2 | 2 | 8 | 1 | 4/24hrs | 400¥ | CC p.50 |  |
+| Victory "Wild Hunt" Fatigues | 2 | 0 | 10 | 2 | 4/24hrs | 500¥ | CC p.50 |  |
+| Victory "Wild Hunt" Hvy Armor | 4 | 0 | 10 | 3 | 4/24hrs | 600¥ | CC p.50 |  |
+| Victory "Wild Hunt" Lgt Armor | 1 | 0 | 12 | 1 | 4/24hrs | 400¥ | CC p.50 |  |
 | Zoé "Futura" Blazer | 2 | 1 | 13 | 1.5 | 4/48hrs | 2,500¥ | CC p.49 |  |
 | Zoé "Futura" Slacks | 1 | 1 | 13 | 1 | 4/48hrs | 1,500¥ | CC p.49 |  |
 | Zoé "Futura" Sweater | 2 | 1 | 13 | 1.5 | 4/48hrs | 1,000¥ | CC p.49 |  |

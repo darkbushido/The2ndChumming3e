@@ -59,7 +59,7 @@ A chromed ork decker who prefers to go on-site, mixing fast Matrix work with cyb
 - **Attributes:** B 6, Q 4, S 5 (7), C 2, I 5, W 5, E 1.54, M 0, R 4 (6) [Attributes C; Active Skills B; Resources A 1,000,000¥]. Initiative: 4 (6) + 1D6 (2D6). Matrix Initiative: 6 + 2D6. Combat Pool 7. Hacking Pool 4. Karma Pool 1.
 - **Skills (active):** Bike 4; Computer 6; Computer B/R 4; Cyber-Implant Combat (Spur) 4 (6); Electronics B/R 4; Etiquette (Matrix) 1 (3); Pistols 5; Stealth 4; Unarmed Combat 4
 - **Knowledge skills:** Data Havens 5; English (Decker Lingo) 3 (5), Read/Write 2 (NA); Jackpoint Locations 4; Japanese 3, Read/Write 1; Matrix Gangs 4; Seattle Corporate Hosts 4; Seedy Ork Bars 4; 20th Century Comic Books 4
-- **Cyberware:** 2 Datajacks (Alphaware); Headware Memory (Alphaware) [200 MP]; Headware Radio (Alphaware, Rating 5); Obvious Cyberlimb [with built-in Smartlink, Strength Enhancement (Rating 2) and Retractable Spur]; Wired Reflexes (Alphaware, Rating 1) [with Reflex Trigger]
+- **Cyberware:** 2 Datajacks (Alphaware); Headware Memory (Alphaware) [200 MP]; Headware Radio (Alphaware, Rating 5); Obvious Cyberlimb [with built-in Smartgun Link, Strength Enhancement (Rating 2) and Retractable Spur]; Wired Reflexes (Alphaware, Rating 1) [with Reflex Trigger]
 - **Cyberdeck & programs:** CMT Avatar Cyberdeck [MPCP 7, Response Increase 1] with Analyze 4, Armor 6, Attack 6D, Browse 6, Cloak 4, Commlink 5, Deception 6, Decrypt 6, Killjoy 5, Medic 6, Read/Write 5, Relocate 5, Scanner 4, Sleaze 6, Spoof 4
 - **Weapons / armor:** Ceska Black Scorpion [SA/BF, 6L] (smartlinked) with 50 rounds and 20 explosive rounds [7L], Range 0-5, 6-15, 16-30, 31-50; Retractable Spur [7M]; Armor Jacket [5/3]
 - **Gear:** Computer Tools Shop; Yamaha Rapier with datajack port
@@ -93,7 +93,7 @@ A cybered elf infiltrator who uses electronics, athletics and social skills to b
 - **Attributes:** B 3, Q 5, S 3, C 6, I 4, W 3, E 3.22, M 0, R 4 [Attributes D; Active Skills A; Resources B 400,000¥]. Initiative: 4 + 1D6 (2D6). Combat Pool 6. Karma Pool 1.
 - **Skills (active):** Athletics 6; Clubs (Stun Baton) 3 (5); Computers 4; Electronics (Maglock Systems) 3 (5); Etiquette (Corporate) 5 (7); Negotiations (Fast Talking) 5 (7); Pistols 4; Stealth 6; Unarmed Combat (Kick Attacks) 3 (5)
 - **Knowledge skills:** Corporate Finances 4; Corporate Politics 4; Elven Wines 1; English 4, Read/Write 2; Japanese Culture 4; Japanese 4, Read/Write 2; Modern Jazz 1; Psychology 4
-- **Cyberware:** Boosted Reflexes (Rating 1); Cyberears (Alphaware) [with Dampener, Hearing Amplification, Recorder]; Cybereyes (Alphaware) [with Camera, Flare Compensation, Low-light, Retinal Duplication (Rating 3) and Thermographic Vision]; Datajack (Alphaware); Headware Memory (Alphaware) [150 MP]; Headware Radio (Alphaware, Rating 6); Smartlink (Alphaware)
+- **Cyberware:** Boosted Reflexes (Rating 1); Cyberears (Alphaware) [with Dampener, Hearing Amplification, Recorder]; Cybereyes (Alphaware) [with Camera, Flare Compensation, Low-light, Retinal Duplication (Rating 3) and Thermographic Vision]; Datajack (Alphaware); Headware Memory (Alphaware) [150 MP]; Headware Radio (Alphaware, Rating 6); Smartgun Link (Alphaware)
 - **Gear:** Climbing Gear (harness, kit, gloves, 50m rope), Dataline Tap (Rating 6), Electronics Tools Kit, Flash-Pak, Magnifying Goggles, Grapple Gun, Large Flashlight, Pocket Secretary, Respirator with Pressure Regulator, Scanner (Rating 6), Sequencer (Rating 4), Stealth Grapple Line (100m) and Catalyst Stick, Tabletop Computer (200 MP), 5 Tranq Patches (Rating 5), Tres Chic Clothing, Tracking Signal and Signal Locator (AOD, Rating 6), Wristphone with Flip-up Screen
 - **Weapons / armor:** Defiance Super Shock [SA, 10S] (smartlinked) and 40 taser darts, Ranges 0-5, 6-10, 11-12, 13-15; Walther Palm Pistol [SS, 4L] (smartlinked) with 15 EX explosive rounds [6L], Ranges 0-5, 6-15, 16-30, 31-50; Stun Baton [6S Stun]; Secure Armored Clothing [3/0]
 - **Lifestyle:** High Lifestyle (2 months); 2 Middle Lifestyles (2 months each). Nuyen: (3D6 x 100¥)
@@ -423,7 +423,7 @@ A well-connected seller of information and further contacts who wants a reputati
 - **INIT:** 4 (5) + 1D6, Matrix INIT: 4 (7) + 2D6
 - **Dice Pools:** Combat 7, Hacking 4 (6), Task 2
 - **Karma Pool/Professional Rating:** 2/2
-- **Skills (Active):** Computer 4 (Search Operations 7), Etiquette 5 (Matrix 6), Interrogation 4 (Mental 6), Negotiation 6, Pistols 3
+- **Skills (Active):** Computer 4 (Search Operations 7), Etiquette 5 (Matrix 7), Interrogation 4 (Mental 6), Negotiation 6, Pistols 3
 - **Knowledge:** Corporate Politics 7, Criminal Organizations 6, Data Brokerage 8, Data Havens 6, Famous Deckers 5, 10 others at rating 5
 - **Bioware/Cyberware:** Cerebral booster 1, data compactor 4, datajack, encephalon 2, headware memory (300 Mp), mnemonic enhancer 3
 - **Gear:** Ares Predator II, bug scanner 8, CMT Avatar cyberdeck, data codebreaker 8, data encryption system 8, dataline scanner 8, dataline tap 8, white noise generator 8

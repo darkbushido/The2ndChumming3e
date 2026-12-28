@@ -13,6 +13,7 @@
  * "25 x Body", "Pilot x 50", "Rating x 50", "Rating 1: 5, 2: 10", "Per level 1-3: 35, 4-6: 75", "(levels)^3 x 50",
  * "Body^2 x 5kg per level". Anything else → null: the GM types it (warn, never refuse).
  */
+import { PAGE_ROWS } from './book-pages-0-10-0.mjs';
 
 const blank = v => v == null || String(v).trim() === '';
 
@@ -113,10 +114,10 @@ export const DESIGN_COSTS = [
   ["Large Sidecar (Vehicle)","r3.154",null,"35","",""],
   ["White-Light (Vehicle)","r3.154",null,"6","",""],
   ["Medium-Range Infared (Vehicle)","r3.154",null,"6","",""],
-  ["Ejection Seat(Standard) (Vehicle)","r3.150",null,"35","6",""],
-  ["Ejection Seat(Reinforced) (Vehicle)","r3.150",null,"70","",""],
+  ["Ejection Seat(Standard) (Vehicle)","r3.151",null,"35","6",""],
+  ["Ejection Seat(Reinforced) (Vehicle)","r3.151",null,"70","",""],
   ["Valkyrie Module (Vehicle)","r3.155",null,"3000","10","400kg"],
-  ["Photovoltaic Chameleon Paint (Vehicle)","r3.152",null,"50","",""],
+  ["Photovoltaic Chameleon Paint (Vehicle)","r3.153",null,"50","",""],
   ["Pintle Mount (Vehicle)","sr3.312",null,"1","0",""],
   ["Datajack Port (Vehicle)","r3.128",null,"25","",""],
   ["Datajack Port(Motorcycles) (Vehicle)","r3.128",null,"25","",""],
@@ -149,7 +150,9 @@ export const DesignCosts = {
   /** The row for an item — by name and book page (and its cfCost where one name+page has several), or null. */
   rowFor(item) {
     if (item?.type !== 'vehiclemod') return null;
-    const page = String(item?.system?.bookPage ?? '').trim();
+    const cited = String(item?.system?.bookPage ?? '').trim();
+    // An older world's copy may still carry the page the packs cited before 0.10.0.
+    const page = PAGE_ROWS.find(r => r.type === 'vehiclemod' && r.name === item.name && r.from === cited)?.to ?? cited;
     return DESIGN_COSTS.find(([name, bookPage, disc]) =>
       name === item.name && bookPage === page && (disc == null || disc === String(item.system?.cfCost ?? ''))) ?? null;
   },

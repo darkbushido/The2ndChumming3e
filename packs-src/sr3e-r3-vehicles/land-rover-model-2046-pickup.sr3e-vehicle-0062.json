@@ -10,9 +10,9 @@
       "cost": 29000,
       "streetIndex": 1,
       "availability": "2/48hrs",
-      "bookPage": "r3.166",
+      "bookPage": "r3.167",
       "seating": 4,
-      "notes": "2 Folding Bench Seats | Seating: 2+2b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.166): A wheeled road vehicle (car, truck or van). As printed: Handling 3, Speed 100, Accel 7, Body 4, Armor 0, Signature 2, Autonav 1, Cargo 18, Load 700. Seats 4. Cost 29,000¥, availability 2/48hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
+      "notes": "2 Folding Bench Seats | Seating: 2+2b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.167): A wheeled road vehicle (car, truck or van). As printed: Handling 3, Speed 100, Accel 7, Body 4, Armor 0, Signature 2, Autonav 1, Cargo 18, Load 700. Seats 4. Cost 29,000¥, availability 2/48hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

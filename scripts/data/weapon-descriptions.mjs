@@ -125,6 +125,7 @@ const AMMO_TYPE = {
   explosive: ['Explosive rounds raise the attack\'s Power by 1. Fired through a barrier they punch it at double its rating but damage it at half. On a roll of all 1s the round goes off in the gun and wounds the shooter.', 'Automated: the +1 Power is applied when this type is the loaded round; the misfire on all 1s is the GM\'s.', 'SR3 p.116'],
   exExplosive: ['EX Explosive rounds raise the attack\'s Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s.', 'Automated: the +2 Power is applied when this type is the loaded round. By hand: the misfire.', 'SR3 p.116'],
   flechette: ['Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. Dermal armour cancels the Level rise. A gun built for them marks its code with (f).', 'Automated: applied from the loaded round type (gold note on the card). A gun marked (f) accepts only flechette.', 'SR3 p.116'],
+  flechetteWarhead: ['An anti-personnel charge follows the flechette rules: the Damage Level goes up one step against an unarmoured target, but armour counts the higher of double Impact or normal Ballistic. Dermal armour cancels the Level rise.', 'Automated: the flechette rule is applied when the target resists.', 'SR3 p.120'],
   gel: ['Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. Knockdown is easier: Body Test against the attack\'s Power.', 'Automated: the −2 Power and Stun are applied when this type is the loaded round.', 'SR3 p.116'],
   apds: ['APDS rounds halve (round down) the armour\'s Ballistic rating — or a barrier\'s rating — and are not anti-vehicle.', 'Automated: halves the target\'s Ballistic on the soak when this type is the loaded round.', 'SR3 p.116'],
   antiVehicle: ['Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. Against people and other non-vehicle targets they use the APDS rules, halving (round down) the armour\'s Ballistic rating.', 'Automated: against a vehicle it bypasses the Power/2 reduction and the soak halves the vehicle\'s armour; against anyone else the soak halves Ballistic armour.', 'SR3 p.116, p.149; CC p.36'],
@@ -135,7 +136,7 @@ const MECH = { c: 'clip', m: 'magazine', d: 'drum', cy: 'cylinder', b: 'break', 
 
 function ammoText(it) {
   const s = it.system ?? {};
-  const [does, sysLine, page] = AMMO_TYPE[s.ammoType] ?? AMMO_TYPE.regular;
+  const [does, sysLine, page] = AMMO_TYPE[s.flechette && (s.ammoType ?? 'regular') === 'regular' ? 'flechetteWarhead' : s.ammoType] ?? AMMO_TYPE.regular;
   const unmodelled = /does not model|not one of the types/i.test(plain(s.notes));
   const count = s.countedIn === 'reloads'
     ? `${s.roundsPerReload || '?'} rounds per ${MECH[s.loadMechanism] ?? 'load'}`

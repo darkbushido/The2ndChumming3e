@@ -201,7 +201,7 @@ Knowledge skills are open-ended: the lists are examples, and you may invent your
 | Sixth World | The Awakened, wired world: magic, dragons, megacorps, data havens | SR3 p.90 |
 | Background | The theory behind an Active skill, without being able to do it. An Active skill may give it free at 3 less | SR3 p.90 |
 | Interests | Hobbies, from opera to troll thrash metal | SR3 p.90 |
-| Area | Knowing your way around a district or region | SR3 p.90 |
+| Area | Knowing your way around a district or region. This system's own heading: the book's categories are the five above | — |
 | Program design | Planning a program, IC or deck part of one type before writing or building it | Matrix p.25 |
 | System familiarity | One kind of Matrix system; a test on entering one can add Hacking Pool while there | Matrix p.24 |
 

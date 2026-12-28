@@ -57,4 +57,12 @@ export function logOffUpdate() {
   };
 }
 
-export const OrthodoxMode = { MODES, DEFAULT_MODE, migrationDelta, modeFor, logOnUpdate, logOffUpdate };
+/** Is this user on a cyberterminal? "Tortoise users cannot be hurt by black IC or dump shock" (SR3 p.208). */
+export function isShockImmune(mode) {
+  return mode === 'TRM';
+}
+
+/** The line a card shows in place of the damage and its Resist button. */
+export const IMMUNE_NOTE = 'A tortoise (cyberterminal) user cannot be hurt by black IC or dump shock (SR3 p.208).';
+
+export const OrthodoxMode = { MODES, DEFAULT_MODE, IMMUNE_NOTE, migrationDelta, modeFor, logOnUpdate, logOffUpdate, isShockImmune };

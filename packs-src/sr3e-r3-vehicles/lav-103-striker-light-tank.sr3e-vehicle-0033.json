@@ -10,9 +10,9 @@
       "cost": 305100,
       "streetIndex": 3,
       "availability": "26/26days",
-      "bookPage": "r3.163",
+      "bookPage": "r3.164",
       "seating": 3,
-      "notes": "Amphibious Operation 1, Electronics Port w/Radio(Rating 2 0.6 CF), Gas Enviroseal, Medium Remote Turret(10 CF Ammo Bin), Improved Sig 1(factored in), Thermal Baffles 1(factored in)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.163): A military or heavy armoured vehicle. As printed: Handling 5 (off-road 4), Speed 75, Accel 5, Body 7, Armor 15, Signature 3, Autonav 2, Cargo 12, Load 1865. Seats 3. Cost 305,100¥, availability 26/26days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
+      "notes": "Amphibious Operation 1, Electronics Port w/Radio(Rating 2 0.6 CF), Gas Enviroseal, Medium Remote Turret(10 CF Ammo Bin), Improved Sig 1(factored in), Thermal Baffles 1(factored in)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.164): A military or heavy armoured vehicle. As printed: Handling 5 (off-road 4), Speed 75, Accel 5, Body 7, Armor 15, Signature 3, Autonav 2, Cargo 12, Load 1865. Seats 3. Cost 305,100¥, availability 26/26days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -10,10 +10,10 @@
       "cost": 2420000,
       "streetIndex": 3,
       "availability": "NA",
-      "bookPage": "r3.190",
+      "bookPage": "r3.191",
       "seating": 3,
       "stallSpeed": 250,
-      "notes": "ECM 6, ECCM 5, Medium Turret (1 CF Ammo Bin), Gas Enviroseal | Alt-mode Speed/Accel: 250(850)/35 | Seating: 3e\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.190): A fixed-wing aircraft. As printed: Handling 6, Speed 850, Accel 35, Body 6, Armor 21, Signature 2, Autonav 3, Sensor 7, Cargo 24, Load 800. Seats 3. Cost 2,420,000¥, availability NA.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
+      "notes": "ECM 6, ECCM 5, Medium Turret (1 CF Ammo Bin), Gas Enviroseal | Alt-mode Speed/Accel: 250(850)/35 | Seating: 3e\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.191): A fixed-wing aircraft. As printed: Handling 6, Speed 850, Accel 35, Body 6, Armor 21, Signature 2, Autonav 3, Sensor 7, Cargo 24, Load 800. Seats 3. Cost 2,420,000¥, availability NA.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

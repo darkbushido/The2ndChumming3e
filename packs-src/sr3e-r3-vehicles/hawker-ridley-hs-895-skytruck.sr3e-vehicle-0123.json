@@ -10,10 +10,10 @@
       "cost": 1131250,
       "streetIndex": 1,
       "availability": "-",
-      "bookPage": "r3.178",
+      "bookPage": "r3.179",
       "seating": 42,
       "stallSpeed": 135,
-      "notes": "Alt-mode Speed/Accel: 135(320)/22 | Seating: 2+40b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.178): A fixed-wing aircraft. As printed: Handling 5, Speed 320, Accel 22, Body 9, Armor 0, Signature 3, Autonav 3, Sensor 1, Cargo 260, Load 9000. Seats 42. Cost 1,131,250¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
+      "notes": "Alt-mode Speed/Accel: 135(320)/22 | Seating: 2+40b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.179): A fixed-wing aircraft. As printed: Handling 5, Speed 320, Accel 22, Body 9, Armor 0, Signature 3, Autonav 3, Sensor 1, Cargo 260, Load 9000. Seats 42. Cost 1,131,250¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -10,9 +10,9 @@
       "cost": 150000,
       "streetIndex": 3,
       "availability": "18/18days",
-      "bookPage": "r3.161",
+      "bookPage": "r3.162",
       "seating": 4,
-      "notes": "Partial Basic Living Amenities, folding Bench Seats, Micro-Turret(1 CF Ammo Bin), Mini-Turret(1 CF Ammo Bin) | Alt-mode Sig/Autonav: 1(1)/2 | Alt-mode Pilot/Sensor: -/1(0) | Seating: 2+2b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.161): A powered boat. As printed: Handling 3, Speed 90, Accel 5, Body 5, Armor 6, Signature 1, Autonav 2, Sensor 1, Cargo 51, Load 1355. Seats 4. Cost 150,000¥, availability 18/18days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
+      "notes": "Partial Basic Living Amenities, folding Bench Seats, Micro-Turret(1 CF Ammo Bin), Mini-Turret(1 CF Ammo Bin) | Alt-mode Sig/Autonav: 1(1)/2 | Alt-mode Pilot/Sensor: -/1(0) | Seating: 2+2b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.162): A powered boat. As printed: Handling 3, Speed 90, Accel 5, Body 5, Armor 6, Signature 1, Autonav 2, Sensor 1, Cargo 51, Load 1355. Seats 4. Cost 150,000¥, availability 18/18days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

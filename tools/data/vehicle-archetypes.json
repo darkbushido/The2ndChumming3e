@@ -8,7 +8,7 @@
   "entries": {
     "A.S. Condor LDSD-23": "fixedwing",
     "A.S. Condor LDSD-41": "fixedwing",
-    "Aeroquip Redback Express": "helidrone",
+    "Aeroquip Redball Express": "helidrone",
     "Ares Arms Sentry II": "sentry",
     "Ares Guardian Drone": "combat-rover",
     "Ares Sentinel": "ground",
@@ -271,7 +271,7 @@
     "Northrup Wasp PRC-42F": "heli-light",
     "Northrup YellowJacket PRC44B": "heli-light",
     "Northrup YellowJacket PRC44F": "heli-light",
-    "Saeder-Kruppp D.J. Locker": "minisub",
+    "Saeder-Krupp D.J. Locker": { "archetype": "minisub", "paint": "safety" },
     "Shiawase Aohana-Class Frigate": "warship",
     "Silkorsky-Bell Red Ranger": "hovercraft",
     "Surfstar Marine Seacop": "speedboat",

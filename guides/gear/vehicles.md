@@ -15,23 +15,23 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | A-M Hoplite (F) | motorcycle | 0 | 65 | 5 | 2 | 4 | 4 | 0 | 0 | 0 | 1 | 2/24hrs | 23,600¥ | Target: Wastelands p.133 |  |
 | A-M Hoplite (G) | motorcycle | 0 | 90 | 6 | 2 | 4 | 1 | 0 | 0 | 0 | 1 | 2/24hrs | 12,600¥ | Target: Wastelands p.133 |  |
-| A/S-K Grande Concorde Semiballistic | fixedwing | 6 | 1000 | 50 | 2 | 1 | 2 | 4 | 4 | 4 | 156 | - | 75,000,000¥ | R3 p.192 |  |
+| A/S-K Grande Concorde Semiballistic | fixedwing | 6 | 1000 | 50 | 2 | 1 | 2 | 4 | 4 | 4 | 156 | - | 75,000,000¥ | R3 p.193 |  |
 | Agusta-Clerva Plutocrat | helicopter | 4 | 290 | 17 | 4 | 2 | 3 | 4 | 0 | 1 | 3 | 26/26 Days | 421,000¥ | R3 p.184 |  |
 | Agusta-Clerva Plutocrat (S) | helicopter | 4 | 290 | 17 | 4 | 2 | 3 | 4 | 0 | 1 | 3 | - | 517,000¥ | R3 p.184 |  |
-| Airbus A1570 HSCT | fixedwing | 6 | 3000 | 80 | 10 | 0 | 2 | 4 | 0 | 4 | 124 | NA | 8,040,000¥ | R3 p.178 |  |
+| Airbus A1570 HSCT | fixedwing | 6 | 3000 | 80 | 10 | 0 | 2 | 4 | 0 | 4 | 124 | NA | 8,040,000¥ | R3 p.179 |  |
 | Airship Industries Skyswimmer | airship | 3 | 100 | 2 | 8 | 1 | 5 | 2 | 0 | 1 | 3 | 12/12 days | 240,000¥ | R3 p.191 |  |
 | Ares Citymaster | military | 5 | 120 | 3 | 5 | 10 | 1 | 3 | 0 | 0 | 7 | 13/13days | 136,300¥ | SR3 p.310 · R3 p.170 |  |
 | Ares Dragon | helicopter | 5 | 260 | 10 | 7 | 0 | 3 | 3 | 0 | 1 | 3 | 30/1Month | 590,000¥ | SR3 p.310 · R3 p.184 |  |
 | Ares Mobmaster | military | 6 | 120 | 3 | 5 | 14 | 1 | 4 | 0 | 0 | 7 | 19/19days | 173,000¥ | R3 p.169 |  |
-| Ares Roadmaster | military | 4 | 90 | 3 | 5 | 0 | 2 | 2 | 0 | 0 | 3 | 3/3days | 45,000¥ | SR3 p.309 · R3 p.169 |  |
+| Ares Roadmaster | military | 4 | 90 | 3 | 5 | 0 | 2 | 2 | 0 | 0 | 3 | 3/3days | 45,000¥ | SR3 p.309 · R3 p.170 |  |
 | Ares TR-55 Class C | helicopter | 5 | 320 | 12 | 5 | 5 | 4 | 3 | 0 | 1 | 5 | 17/17Days | 338,000¥ | R3 p.184 |  |
-| Ares TR-55 Class E | helicopter | 5 | 350 | 12 | 5 | 0 | 4 | 3 | 0 | 1 | 11 | 21/21 Days | 338,000¥ | R3 p.184 |  |
-| Ares TR-55 Class T | helicopter | 5 | 350 | 12 | 5 | 0 | 4 | 3 | 0 | 1 | 14 | 18/18Days | 350,000¥ | R3 p.184 |  |
+| Ares TR-55 Class E | helicopter | 5 | 350 | 12 | 5 | 0 | 4 | 3 | 0 | 1 | 11 | 21/21 Days | 338,000¥ | R3 p.185 |  |
+| Ares TR-55 Class T | helicopter | 5 | 350 | 12 | 5 | 0 | 4 | 3 | 0 | 1 | 14 | 18/18Days | 350,000¥ | R3 p.185 |  |
 | Artemis Nightglider | fixedwing | 3 | 60 | 4 | 2 | 0 | 9 | 1 | 0 | 0 | 1 | 3/72 hrs | 46,500¥ | R3 p.181 |  |
 | Audi A9 GTX Scirocco | car | 3 | 140 | 15 | 3 | 3 | 2 | 3 | 2 | 0 | 2 | 3/7days | 45,000¥ | TSS p.6 |  |
 | Audi Avus | car | 3 | 250 | 15 | 3 | 0 | 1 | 3 | 0 | 1 | 2 | 4/7days | 195,000¥ | TSS p.6 |  |
 | Aztech Halcon GAA | fixedwing | 5 | 1800 | 80 | 7 | 12 | 6 | 4 | 0 | 9 | 1 | NA | 4,500,000¥ | R3 p.179 |  |
-| Aztech Lobo Medium Scout LAV | fixedwing | 6 | 850 | 35 | 6 | 21 | 2 | 3 | 0 | 7 | 3 | NA | 2,420,000¥ | R3 p.190 |  |
+| Aztech Lobo Medium Scout LAV | fixedwing | 6 | 850 | 35 | 6 | 21 | 2 | 3 | 0 | 7 | 3 | NA | 2,420,000¥ | R3 p.191 |  |
 | Aztech Nightrunner (E) | car | 3 | 45 | 5 | 3 | 0 | 5 | 3 | 0 | 0 | 2 | 3/72hrs | 45,625¥ | R3 p.160 |  |
 | Aztech Nightrunner(M) | car | 3 | 75 | 8 | 3 | 0 | 4 | 3 | 0 | 0 | 2 | 2/48hrs | 30,000¥ | R3 p.160 |  |
 | Aztech Tiburon | boat | 3 | 90 | 5 | 5 | 4 | 3 | 3 | 0 | 7 | 3 | - | 650,000¥ | R3 p.161 |  |
@@ -62,13 +62,13 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Crystler-Nissan Camaro Turbo | car | 4 | 160 | 10 | 3 | 0 | 1 | 1 | 0 | 0 | 4 | 3/72hrs | 35,000¥ | TSS p.6 |  |
 | Cunard Princess Victoria Liner | ship | 4 | 50 | 2 | 5 | 0 | 3 | 4 | 0 | 4 | 0 | - | 40,000,000¥ | R3 p.187 |  |
 | Daimler Benz Swatch C | car | 2 | 100 | 5 | 3 | 0 | 6 | 4 | 1 | 0 | 2 | 2/24hrs | 80,000¥ | TSS p.6 |  |
-| Doc Wagon CRT Air Unit | helicopter | 5 | 320 | 8 | 7 | 0 | 1 | 3 | 0 | 1 | 2 | - | 1,266,750¥ | R3 p.184 |  |
+| Doc Wagon CRT Air Unit | helicopter | 5 | 320 | 8 | 7 | 0 | 1 | 3 | 0 | 1 | 2 | - | 1,266,750¥ | R3 p.185 |  |
 | Doc Wagon Hughes WK-2 | helicopter | 5 | 190 | 14 | 4 | 6 | 1 | 3 | 0 | 1 | 2 | - | 828,750¥ | R3 p.184 |  |
 | Doc Wagon Osprey II | helicopter | 5 | 380 | 10 | 5 | 3 | 2 | 3 | 0 | 1 | 2 | - | 935,000¥ | SR3 p.311 · R3 p.184 |  |
 | Doc Wagon SRT | helicopter | 5 | 250 | 18 | 4 | 0 | 3 | 3 | 0 | 1 | 1 | - | 773,750¥ | R3 p.184 |  |
-| DocWagon Ares Citymaster | military | 5 | 120 | 3 | 5 | 10 | 1 | 3 | 0 | 0 | 4 | - | 677,000¥ | R3 p.169 |  |
+| DocWagon Ares Citymaster | military | 5 | 120 | 3 | 5 | 10 | 1 | 3 | 0 | 0 | 4 | - | 677,000¥ | R3 p.170 |  |
 | DocWagon CRT Ambulance | car | 4 | 75 | 6 | 5 | 0 | 2 | 2 | 0 | 0 | 2 | 27/27days | 537,000¥ | R3 p.170 |  |
-| DocWagon SRT Ambulance | car | 4 | 80 | 8 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 18/18days | 341,200¥ | R3 p.170 |  |
+| DocWagon SRT Ambulance | car | 4 | 80 | 8 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 18/18days | 341,200¥ | R3 p.171 |  |
 | Dodge Scoot | motorcycle | 3 | 60 | 3 | 2 | 0 | 5 | 0 | 0 | 0 | 1 | 2/24hrs | 5,900¥ | SR3 p.308 · R3 p.160 |  |
 | E-D Dorocilo(Drone Carrier) | helicopter | 4 | 350 | 15 | 5 | 9 | 3 | 4 | 0 | 0 | 2 | 260/130 Days | 1,050,000¥ | TSS p.6 |  |
 | E-D Dorocilo(Luxury) | helicopter | 4 | 350 | 15 | 5 | 0 | 3 | 4 | 0 | 0 | 2 | 18/18 Days | 800,000¥ | TSS p.6 |  |
@@ -86,8 +86,8 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Eurocar Westwind 2000 Turbo | car | 3 | 240 | 14 | 3 | 0 | 1 | 3 | 0 | 1 | 3 | 4/96hrs | 77,000¥ | SR3 p.308 · R3 p.167 |  |
 | Eurocopter Tiger | helicopter | 3 | 300 | 21 | 5 | 5 | 3 | 3 | 0 | 5 | 2 | - | 982,500¥ | SOTA 2063 p.78 |  |
 | F-B China Clipper Suborbital | fixedwing | 5 | 1250 | 150 | 1 | 2 | 2 | 4 | 4 | 4 | 156 | NA | 32,000,000¥ | R3 p.192 |  |
-| Fed-Boeing Commuter | helicopter | 5 | 320 | 10 | 5 | 0 | 4 | 3 | 0 | 1 | 17 | 16/16Days | 318,000¥ | R3 p.184 |  |
-| Federated Boeing Eagle | fixedwing | 4 | 1800 | 75 | 7 | 10 | 2 | 3 | 0 | 8 | 1 | - | 12,102,000¥ | R3 p.190 |  |
+| Fed-Boeing Commuter | helicopter | 5 | 320 | 10 | 5 | 0 | 4 | 3 | 0 | 1 | 17 | 16/16Days | 318,000¥ | R3 p.185 |  |
+| Federated Boeing Eagle | fixedwing | 4 | 1800 | 75 | 7 | 10 | 2 | 3 | 0 | 8 | 1 | - | 12,102,000¥ | R3 p.191 |  |
 | Ferrari Appaloosa Light Scout | military | 2 | 125 | 10 | 6 | 9 | 5 | 2 | 0 | 6 | 4 | - | 775,300¥ | R3 p.163 |  |
 | Ferrari Open-Wheel Racer | car | 2 | 311 | 21 | 3 | 0 | 2 | 0 | 0 | 2 | 1 | 11/11days | 210,300¥ | R3 p.167 |  |
 | Fiat-Fokker Cloud Nine | fixedwing | 4 | 200 | 21 | 4 | 0 | 4 | 2 | 0 | 1 | 4 | 16/16 days | 315,000¥ | R3 p.179 |  |
@@ -99,28 +99,28 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Fuchi Tsumukari | helicopter | 6 | 400 | 20 | 6 | 12 | 3 | 4 | 4 | 8 | 15 | 260/130 Days | 7,500,000¥ | TSS p.6 |  |
 | GD SV250 Semiballistic | fixedwing | 5 | 1500 | 60 | 2 | 1 | 2 | 4 | 4 | 4 | 126 | - | 76,000,000¥ | R3 p.192 |  |
 | GMC 4201 | car | 3 | 85 | 3 | 6 | 0 | 2 | 2 | 0 | 0 | 3 | 4/4days | 80,000¥ | R3 p.169 |  |
-| GMC Banshee | fixedwing | 6 | 1000 | 50 | 6 | 18 | 5 | 2 | 0 | 7 | 3 | NA | 2,560,000¥ | SR3 p.311 · R3 p.190 |  |
+| GMC Banshee | fixedwing | 6 | 1000 | 50 | 6 | 18 | 5 | 2 | 0 | 7 | 3 | NA | 2,560,000¥ | SR3 p.311 · R3 p.191 |  |
 | GMC Beachcraft Patroller | hovercraft | 4 | 165 | 9 | 4 | 6 | 1 | 2 | 0 | 0 | 2 | 15/15 days | 176,000¥ | SR3 p.311 · R3 p.182 |  |
 | GMC Beachcraft Vacationer | hovercraft | 4 | 105 | 7 | 4 | 0 | 2 | 3 | 0 | 0 | 4 | 15/15 days | 289,000¥ | R3 p.182 |  |
-| GMC Bulldog Step-Van | car | 4 | 85 | 4 | 4 | 2 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 32,600¥ | R3 p.170 |  |
-| GMC Bulldog Step-Van(Security) | car | 4 | 85 | 4 | 4 | 5 | 2 | 2 | 0 | 0 | 2 | 9/9days | 52,600¥ | R3 p.170 |  |
-| GMC Harpy Scout LAV | fixedwing | 5 | 850 | 45 | 6 | 15 | 6 | 2 | 0 | 5 | 3 | NA | 2,210,000¥ | R3 p.190 |  |
+| GMC Bulldog Step-Van | car | 4 | 85 | 4 | 4 | 2 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 32,600¥ | R3 p.171 |  |
+| GMC Bulldog Step-Van(Security) | car | 4 | 85 | 4 | 4 | 5 | 2 | 2 | 0 | 0 | 2 | 9/9days | 52,600¥ | R3 p.171 |  |
+| GMC Harpy Scout LAV | fixedwing | 5 | 850 | 45 | 6 | 15 | 6 | 2 | 0 | 5 | 3 | NA | 2,210,000¥ | R3 p.191 |  |
 | GMC MPUV | car | 4 | 120 | 8 | 4 | 6 | 2 | 0 | 0 | 0 | 3 | 13/13days | 70,000¥ | R3 p.166 |  |
-| GMC Riverine | boat | 3 | 90 | 5 | 5 | 6 | 2 | 2 | 0 | 1 | 7 | 5/5days | 100,000¥ | R3 p.161 |  |
-| GMC Riverine(Police) | boat | 3 | 90 | 5 | 5 | 6 | 2 | 2 | 0 | 1 | 4 | 13/13days | 125,000¥ | R3 p.160 |  |
-| GMC Riverine(Security) | boat | 3 | 90 | 5 | 5 | 6 | 1 | 2 | 0 | 1 | 4 | 18/18days | 150,000¥ | R3 p.161 |  |
-| GMC-Nissan Hovertruck | hovercraft | 5 | 120 | 5 | 5 | 0 | 2 | 1 | 0 | 0 | 3 | 10/10 days | 200,000¥ | R3 p.181 |  |
+| GMC Riverine | boat | 3 | 90 | 5 | 5 | 6 | 2 | 2 | 0 | 1 | 7 | 5/5days | 100,000¥ | R3 p.162 |  |
+| GMC Riverine(Police) | boat | 3 | 90 | 5 | 5 | 6 | 2 | 2 | 0 | 1 | 4 | 13/13days | 125,000¥ | R3 p.162 |  |
+| GMC Riverine(Security) | boat | 3 | 90 | 5 | 5 | 6 | 1 | 2 | 0 | 1 | 4 | 18/18days | 150,000¥ | R3 p.162 |  |
+| GMC-Nissan Hovertruck | hovercraft | 5 | 120 | 5 | 5 | 0 | 2 | 1 | 0 | 0 | 3 | 10/10 days | 200,000¥ | R3 p.182 |  |
 | Gaz-Niki White Eagle | motorcycle | 3 | 100 | 4 | 2 | 0 | 1 | 0 | 0 | 0 | 2 | 2/24hrs | 13,000¥ | R3 p.159 |  |
-| Gaz-Willys Nomad | car | 3 | 100 | 9 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 34,500¥ | R3 p.166 |  |
+| Gaz-Willys Nomad | car | 3 | 100 | 9 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 34,500¥ | R3 p.167 |  |
 | General Products COP | car | 4 | 90 | 6 | 3 | 1 | 4 | 1 | 0 | 0 | 2 | 8/8days | 34,800¥ | R3 p.165 |  |
 | Goodyear Commuter-47 | airship | 3 | 250 | 15 | 8 | 1 | 3 | 2 | 0 | 1 | 9 | 18/18 days | 360,000¥ | R3 p.191 |  |
-| Harland & Wolff Classique | boat | 5 | 45 | 4 | 8 | 0 | 2 | 2 | 0 | 1 | 2 | 15/15days | 207,500¥ | R3 p.162 |  |
+| Harland & Wolff Classique | boat | 5 | 45 | 4 | 8 | 0 | 2 | 2 | 0 | 1 | 2 | 15/15days | 207,500¥ | R3 p.163 |  |
 | Harley-Davidson Electroglide | motorcycle | 3 | 225 | 13 | 2 | 2 | 1 | 1 | 0 | 0 | 1 | 10/10days | 70,000¥ | R3 p.158 |  |
 | Harley-Davidson Scorpion | motorcycle | 4 | 120 | 6 | 2 | 1 | 2 | 2 | 0 | 0 | 2 | 2/24hrs | 13,500¥ | SR3 p.308 · R3 p.158 |  |
-| Hawker-Ridley HS-895 Skytruck | fixedwing | 5 | 320 | 22 | 9 | 0 | 3 | 3 | 0 | 1 | 42 | - | 1,131,250¥ | R3 p.178 |  |
+| Hawker-Ridley HS-895 Skytruck | fixedwing | 5 | 320 | 22 | 9 | 0 | 3 | 3 | 0 | 1 | 42 | - | 1,131,250¥ | R3 p.179 |  |
 | Honda Viking | motorcycle | 3 | 120 | 5 | 2 | 1 | 1 | 2 | 0 | 0 | 2 | 2/24hrs | 20,000¥ | R3 p.158 |  |
-| Honda-GM 3220 | car | 4 | 160 | 10 | 3 | 0 | 2 | 1 | 0 | 0 | 4 | 2/48hrs | 28,000¥ | R3 p.167 |  |
-| Honda-GM 3220 Turbo | car | 4 | 190 | 14 | 3 | 0 | 1 | 2 | 0 | 0 | 4 | 3/72hrs | 44,000¥ | R3 p.167 |  |
+| Honda-GM 3220 | car | 4 | 160 | 10 | 3 | 0 | 2 | 1 | 0 | 0 | 4 | 2/48hrs | 28,000¥ | R3 p.168 |  |
+| Honda-GM 3220 Turbo | car | 4 | 190 | 14 | 3 | 0 | 1 | 2 | 0 | 0 | 4 | 3/72hrs | 44,000¥ | R3 p.168 |  |
 | Hughes Airstar | helicopter | 4 | 200 | 16 | 7 | 6 | 3 | 4 | 0 | 1 | 11 | n/a | 1,330,500¥ | R3 p.184 |  |
 | Hughes WK-2 | helicopter | 5 | 190 | 14 | 4 | 0 | 3 | 3 | 0 | 1 | 2 | 13/13 Days | 257,500¥ | SR3 p.310 · R3 p.184 |  |
 | Hyundai Offroader | motorcycle | 2 | 90 | 4 | 2 | 0 | 4 | 1 | 0 | 0 | 2 | 2/24hrs | 13,000¥ | R3 p.159 |  |
@@ -128,54 +128,54 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Ilyushin-Greifswald Argus | fixedwing | 3 | 275 | 20 | 2 | 6 | 4 | 3 | 0 | 5 | 1 | 7/7Days | 200,000¥ | TSS p.6 |  |
 | Isdera Warp | car | 4 | 240 | 18 | 3 | 6 | 2 | 0 | 0 | 2 | 2 | 4/73hrs | 400,000¥ | TSS p.6 |  |
 | KM Jorgensen Class Merchantman | ship | 5 | 25 | 1 | 7 | 0 | 2 | 3 | 0 | 1 | 0 | - | 140,000,000¥ | R3 p.186 |  |
-| KM Triton Class Submarine | submarine | 5 | 30 | 1 | 7 | 3 | 5 | 3 | 0 | 2 | 0 | - | 435,000,000¥ | R3 p.188 |  |
-| KS Vaneyev Class Patrol Sub | submarine | 3 | 45 | 3 | 4 | 9 | 6 | 3 | 0 | 4 | 0 | - | 210,000,000¥ | R3 p.189 |  |
-| LAV-103 Striker Light Tank | military | 5 | 75 | 5 | 7 | 15 | 3 | 2 | 0 | 0 | 3 | 26/26days | 305,100¥ | R3 p.163 |  |
+| KM Triton Class Submarine | submarine | 5 | 30 | 1 | 7 | 3 | 5 | 3 | 0 | 2 | 0 | - | 435,000,000¥ | R3 p.189 |  |
+| KS Vaneyev Class Patrol Sub | submarine | 3 | 45 | 3 | 4 | 9 | 6 | 3 | 0 | 4 | 0 | - | 210,000,000¥ | R3 p.190 |  |
+| LAV-103 Striker Light Tank | military | 5 | 75 | 5 | 7 | 15 | 3 | 2 | 0 | 0 | 3 | 26/26days | 305,100¥ | R3 p.164 |  |
 | LAV-93 Devil Rat | military | 5 | 75 | 5 | 7 | 12 | 3 | 2 | 0 | 0 | 4 | 23/23days | 260,100¥ | R3 p.163 |  |
-| Land Rover Model 2046(Pickup) | car | 3 | 100 | 7 | 4 | 0 | 2 | 1 | 0 | 0 | 4 | 2/48hrs | 29,000¥ | R3 p.166 |  |
-| Land Rover Model 2046(Van) | car | 3 | 100 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 5 | 2/48hrs | 32,000¥ | R3 p.166 |  |
+| Land Rover Model 2046(Pickup) | car | 3 | 100 | 7 | 4 | 0 | 2 | 1 | 0 | 0 | 4 | 2/48hrs | 29,000¥ | R3 p.167 |  |
+| Land Rover Model 2046(Van) | car | 3 | 100 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 5 | 2/48hrs | 32,000¥ | R3 p.167 |  |
 | Lear-Cessna Platinum I | fixedwing | 4 | 330 | 24 | 6 | 0 | 4 | 3 | 0 | 2 | 5 | 15/15 days | 213,000¥ | R3 p.180 |  |
-| Lear-Cessna Platinum II | fixedwing | 4 | 800 | 40 | 6 | 0 | 3 | 4 | 0 | 2 | 4 | 26/26 days | 427,000¥ | R3 p.180 |  |
-| Leyland-Rover Trans(E Cl Bed) | car | 4 | 90 | 5 | 4 | 0 | 5 | 2 | 0 | 0 | 3 | 3/72hrs | 49,000¥ | R3 p.170 |  |
-| Leyland-Rover Trans(E Mini) | car | 4 | 90 | 5 | 4 | 0 | 5 | 2 | 0 | 0 | 5 | 3/72hrs | 52,000¥ | R3 p.170 |  |
-| Leyland-Rover Trans(E Pickup) | car | 4 | 90 | 5 | 4 | 0 | 5 | 2 | 0 | 0 | 3 | 3/72hrs | 49,000¥ | R3 p.170 |  |
-| Leyland-Rover Trans(G Cl Bed) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 4 | 3/72hrs | 51,000¥ | R3 p.170 |  |
-| Leyland-Rover Trans(G Mini) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 6 | 3/72hrs | 51,000¥ | R3 p.170 |  |
-| Leyland-Rover Trans(G Pickup) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 3/72hrs | 51,000¥ | R3 p.170 |  |
-| Leyland-Zil Tsarina(E) | car | 4 | 60 | 4 | 3 | 0 | 5 | 1 | 0 | 0 | 2 | 2/24hrs | 16,000¥ | R3 p.168 |  |
-| Leyland-Zil Tsarina(M) | car | 4 | 100 | 6 | 3 | 0 | 4 | 1 | 0 | 0 | 2 | 2/24hrs | 12,500¥ | R3 p.168 |  |
-| Lockheed Arrow HSCT | fixedwing | 6 | 2500 | 60 | 10 | 0 | 2 | 4 | 0 | 3 | 204 | NA | 8,275,000¥ | R3 p.178 |  |
-| Lockheed C-260 Transport | fixedwing | 6 | 600 | 35 | 9 | 12 | 2 | 3 | 0 | 1 | 5 | - | 5,876,500¥ | R3 p.178 |  |
+| Lear-Cessna Platinum II | fixedwing | 4 | 800 | 40 | 6 | 0 | 3 | 4 | 0 | 2 | 4 | 26/26 days | 427,000¥ | R3 p.181 |  |
+| Leyland-Rover Trans(E Cl Bed) | car | 4 | 90 | 5 | 4 | 0 | 5 | 2 | 0 | 0 | 3 | 3/72hrs | 49,000¥ | R3 p.171 |  |
+| Leyland-Rover Trans(E Mini) | car | 4 | 90 | 5 | 4 | 0 | 5 | 2 | 0 | 0 | 5 | 3/72hrs | 52,000¥ | R3 p.171 |  |
+| Leyland-Rover Trans(E Pickup) | car | 4 | 90 | 5 | 4 | 0 | 5 | 2 | 0 | 0 | 3 | 3/72hrs | 49,000¥ | R3 p.171 |  |
+| Leyland-Rover Trans(G Cl Bed) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 4 | 3/72hrs | 51,000¥ | R3 p.171 |  |
+| Leyland-Rover Trans(G Mini) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 6 | 3/72hrs | 51,000¥ | R3 p.171 |  |
+| Leyland-Rover Trans(G Pickup) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 3/72hrs | 51,000¥ | R3 p.171 |  |
+| Leyland-Zil Tsarina(E) | car | 4 | 60 | 4 | 3 | 0 | 5 | 1 | 0 | 0 | 2 | 2/24hrs | 16,000¥ | R3 p.169 |  |
+| Leyland-Zil Tsarina(M) | car | 4 | 100 | 6 | 3 | 0 | 4 | 1 | 0 | 0 | 2 | 2/24hrs | 12,500¥ | R3 p.169 |  |
+| Lockheed Arrow HSCT | fixedwing | 6 | 2500 | 60 | 10 | 0 | 2 | 4 | 0 | 3 | 204 | NA | 8,275,000¥ | R3 p.179 |  |
+| Lockheed C-260 Transport | fixedwing | 6 | 600 | 35 | 9 | 12 | 2 | 3 | 0 | 1 | 5 | - | 5,876,500¥ | R3 p.179 |  |
 | Lockheed-Chenowth LSV | car | 4 | 90 | 8 | 2 | 0 | 3 | 0 | 0 | 0 | 4 | 8/8days | 12,300¥ | R3 p.165 |  |
-| Lone Star Black Mariah USPTV | military | 4 | 100 | 4 | 4 | 9 | 2 | 2 | 0 | 0 | 3 | 12/12days | 115,000¥ | R3 p.170 |  |
+| Lone Star Black Mariah USPTV | military | 4 | 100 | 4 | 4 | 9 | 2 | 2 | 0 | 0 | 3 | 12/12days | 115,000¥ | R3 p.171 |  |
 | Lone Star Ford Americar | car | 4 | 105 | 8 | 3 | 3 | 2 | 2 | 0 | 1 | 4 | 8/8days | 38,500¥ | R3 p.165 |  |
 | Lone Star Honda-GM 3220 Turbo | car | 4 | 190 | 14 | 3 | 1 | 1 | 2 | 0 | 0 | 4 | 9/9days | 49,000¥ | R3 p.167 |  |
-| Lone Star SWAT Hovertruck | hovercraft | 4 | 120 | 8 | 4 | 6 | 2 | 3 | 0 | 0 | 7 | 17/17 days | 214,000¥ | R3 p.182 |  |
-| Luftschiffbau LA-2049 | airship | 3 | 200 | 10 | 8 | 4 | 3 | 2 | 0 | 1 | 3 | 16/16 days | 318,000¥ | R3 p.191 |  |
-| Luftschiffbau LA-2051-C | airship | 3 | 140 | 8 | 8 | 1 | 3 | 3 | 0 | 1 | 3 | 16/16 days | 310,000¥ | R3 p.191 |  |
+| Lone Star SWAT Hovertruck | hovercraft | 4 | 120 | 8 | 4 | 6 | 2 | 3 | 0 | 0 | 7 | 17/17 days | 214,000¥ | R3 p.183 |  |
+| Luftschiffbau LA-2049 | airship | 3 | 200 | 10 | 8 | 4 | 3 | 2 | 0 | 1 | 3 | 16/16 days | 318,000¥ | R3 p.192 |  |
+| Luftschiffbau LA-2051-C | airship | 3 | 140 | 8 | 8 | 1 | 3 | 3 | 0 | 1 | 3 | 16/16 days | 310,000¥ | R3 p.192 |  |
 | M-K Sperber Military Variant | helicopter | 4 | 350 | 32 | 5 | 9 | 5 | 3 | 0 | 6 | 2 | - | 1,380,000¥ | SOTA 2063 p.78 |  |
 | M-K Sperber Security Variant | helicopter | 4 | 350 | 32 | 5 | 5 | 4 | 3 | 0 | 5 | 2 | - | 1,123,250¥ | SOTA 2063 p.78 |  |
 | MF Akihito-Class Supercarrier | ship | 5 | 45 | 3 | 9 | 12 | 1 | 4 | 0 | 10 | 0 | - | 999,999,999¥ | R3 p.186 |  |
-| Marine Technologies Dolphin II | boat | 3 | 45 | 4 | 8 | 0 | 2 | 4 | 0 | 1 | 1 | 11/11days | 125,000¥ | R3 p.162 |  |
+| Marine Technologies Dolphin II | boat | 3 | 45 | 4 | 8 | 0 | 2 | 4 | 0 | 1 | 1 | 11/11days | 125,000¥ | R3 p.163 |  |
 | Mitsubishi Citycab | car | 3 | 90 | 5 | 2 | 3 | 6 | 4 | 3 | 2 | 1 | 2/24hrs | 75,000¥ | TSS p.6 |  |
 | Mitsubishi Nightsky | car | 4 | 120 | 8 | 4 | 2 | 2 | 4 | 0 | 1 | 8 | 13/13days | 171,200¥ | R3 p.164 |  |
-| Mitsubishi Runabout | car | 4 | 75 | 5 | 3 | 0 | 5 | 1 | 0 | 0 | 1 | 2/24hrs | 12,200¥ | R3 p.168 |  |
+| Mitsubishi Runabout | car | 4 | 75 | 5 | 3 | 0 | 5 | 1 | 0 | 0 | 1 | 2/24hrs | 12,200¥ | R3 p.169 |  |
 | Mitsuhama Anago(security) | submarine | 3 | 35 | 4 | 2 | 0 | 9 | 1 | 1 | 1 | 2 | 8/8 Days | 15,000¥ | R3 p.189 |  |
 | Mitsuhama Anago(standard) | submarine | 3 | 35 | 4 | 2 | 0 | 9 | 1 | 1 | 1 | 2 | 2/24 hrs | 13,750¥ | R3 p.186 |  |
 | Moonlight Aerospace Avenger | fixedwing | 4 | 200 | 21 | 2 | 4 | 6 | 2 | 0 | 1 | 1 | 3/72 hrs | 50,000¥ | R3 p.181 |  |
-| Mostrans KVP-14T(passenger) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 11 | 8/8 days | 143,000¥ | R3 p.182 |  |
-| Mostrans KVP-14T(standard) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 7/7 days | 124,000¥ | R3 p.182 |  |
-| N-C Bergen(tractor) | car | 3 | 90 | 2 | 8 | 6 | 1 | 4 | 0 | 2 | 6 | - | 750,000¥ | R3 p.192 |  |
-| N-C Bergen(trailer) | car | 0 | 0 | 0 | 8 | 3 | 3 | 0 | 0 | 0 | 2 | 10/10 days | 227,000¥ | R3 p.192 |  |
+| Mostrans KVP-14T(passenger) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 11 | 8/8 days | 143,000¥ | R3 p.183 |  |
+| Mostrans KVP-14T(standard) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 7/7 days | 124,000¥ | R3 p.183 |  |
+| N-C Bergen(tractor) | car | 3 | 90 | 2 | 8 | 6 | 1 | 4 | 0 | 2 | 6 | - | 750,000¥ | R3 p.193 |  |
+| N-C Bergen(trailer) | car | 0 | 0 | 0 | 8 | 3 | 3 | 0 | 0 | 0 | 2 | 10/10 days | 227,000¥ | R3 p.193 |  |
 | NT Vodianoi Assault Craft | boat | 4 | 150 | 10 | 5 | 6 | 4 | 3 | 0 | 4 | 7 | 25/25days | 489,600¥ | SOTA 2063 p.78 |  |
 | NT Vodianoi Personnel Carrier | boat | 4 | 150 | 10 | 5 | 6 | 4 | 3 | 0 | 4 | 7 | 24/24days | 468,600¥ | SOTA 2063 p.78 |  |
-| Nissan-Holden Brumby | car | 4 | 100 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 19,000¥ | R3 p.166 |  |
+| Nissan-Holden Brumby | car | 4 | 100 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 19,000¥ | R3 p.167 |  |
 | Nizhinyi BMV-2 | military | 3 | 250 | 40 | 6 | 9 | 3 | 2 | 0 | 4 | 7 | NA | 1,844,750¥ | SOTA 2063 p.78 |  |
 | Northrup Mosquito PRC-51F | helicopter | 2 | 120 | 18 | 2 | 3 | 5 | 2 | 0 | 4 | 1 | 4/4Days | 250,000¥ | TSS p.6 |  |
 | Northrup Wasp PRC-42B | helicopter | 3 | 130 | 15 | 3 | 0 | 3 | 0 | 0 | 2 | 1 | 9/9 days | 54,000¥ | SR3 p.311 · R3 p.184 |  |
-| Northrup Wasp PRC-42F | helicopter | 3 | 130 | 15 | 3 | 2 | 4 | 0 | 0 | 2 | 1 | 10/10 Days | 72,000¥ | R3 p.183 |  |
-| Northrup YellowJacket PRC44B | helicopter | 4 | 130 | 15 | 3 | 0 | 3 | 0 | 0 | 2 | 1 | 9/9 days | 52,000¥ | R3 p.183 |  |
-| Northrup YellowJacket PRC44F | helicopter | 4 | 130 | 15 | 3 | 2 | 4 | 0 | 0 | 2 | 1 | 10/10 Days | 76,000¥ | R3 p.183 |  |
+| Northrup Wasp PRC-42F | helicopter | 3 | 130 | 15 | 3 | 2 | 4 | 0 | 0 | 2 | 1 | 10/10 Days | 72,000¥ | R3 p.184 |  |
+| Northrup YellowJacket PRC44B | helicopter | 4 | 130 | 15 | 3 | 0 | 3 | 0 | 0 | 2 | 1 | 9/9 days | 52,000¥ | R3 p.184 |  |
+| Northrup YellowJacket PRC44F | helicopter | 4 | 130 | 15 | 3 | 2 | 4 | 0 | 0 | 2 | 1 | 10/10 Days | 76,000¥ | R3 p.184 |  |
 | Pontiac Stratocruiser | car | 3 | 150 | 10 | 3 | 0 | 3 | 2 | 0 | 0 | 4 | 2/24hrs | 30,000¥ | TSS p.6 |  |
 | Renault-Fiat Eurovan(Camper) | car | 4 | 105 | 6 | 4 | 0 | 2 | 2 | 0 | 0 | 5 | 3/72hrs | 53,000¥ | R3 p.171 |  |
 | Renault-Fiat Eurovan(Cov. Bed) | car | 4 | 105 | 6 | 4 | 0 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 34,000¥ | R3 p.171 |  |
@@ -183,7 +183,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Renault-Fiat Mulipla | car | 4 | 90 | 6 | 3 | 0 | 4 | 1 | 0 | 0 | 4 | 2/24hrs | 10,000¥ | TSS p.6 |  |
 | Renraku Tendai LAV | fixedwing | 4 | 700 | 30 | 7 | 15 | 3 | 4 | 4 | 8 | 15 | - | 20,000,000¥ | TSS p.6 |  |
 | Rolls-Royce Phaeton | car | 4 | 140 | 8 | 4 | 4 | 2 | 4 | 0 | 1 | 9 | 15/15days | 218,800¥ | R3 p.164 |  |
-| Rolls-Royce Prairie Cat | car | 3 | 120 | 4 | 4 | 4 | 2 | 3 | 0 | 1 | 6 | 10/10days | 113,400¥ | R3 p.164 |  |
+| Rolls-Royce Prairie Cat | car | 3 | 120 | 4 | 4 | 4 | 2 | 3 | 0 | 1 | 6 | 10/10days | 113,400¥ | R3 p.165 |  |
 | Rover Ascot | car | 3 | 90 | 9 | 3 | 6 | 5 | 2 | 0 | 0 | 2 | 3/72hrs | 50,000¥ | TSS p.6 |  |
 | Rover Journeyman | car | 3 | 125 | 7 | 3 | 0 | 3 | 3 | 0 | 0 | 4 | 2/24hrs | 50,000¥ | TSS p.6 |  |
 | Ruhr. Falkener Air Defense APC | military | 4 | 90 | 7 | 7 | 6 | 4 | 2 | 0 | 8 | 4 | 31/1month | 619,600¥ | SOTA 2063 p.78 |  |
@@ -195,32 +195,32 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | S Snowglide | motorcycle | 0 | 70 | 3 | 2 | 0 | 5 | 0 | 0 | 0 | 2 | 2/24hrs | 28,600¥ | Target: Wastelands p.133 |  |
 | S-D Kreuzritter Propelled Gun | military | 5 | 75 | 6 | 7 | 6 | 2 | 3 | 0 | 2 | 5 | 14/14days | 279,400¥ | SOTA 2063 p.78 |  |
 | Saab Dynamit 778 TI | car | 4 | 250 | 15 | 3 | 0 | 1 | 3 | 0 | 1 | 3 | 5/5days | 92,000¥ | R3 p.167 |  |
-| Saeder-Kruppp D.J. Locker | submarine | 3 | 15 | 3 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 10/10 days | 193,000¥ | R3 p.188 |  |
-| Samuvani-Criscraft Otter | car | 4 | 45 | 6 | 5 | 0 | 3 | 2 | 0 | 1 | 2 | 2/48hrs | 32,500¥ | SR3 p.309 · R3 p.161 |  |
+| Saeder-Krupp D.J. Locker | submarine | 3 | 15 | 3 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 10/10 days | 193,000¥ | R3 p.189 |  |
+| Samuvani-Criscraft Otter | car | 4 | 45 | 6 | 5 | 0 | 3 | 2 | 0 | 1 | 2 | 2/48hrs | 32,500¥ | SR3 p.309 · R3 p.162 |  |
 | Sendako Marlin | boat | 3 | 30 | 3 | 3 | 0 | 6 | 0 | 0 | 0 | 3 | 2/24hrs | 18,750¥ | SR3 p.309 · R3 p.160 |  |
 | Shiawase Aohana-Class Frigate | ship | 4 | 45 | 4 | 4 | 3 | 2 | 4 | 0 | 6 | 0 | - | 116,000,000¥ | R3 p.186 |  |
-| Silkorsky-Bell Red Ranger | hovercraft | 3 | 270 | 16 | 3 | 2 | 2 | 3 | 0 | 1 | 2 | 17/17 days | 336,000¥ | R3 p.181 |  |
+| Silkorsky-Bell Red Ranger | hovercraft | 3 | 270 | 16 | 3 | 2 | 2 | 3 | 0 | 1 | 2 | 17/17 days | 336,000¥ | R3 p.182 |  |
 | Surfstar Marine Seacop | boat | 3 | 90 | 7 | 3 | 1 | 3 | 2 | 0 | 0 | 3 | 15/15days | 170,000¥ | R3 p.160 |  |
 | Suzuki Aurora | motorcycle | 2 | 210 | 11 | 2 | 0 | 2 | 1 | 0 | 0 | 1 | 2/24hrs | 18,100¥ | R3 p.159 |  |
 | Suzuki Watersport(E) | boat | 2 | 30 | 4 | 2 | 0 | 5 | 0 | 0 | 1 | 1 | 2/24hrs | 11,000¥ | R3 p.162 |  |
 | Suzuki Watersport(G) | boat | 2 | 45 | 7 | 2 | 0 | 3 | 0 | 0 | 1 | 1 | 2/24hrs | 10,000¥ | R3 p.162 |  |
 | Thundercloud Pinto | motorcycle | 4 | 85 | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 3 | 2/48hrs | 35,000¥ | R3 p.158 |  |
 | Toyota Elite | car | 4 | 120 | 12 | 3 | 0 | 2 | 4 | 0 | 1 | 4 | 8/8days | 66,400¥ | R3 p.165 |  |
-| Toyota Gopher | car | 4 | 105 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 29,500¥ | R3 p.166 |  |
+| Toyota Gopher | car | 4 | 105 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 29,500¥ | R3 p.167 |  |
 | U-D Semaphore Command Center | military | 4 | 90 | 7 | 7 | 6 | 4 | 4 | 0 | 7 | 6 | NA | 1,196,500¥ | SOTA 2063 p.78 |  |
 | USS New Hampshire Attack Sub | submarine | 4 | 50 | 4 | 5 | 9 | 7 | 4 | 0 | 7 | 0 | - | 860,000,000¥ | R3 p.188 |  |
-| V-W Superkombi III | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 7 | 3/72hrs | 46,300¥ | R3 p.171 |  |
-| V-W Superkombi III(Cov. Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 3 | 3/72hrs | 47,700¥ | R3 p.171 |  |
-| V-W Superkombi III(Flat Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 2 | 3/72hrs | 42,700¥ | R3 p.171 |  |
-| V-W Superkombi III(Pickup) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 3 | 3/72hrs | 42,200¥ | R3 p.171 |  |
-| V-W Superkombi III(RV) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 6 | 3/72hrs | 50,300¥ | R3 p.171 |  |
+| V-W Superkombi III | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 7 | 3/72hrs | 46,300¥ | R3 p.172 |  |
+| V-W Superkombi III(Cov. Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 3 | 3/72hrs | 47,700¥ | R3 p.172 |  |
+| V-W Superkombi III(Flat Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 2 | 3/72hrs | 42,700¥ | R3 p.172 |  |
+| V-W Superkombi III(Pickup) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 3 | 3/72hrs | 42,200¥ | R3 p.172 |  |
+| V-W Superkombi III(RV) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 6 | 3/72hrs | 50,300¥ | R3 p.172 |  |
 | Volkswagen Beetle III | car | 3 | 90 | 5 | 3 | 0 | 6 | 2 | 0 | 0 | 2 | 2/24hrs | 12,000¥ | TSS p.6 |  |
-| Volkswagen Elektro | car | 4 | 75 | 4 | 3 | 0 | 5 | 0 | 0 | 0 | 1 | 2/24hrs | 10,000¥ | R3 p.168 |  |
+| Volkswagen Elektro | car | 4 | 75 | 4 | 3 | 0 | 5 | 0 | 0 | 0 | 1 | 2/24hrs | 10,000¥ | R3 p.169 |  |
 | Volkswagen Mayfly | car | 3 | 75 | 3 | 3 | 0 | 6 | 1 | 0 | 0 | 2 | 2/24hrs | 6,000¥ | TSS p.6 |  |
-| Vulkan Delphin RQ7(patrol) | boat | 5 | 50 | 3 | 6 | 9 | 7 | 2 | 0 | 5 | 4 | - | 1,262,000¥ | R3 p.188 |  |
-| Vulkan Delphin RQ7(standard) | boat | 4 | 50 | 3 | 6 | 2 | 8 | 2 | 0 | 1 | 4 | 27/27 days | 546,000¥ | R3 p.188 |  |
-| Vulkan Electronaut | submarine | 3 | 15 | 4 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 3/3 days | 45,000¥ | R3 p.188 |  |
+| Vulkan Delphin RQ7(patrol) | boat | 5 | 50 | 3 | 6 | 9 | 7 | 2 | 0 | 5 | 4 | - | 1,262,000¥ | R3 p.189 |  |
+| Vulkan Delphin RQ7(standard) | boat | 4 | 50 | 3 | 6 | 2 | 8 | 2 | 0 | 1 | 4 | 27/27 days | 546,000¥ | R3 p.189 |  |
+| Vulkan Electronaut | submarine | 3 | 15 | 4 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 3/3 days | 45,000¥ | R3 p.190 |  |
 | Yamaha Rapier | motorcycle | 3 | 195 | 10 | 2 | 0 | 2 | 1 | 0 | 0 | 1 | 2/24hrs | 14,200¥ | SR3 p.308 · R3 p.159 |  |
 | Zemlya Poltava Swordsman(AME) | boat | 4 | 30 | 3 | 5 | 0 | 5 | 2 | 0 | 1 | 5 | 3/72hrs | 58,375¥ | R3 p.161 |  |
-| Zemlya Poltava Swordsman(P.O.) | boat | 4 | 90 | 6 | 5 | 0 | 3 | 2 | 0 | 1 | 5 | 2/48hrs | 37,000¥ | R3 p.161 |  |
-| Zemlya-Poltava Swordsman | boat | 4 | 75 | 5 | 5 | 0 | 3 | 2 | 0 | 1 | 5 | 2/48hrs | 29,000¥ | R3 p.161 |  |
+| Zemlya Poltava Swordsman(P.O.) | boat | 4 | 90 | 6 | 5 | 0 | 3 | 2 | 0 | 1 | 5 | 2/48hrs | 37,000¥ | R3 p.162 |  |
+| Zemlya-Poltava Swordsman | boat | 4 | 75 | 5 | 5 | 0 | 3 | 2 | 0 | 1 | 5 | 2/48hrs | 29,000¥ | R3 p.162 |  |

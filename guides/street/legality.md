@@ -171,8 +171,9 @@ Equipment**: **4,000¥** for possession. The number **8** is the officer's targe
 ## In the Foundry system
 
 {: .note }
-> The system follows the *warn, never refuse* rule. **🛒 Buy gear** reads an item's code and
-> opens on **"At the store"** only for an item the book calls Legal. **⚖ Street** on the character
+> The system follows the *warn, never refuse* rule. **🛒 Buy gear** reads each item's code and
+> sorts the cart itself: Legal items, and those whose Availability is Always, go to the store and the rest
+> through a contact. The GM can override that. **⚖ Street** on the character
 > sheet has the GM's **officer check** (with the fine for the code's category, stated and never
 > deducted), a forged-ID check, permit applications (a held permit is −2 Availability in Buy gear)
 > and fencing. The character's SIN is a field on the Bio tab.

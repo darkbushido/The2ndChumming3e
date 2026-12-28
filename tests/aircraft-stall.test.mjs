@@ -12,6 +12,7 @@
  *
  * ⚠ Calls go through `PackFixes070.x(…)` / `StallSpeed.x(…)`, never a destructured copy, so the mutants can bite.
  */
+import { PAGE_ROWS } from '../scripts/data/book-pages-0-10-0.mjs';
 import { R3_VEHICLE_FIXES } from '../scripts/data/pack-corrections-0-10-0.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -67,7 +68,8 @@ export async function run(t) {
   // Every aircraft row in the table is in the packs with the stored pair, and no other vehicle claims a stall speed.
   for (const [n, stall, max, page] of AIRCRAFT_STALL) {
     // The 0.7.0 table keys the SHIPPED name; TODO 240 (0.10.0) renamed "A", "P" and "Lockheed" in the packs.
-    const d = find(R3_VEHICLE_FIXES.find(r => r.from === n && r.page === page)?.to ?? n, page);
+    const now = R3_VEHICLE_FIXES.find(r => r.from === n && r.page === page)?.to ?? n;
+    const d = find(now, PAGE_ROWS.find(r => r.name === now && r.from === page)?.to ?? page);   // …and 0.10.0 corrected some pages
     t.ok(`${n}: in the packs`, !!d);
     if (!d) continue;
     t.is(`${n}: stall ${stall}, max ${max}`,

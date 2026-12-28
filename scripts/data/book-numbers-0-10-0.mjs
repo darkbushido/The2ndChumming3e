@@ -16,6 +16,7 @@
  * Pure — no Foundry.
  */
 import { applyRows } from './book-corrections-092.mjs';
+import { PAGE_ROWS } from './book-pages-0-10-0.mjs';
 import { VmDescriptions } from './vehicle-matrix-descriptions.mjs';
 import { WareDescriptions } from './ware-descriptions.mjs';
 import { WeaponDescriptions } from './weapon-descriptions.mjs';
@@ -117,10 +118,10 @@ export const ROWS = [
   { name: 'KM Triton Class Submarine', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.base', from: 0, to: 5 },
   { name: 'KM Triton Class Submarine', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.value', from: 5, to: 3 },
   { name: 'KM Triton Class Submarine', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.base', from: 5, to: 3 },
-  { name: 'Saeder-Kruppp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.value', from: 0, to: 8 },
-  { name: 'Saeder-Kruppp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.base', from: 0, to: 8 },
-  { name: 'Saeder-Kruppp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.value', from: 6, to: 2 },
-  { name: 'Saeder-Kruppp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.base', from: 6, to: 2 },
+  { name: 'Saeder-Krupp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.value', from: 0, to: 8 },
+  { name: 'Saeder-Krupp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.base', from: 0, to: 8 },
+  { name: 'Saeder-Krupp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.value', from: 6, to: 2 },
+  { name: 'Saeder-Krupp D.J. Locker', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.base', from: 6, to: 2 },
   { name: 'Vulkan Delphin RQ7(standard)', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.value', from: 0, to: 8 },
   { name: 'Vulkan Delphin RQ7(standard)', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.sig.base', from: 0, to: 8 },
   { name: 'Vulkan Delphin RQ7(standard)', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.autonav.value', from: 6, to: 2 },
@@ -233,6 +234,8 @@ export const ROWS = [
   { name: 'Intoxication', type: 'spell', bookPage: 'mits.142', field: 'target', from: 'B(T)', to: 'B(R)' },
   { name: 'Flame Aura', type: 'spell', bookPage: 'mits.147', field: 'range', from: 'LOS(A)', to: 'LOS' },
   { name: 'Glue', type: 'spell', bookPage: 'mits.147', field: 'range', from: 'LOS(A)', to: 'LOS' },
+  // Book pages — the row's own page (0.10.0 rules check)
+  ...PAGE_ROWS,
 ];
 
 const BY_NAME = new Map();

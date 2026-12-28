@@ -120,7 +120,7 @@ Colour (flavour) + **Security Threshold**. A hack needs successes **≥ Threshol
 ### User modes  · *MDF p.10, p.27*
 | Mode | Initiative | Biofeedback | Dumpshock |
 |------|-----------|-------------|-----------|
-| Tortoise (TRM) | **meat world** | Immune | — |
+| Tortoise (TRM) | **meat world** | Immune (Orthodox too, SR3 p.208: `OrthodoxMode.isShockImmune`; black IC hits the icon only) | — |
 | AR | **meat world** | Immune | — |
 | VR-Cold | **meat world** | Stun overflow | Stun |
 | VR-Hot | Matrix (Response) | Physical | Physical |

@@ -24,8 +24,9 @@ export async function run(t) {
   const desc = m => `<p><strong>Mount:</strong> ${m}</p>`;
   t.is('a blank mount takes the description line', ItemMods.mountFill({ type: 'gear', name: 'Silencer (Weapon)', system: { mount: '', description: desc('Barrel') } }), 'Barrel');
   t.is('…never over a typed one', ItemMods.mountFill({ type: 'gear', name: 'Silencer (Weapon)', system: { mount: 'Top', description: desc('Barrel') } }), null);
-  t.is('an imaging scope is Top/Under whatever its line says (Q3)', ItemMods.mountFill({ type: 'gear', name: 'Imaging Scope (Weapon) [2]', system: { description: desc('Top') } }), 'Top/Under');
-  t.is('…and filling it keeps both mounts', ItemMods.mountsOf({ type: 'gear', name: 'Imaging Scope', system: { mount: 'Top/Under' } }).join('/'), 'Top/Under');
+  t.is('an imaging scope is Top whatever its line says (SR3 p.280)', ItemMods.mountFill({ type: 'gear', name: 'Imaging Scope (Weapon) [2]', system: { description: desc('Top/Under') } }), 'Top');
+  t.is('a rangefinder is Top/Under (CC p.82)', ItemMods.mountFill({ type: 'gear', name: 'Rangefinder (Weapon)', system: { description: desc('Top') } }), 'Top/Under');
+  t.is('…and filling it keeps both mounts', ItemMods.mountsOf({ type: 'gear', name: 'Rangefinder', system: { mount: 'Top/Under' } }).join('/'), 'Top/Under');
   t.is('no line, nothing to fill', ItemMods.mountFill({ type: 'gear', name: 'Medkit', system: { description: '<p>x</p>' } }), null);
   t.is('only gear', ItemMods.mountFill({ type: 'firearm', name: 'Gun', system: { description: desc('Top') } }), null);
   const unfilled = [];
@@ -33,6 +34,10 @@ export async function run(t) {
   for (const pack of readdirSync(join(ROOT, 'packs-src'))) {
     for (const [k, d] of readSourceDir(join(ROOT, 'packs-src', pack))) if (/^!(items|actors\.items)!/.test(k)) walk(d);
   }
+  const lowScopes = [];
+  const scopes = o => { if (!o || typeof o !== 'object') return; if (/^Imaging Scope/.test(o.name ?? '') && o.system?.mount && o.system.mount !== 'Top') lowScopes.push(o.name); Object.values(o).forEach(scopes); };
+  for (const pack of readdirSync(join(ROOT, 'packs-src'))) for (const [, d] of readSourceDir(join(ROOT, 'packs-src', pack))) scopes(d);
+  t.eq('no shipped imaging scope, loose or fitted to a gun, takes the under mount', lowScopes, []);
   t.eq('every shipped weapon mod has its mount filled (tools/fill-mod-mounts.mjs)', unfilled, []);
   t.ok('the gear builder fills it too, so a regeneration keeps it', /ItemMods\.mountFill\(d\)/.test(read('tools/build-default-gear.mjs')));
 

@@ -349,8 +349,8 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | AV Mortar Round B | 16D | 3 | rounds | 4 | 18/3wks | 250¥ | CC p.43 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Rnds | (See Rules) | 8 | rounds | 0.1 | 16/2wks | 200¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | Anti-Personnel Mine | As grenade | 8 | rounds | 2 | As grenade | 10¥ | CC p.42 | A mine whose charge equals any grenade type. |
-| Anti-Personnel Missile | 16D |  | rounds | 2.25 | 12/14 days | 2,500¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
-| Anti-Personnel Rocket | 16D |  | rounds | 2 | 8/14 days | 1,000¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Anti-Personnel Missile | 16D |  | rounds | 2.25 | 12/14 days | 2,500¥ | SR3 p.281 | An anti-personnel charge follows the flechette rules: the Damage Level goes up one step against an unarmoured target, but armour counts the higher of double Impact or normal Ballistic. |
+| Anti-Personnel Rocket | 16D |  | rounds | 2 | 8/14 days | 1,000¥ | SR3 p.281 | An anti-personnel charge follows the flechette rules: the Damage Level goes up one step against an unarmoured target, but armour counts the higher of double Impact or normal Ballistic. |
 | Anti-Vehicle Mine | 12D | 6 | rounds | 5 | 10/1wk | 500¥ | CC p.42 | A mine using the anti-vehicle ammunition rules. |
 | Anti-Vehicle Missile | 16D |  | rounds | 3.25 | 12/14 days | 5,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Anti-Vehicle Rocket | 16D |  | rounds | 3 | 8/14 days | 2,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |

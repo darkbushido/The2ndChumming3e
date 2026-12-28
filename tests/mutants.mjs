@@ -828,10 +828,18 @@ export const MUTANTS = [
       && /^stock\b/i.test(String(mod?.name ?? '')) ? 'a rifle has its own stock' : null),
   },
   {
-    id:     'imaging-scope-top-only',
+    id:     'imaging-scope-under-barrel',
     suite:  'item-mods',
     ...ITEMMODS, method: 'mountsOf',
-    was:    'an imaging scope or rangefinder went on top only, as its text says; ruled 2026-11-07: top or under (CC p.82)',
+    was:    'an imaging scope went on top or under; SR3 p.280: "may only be top-mounted" (the maintainer, 2026-12-27)',
+    impl:   mod => (/^(imaging scope|rangefinder)/i.test(mod?.name ?? '') ? ['Top', 'Under'] : String(mod?.system?.mount || /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1] || '')
+      .split('/').map(s => s.trim()).map(s => ['Top', 'Under', 'Barrel'].find(m => m.toLowerCase() === s.toLowerCase())).filter(Boolean)),
+  },
+  {
+    id:     'rangefinder-top-only',
+    suite:  'item-mods',
+    ...ITEMMODS, method: 'mountsOf',
+    was:    'a rangefinder went on top only, as its text says; ruled 2026-11-07: top or under (CC p.82)',
     impl:   mod => String(mod?.system?.mount || /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1] || '')
       .split('/').map(s => s.trim()).map(s => ['Top', 'Under', 'Barrel'].find(m => m.toLowerCase() === s.toLowerCase())).filter(Boolean),
   },
@@ -12931,6 +12939,16 @@ MUTANTS.push(
     was:    'A heading with a drag handle in front of it (Firearms) showed no page: the text was matched from its first character (seen live 2026-12-27).',
     module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'headingKey',
     impl:   text => ['Firearms', 'Sorcery'].find(k => String(text).trim().startsWith(k)),
+  },
+  {
+    id: 'orthodox-tortoise-hurt', suite: 'orthodox-mode', ...ORTHOMODE, method: 'isShockImmune',
+    was: 'a tortoise user was still offered dump shock and black IC damage; SR3 p.208 says they cannot be hurt by either',
+    impl: () => false,
+  },
+  {
+    id: 'vehicle-type-restore-exact-page', suite: 'vehicle-types', ...VEHTYPES, method: 'restoredType',
+    was: 'once the packs carried the corrected pages, an owned copy with the old page would not have got its type back',
+    impl: (actor, entries) => entries.find(e => e.name === actor.name && e.bookPage === actor.system?.bookPage)?.type ?? '',
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
