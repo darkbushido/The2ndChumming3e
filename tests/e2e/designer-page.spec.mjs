@@ -107,3 +107,19 @@ test('vehicle gyro-stabilization: 1,000¥, 15 Design Points a level, load = rati
   expect(await price() - list).toBe(1000);
   await book.locator('[data-blevel="0"]').selectOption('4'); await settled(page); expect(await price() - list, 'rating 4').toBe(4000);
 });
+
+test('the Weapon tab\'s shop: chips with a drawing and a count, cards with their facts, shelves, and a stock on a rifle (LIVE-CHECKS.md §87)', async ({ page }) => {
+  await open(page); const root = page.locator('#weapon-root');
+  const chips = await root.locator('[data-wtype]').evaluateAll(l => l.map(c => [c.textContent.replace(/\s+/g, ' ').trim(), !!c.querySelector('svg, img')])); console.log('ZCHIPS', JSON.stringify(chips));
+  for (const n of ['Pistols', 'SMGs', 'Rifles', 'Shotguns', 'Heavy weapons', 'Launchers', 'Melee', 'Other']) expect(chips.find(c => new RegExp(`${n} \\d+$`).test(c[0]))?.[1], `${n}: a drawing and a count`).toBe(true);
+  const total = await page.evaluate(async () => Object.values((await (await fetch('catalogue.json')).json()).items).filter(i => i.kind === 'melee').length); expect(chips.find(c => /Melee/.test(c[0]))[0]).toContain(String(total));
+  const cards = () => root.locator('[data-wbase]').evaluateAll(l => l.map(c => ({ art: !!c.querySelector('svg, img'), text: c.textContent.replace(/\s+/g, ' ').trim() })));
+  await root.locator('[data-wtype]', { hasText: 'Melee' }).click(); await settled(page); const melee = await cards(); expect(melee.length).toBeGreaterThan(20); expect(melee.filter(c => !/Dmg.*Reach.*Conc/.test(c.text))).toEqual([]);
+  await root.locator('[data-wtype]', { hasText: 'Pistols' }).click(); await settled(page); const guns = await cards(); console.log('ZCARD', guns[0].text); expect(guns.filter(c => !c.art || !/[a-z][a-z0-9]*\.\d+/.test(c.text))).toEqual([]); expect(guns.some(c => /Heavy pistol · one hand · smartgun/i.test(c.text))).toBe(true);
+
+  await root.locator('[data-wtype]', { hasText: 'Rifles' }).click(); await settled(page); await root.locator('[data-wbase]', { hasText: 'AK-97' }).or(root.locator('[data-wbase]', { hasText: 'AK-47' })).first().click(); await settled(page);
+  const shelves = await root.locator('[data-wshelf]').evaluateAll(l => l.map(c => [c.textContent.replace(/\s+/g, ' ').trim(), !!c.querySelector('svg, img')])); console.log('ZSHELF', JSON.stringify(shelves)); expect(shelves).toHaveLength(4); for (const [i, n] of ['Top', 'Barrel', 'Under', 'No mount'].entries()) expect(shelves[i][0]).toMatch(new RegExp(`${n}.*\\d`, 'i'));
+  await root.locator('[data-wshelf]').nth(3).click(); await settled(page); const stock = root.locator('.vd-mod', { hasText: 'Stock (Rigid' }); await expect(stock).toHaveCount(0); expect(flat(await root.innerText())).toMatch(/Show the ones that don't fit \(\d+ hidden\)/);
+  await root.locator('.vd-wall-mods').check(); await settled(page); await expect(stock).toHaveClass(/vd-misfit/); expect(flat(await stock.innerText())).toMatch(/own stock/); await stock.locator('[data-wadd-mod]').click(); await settled(page); await expect(root.locator('.vd-cart-name', { hasText: 'Stock (Rigid' })).toHaveCount(1);
+  await root.locator('[data-wstep="4"]').first().click(); await settled(page); expect(flat(await root.innerText())).toMatch(/Left out/);
+});

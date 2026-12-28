@@ -7,7 +7,7 @@ nav_order: 7
 {: .no_toc }
 
 **[Open the Gear Designer](https://darkbushido.github.io/The2ndChumming3e/designer/latest/)** — a web page
-for building a customised weapon or vehicle away from the table, then bringing it into
+for building a customised weapon, vehicle, armour or cyberdeck away from the table, then bringing it into
 The 2nd Chumming in Foundry with one paste. Each release publishes its own frozen copy
 at `designer/<version>/` (for example `designer/v0.9.0/`); `designer/latest/` is the newest.
 
@@ -22,8 +22,8 @@ So a price you see on the page is the price Foundry will work out, for the versi
 system that page came from. It shows names, numbers and page references only; read the
 book for how a piece of gear works.
 
-The page has two tabs: **🔫 Weapon** and **🚗 Vehicle (R3R)**. Every design ends on a price
-step with two buttons: **🔗 Copy link** and **💾 Download JSON**.
+The page has five tabs: **🔫 Weapon**, **🚗 Vehicle (R3R)**, **🛡 Armour**, **💻 Deck** and **📀 Program**. Every
+design ends with two buttons: **🔗 Copy link** and **💾 Download JSON**.
 
 ## The Weapon tab
 

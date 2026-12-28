@@ -3014,6 +3014,22 @@ export const MUTANTS = [
       : acted?.['buy:negotiate'] ? { negotiate: 'Already haggled.', pay: null } : { negotiate: null, pay: null }),
   },
   {
+    id:     'boat-design-had-an-off-road-handling',
+    suite:  'vehicle-design',
+    module: '../scripts/data/vehicle-design.mjs', klass: 'VehicleDesign', method: 'handling',
+    was:    'found by the designer sweep 2026-12-28: a chassis with one Handling figure (a boat) showed "NaN" for off-road Handling in the '
+          + 'tuning table, and the designer sold an improvement to it that nothing uses',
+    impl:   text => { const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(text)); const n = Number(text); return m ? { on: +m[1], off: +m[2] } : text != null && Number.isFinite(n) ? { on: n, off: n } : null; },
+  },
+  {
+    id:     'modded-buy-no-level-for-host-priced-mods',
+    suite:  'modded-buy',
+    module: '../scripts/data/mod-catalog.mjs', klass: 'ModCatalog', method: 'levelRange',
+    was:    'reported by a live check 2026-12-28: Buy modded offered a level only for mods with a printed price list, so drive-by-wire, '
+          + 'turbocharging and the suspensions (priced from the vehicle, R3R pp.126-135) could only be bought at level 1',
+    impl:   () => null,
+  },
+  {
     id:     'modded-buy-mods-priced-only-as-printed',
     suite:  'modded-buy',
     module: '../scripts/data/modded-buy.mjs', klass: 'ModdedBuy', method: 'quote',

@@ -47,6 +47,13 @@ export async function run(t) {
   t.is('drive-by-wire 2 is 25% of the price a level: ¥50,000', v.lines[1].cost, 50000);
   t.is('…worked out from the host', v.lines[1].basis, 'host');
   t.is('the total', v.total, 150000);
+  const lv = (name, rating) => ModdedBuy.levels({ name, type: 'vehiclemod', system: { rating } })?.join() ?? null;
+  t.is('drive-by-wire offers levels 1-3, though it has no printed price list (R3R p.129)', lv('Drive-by-Wire System (Vehicle)', 1), '1,2,3');
+  t.is('…improved suspension 1-2 (p.129)', lv('Improved Suspension (Vehicle)', 1), '1,2');
+  t.is('…turbocharging, whose maximum depends on the vehicle (p.126), 1-6', lv('Turbocharging/Superconductive Drive (Vehicle)', 1), '1,2,3,4,5,6');
+  t.is('…a mod with no level offers none', lv('Roll Bars (Vehicle)', 0), null);
+  t.is('…nor one with a blank rating', lv('Roll Bars (Vehicle)', null), null);
+  t.is('…a mod with a printed list keeps that list (Nitrous aftermarket stops at 5, R3R p.126)', lv('Nitrous Oxide Injectors (Vehicle)', 1), '1,2,3,4,5');
   t.is('a vehicle is not built with installed mods (they embed)', v.built.system.installed, undefined);
   t.is('a mod for a vehicle must be a vehiclemod', ModdedBuy.offerable('vehicle', vent), false);
 

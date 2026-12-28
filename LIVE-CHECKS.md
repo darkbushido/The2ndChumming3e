@@ -528,7 +528,7 @@ switches to chat and flashes the card. Deleting the messages clears the panel an
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; as Player3)* The panel on Player2's screen says "you" on their row and the GM's name on the others; no ✕.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; as Player3, and on the GM's screen too)* Player2 takes the step: the row disappears on **both** screens.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; on the player's client)* Reload (F5) on either client: finished cards stay folded and done buttons stay greyed.
-- [ ] Configure Settings → *Collapse finished combat cards* off: finished cards stay open.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* Configure Settings → *Collapse finished combat cards* off: finished cards stay open.
 
 ## Gear ratings in the field — TODO 118 (0.5.2) — needs a live pass
 
@@ -1009,7 +1009,7 @@ When a roll has **no appropriate skill**, a dialog pops asking how to default. T
 dice. Roll label includes `Defaulting → Intelligence 4, TN +4 (no pool)`.
 **In:** choose **Skill → Pistols 5** → pool **2** (⌊5/2⌋), TN +2, may add combat pool.
 **In:** choose **Specialization → Pistols (Ares) base 5** → pool **2** (⌊5/2⌋), TN +3, may add pool.
-- [ ] A character with Pistols B/R above Pistols in the skill list fires a pistol: the card names Pistols. With only Pistols B/R, this dialog opens.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* A character with Pistols B/R above Pistols in the skill list fires a pistol: the card names Pistols. With only Pistols B/R, this dialog opens.
 
 ---
 
@@ -1682,7 +1682,7 @@ Formula: `max(2, Signature − Sensor rating)` (or − VCR level if jumped in).
 
 ### Chase vehicle rows (SR3 p.140)
 
-- [ ] Add a boat actor to a chase: its type starts on Small Motorboat (0); a ship on Yacht (-10). The list has Racing Boat, Semiballistic -25, Small Airplane, Ultra-light, Tracked Vehicle, Tractor Trailer and Train/Monorail, and picking one changes the Maneuver Score.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* Add a boat actor to a chase: its type starts on Small Motorboat (0); a ship on Yacht (-10). The list has Racing Boat, Semiballistic -25, Small Airplane, Ultra-light, Tracked Vehicle, Tractor Trailer and Train/Monorail, and picking one changes the Maneuver Score.
 
 ### Chase — quarry & auto-distance
 Open **🚗 Chase Scene** (Rollable Tables tab). Add 2+ participants with vehicles + speeds.
@@ -4048,11 +4048,11 @@ Second pass (the maintainer's feedback, 2026-11-08):
 
 `npm run designer:build`, then `npm run designer:serve` (or `PORT=5188`), Weapon tab.
 
-- [ ] **Chips:** Pistols, SMGs, Rifles, Shotguns, Heavy weapons, Launchers, **Melee**, Other — each with a drawn silhouette
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Chips:** Pistols, SMGs, Rifles, Shotguns, Heavy weapons, Launchers, **Melee**, Other — each with a drawn silhouette
       and a count. **Melee** lists the 66 melee weapons with Dmg / Reach / Conc.
-- [ ] **Cards:** every card shows a picture (a silhouette until its ComfyUI picture lands), a one-liner ("Heavy pistol · one
+- [ ] *(partly live 2026-12-28, `tests/e2e/designer-page.spec.mjs`: the drawing, one-liner, stats and page; left: how the pictures look)* **Cards:** every card shows a picture (a silhouette until its ComfyUI picture lands), a one-liner ("Heavy pistol · one
       hand · smartgun"), the key stats and its page.
-- [ ] **Shop:** shelf tabs (Top mount, Barrel, Underbarrel, No mount) have icons and counts; on an AK-47 the switch reads
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Shop:** shelf tabs (Top mount, Barrel, Underbarrel, No mount) have icons and counts; on an AK-47 the switch reads
       "Show the ones that don't fit (1 hidden)"; ticked, **Stock (Rigid)** appears dashed with the amber "own stock" reason
       and **+ Add** still puts it in the 🛒 cart (step 4 then warns "Left out").
 - [ ] **Pictures, once the batch is keyed:** on a dark page, no white halo round any weapon; import a design in Foundry →
@@ -4153,7 +4153,7 @@ Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants).
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Search "Predator", pick it; search mods — only weapon mods are offered. Add Gas Vent and an Internal Smartgun: the
       breakdown shows the smartgun "from the host" at the gun's price, a Total, and "Sourced against the slowest part".
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Add a second barrel mod: an amber mount warning, and both still count in the total.
-- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: left: a Foundry restart (the vehicle packs' labels))* Drop a vehicle from a compendium onto the dialog, then Drive-by-Wire: a level dropdown; level 2 is 50% of the vehicle's price.
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the vehicle picked from the search, level 2 at 50%; left: dropping it on the window)* Drop a vehicle from a compendium onto the dialog, then Drive-by-Wire: a level dropdown; level 2 is 50% of the vehicle's price.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Armour Vest + Gel Packs: the total is the vest ×5, Availability ×2/×4.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **Add without paying**: the gun lands on the sheet with its mods inside (open it — the mods list); nuyen unchanged.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **🛒 Buy…** opens Buy gear with one cart line "<host> (+N mods)" at the total; at the store → 💴 Pay: nuyen falls by the
@@ -4242,7 +4242,7 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
       L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
       `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
-- [ ] The visible-threat badge (TODO 321) is where it was.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* The visible-threat badge (TODO 321) is where it was.
 ## 101. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
 - [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
 - [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
@@ -5262,7 +5262,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 ## 199. 🛠 Gunsmithing in play — design from a frame, the gun's FCU, unlisted mods (TODO 360 — CC pp.74-84; **full Foundry restart**: firearms gained `system.fcu`; reload all clients)
 - [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Web designer → Weapon → 🛠 Design from a frame.** Pick Shotgun; tick Ammo Loading (Clip), Firing Mode (SA/BF), Heavy Barrel, Increased Power level 2, Selectable Clip, Metahuman Design: the chips read Design Points **475**, FCU left **0.25 of 2.5**. Tick Improved Ammo Capacity 10, Foregrip, Shock/Hip Pads: **585 DP, 2,925¥, RC 3** (CC p.78's Thunderer). Tick Full-Auto: a warning that it cannot be built into a design.
 - [ ] *(partly live 2026-12-28, `tests/e2e/designer-page.spec.mjs`: the link in a fresh tab; left: the import into Foundry)* Copy the link, open it in a fresh tab: the same frame page and totals. **📥 Import design** in Foundry: the preview shows the gun, 2,925¥ and the built-in mods; Import onto a character puts a firearm there with its mods inside (marked *integral*) and RC 3.
-- [ ] That gun's sheet: **Base FCU** field and "FCU n used · n left of 2.5" under Installed mods; with nothing over, no warning.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* That gun's sheet: **Base FCU** field and "FCU n used · n left of 2.5" under Installed mods; with nothing over, no warning.
 - [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the frame, the vents' warning and install; left: the 🔧 tooltip, a Carbine)* A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Drop a **Voice Activation** (no price on the item) on a gun: a note "50 DP × 8 = 400¥", the price is on the mod, and a dialog offers the install test: gunsmith, Electronics B/R dice, TN 6, 24 h, contact rate. **Not now** closes it with nothing changed; **Roll** posts the card with time = base ÷ successes. A mod with two skills (Safe Target System) rolls twice, one after the other.
 - [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the Laser Sight opens no dialog; left: an internal smartgun's price)* A **listed** accessory (Laser Sight from the gear pack) installs at its own price with no install dialog; an **internal smartgun** is priced from the gun as before.
@@ -5897,5 +5897,5 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 ## 266. 🔫 Machine pistols are fired with Pistols (SR3 p.86, the maintainer 2026-12-28; JS only, **reload all clients**)
 *A character with Pistols 5, no Submachine Guns, and a Ceska Black Scorpion from the compendium.*
 
-- [ ] Fire the Black Scorpion: the card reads *Pistols 5*, not a default. An SMG on the same character still defaults from Pistols.
-- [ ] Take an accessory off the Black Scorpion: the test asks for *Pistols B/R*.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* Fire the Black Scorpion: the card reads *Pistols 5*, not a default. An SMG on the same character still defaults from Pistols.
+- [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* Take an accessory off the Black Scorpion: the test asks for *Pistols B/R*.

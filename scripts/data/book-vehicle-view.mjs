@@ -32,9 +32,7 @@ export const BookVehicleView = {
   levels(mod) {
     const printed = ModRatings.levelsOf(mod);
     if (printed) return Object.keys(printed).map(Number);
-    if (!ModCatalog.rated(mod)) return null;
-    const max = ModCatalog.maxLevel(mod) ?? 6;
-    return Array.from({ length: max }, (_, i) => i + 1);
+    return ModCatalog.levelRange(mod);
   },
 
   html(view) {

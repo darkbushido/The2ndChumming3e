@@ -271,6 +271,15 @@ export const ModCatalog = {
     return all.length ? Math.max(...all) : null;
   },
 
+  /**
+   * The levels of a rated mod with no printed level list: 1 to the book's maximum. Turbocharging's depends on the vehicle's
+   * Speed (R3R p.126), so a mod without one maximum gets 1-6. Null when the mod is not rated (a stored rating of 0 is not).
+   */
+  levelRange(mod) {
+    if (!(Number(mod?.system?.rating) > 0)) return null;
+    return Array.from({ length: ModCatalog.maxLevel(mod) ?? 6 }, (_, i) => i + 1);
+  },
+
   /** An aftermarket mod with no design figures (0 points, a note — not a warning). */
   aftermarket(name) { return AFTERMARKET.has(keyOf(name)); },
 

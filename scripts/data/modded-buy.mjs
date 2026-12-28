@@ -26,6 +26,7 @@ import { WeaponAccessories } from './weapon-accessories.mjs';
 import { ArmorMods } from './armor-mods.mjs';
 import { CyberCapacity } from './cyber-capacity.mjs';
 import { VehicleMods } from './vehicle-mods.mjs';
+import { ModCatalog } from './mod-catalog.mjs';
 import { Purchasing } from './purchasing.mjs';
 import { Cart } from './cart.mjs';
 
@@ -61,6 +62,18 @@ export const ModdedBuy = {
   listed(kind, entry) {
     if (!ModdedBuy.offerable(kind, entry)) return false;
     return kind === 'vehicle' || !!(entry.system?.modFor ?? entry.modFor);
+  },
+
+  /**
+   * The levels the dialog offers for a mod, lowest first, or null when it has none: its printed levels (`ModRatings.levelsFor`),
+   * else — a vehicle mod priced from the vehicle, like drive-by-wire (R3R p.129) — 1 to the book's maximum.
+   */
+  levels(mod, bookAllowed = null) {
+    if (ModRatings.levelsOf(mod)) {
+      const printed = ModRatings.levelsFor(mod, bookAllowed);
+      return printed ? Object.keys(printed).map(Number).sort((a, b) => a - b) : null;
+    }
+    return mod?.type === 'vehiclemod' ? ModCatalog.levelRange(mod) : null;
   },
 
   /** A part's Availability as a cart line's `{ tn, time, unit }` (unparsed → 0, which never wins `slowest`). */

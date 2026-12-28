@@ -129,13 +129,13 @@ export const VehicleDesign = {
     return m && !/^\(/.test(String(text)) ? this.cell(m[1], body) : null;
   },
 
-  /** "4/8" → { on: 4, off: 8 }; a single figure is both. null when none. */
+  /** "4/8" → { on: 4, off: 8 }; a single figure (a boat, an aircraft) is both, and `single`. null when none. */
   handling(text) {
     if (text == null) return null;
     const m = /^(\d+)\s*\/\s*(\d+)$/.exec(String(text));
     if (m) return { on: Number(m[1]), off: Number(m[2]) };
     const n = Number(text);
-    return Number.isFinite(n) ? { on: n, off: n } : null;
+    return Number.isFinite(n) ? { on: n, off: n, single: true } : null;
   },
 
   /** The best Handling a chassis' figure can be improved to — half of it, rounded up (p.115). */
@@ -249,6 +249,8 @@ export const VehicleDesign = {
     if (h) {
       const smartH = smart ? SMART.handling : 0;
       for (const [key, part, label] of [['handling', 'on', 'Handling'], ['handlingOffRoad', 'off', 'Off-road Handling']]) {
+        // One printed figure is one Handling: improving it improves both, and there is no off-road one to buy.
+        if (h.single && part === 'off') { stats[key] = stats.handling; continue; }
         const cut = Math.max(0, num(imp[key]));
         const floor = this.handlingFloor(h[part]);
         const v = h[part] + smartH - cut;

@@ -154,7 +154,7 @@ export const VehicleDesignerView = {
       <div class="vd-result-main">
         <input type="text" class="vd-name" data-path="name" value="${esc(view.design.name)}" placeholder="${esc(ch?.name ?? 'Name your vehicle')}"/>
         <div class="vd-chips">
-          ${chip('Handling', s.handling != null ? `${s.handling}/${s.handlingOffRoad}` : null)}${chip('Speed', s.speed)}${chip('Accel', s.accel)}
+          ${chip('Handling', s.handling == null ? null : VehicleDesign.handling(ch?.handling)?.single ? s.handling : `${s.handling}/${s.handlingOffRoad}`)}${chip('Speed', s.speed)}${chip('Accel', s.accel)}
           ${chip('Body', ch?.body)}${chip('Armor', ch?.armor)}${chip('Sig', s.sig)}
           ${chip('CF', r.cf?.total != null ? `${r.cf.used}/${r.cf.total}` : null, over(r.cf?.used, r.cf?.total))}
           ${chip('Load', r.load?.total != null ? `${r.load.used}/${r.load.total}` : null, over(r.load?.used, r.load?.total))}
@@ -240,14 +240,14 @@ export const VehicleDesignerView = {
     const s = r.stats ?? {};
     const imp = d.improve ?? {};
     const n = x => Number(x) || 0;
-    const [onRoad, offRoad] = String(ch.handling ?? '').split('/').map(x => parseInt(x, 10));
+    const { on: onRoad = null, off: offRoad = null, single = false } = VehicleDesign.handling(ch.handling) ?? {};
     const smartH = d.smartMaterials ? SMART.handling : 0;
     const input = (path, val, tip) => `<input type="number" data-path="${path}" value="${esc(val ?? 0)}" min="0" style="width:60px" title="${esc(tip)}"/>`;
     const lines = [
-      ['handling', 'Handling (on-road)', onRoad + smartH, s.handling, Number.isFinite(onRoad) ? VehicleDesign.handlingFloor(onRoad) : null, '−', 'low',
-        `Lowers on-road Handling — lower is better. ${RATES.handling} points a point; no better than half the chassis' ${onRoad} (R3R p.115).`],
-      ['handlingOffRoad', 'Handling (off-road)', offRoad + smartH, s.handlingOffRoad, Number.isFinite(offRoad) ? VehicleDesign.handlingFloor(offRoad) : null, '−', 'low',
-        `Lowers off-road Handling — lower is better. ${RATES.handling} points a point; no better than half the chassis' ${offRoad} (R3R p.115).`],
+      ['handling', single ? 'Handling' : 'Handling (on-road)', onRoad == null ? null : onRoad + smartH, s.handling, Number.isFinite(onRoad) ? VehicleDesign.handlingFloor(onRoad) : null, '−', 'low',
+        `Lowers ${single ? '' : 'on-road '}Handling — lower is better. ${RATES.handling} points a point; no better than half the chassis' ${onRoad} (R3R p.115).`],
+      ...(single || offRoad == null ? [] : [['handlingOffRoad', 'Handling (off-road)', offRoad + smartH, s.handlingOffRoad, VehicleDesign.handlingFloor(offRoad), '−', 'low',
+        `Lowers off-road Handling — lower is better. ${RATES.handling} points a point; no better than half the chassis' ${offRoad} (R3R p.115).`]]),
       ['speed', 'Speed', s.speed == null ? null : s.speed - n(imp.speed), s.speed, s.speedMax, '+', 'high',
         `Raises Speed. ${RATES.speed} points a point; up to the plant's maximum ${s.speedMax ?? '—'} here (R3R p.115).`],
       ['accel', 'Acceleration', s.accel == null ? null : s.accel - n(imp.accel), s.accel, s.accelMax, '+', 'high',

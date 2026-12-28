@@ -5,6 +5,7 @@
  * Beauty. Where the book's own arithmetic disagrees with its itemised steps, the test follows the steps and says so.
  */
 import { CHASSIS, POWER_PLANTS, PLANTS, NOTES } from '../scripts/data/vehicle-design-tables.mjs';
+import { VehicleDesignerView } from '../scripts/data/vehicle-designer-view.mjs';
 import { VehicleDesign as V, RATES, CLASSES } from '../scripts/data/vehicle-design.mjs';
 
 export const name = 'vehicle-design';
@@ -51,7 +52,7 @@ export async function run(t) {
   t.eq('pairs keep the first figure: submarine surface/submerged, a ship\'s "25 (15)", Signature "6/4"', [V.cell('30/25'), V.cell('25 (15)'), V.cell('6/4'), V.cell('(10-B)/(8-B)', 2)], [30, 25, 6, 8]);
   t.eq('an aircraft pair is stall/Speed (p.116)', [V.cell('20/60', 0, { speedPair: true }), V.stall('20/60'), V.cell('20xB/80', 2, { speedPair: true }), V.stall('20xB/80', 2)], [60, 20, 80, 40]);
   t.eq('blank and unreadable are null, never 0', [V.cell(null), V.cell(''), V.cell('2+'), V.cell('abc'), V.cell('—')], [null, null, null, null, null]);
-  t.eq('Handling "4/8" and a single figure', [V.handling('4/8'), V.handling(5), V.handling(null)], [{ on: 4, off: 8 }, { on: 5, off: 5 }, null]);
+  t.eq('Handling "4/8" and a single figure', [V.handling('4/8'), V.handling(5), V.handling(null)], [{ on: 4, off: 8 }, { on: 5, off: 5, single: true }, null]);
 
   /* ── The rates (R3R p.115-116) ────────────────────────────────────────────── */
   t.eq('Acceleration 25 a point (the OCR reads "2.5"; the page and both examples say 25), Speed 2, Handling 25', [RATES.accel, RATES.speed, RATES.handling], [25, 2, 25]);
@@ -72,6 +73,12 @@ export async function run(t) {
   /* ── The Light Strike Vehicle (pp.109-113) ────────────────────────────────── */
   const a = lsv();
   t.is('LSV: 40 + 20 + 25 + 50 + 10 + 3 = 148, + mods 21 = 169 points (the book prints the mods as "11" but adds 21)', a.dp.total, 169);
+  const boat = V.evaluate({ chassis: 'skiff', plant: 'G', improve: { handling: 1, handlingOffRoad: 1 } });
+  t.eq('a boat has one Handling: improving it by 1 is 3 → 2 both ways, never a separate off-road one', [boat.stats.handling, boat.stats.handlingOffRoad], [2, 2]);
+  t.eq('…bought once, and nothing for off-road', boat.dp.lines.filter(l => /Handling/.test(l.label)).map(l => l.label), ['Handling −1']);
+  const tune = id => VehicleDesignerView.tuning({}, { improve: {} }, V.chassis(id), V.evaluate({ chassis: id, plant: 'G' })).replace(/<[^>]+>/g, ' ');
+  t.ok('…and its tuning table has no off-road row and no NaN', !/NaN|off-road/.test(tune('skiff')) && /Handling/.test(tune('skiff')));
+  t.ok('…a car keeps both rows', /on-road/.test(tune('sedan')) && /off-road/.test(tune('sedan')) && !/NaN/.test(tune('sedan')));
   t.eq('LSV: off-road Handling 4 → 3, Accel 8, Speed 90', [a.stats.handling, a.stats.handlingOffRoad, a.stats.accel, a.stats.speed], [4, 3, 8, 90]);
   t.is('LSV: Cargo 4 + 2 − the ring mount\'s 1 = 5 (the example)', a.stats.cargo, 5);
   t.eq('LSV: 6,760¥, Street Index 2 (security), 13,520¥ (the example)', [a.cost, a.streetIndex, a.price], [6760, 2, 13520]);

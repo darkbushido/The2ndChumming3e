@@ -61,8 +61,8 @@ export const SR3EModdedBuy = {
     const addMod = async uuid => {
       const doc = await fromUuid(uuid).catch(() => null);
       if (!doc || doc.documentName !== 'Item') { ui.notifications.warn('Only an item can be a mod.'); return false; }
-      const levels = ModRatings.levelsFor(doc, P.bookAllowed);
-      const level = levels ? Math.min(...Object.keys(levels).map(Number)) : null;
+      const levels = ModdedBuy.levels(doc, P.bookAllowed);
+      const level = levels?.[0] ?? null;
       state.mods.push({ data: doc.toObject(), ref: uuid, level, levels });
       return true;
     };
@@ -74,7 +74,7 @@ export const SR3EModdedBuy = {
         const q = quote();
         el.querySelector('#sr-mb-host').textContent = state.host ? `${state.host.name}${q.kind ? '' : ' (takes no mods)'}` : '— pick a host —';
         el.querySelector('#sr-mb-mods').innerHTML = state.mods.map((m, i) => `<div>🔧 ${esc(m.data.name)}${m.levels
-          ? ` <select class="sr-mb-level" data-i="${i}">${Object.keys(m.levels).map(Number).sort((a, b) => a - b).map(l => `<option value="${l}"${l === m.level ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}
+          ? ` <select class="sr-mb-level" data-i="${i}">${m.levels.map(l => `<option value="${l}"${l === m.level ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}
           <a class="sr-mb-x" data-i="${i}" title="Remove">✕</a></div>`).join('');
         el.querySelector('#sr-mb-breakdown').innerHTML = state.host ? `<table style="width:100%;font-size:12px">
           ${q.lines.map(l => `<tr><td>${l.part === 'host' ? '' : '+ '}${esc(l.name)}</td><td style="color:var(--sr-muted)">${BASIS[l.basis] ?? ''}</td><td>${esc(l.availability)}</td><td style="text-align:right">${yen(l.cost)}</td></tr>`).join('')}
