@@ -1678,7 +1678,8 @@ background-color: var(--sr-surface) !important;
   align-items: center;
   flex-wrap: wrap;
 }
-.wound-tracks:has(> .sr-cm) { flex-wrap: nowrap; align-items: flex-start; }
+/* Wraps: a sheet too narrow for both moves the button group below the monitor, whole (it was cut off at the sheet's edge). */
+.wound-tracks:has(> .sr-cm) { align-items: flex-start; }
 
 /* TODO 304 follow-up (maintainer, 0.9.1): Stun and Physical side by side on one line; Healing, Perception, Stim
    and Carry as one unbreakable group on a line of their own below (flex-basis 100%). */
@@ -1702,10 +1703,11 @@ background-color: var(--sr-surface) !important;
 }
 .sr-cm .damage-buttons { margin-left: 8px; }
 .sr-cm-mark {
-  font-size: 8px; line-height: 1.05; text-align: center; color: var(--sr-dim);
+  font-size: 8px; line-height: 1.05; text-align: center; color: var(--sr-muted);
   pointer-events: none; white-space: nowrap;
 }
-.sr-cm .wound-box.filled .sr-cm-mark { color: var(--sr-bg); }
+.sr-cm .wound-box.filled .sr-cm-mark { color: #fff; font-weight: 700; }   /* the dark ink was 3:1 on the red, at 8px */
+.sr-cm .sr-cm-end { font-size: 7px; line-height: 1; }                      /* "Unc. Maybe Dead" is three lines in a 24px box */
 .sr-cm-strips {
   position: relative; display: flex; flex-direction: column; gap: 8px; align-self: flex-start;
   --cm-box0: calc(var(--cm-label) + 6px);                              /* left edge of box 1 */

@@ -64,6 +64,7 @@ export async function run(t) {
   const css = read('styles/sr3e.css');
   t.ok('the group never wraps inside', /\.wound-actions\s*\{[^}]*flex-wrap:\s*nowrap/.test(css));
   t.ok('Stun sits over Physical (TODO 324)', /\.sr-cm-strips\s*\{[^}]*flex-direction:\s*column/.test(css));
+  t.ok('a sheet too narrow for both moves the group below, whole: the row may wrap (LIVE-CHECKS §92)', /\.wound-tracks\s*\{[^}]*flex-wrap:\s*wrap/.test(css) && !/\.wound-tracks[^{]*\{[^}]*nowrap/.test(css));
   t.ok('the buttons stack to the right of the Condition Monitor (TODO 324)', /\.sr-cm \+ \.wound-actions\s*\{[^}]*flex-direction:\s*column/.test(css));
   t.ok('the handler opens SR3EPerception', /_onOpenPerception[\s\S]{0,120}SR3EPerception\.open\(this\.actor\)/.test(sheet));
   const dlg = read('scripts/SR3EPerception.js');

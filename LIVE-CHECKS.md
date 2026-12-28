@@ -455,7 +455,7 @@ World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, 
 ## Blood spirits — TODO 315 (branch `claude/blood-spirits-247240`) — needs a live pass
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon, Confirm → NPC **Blood Spirit F4**: Body 5, Quickness 6, Strength 2, Cha/Int/Wil/Ess/Mag 4, **Reaction 5** (not (Q+I)/2); powers Essence Drain, Fear, Guard, Materialization, Noxious Breath + Weakness: Essence Loss; image the red neon blood-drop icon. The ✅ card repeats the cost and the leash (400 m) and upkeep. Nothing is done to any other actor.
-- [ ] In a started combat, the summoned spirit enters at astral Initiative 25 + 1D6.
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* In a started combat, the summoned spirit enters at astral Initiative 25 + 1D6.
 
 ## Meet the contact — TODO 262 (`feature/meet-the-contact`)
 
@@ -2827,7 +2827,7 @@ with Magic 6, Sorcery, and a Fireball (Combat, Drain `(DL+1)`) with some Good Ka
 - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`, the Complex and the ↺ list; both Simples 2026-12-24)* Click Simple: the first Simple pip fills. Click the second: both fill and the turn ends, as before. A Complex
       still ends the turn. ↺ still opens the undo list.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* A player's client shows the pips with the same grouping and no buttons.
-- [ ] Narrow the sidebar: the row wraps without overlapping the combatant name.
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Narrow the sidebar: the row wraps without overlapping the combatant name.
 
 ### Healing patient list order (TODO 208)
 
@@ -2998,7 +2998,7 @@ could not be laid) — the Region still works.
       **Resist Neuro-Stun VIII (6S)**, the speed, the +2 disorientation and the repeat-test-at-+4 rule, and no VII/VIII
       note on a grenade named VIII (an older world copy still named VII shows the amber note). Only the
       character's owner (or the GM) can press it; it opens a Body soak card with **no armour**, Power 6.
-- [ ] The Waiting-on panel lists the gas buttons as steps; ✕ clears one.
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* The Waiting-on panel lists the gas buttons as steps; ✕ clears one.
 
 **Flash-Pak (item 5)**
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the +2 with flare compensation is stated as +4 in all. Cancelling used to kill the button for good: fixed)* Throw a **Flash-Pak**: the GM sees **⚡ GM: who was facing the flash?**; players see it disabled. It lists
@@ -3086,7 +3086,7 @@ and 8), a worn armour piece with a Concealability, a spare armour piece **not** 
 Synthetic Cyberarm installed, Eyes Cyber Replacement, and Wired Reflexes (internal). A second character as the
 looker. Log in as the GM; F5 once (new follow-up kind and button class).
 
-- [ ] The **Rollable Tables** tab has **👁 Concealment** (GM only — a player does not see it). The character's
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* The **Rollable Tables** tab has **👁 Concealment** (GM only — a player does not see it). The character's
       Attributes tab has **👁 Concealment** beside Success Test (GM only).
 - [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* The dialog lists, **least concealed first**: the weapon in hand ("in hand") and the Obvious Cyberarm ("obvious")
       at the top with their number box greyed; then ascending by number (the Synthetic Cyberarm is **8**, with a note
@@ -3121,7 +3121,7 @@ packs), a copy of the **DocWagon Paramedic** contact, a second character with an
       "Cyberspace Designs Dalmatian" (still on its scene, not deleted), 16,000¥, Speed 105.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* The Paramedic's medkit is **Medkit [5]**; the other character's ordinary Medkit is **still Rating 3**.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* A value the GM had typed beforehand (e.g. a Sap at (STR+3)M) is **not** changed. Reloading again changes nothing.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: price and Availability; left: Cargo, Load, seats)* In the vehicle compendium there is a **Chrysler-Nissan G12A(passenger)** (57,000¥, Cargo 12, Load 250, 10 seats)
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* In the vehicle compendium there is a **Chrysler-Nissan G12A(passenger)** (57,000¥, Cargo 12, Load 250, 10 seats)
       beside the cargo variant, and only one Dalmatian in the drones.
 - [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
       **Recoil Comp 2** on the item sheet, the **Ingram Valiant 3**; the FN HAR's accessories no longer list a Fold Stock.
@@ -4112,7 +4112,7 @@ Needs §90's branch. Join as a player who owns only the viewer token; Sam is inv
 2. Sustain plain **Invisibility** → only **Invisible**.
 3. GM ticks **Invisible** by hand on an NPC → a drone/cybereyed viewer sees it (plain). Tick **Improved Invisibility** too → they don't.
 4. System settings → **Configure Status Effects** lists only the SR3 core set by default; untick unused ones and the Token HUD drops them live.
-- [ ] **Row fits (bug 2026-11-18):** at the sheet's default width (860) Stun sits over Physical, and Overflow, 🩹 Healing,
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`; the group now stands in a column to the right of the monitor; narrowing cut it off, fixed the same day)* **Row fits (bug 2026-11-18):** at the sheet's default width (860) Stun sits over Physical, and Overflow, 🩹 Healing,
       👁 Perception, Stim and Carry share ONE line — nothing wraps. Narrowing the sheet moves the button group down whole.
 
 ## 93. 👁 The vision column on the Token HUD (TODO 299, branch `claude/vision-palette` — SR3 p.169; the maintainer, 2026-11-18)
@@ -4206,9 +4206,9 @@ The facing half of step 3 is walked (rotation 45° kept); **About Face** and the
 *Walked by `tests/e2e/training.spec.mjs` (2026-12-04), dice pinned to 5s.*
 
 ## 98. 👻 Spirit portraits (0.9.1 — a drawn picture per spirit type, `styles/spirits/<type>.webp`)
-- [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
-- [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
 
 ## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
 
@@ -4230,14 +4230,14 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 
 **Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
 
-- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the levels and strips; not the look of the bracket)* The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
       under it, the same below, a bracket on the right joining the two strips' ends.
-- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the text; not how it reads on a red box)* Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
       "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
-- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the boxes and the token's bar; not the character's L/M/S/D/− buttons)* Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
       each strip work as before; the token's bars follow.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
-- [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
       (marks still printed), no buttons, and cannot click a box.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
       L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
@@ -4466,19 +4466,19 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
 ## 123. 🚚 Vehicle top views are to scale (TODO 356)
 **Prerequisites:** reload the client (pictures only; no restart). A scene with a **1 m grid**.
-- [ ] Drag an **Ares Roadmaster** from the pack onto the scene: the token is 2.5 × 7 squares and the truck fills it within about
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Drag an **Ares Roadmaster** from the pack onto the scene: the token is 2.5 × 7 squares and the truck fills it within about
       half a square at each end.
-- [ ] Place a car, a helicopter, a jet and a submarine (e.g. **Eurocar Westwind 2000**, **Hughes Airstar**, **Aztech Halcon**,
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Place a car, a helicopter, a jet and a submarine (e.g. **Eurocar Westwind 2000**, **Hughes Airstar**, **Aztech Halcon**,
       **USS New Hampshire**): each fills its token, faces the same way, and has a clean transparent edge.
-- [ ] Place a **Toyota Elite**, a **Chrysler-Nissan Cirrus** and an **S Snowglide** (the three re-cropped): each picture reaches
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* Place a **Toyota Elite**, a **Chrysler-Nissan Cirrus** and an **S Snowglide** (the three re-cropped): each picture reaches
       both ends of its token. Rotate one: it turns about its middle.
 
 ## 124. 🔶 Ammunition tips by type (TODO 331, 359)
 **Prerequisites:** reload the client (pictures only; no restart, no `packs:install` — the file names are unchanged; Ctrl+F5 if the old picture is cached).
-- [ ] Open a Gel clip, an APDS clip and loose Explosive rounds from the ammunition packs: only the bullet tip is blue, white or red;
+- [x] *(looked at 2026-12-28, all 49 ammunition pictures the packs use)* Open a Gel clip, an APDS clip and loose Explosive rounds from the ammunition packs: only the bullet tip is blue, white or red;
       cases stay orange and the magazine stays grey.
-- [ ] At list size the types are still told apart, including **Shot** (brown on orange).
-- [ ] `npx playwright test item-icons`: look at the new `weapon-and-ammo-icons` picture, then re-run with `--update-snapshots`.
+- [ ] *(partly: looked at 2026-12-28 at 28 px; AV, APDS, EX, Explosive, Flechette, Gel and Tracer are told apart; **Hollow Point is nearly the plain orange**; no pack entry uses the Shot picture)* At list size the types are still told apart, including **Shot** (brown on orange).
+- [x] *(done 2026-12-28: the picture matches, nothing to update)* `npx playwright test item-icons`: look at the new `weapon-and-ammo-icons` picture, then re-run with `--update-snapshots`.
 
 ## 125. 🎯 Take Aim across phases, and throwing knives in batches (TODO 341, 342 — SR3 p.107)
 **Prerequisites:** **full Foundry restart** (two new data fields). A character with Pistols 6, a ready pistol, a stack of 10
@@ -4529,7 +4529,7 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: unwounded; only a character whose Magic type is Adept gets the box)* Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
-- [ ] *(partly live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`: no such row; left: the wound modifier)* An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
+- [x] *(live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`)* An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
 
 ## 130. 📖 Skill descriptions — TODO 377 — needs a live pass
 
@@ -5213,7 +5213,7 @@ Setup: a character with three contacts saved before this build, with Loyalty 1, 
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Open a contact: **Level (1-3)** plus Charisma / Intelligence / Etiquette fields. Level 3 shows an amber "never start at Level 3" note; 1 and 2 show none. Setting Level 4 is refused by the field (max 3).
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
-- [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the 🛒 list; left: the print and record sheets)* 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
+- [x] *(the 🛒 list live 2026-12-28; both sheets in `tests/print-sheet.test.mjs` and `tests/record-sheet.test.mjs`)* 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).
 
 ## 196. 🧱 Barrier Ratings on map walls and holes a blast opens (TODO 209 — SR3 p.116, p.119, p.124-125; reload all clients, no restart; GM and one player; a scene with a few walls)
@@ -5548,7 +5548,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 228. 🚗 Vehicles face the way they drive (2026-12-23; 171 top views turned round, art only, **reload all clients**)
 
-- [ ] Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
+- [ ] *(partly live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`: a car, a helicopter and a jet; left: a truck and a tank)* Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
 - [ ] With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.
 
 ## 229. 🛑 Interception, the light and the offer to run (2026-12-23; JS only, **reload all clients**; GM, two fighters on a scene)
