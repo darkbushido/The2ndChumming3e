@@ -293,7 +293,9 @@ export const ModRatings = {
    */
   createDelta(item) {
     const level = ModRatings.levelValue(item);
-    if ((level === null || level === undefined || level === '') && ModRatings.splitName(item?.name)) return ModRatings.renameDelta(item);
+    // A fixed-level adept power's `level: 1` is the schema's initial, never a choice: "Combat Sense +2" is level 2.
+    const unset = level === null || level === undefined || level === '' || (item?.type === 'adeptpower' && !item.system?.hasLevels);
+    if (unset && ModRatings.splitName(item?.name)) return ModRatings.renameDelta(item);
     const name = ModRatings.syncName(item?.name, level, item?.type);
     return name !== item?.name ? { name } : null;
   },

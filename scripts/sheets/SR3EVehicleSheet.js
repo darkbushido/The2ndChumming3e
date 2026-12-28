@@ -1262,7 +1262,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const basePool = skillDice + autonav;
 
     // Check for VCR cyberware
-    const vcrItem   = droneRolls ? null : CyberCapacity.findVcr(driver.items);   // a built-in rig too (TODO 276)
+    const vcrItem   = droneRolls ? null : CyberCapacity.activeVcr(driver.items, driver.system?.activeVCRItemId);   // a built-in rig too (TODO 276)
     // ⚠ `vcrLevel()`: the shipped rigs store rating 0 with the level in the name, so a VCR [2]
     // from the compendium used to take −0 off the Driving Test instead of −2.
     const vcrRating = vcrLevel(vcrItem);

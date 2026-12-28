@@ -103,6 +103,11 @@ export async function run(t) {
   t.is('findVcr: a rig built into a cyberskull', CyberCapacity.findVcr([skull])?.id, 'skull.VehicleControlRig2');
   t.is('…a loose one first, as before', CyberCapacity.findVcr([{ id: 'v', ...cw('VCR [1]') }, skull])?.id, 'v');
   t.is('…none: null', CyberCapacity.findVcr([deep]), null);
+  const two = [{ id: 'v1', ...cw('VCR [1]') }, { id: 'v2', ...cw('VCR [2]') }];
+  t.eq('activeVcr: the slot\'s rig; an empty slot, or one naming a rig since sold, falls back to any they have; a built-in too',
+    [CyberCapacity.activeVcr(two, 'v2')?.id, CyberCapacity.activeVcr(two, '')?.id, CyberCapacity.activeVcr(two, 'gone')?.id, CyberCapacity.activeVcr([skull], '')?.id, CyberCapacity.activeVcr([], '')],
+    ['v2', 'v1', 'v1', 'skull.VehicleControlRig2', null]);
+  t.ok('the Control Pool is figured from that same rig (SR3 p.44)', /const vcrItem\s+= CyberCapacity\.activeVcr\(this\.items, sys\.activeVCRItemId\)/.test(readSource('scripts/documents/SR3EActor.js')));
   t.is('…nor one whose skull is in Storage', CyberCapacity.findVcr([{ ...skull, flags: { The2ndChumming3e: { stored: true } } }]), null);
 
   /* ── Warnings ─────────────────────────────────────────────────────────────── */
@@ -128,10 +133,10 @@ export async function run(t) {
   t.ok('attribute bonuses read built-ins', /for \(const item of CyberCapacity\.fitted\(this\.items \?\? \[\]\)\) \{[^\n]*\s*if \(item\.type !== 'cyberware' && item\.type !== 'bioware'\) continue;/.test(actor));
   t.ok('implant and dermal armour read built-ins', /static implantArmor\(items\) \{[\s\S]{0,120}CyberCapacity\.fitted\(items/.test(actor) && /static dermalArmorSources\(actor\)[\s\S]{0,400}CyberCapacity\.fitted\(actor\?\.items/.test(actor));
   t.ok('vision names read built-ins', /const named\s+= CyberCapacity\.fitted\(items\);/.test(read('scripts/SR3ECombatModifiers.js')));
-  for (const [file, re] of [['scripts/documents/SR3EActor.js', /vcrLevelOf\(CyberCapacity\.findVcr\(rigger\.items\)\)/],
-    ['scripts/documents/SR3EItem.js', /: CyberCapacity\.findVcr\(pilotActor\.items\);/],
-    ['scripts/sheets/SR3EVehicleSheet.js', /droneRolls \? null : CyberCapacity\.findVcr\(driver\.items\)/],
-    ['scripts/SR3EVehicleChase.js', /const vcr = CyberCapacity\.findVcr\(actor\.items\)/]]) {
+  for (const [file, re] of [['scripts/documents/SR3EActor.js', /CyberCapacity\.activeVcr\(rigger\.items, /],
+    ['scripts/documents/SR3EItem.js', /CyberCapacity\.activeVcr\(pilotActor\.items, /],
+    ['scripts/sheets/SR3EVehicleSheet.js', /droneRolls \? null : CyberCapacity\.activeVcr\(driver\.items, /],
+    ['scripts/SR3EVehicleChase.js', /const vcr = CyberCapacity\.activeVcr\(actor\.items, /]]) {
     t.ok(`a built-in VCR is found: ${file}`, re.test(read(file)));
   }
   t.ok('no VCR finder searches the loose items only', !['scripts/documents/SR3EActor.js', 'scripts/documents/SR3EItem.js', 'scripts/sheets/SR3EVehicleSheet.js', 'scripts/SR3EVehicleChase.js']

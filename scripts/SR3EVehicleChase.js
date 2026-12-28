@@ -558,7 +558,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
   _detectVcr(actorId) {
     const actor = actorFrom(actorId);
     if (!actor) return 0;
-    const vcr = CyberCapacity.findVcr(actor.items);   // a built-in rig too (TODO 276)
+    const vcr = CyberCapacity.activeVcr(actor.items, actor.system?.activeVCRItemId);   // a built-in rig too (TODO 276)
     return vcrLevelOf(vcr);   // the shipped rigs store rating 0 with the level in the name
   }
 

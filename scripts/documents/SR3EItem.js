@@ -2165,10 +2165,7 @@ export class SR3EItem extends Item {
       pilotPerceive = AstralPerception.mundaneTN(pilotActor.system);   // SR3 p.172 (TODO 373)
 
       if (vcrMode) {
-        const activeVCRId = pilotActor.system.activeVCRItemId ?? '';
-        const vcrItem = activeVCRId
-          ? pilotActor.items.get(activeVCRId)
-          : CyberCapacity.findVcr(pilotActor.items);   // a built-in rig too (TODO 276)
+        const vcrItem = CyberCapacity.activeVcr(pilotActor.items, pilotActor.system.activeVCRItemId);
         // ⚠ `vcrLevel()`, not `system.rating`: the shipped rigs store 0 with the level in the name.
         if (vcrItem) vcrLevel = vcrLevelOf(vcrItem);
       }

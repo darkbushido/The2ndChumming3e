@@ -309,6 +309,8 @@ export async function run(t) {
   const hookAt = ev => { const i = hookSrc.indexOf(`Hooks.on('${ev}', (document, `, hookSrc.indexOf('NAME follows its level')); return hookSrc.slice(i, hookSrc.indexOf('\n});', i) + 4); };
   t.ok('preCreateItem syncs the name — from the level\'s own field (an adept power\'s `level`)', /ModRatings\.createDelta\(document\)/.test(hookAt('preCreateItem')));
   const made = (name, rating, type = 'gear') => ModRatings.createDelta({ name, type, system: { rating } });
+  t.eq('an old "Combat Sense +2" dropped on an adept is level 2, not the schema\'s 1', ModRatings.createDelta({ name: 'Combat Sense +2', type: 'adeptpower', system: { level: 1, hasLevels: false } }), { name: 'Combat Sense [2]', 'system.level': 2 });
+  t.is('…and a current "Combat Sense [2]" is left as it is', ModRatings.createDelta({ name: 'Combat Sense [2]', type: 'adeptpower', system: { level: 2, hasLevels: false } }), null);
   t.eq('a new copy with no rating keeps the level its old name carries', [made('Gas Vent II (Weapon)', null), made('+Signal Locator 7', null, 'armor')], [{ name: 'Gas Vent (Weapon) [2]', 'system.rating': 2 }, { name: 'Signal Locator [7]', 'system.rating': 7 }]);
   t.eq('…a rating given names it; a plain name with none is left alone', [made('Medkit', 5), made('Medkit [3]', 5), made('Medkit', null)], [{ name: 'Medkit [5]' }, { name: 'Medkit [5]' }, null]);
   t.ok('preUpdateItem syncs the name — only when the name or the level field is in the change', /const path = `system\.\$\{ModRatings\.levelField\(document\)\}`[\s\S]*hasProperty\(changes, 'name'\)[\s\S]*hasProperty\(changes, path\)[\s\S]*if \(!hasName && !hasRating\) return;[\s\S]*changes\.name = name/.test(hookAt('preUpdateItem')));

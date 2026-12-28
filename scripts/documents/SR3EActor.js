@@ -3000,7 +3000,7 @@ _prepareCharacter(sys, attr) {
   const initiatePool          = InitiateAstral.pool(initiateGrade, sys.initiatePoolMod ?? 0);
   const availableInitiatePool = InitiateAstral.available(initiatePool, sys.initiatePoolSpent ?? 0);
 
-  const vcrItem   = sys.activeVCRItemId ? this.items?.get(sys.activeVCRItemId) : null;
+  const vcrItem   = CyberCapacity.activeVcr(this.items, sys.activeVCRItemId);   // an empty slot or a built-in rig still gives the pool
   // ⚠ Through `vcrLevel`: the shipped rigs store `rating: 0` with the level in the NAME.
   const vcrRating = vcrLevelOf(vcrItem);
 
@@ -3894,9 +3894,7 @@ _prepareCharacter(sys, attr) {
    *  ⚠ `vcrLevelOf`, not `system.rating`: the shipped rigs store 0 with the level in the name. */
   static riggerVcrLevel(rigger) {
     if (!rigger?.items) return 0;
-    const activeVCRId = rigger.system?.activeVCRItemId ?? '';
-    const level = activeVCRId ? vcrLevelOf(rigger.items.get(activeVCRId)) : 0;
-    return level || vcrLevelOf(CyberCapacity.findVcr(rigger.items));   // a built-in rig too (TODO 276)
+    return vcrLevelOf(CyberCapacity.activeVcr(rigger.items, rigger.system?.activeVCRItemId));
   }
 
   // For a rigger jumped into a VCR drone, the Simsense degradation acts exactly like a wound
@@ -8423,8 +8421,7 @@ _prepareCharacter(sys, attr) {
     const driver = id ? actorFrom(id) : null;
     if (!driver) return null;
     driver.prepareDerivedData();
-    const active    = driver.system.activeVCRItemId;
-    const vcr       = vcrLevelOf((active && driver.items.get(active)) || CyberCapacity.findVcr(driver.items));
+    const vcr       = vcrLevelOf(CyberCapacity.activeVcr(driver.items, driver.system.activeVCRItemId));
     const available = driver.system.derived?.availableControlPool ?? 0;
     const skill     = Rigging.drivingSkillDice(driver.items, vehicle.system.vehicleType);
     return { driver, vcr, available, skill, cap: Rigging.vehicleTestCap(available, skill) };

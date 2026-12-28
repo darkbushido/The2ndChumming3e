@@ -222,6 +222,15 @@ export const CyberCapacity = {
   },
 
   /**
+   * The rig a rigger is using: the one in the sheet's VCR slot (`activeVCRItemId`), else any they have, loose or built in.
+   * Every reader goes through here, so the rigged target number and the Control Pool (SR3 p.44) always come from the same rig.
+   */
+  activeVcr(items, activeId = '') {
+    const chosen = activeId ? [...(items ?? [])].find(i => (i?.id ?? i?._id) === activeId) : null;
+    return chosen ?? CyberCapacity.findVcr(items);
+  },
+
+  /**
    * A built-in's place, from its `flatten` id: `{ top, path }` — the actor's item and the mod ids down to it — or null.
    * A plain item id (no dot) is not a built-in.
    */

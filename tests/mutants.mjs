@@ -13205,4 +13205,14 @@ MUTANTS.push(
     id: 'chase-speed-in-km-per-turn', suite: 'chase-vehicles', was: 'the chase windows printed a Speed Rating of 340 metres a turn as "340 km/ct"',
     source: { file: 'scripts/SR3EVehicleChase.js', to: 'id="act-maxspd">${info.speedAttr}</span> m/turn', from: 'id="act-maxspd">${info.speedAttr}</span> km/ct' },
   },
+  {
+    id: 'old-combat-sense-drops-to-level-1', suite: 'mod-ratings', was: 'an old "Combat Sense +2" dropped on an adept became "Combat Sense [1]": the schema\'s initial level 1 was read as a choice',
+    ...MODRATE, method: 'createDelta',
+    impl(item) { const l = this.levelValue(item), n = this.syncName(item?.name, l, item?.type); return n !== item?.name ? { name: n } : null; },
+  },
+  {
+    id: 'rig-out-of-the-slot-gives-no-control-pool', suite: 'cyber-capacity', was: 'a rigger whose rig was not dragged into the VCR slot (or was built into a cyberskull) got the rigged TN but no Control Pool',
+    ...CYBERCAP, method: 'activeVcr',
+    impl(items, activeId = '') { return activeId ? [...(items ?? [])].find(i => (i?.id ?? i?._id) === activeId) ?? null : null; },
+  },
 );

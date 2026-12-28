@@ -587,7 +587,7 @@ Eighteen dialogs moved from the global `renderDialogV2` hook to their own `rende
 each, open it and change the one control that recomputes something; the live value must follow.
 Then open the same dialog **twice at once** where that is possible — both copies must work.
 - [x] Defaulting — **two open at once**, each followed only its own dropdown (Quickness 4 / Strength 5 → Willpower 6 / Body 2). 2026-09-13.
-- [ ] Vehicle weapon, Gunnery shot type (a degraded channel): Sig TN follows the shot type.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Vehicle weapon, Gunnery shot type (a degraded channel): Sig TN follows the shot type.
 - [x] Grenade roll options: at 60 m, Standard / Aerodynamic / Launcher → TN 9 / 8 / 5. 2026-09-13.
 - [x] Called shot: "Specific sub-target" shows the sub-target row. 2026-09-13.
 - [x] Fire Mode: FA shows its section; the recoil preview follows rounds and compensation. 2026-09-13.
@@ -3123,7 +3123,7 @@ packs), a copy of the **DocWagon Paramedic** contact, a second character with an
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* A value the GM had typed beforehand (e.g. a Sap at (STR+3)M) is **not** changed. Reloading again changes nothing.
 - [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: price and Availability; left: Cargo, Load, seats)* In the vehicle compendium there is a **Chrysler-Nissan G12A(passenger)** (57,000¥, Cargo 12, Load 250, 10 seats)
       beside the cargo variant, and only one Dalmatian in the drones.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`, `tests/e2e/old-copies-and-aircraft.spec.mjs`: the pack values and old copies; left: the fire dialog)* Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
       **Recoil Comp 2** on the item sheet, the **Ingram Valiant 3**; the FN HAR's accessories no longer list a Fold Stock.
       The fire-mode dialog's weapon-comp field opens at that figure. A copy whose Recoil Comp the GM set is untouched.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Gear compendium: **Imaging Scope, Low-Light** and **Imaging Scope, Thermographic** (1,500¥, Concealability -2, Top mount,
@@ -3169,7 +3169,7 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
       range reads **Short**; at 40 m **Medium** (bands 5/50/150/300). Raise the character's Strength to 9: the bands do not change.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* **Crossbow.** A Medium Crossbow (Str Min 4): Short to 12 m, Medium to 48 m. A Heavy Crossbow with Str Min blank still uses 5.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; at 3 m Medium at Strength 2, Short at 9)* **A thrown knife** still scales with the thrower's Strength.
-- [ ] *(partly live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the ranges; not the recoil figure)* **Assault cannon.** The Vigorous Assault Cannon at 80 m reads Short (0-100), at 250 m Medium; its fire dialog's recoil
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Assault cannon.** The Vigorous Assault Cannon at 80 m reads Short (0-100), at 250 m Medium; its fire dialog's recoil
       preview doubles uncompensated recoil (10 rounds, 6 comp = +8).
 - [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; at 30 m rather than 25)* **Minimum range, missile launcher.** At 12 m its roll window warns "Under 20 m", and the shot is still
       allowed. At 25 m: nothing.
@@ -3177,7 +3177,7 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
 
-- [ ] AV rounds at a person (CC p.36): load AV in a pistol, shoot someone in Ballistic 6 armour → the soak card reads Ballistic 3 with a note naming CC p.36. Fire an AV rocket at the same person → armour is not halved.
+- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: left: the AV rocket)* AV rounds at a person (CC p.36): load AV in a pistol, shoot someone in Ballistic 6 armour → the soak card reads Ballistic 3 with a note naming CC p.36. Fire an AV rocket at the same person → armour is not halved.
 
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Shoot a drone (or vehicle) with an APDS-loaded weapon. On its soak card the Armor is **not** halved and the note reads
       "APDS is not anti-vehicular: treated as normal ammunition". Shoot a person with the same weapon: Ballistic is halved.
@@ -3238,10 +3238,10 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a rigger character with a VCR (Rating 2), a Combat Pool, and a drone with a mounted weapon (vehicleweapon item) set to **VCR** mode with the rigger as driver; a second drone set to **RCD** with the same rigger; a target actor.
 
-- [ ] Fire the VCR drone's weapon: the Attack Options dialog has **Combat Pool dice (max N)** beside Control Pool, N = the rigger's available Combat Pool. Enter 2 and roll: the card label reads "+ Combat Pool 2" and the **rigger's** sheet shows 2 more spent. The roll is skill + Control Pool + Combat Pool (+ Sensor).
-- [ ] Fire the RCD drone's weapon: no Combat Pool row (Pilot Rating, no pools).
-- [ ] Rigger with no Gunnery skill (Default dialog, attribute default): the Combat Pool offered is limited by the Default Table cap.
-- [ ] Spend the rigger's pool from another client mid-way (or leave 1 die): asking for more than is left rolls only what was deducted and warns.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Fire the VCR drone's weapon: the Attack Options dialog has **Combat Pool dice (max N)** beside Control Pool, N = the rigger's available Combat Pool. Enter 2 and roll: the card label reads "+ Combat Pool 2" and the **rigger's** sheet shows 2 more spent. The roll is skill + Control Pool + Combat Pool (+ Sensor).
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Fire the RCD drone's weapon: no Combat Pool row (Pilot Rating, no pools).
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Rigger with no Gunnery skill (Default dialog, attribute default): the Combat Pool offered is limited by the Default Table cap.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* Spend the rigger's pool from another client mid-way (or leave 1 die): asking for more than is left rolls only what was deducted and warns.
 
 ## 63. Vehicle armour is hardened — burst and full-auto Power do not count (rules check 0.7.0, SR3 p.132, p.149)
 
@@ -3251,7 +3251,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Fire a **burst** (BF, Power +3 → 9, halved 4): the staged Incoming reads 4, but the card **still** says it is deflected (the unaugmented 6 halves to 3). Before this fix the burst beat the armour.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Fire a **full-auto** burst at Armor 3: same, deflected.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Raise the weapon's code by hand to 8M (retype the Damage Code in the dialog): Power 4 beats Armor 3, no deflection note.
-- [ ] An **AV munition** against Armor 6 (halved to 3): a Power 3 AV hit is deflected, a Power 4 is not.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* An **AV munition** against Armor 6 (halved to 3): a Power 3 AV hit is deflected, a Power 4 is not.
 
 ## 64. Aircraft have a stall speed (rules check 0.7.0, SR3 p.132; Rigger 3 Revised, Running Out of Gas)
 
@@ -3274,11 +3274,11 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 **Prerequisites:** a character with Pistols, a fresh Rmngton Roomsweeper ShG from the Firearms pack, a copy owned before this change, a target token, and (Items) Shotgun-class shot ammunition (an Ammunition item, Ammo Type Shot) plus ordinary heavy-pistol rounds.
 
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the two ticks)* **Item sheet.** The Roomsweeper shows **Shotgun rules (p.117; implied for category Shotgun)** ticked; category is still Heavy Pistol, Damage 9S(f). An ordinary Ares Predator is unticked.
-- [ ] **Migration.** The copy owned before this change gains the tick on load (or `game.sr3e.SR3EMigrations.force()`). Untick it by hand and force again: it is set again (the shipped value was wrong); a ShtG keeps working with the box unticked.
+- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: left: a ShtG with the box unticked)* **Migration.** The copy owned before this change gains the tick on load (or `game.sr3e.SR3EMigrations.force()`). Untick it by hand and force again: it is set again (the shipped value was wrong); a ShtG keeps working with the box unticked.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the shot was loaded from a box, not an empty gun; 12 m = 2 spreads, 7S)* **Shot, by default.** With nothing loaded, fire at a token 12 m away: the fire dialog shows **Choke** and the spread box, the recoil line says "Shotgun: 2x uncompensated recoil in Burst Fire", the damage code is **9S(f)** less one Power per spread. Range band is the **heavy pistol** range table (not a shotgun's).
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the soak card not looked at)* **Ammunition.** ↻ Reload offers both the heavy-pistol rounds and the shot box (not rifle rounds). Load the **normal rounds**: fire again: no choke row ("Slugs loaded"), damage code **9M**, the soak card applies no flechette rule. Load the **shot**: 9S(f), choke row back.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* A Gel or APDS box is not offered for the Roomsweeper.
-- [ ] **Gear.** Give the Roomsweeper a laser sight: the GM's TN window does not pre-tick the laser sight (shotguns get none, p.117).
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Gear.** Give the Roomsweeper a laser sight: the GM's TN window does not pre-tick the laser sight (shotguns get none, p.117).
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the default for a character with only Pistols and the migrated label not checked)* **Skill.** The Roomsweeper's attack pool uses the **Shotguns** skill (not Pistols); a character with only Pistols defaults (Quickness). The range bands stay heavy-pistol. The owned copy's skill label reads Shotguns after the migration.
 
 ## 66. The Shock Glove's extra 7S Stun (rules check 0.7.0, SR3 p.275-276, p.124)
@@ -3303,9 +3303,9 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the fields; the old copy's migration not checked)* **Item sheet.** The HK227 shows Recoil Comp `2` and **Recoil Comp (integral)** `3`; the Ultimax `0` / `6`; the Predator's integral field is blank. The old HK227 gains 3 on load (or after `game.sr3e.SR3EMigrations.force()`); type 9 there first and it stays 9.
 - [x] *(superseded by §77m: the tick is in the GM's window now, not this dialog)* **Fire dialog, HK227.** Its Recoil comp bar has the tick "Integral accessories in use (stock folded out / tripod set up) - RC 2 → 3", **unticked**, Weapon comp 2. Tick it: Weapon becomes 3 (not 5), the Total and every mode's recoil preview drop by 1. Untick: back to 2.
 - [x] *(superseded by §77m: the GM rules each shot, nothing is remembered)* **Remembered.** Tick it and confirm; fire again: the tick is already on. Untick and confirm: next time it is off.
-- [ ] **Typed override.** Tick, type 4 over the Weapon figure and confirm: the sheet's integral field now reads 4 and the plain Recoil Comp is still 2.
+- [x] *(superseded by §77m: the integral figure is ticked in the GM's window, not typed here)* **Typed override.** Tick, type 4 over the Weapon figure and confirm: the sheet's integral field now reads 4 and the plain Recoil Comp is still 2.
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; the tripod is ticked in the GM's window and takes 12 off, +20 to +8)* **Ultimax tripod.** FA, 10 rounds, with the tripod ticked: the recoil preview is **+8**; unticked **+20** (SR3 p.115's worked MMG example).
-- [ ] The Ares Predator's dialog has **no** tick.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* The Ares Predator's dialog has **no** tick.
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; two rounds left, the dialog's RC 2, no recoil)* A short burst on a nearly empty clip (trackAmmo on) recomputes recoil with the ticked figure.
 
 ## 68. Shock weapons stun the target (rules check 0.7.0, SR3 p.124-125)
@@ -3314,7 +3314,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a Stun Baton (Melee pack), a Defiance Super Shock (Firearms pack), a Shock Glove, an old copy of each owned before this change, an attacker, a target with Impact armour 4 and a player owner, a GM, a combat with both in it.
 
-- [ ] *(partly live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`: the ticks; not the old owned copies)* **Item sheet.** The Stun Baton, Shock Glove and Super Shock show **Shock weapon** ticked; a Club does not; a Taser-category firearm shows it ticked by itself. The old owned copies gain the tick on load (or `game.sr3e.SR3EMigrations.force()`).
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Item sheet.** The Stun Baton, Shock Glove and Super Shock show **Shock weapon** ticked; a Club does not; a Taser-category firearm shows it ticked by itself. The old owned copies gain the tick on load (or `game.sr3e.SR3EMigrations.force()`).
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* **Melee.** Hit the target with the baton (6S Stun). The soak card shows "Armour type" Impact at **half** (4 → 2) and, under Roll to Resist, a **⚡ Resist the stun** button with the note "Power 6 − ½ Impact (2) − the successes …". Only the target's player (or the GM) can press it; it is on the ⏳ Waiting-on panel.
 - [ ] *(partly live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`: both attributes and the button; a six cannot explode at TN 4)* **The test.** Press it: the roll is Body or Willpower, **whichever is greater**, against TN **4** (the card says which). If it explodes (💥) the result waits for the last wave.
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* **The result card** says "Stunned for N Combat Turns: Power 6 − ½ Impact 2 − S successes". N = 6 − 2 − S, and with S = 4 or more it reads **Not stunned** with no Mark button. Nothing is applied by the roll.
@@ -3325,21 +3325,21 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* **By hand.** Remove the icon from the token HUD: the +2 stops (flag cleared). Tick it on by hand: the +2 applies with no count; the GM tracks the duration.
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* **Shock Glove.** Win a melee exchange with the glove: the fist's Resist Damage card has **no** stun button; the **Resist the Shock (7S Stun)** card has one, and its Power is **7** (not the staged Power).
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* **Ranged.** Shoot the Super Shock (10S Stun): the soak card's Armour type defaults to **Impact** at half, and the stun button states Power 10.
-- [ ] *(partly live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`: a Club; not the Predator)* A hit with an ordinary weapon (Club, Predator) shows no stun button.
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`: a Club; `tests/e2e/guns-and-drones.spec.mjs`: the Predator)* A hit with an ordinary weapon (Club, Predator) shows no stun button.
 
 ## 69. Cyberlimb Mods — book corrections and in-limb cyberweapons (TODO 255, SR3 p.303, M&M pp.36-41)
 
 The packs change (`npm run packs:install`, Foundry closed). Copies already on characters keep their old numbers until the 0.7.1 migration (TODO 256).
 
 - [x] **In-limb weapons.** Install the Cyberlimb Mods **Spur** (SR3 Cyberware) and **CyGun Shotgun(ShtG)(CYB)** (M&M Cyberware) on a new character: a melee **Spur** (STR)M and a firearm **CyGun Shotgun** 8S appear on the weapons tab, each linked to its implant. The in-limb **Venom Sack** makes no weapon. *Walked by the agent 2026-10-23 (mcp-api as active GM, a disposable actor, deleted).*
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the Interface, Mount, Holster and Compartment; left: Smartlink, the Decryption Module)* **Pack values.** After `packs:install`, drag from the compendiums: Direct Neural Interface 4,500¥ 5P-Q; the SR3 in-limb Smartlink 6/4 days, Street Index 1.5; Mount, Tracking 25,000¥; Cyber Holster 5P-N; the Cyberlimbs Fingertip Compartment 0 Essence; Rigger Decryption Module **[10]** (Cyberlimb Mods) at 175,000¥, and only one [1].
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Pack values.** After `packs:install`, drag from the compendiums: Direct Neural Interface 4,500¥ 5P-Q; the SR3 in-limb Smartlink 6/4 days, Street Index 1.5; Mount, Tracking 25,000¥; Cyber Holster 5P-N; the Cyberlimbs Fingertip Compartment 0 Essence; Rigger Decryption Module **[10]** (Cyberlimb Mods) at 175,000¥, and only one [1].
 
 ## 70. Weapon mods — book corrections in the generated accessories (TODO 258, SR3 p.281-282, CC pp.33, 80-83)
 
 The gear packs change (`npm run packs:install`, Foundry closed).
 
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: all but the +100 × 8 line)* **Cannon Companion gear:** Sawed-Off Shotgun Barrel 64¥; Rangefinder's description reads **Mount: Top**; **Laser Sight, Low-Power** 800¥, Mount Top/Under, page cc.82, and its description gives Design Points +100 × 8.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the Shades; left: no low-power sight, the Gas Vent note)* **SR3 core gear:** no low-power laser sight remains; Smart Shades I (Cost 6000¥) shows page sr3.281 and the "double the nuyen" line; Ultrasound Shades and Gas Vent I carry their source notes.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Cannon Companion gear:** Sawed-Off Shotgun Barrel 64¥; Rangefinder's description reads **Mount: Top**; **Laser Sight, Low-Power** 800¥, Mount Top/Under, page cc.82, and its description gives Design Points +100 × 8.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **SR3 core gear:** no low-power laser sight remains; Smart Shades I (Cost 6000¥) shows page sr3.281 and the "double the nuyen" line; Ultrasound Shades and Gas Vent I carry their source notes.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* **Man & Machine gear:** Smart Shades II say "Derived; not printed".
 
 ## 71. Karma on NPCs, and Total Karma in the ledger (Karma audit, 2026-10-25, SR3 p.242-246)
@@ -3390,16 +3390,16 @@ need `npm run packs:install` (Foundry closed) and a restart.
       it reads 6P-E afterwards; one whose Legality was typed keeps it.
 
 **One item per level** (restart Foundry after `npm run packs:install`)
-- [ ] The SR3 gear compendium has ONE "Pocket Computer". Its sheet's Level dropdown reads 10 Mp, 25 Mp … 1000 Mp, and
+- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: the Levels and price; left: the name on dragging)* The SR3 gear compendium has ONE "Pocket Computer". Its sheet's Level dropdown reads 10 Mp, 25 Mp … 1000 Mp, and
       picking 250 Mp sets the cost to 25,000¥. Dragged onto a character it reads "Pocket Computer [10]".
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* 🛒 Buy gear → search "pocket computer": one hit; the Level picker says "250 Mp"; buying it adds
       "Pocket Computer [250]" at 25,000¥ list.
-- [ ] Same for Wrist Computer, Telecom, Table Top PC, headware Memory (cyberware), ECCM, a SkillSoft Jukebox (its
+- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: left: the Virtual Instrument chips)* Same for Wrist Computer, Telecom, Table Top PC, headware Memory (cyberware), ECCM, a SkillSoft Jukebox (its
       ports) and the Virtual Instrument chips.
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* The SR3 adept powers have ONE "Imp. Reflexes": dropped on an adept it reads "Imp. Reflexes [1]"; picking level 3
       on its sheet makes it "Imp. Reflexes [3]", 5 Power Points, +3 Initiative dice, and on a Magic 2 adept the sheet
       warns it is above Magic. "Killing Hands" dropped on the same adept keeps its plain name.
-- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the computer; left: Combat Sense)* `game.sr3e.SR3EMigrations.force()` on a character holding an old "Pocket Computer (250Mp)" and "Combat Sense +2":
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* `game.sr3e.SR3EMigrations.force()` on a character holding an old "Pocket Computer (250Mp)" and "Combat Sense +2":
       they become "Pocket Computer [250]" (rating 250) and "Combat Sense [2]" (level 2, still two Combat Pool dice).
 
 ## 73. 🛒 Buy ammo from the gun (TODO 271, branch `feature/buy-ammo-from-gun`)
@@ -3494,7 +3494,7 @@ the gear compendium; a second user (Player2) owning the character.
       from the compendium onto that section → it is listed (mount **Barrel**), the inventory does NOT gain a Gas Vent.
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
       Close it: the Predator's row shows **RC 2** in Changes, the summary chip "RC 2" (tooltip "RC 2: Gas Vent II +2").
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: a Level 3 vent reads 3, 4 typed saves 1; not the tooltip)* **The fire dialog:** fire the Predator SA → Recoil comp → Weapon reads **2** (tooltip names the Gas Vent). Type 3 over it,
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **The fire dialog:** fire the Predator SA → Recoil comp → Weapon reads **2** (tooltip names the Gas Vent). Type 3 over it,
       fire: reopen the gun's sheet — its own RC is **1**, not 3 (the vent's 2 is never baked in).
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: dropped on the gun's row, moved, 🔧2; not the pre-ticked Smartgun box)* **Move, not copy:** drag a Smartgun, external from the compendium into the character's inventory, then drag it from the
       inventory onto the **Predator's row** on the Combat tab → it is installed and gone from the inventory; the row shows 🔧2.
@@ -3558,7 +3558,7 @@ Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **No stock on a rifle:** drop "Stock (Rigid (Weapon)" on an assault rifle's Installed mods (or its row) → a red
       "cannot go on …: a rifle has its own stock (SR3 p.277)", nothing installed, the stock stays in the inventory. On an SMG it installs.
       On a shotgun it still installs (not ruled).
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: its text; not the hover)* **The 🔧 tooltip:** hover the 🔧1 after a modded gun's name on the Combat tab → a Foundry tooltip: "Installed mods",
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **The 🔧 tooltip:** hover the 🔧1 after a modded gun's name on the Combat tab → a Foundry tooltip: "Installed mods",
       "Barrel · Gas Vent (Weapon) [2] — RC +2", then "RC 2: …", "Open … to change them." No bare "?" cursor. The Installed mods
       section's mount and summary chips show tooltips the same way.
 
@@ -3622,7 +3622,7 @@ and eye options (loose).
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Over capacity:** fill a Cyber Hand (2 ECU) with a Foot Anchor (4) → warned, installed; the line shows over.
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Unknown size:** install something not on the table → "ECU not known", set "Takes (ECU)" on it → counted.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: 9 / 8 / 7.5 by grade since ruling Q15; no "match their host" warning in a limb since the ruling of 2026-12-12, M&M p.45)* **Grade:** make the arm Alpha → "Holds … / 8 ECU (Alpha …)"; install a Standard smartlink → "match their host" warning.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the raise; the tooltip not read)* **Strength Enhancement** installed in the arm still raises Strength (Attributes tab source tooltip names it).
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Strength Enhancement** installed in the arm still raises Strength (Attributes tab source tooltip names it).
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Eyes:** install Low-Light and Thermographic (.2 each) into the replacement → "Holds .4 / .5 Essence free"; the character's
       Essence counts only the eyes' .2 (it counted .6 with them loose). Add a third .2 option → ".1 Essence over, charged".
       A Delta eye: holds .25, delta options at half — the same number fit.
@@ -3640,7 +3640,7 @@ works, and the same implant **built in** now does it too.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Spur built in:** install a Spur (Cyberlimb Mods) into the arm → the Weapons tab gains "Spur" (melee, CYB) with no ⚔ offer
       row. ⏏ it out → the entry from inside the arm goes, the loose spur's own entry comes back. Delete the arm with the spur in it
       → its spur entry goes. Store the arm → the entry stays (storage is not removal).
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the entry and its 10(m); the shot itself not fired)* **Cybergun built in:** a CyGun Heavy (HPist) in the arm → a firearm entry, 10(m), fires through the ranged flow.
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Cybergun built in:** a CyGun Heavy (HPist) in the arm → a firearm entry, 10(m), fires through the ranged flow.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **An entry made before step a** (or one deleted by hand): the ⚔ offer row reads "built into Obvious Cyberarm"; clicking it arms it.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Stress read from the item's data, not its sheet)* **Stress** (M&M p.126): the target list shows "Smartlink (Internal) (in Obvious Cyberarm)"; apply 2 → its card; the arm's
       Installed list (open the smartlink's sheet) shows Stress 2. The arm itself is unchanged apart from that.
@@ -3648,7 +3648,7 @@ works, and the same implant **built in** now does it too.
       entry grows only by Essence over its .5.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Concealment** (GM tool): a Datajack built into a cyberhand appears as "Datajack (in …)", note "Built into …"; storing the
       hand removes it.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the rig is found in the skull; the vehicle sheet and the chase not opened)* **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
+- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: the Driving Test and its pool; left: the chase row)* **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
       and its Control Pool; the chase's driver row, too.
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Healing:** Dermal Plating 2 built into the arm (unusual, but a GM's call) counts in the permanent-damage test's dermal armour.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Removing the limb:** delete the arm with built-ins → its weapon entries go; the Essence hole grows by the arm's own cost only
@@ -3696,7 +3696,7 @@ JS only — F5 is enough.
 
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Laser Sight on a Predator II warns "can't be used together (SR3
       p.281)"; a Bipod on a Remington 750 warns no underbarrel. The TN-window ticks are still by hand.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the first half)* **Install:** drop a Laser Sight onto a smartgun (an Ares Predator II) → a warning "…can't be used together (SR3 p.281) — only
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **Install:** drop a Laser Sight onto a smartgun (an Ares Predator II) → a warning "…can't be used together (SR3 p.281) — only
       the smartlink's −2 counts"; it installs anyway. Drop a Smartgun, external onto a gun with a laser sight → the same warning.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **The GM's TN window:** a smartlinked shooter fires that Predator → Gear has **Smartlink** ticked, **Laser sight** not. Tick
       Laser sight → Smartlink unticks and the TN goes up by 1; tick Smartlink → Laser sight unticks. Never both ticked.
@@ -3746,7 +3746,7 @@ JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at s
 
 ⚠ **Full Foundry restart** — `GearData` gained `mount`, and two gear items were added (`npm run packs:install`, Foundry CLOSED).
 
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the rows; the opened sheet's line not read)* **🦾:** give a character "Smartlink II" from Cyberlimb Mods and "Smartlink II" from Headware → only the first shows 🦾 on the
+- [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **🦾:** give a character "Smartlink II" from Cyberlimb Mods and "Smartlink II" from Headware → only the first shows 🦾 on the
       Cyberware row; its tooltip says "Built into a cyberlimb…". Open it → the same line shows above Attribute Bonuses.
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Mount chip:** a Laser Sight on the Gear tab shows "Top/Under"; a Silencer "Barrel". Open the Laser Sight → a Mount field,
       blank, its placeholder "Top/Under"; type "Under" → the chip reads "Under". Plain gear (a Medkit) has no chip and no field.
