@@ -13170,4 +13170,12 @@ MUTANTS.push(
     needsOriginal: 'rowForOriginal', was: 'an owned "Nitrous Oxide Injectors (Vehicle) [6]" never got its design figures from the update (R3R p.126)',
     impl(item) { return / \[\d+\]$/.test(item?.name ?? '') ? null : this.rowForOriginal(item); },
   },
+  {
+    id: 'mpcp-card-garbled', suite: 'neuro-implants', was: 'the MPCP-loss card read "restore itXX raised the TN" whether or not the deck had Hardening',
+    source: { file: 'scripts/SR3EOrthoIC.js', to: "restore it.${ctx.hardening ? ' Hardening raised the TN;' : ''} Armor", from: 'restore itXX raised the TN; Armor' },
+  },
+  {
+    id: 'cart-preview-counts-the-store', suite: 'cart', was: "a mixed cart's preview counted the store's lines in the contact's time and price (SR3 pp.272-273)",
+    source: { file: 'scripts/SR3EPurchase.js', to: 'const asked = split.contact.length ? split.contact : lot;', from: 'const asked = lot;' },
+  },
 );

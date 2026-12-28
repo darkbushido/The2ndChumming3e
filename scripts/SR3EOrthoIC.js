@@ -344,7 +344,7 @@ export class SR3EOrthoIC {
     }
     const lost = res.successes
       ? `<div class="sr-staging-result" style="color:var(--sr-red)">✗ ${plural(res.successes, 'success', 'successes')}: MPCP ${ctx.mpcp} → <strong>${loss.value}</strong>
-          (−${loss.loss}). Replacing the MPCP is the only way to restore itXX raised the TN; Armor has no effect.</div>
+          (−${loss.loss}). Replacing the MPCP is the only way to restore it.${ctx.hardening ? ' Hardening raised the TN;' : ''} Armor has no effect.</div>
         ${loss.loss ? SR3EOrthoIC.applyButton({ action: 'mpcp', actorId: ctx.deckerActorId, to: loss.value }, `🖥 Lower ${esc(ctx.deckerName)}'s MPCP to ${loss.value}`) : ''}`
       : `<div class="sr-staging-result" style="color:var(--sr-green)">✓ No successes — the MPCP is unharmed.</div>`;
     const wiped = loss.destroyed && ctx.kind === 'black'
@@ -799,7 +799,9 @@ export class SR3EOrthoIC {
       if (names) btns.push(SR3EOrthoIC.applyButton({ action: 'implantStress', actorId: ctx.deckerActorId, items: hits }, `🦾 Add the implant Stress: ${names}`));
       body = `<div class="sr-staging-result" style="color:var(--sr-red)">✗ <strong>${plural(st.points, 'Stress Point')}</strong>${st.halved ? ' (ICCM filter: 1 per 2 successes)' : ''}. The Cerebropathic Effects Table (1D6: ${dice.join(', ')}):
           Intelligence ${where.intelligence}, Willpower ${where.willpower}, an implant ${where.implant} (${IC.PAGES.cerebropathic}).</div>
-        <div class="sr-roll-meta" style="font-size:11px">${where.implant ? (fellBack
+        <div class="sr-roll-meta" style="font-size:11px">${where.implant ? (!pool.length
+          ? `⚠ ${esc(ctx.deckerName)} has no cyberware or bioware to take the implant ${where.implant === 1 ? 'point' : 'points'}: the GM decides where ${where.implant === 1 ? 'it goes' : 'they go'}.`
+          : fellBack
           ? `⚠ ${esc(ctx.deckerName)} has no implant ticked as wired into the nervous system (an item's "Wired into the nervous system" box), so this offer picked among all ${pool.length} at random — change it on the item if it is not one.`
           : `An implant point goes to a cyberware or bioware implant wired into the nervous system (${NeuroImplants.PAGES}); this offer picked among the ${pool.length} ticked as such, at random.`) + ' ' : ''}The effects of Stress are on M&amp;M p.124.</div>
         ${btns.join('')}`;

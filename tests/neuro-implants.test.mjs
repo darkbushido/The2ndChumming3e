@@ -86,6 +86,8 @@ export async function run(t) {
 
   /* ── wiring ─────────────────────────────────────────────────────────────────────────────── */
   const ic = readSource('scripts/SR3EOrthoIC.js'), mig = readSource('scripts/SR3EMigrations.js'), sheet = readSource('scripts/sheets/SR3EItemSheet.js'), models = readSource('scripts/data/ItemDataModels.js');
+  t.ok('with no implant to take a point the card says so, instead of "picked among the 0 … at random"', /where\.implant \? \(!pool\.length\s+\? `⚠ [^`]*has no cyberware or bioware/.test(ic));
+  t.ok('the MPCP card reads as a sentence (it said "restore itXX raised the TN")', /restore it\.\$\{ctx\.hardening \? ' Hardening raised the TN;' : ''\} Armor has no effect/.test(ic) && !/XX/.test(ic));
   t.ok('cerebropathic IC picks from the neurological pool and warns on the fall-back', /NeuroImplants\.pool\(decker\?\.items\)/.test(ic) && /fellBack/.test(ic));
   t.ok('the 0.10.0 migration runs NeuroImplants.fixItem', /fixItem: item => NeuroImplants\.fixItem\(item\)/.test(mig));
   t.ok('the item sheet shows the checkbox on cyberware and bioware', /'neurological', s\.neurological/.test(sheet));

@@ -4,7 +4,7 @@
  */
 import { Cart } from '../scripts/data/cart.mjs';
 import { Purchasing } from '../scripts/data/purchasing.mjs';
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'cart';
 
@@ -56,7 +56,7 @@ export async function run(t) {
   t.is('the summary reads the lot', Cart.summary([clip, { name: 'Medkit', quantity: 1 }]), '4 × 10-Rnd Clip, Medkit');
 
   /* ── Source-level: the flow goes through the cart ── */
-  const src = readFileSync(new URL('../scripts/SR3EPurchase.js', import.meta.url), 'utf8');
+  const src = readSource('scripts/SR3EPurchase.js');
   t.ok('Pay delivers through Cart.deliver', /Cart\.deliver\(/.test(src));
   t.ok('the dialog has a Quantity field', /id="sr-buy-qty"/.test(src));
   t.ok('the dialog can add to a cart', /id="sr-buy-add"/.test(src));
