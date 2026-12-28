@@ -778,7 +778,7 @@ export class SR3EActor extends Actor {
       // Cybercombat's Attack deals Overload (MDF p.26) — the Matrix Condition Monitor, not Stun or Physical. Only a
       // Biofeedback attack (Ripper, Sparky) reaches the user's own track, by user mode (TODO 292).
       const isBio      = !!(atkWins ? ctx.atkBiofeedback : ctx.defBiofeedback);
-      const bioTrack   = isBio ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;
+      const bioTrack   = isBio && !['ic', 'agent'].includes(loser?.type) ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;   // an IC or agent has no user to hurt (MDF p.30)
       const trackLabel = isBio ? (bioTrack === 'physical' ? 'Physical Biofeedback' : bioTrack === 'stun' ? 'Stun Biofeedback' : 'Biofeedback')
         : 'Overload';
 
@@ -1348,7 +1348,7 @@ export class SR3EActor extends Actor {
             <p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Stun; Blue L, Green M, Orange S, Red D — SR3 p.226-227.</p>
           </div>` : `<div data-ds-kind="matrix">
             <p style="margin:0 0 8px">
-              Mode: <strong>${this.system.matrixUserMode || 'Unknown'}</strong> → damage type: <strong>${isStun ? 'Stun' : 'Physical'}</strong>
+              Mode: <strong>${this.system.matrixUserMode || 'Unknown'}</strong> → damage type: <strong>${DumpShock.defragged(this.system.matrixUserMode, 6).track ?? 'none, immune (MDF p.27)'}</strong>
             </p>
             ${hostActors.length ? `<label style="display:block;margin-bottom:8px">
               Host (sets Power):

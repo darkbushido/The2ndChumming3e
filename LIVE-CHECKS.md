@@ -1274,11 +1274,11 @@ pp.220-222), built by `tools/build-odm-packs.mjs` and shown only under the Ortho
 the Defragged decks and programs only under Defragged. `tests/odm-packs.test.mjs`,
 `tests/source-books.test.mjs`. Written to the install and the manifest synced on 2026-09-14 —
 **restart Foundry fully** before walking these.
-- [ ] Matrix Ruleset = Defragged → the Compendium sidebar's Matrix → Cyberdecks folder shows only the Defragged pack; Orthodox packs absent.
-- [ ] Switch to Orthodox (reload) → the folder shows *Cyberdecks (Orthodox)* and *Programs (Orthodox)*, not the Defragged ones.
-- [ ] Orthodox, a decker's Matrix tab → pick a cyberdeck → the 8 stock decks; pick Fairlight Excalibur → MPCP 12, Hardening 6, 3000/5000 Mp, I/O 600, Response 3 fill in.
-- [ ] Orthodox → add a program → the 22 utilities, Attack at four levels; Track shows multiplier 8.
-- [ ] Open *Fairlight Excalibur* from the pack → the Book / Page box reads *SR3 p.207 · SR3 p.304*; *Track* reads *SR3 p.221*.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Matrix Ruleset = Defragged → the Compendium sidebar's Matrix → Cyberdecks folder shows only the Defragged pack; Orthodox packs absent.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Switch to Orthodox (reload) → the folder shows *Cyberdecks (Orthodox)* and *Programs (Orthodox)*, not the Defragged ones.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Orthodox, a decker's Matrix tab → pick a cyberdeck → the 8 stock decks; pick Fairlight Excalibur → MPCP 12, Hardening 6, 3000/5000 Mp, I/O 600, Response 3 fill in.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Orthodox → add a program → the 22 utilities, Attack at four levels; Track shows multiplier 8.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Open *Fairlight Excalibur* from the pack → the Book / Page box reads *SR3 p.207 · SR3 p.304*; *Track* reads *SR3 p.221*.
 
 ### The ten-row sheaf, Dumpshock on a crash, Orthodox IC on play hosts — TODO 128 · `claude/matrix-gaps-0-9-0` · 2026-11-19
 Unit and source-level cover: `tests/sheaf-steps`, `dump-shock`, `orthodox-sheaf`, `matrix-gaps-wiring`; 18 mutants. These need a
@@ -1286,9 +1286,9 @@ live pass (join as **mcp-api**; the active GM's tab must be reloaded; a Defragge
 setting changed and a full restart).
 
 **Ten-row sheaf (Defragged · MDF p.23-24)**
-- [ ] A host with no sheaf → Security Sheaf tab → *Add Default Security Sheaf (9 steps + Convergence)* → ten rows; the tenth reads **C**, has a gold edge and the Convergence text (dumped + Dumpshock, Overwatch Division, security team).
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* A host with no sheaf → Security Sheaf tab → *Add Default Security Sheaf (9 steps + Convergence)* → ten rows; the tenth reads **C**, has a gold edge and the Convergence text (dumped + Dumpshock, Overwatch Division, security team).
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the generator called, not its window)* 🎲 Generate Host (Defragged) → its sheaf already has the ten rows.
-- [ ] An existing host with nine rows (or an untouched *TS 10*) → after a reload (migration 0.9.0) → the tenth row is Convergence; a host whose tenth row you had typed in keeps your text; a second reload changes nothing.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* An existing host with nine rows (or an untouched *TS 10*) → after a reload (migration 0.9.0) → the tenth row is Convergence; a host whose tenth row you had typed in keeps your text; a second reload changes nothing.
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; from nine, by one failed test)* Fill the host's Overwatch to 10 (failed Hacking tests, or the 💥 crashed button ten times) → a GM-only whispered Convergence card lists the three options, then a public **Convergence Dumpshock** card for the decker.
 
 **Dumpshock (MDF p.26-27)**
@@ -1296,8 +1296,8 @@ setting changed and a full restart).
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Same in **VR-Cold** → **Stun**. In **Tortoise** or **AR** → the card says the user is immune and offers no roll (the +2 line remains).
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the monitor set, not clicked)* Untick a box and tick it again to 10 → a new crash card; clicking a box that is already full, or saving with the monitor at 10, posts nothing.
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* A decker with no host linked → Power reads 6 and the card says so.
-- [ ] The manual ⚡ Dumpshock button on a Tortoise decker → immune, not Stun (this was wrong before).
-- [ ] **Orthodox world:** fill a decker's Matrix Condition Monitor to 10 by hand → one Orthodox dump shock card (Stun, Power = the host's Security Value, level by code). Assign IC damage that fills it → still exactly **one** crash card (the IC handler's own).
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* The manual ⚡ Dumpshock button on a Tortoise decker → immune, not Stun (this was wrong before).
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* **Orthodox world:** fill a decker's Matrix Condition Monitor to 10 by hand → one Orthodox dump shock card (Stun, Power = the host's Security Value, level by code). Assign IC damage that fills it → still exactly **one** crash card (the IC handler's own).
 
 **Orthodox play hosts (SR3 p.211-212)**
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* 🎲 Generate Host (Orthodox) → code/difficulty/Security Value/subsystems as before; Create → the host sheet lists IC (Green: 5 — two no-alert Probe/Scramble/Tar Baby, two on Passive alert, one on Active alert) and Trigger Steps (tally and event) with *Passive Alert* on the third and *Active Alert* on the fifth step; no IC deployed.
@@ -1311,18 +1311,18 @@ exercised live** — these steps are the first pass. Orthodox needs the world on
 **mcp-api** (GM) and **Player2** (a decker); reload the active GM's tab first.
 
 **User mode selector and Log On / Log Off (MDF p.10)**
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: the choices; left: picking one on the sheet)* A decker's Orthodox Matrix tab → *Current Run* shows **User mode** with none / Tortoise / AR / VR-Cold / VR-Hot; picking VR-Hot saves and survives a re-render.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* A decker's Orthodox Matrix tab → *Current Run* shows **User mode** with none / Tortoise / AR / VR-Cold / VR-Hot; picking VR-Hot saves and survives a re-render.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* 📡 *Set Host* → the Log On dialog has a **User mode** picker, defaulting to VR-Hot (or the mode already set); Log On → the host is linked, the mode is set, and the token shows the VR status for VR-Cold/VR-Hot.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* ✕ *Log Off* → host cleared **and** the mode back to none, the VR icon gone.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* Roll initiative: **VR-Hot** → card says *Orthodox Matrix Init* (REA base + Response ×2, 1 + Response dice); **VR-Cold**, **Tortoise**, **AR**, or none → the decker's own initiative.
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: the pool and its note; left: the note on the tab)* Same decker, Orthodox: **VR-Cold**, then **AR**: no Hacking Pool, and the Matrix tab says *only a hot ASIST interface gives one (Matrix p.26)*. **VR-Hot** brings it back.
-- [ ] **Migration** (0.9.0, needs the release bump or `game.sr3e.SR3EMigrations.force()`): an Orthodox decker with deck stats, logged on, no mode → VR-Hot after the reload; one with Tortoise saved keeps it; one between runs (no host) gets nothing; running it again changes nothing.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Same decker, Orthodox: **VR-Cold**, then **AR**: no Hacking Pool, and the Matrix tab says *only a hot ASIST interface gives one (Matrix p.26)*. **VR-Hot** brings it back.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* **Migration** (0.9.0, needs the release bump or `game.sr3e.SR3EMigrations.force()`): an Orthodox decker with deck stats, logged on, no mode → VR-Hot after the reload; one with Tortoise saved keeps it; one between runs (no host) gets nothing; running it again changes nothing.
 
 **Orthodox IC attack card (SR3 p.212, p.222-224)**
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* A host with Security Value 6 (Green) and an IC with `activeHostId` set; a decker logged on to that host. On the IC's sheet (or the combat tracker card) → attack → the setup dialog lists the deckers **on that host** first, shows IC attack pool = Security Value d6, TN by code (Blue 6 · Green 5 · Orange 4 · Red 3), base damage = rating + level (Blue/Green M, Orange/Red S).
-- [ ] Post Card → a two-corner card: the IC corner is the GM's, the decker corner is the decker's. The decker's dice are seeded from their Cybercombat rating and a *Hack pool* box (starts 0, max = available pool). The GM cannot edit the decker's half.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Post Card → a two-corner card: the IC corner is the GM's, the decker corner is the decker's. The decker's dice are seeded from their Cybercombat rating and a *Hack pool* box (starts 0, max = available pool). The GM cannot edit the decker's half.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* Both Submit → one Resolve; the decker's Hacking Pool is spent only by what the **decker** submitted (check the pool before and after).
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: the wording has since changed to Damage Resistance (SR3 p.226); left: nothing else)* Result card: hits vs hits, ties and fewer go to the decker (*evades*); a win stages up 1 per 2 net successes → *Assign N boxes to the decker's Matrix CM*; clicking it fills the monitor.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Result card: hits vs hits, ties and fewer go to the decker (*evades*); a win stages up 1 per 2 net successes → *Assign N boxes to the decker's Matrix CM*; clicking it fills the monitor.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* Fill the monitor to 10 through that button → one *Cyberdeck Crashed* card with Orthodox dump shock (Stun, Power = Security Value, level by code); on a world with the gaps branch merged, still exactly **one** crash card.
 - [x] *(settled by TODO 388: the icon does roll Damage Resistance, §147)* Open question to settle against SR3 pp.222-224: the card goes from hits straight to boxes with **no damage-resistance test for the decker** — check the book and whether one is owed.
 
@@ -1331,19 +1331,19 @@ Unit and source-level cover: `tests/hacking-pool`, `orthodox-tar-ic`; 5 mutants.
 restart** (two new data fields) and an Orthodox world; join as **mcp-api** (GM) and **Player2** (a decker); reload the active GM's tab.
 
 **Hacking Pool (SR3 p.44)**
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: Computer 2 holds the pool to 2; the pool there is 5)* A decker with INT 6, MPCP 8 (pool 4) and Computer 2 → 💻 System Test: the pool field reads *0-2* with the "Capped at 2" line; typing 4 spends 2.
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: the ceilings; left: the notice)* ⚔ Cybercombat: utility rating 1 → the pool field's ceiling is 1; raise the rating to 3 → ceiling 3. Typing more than the rating spends only the rating, with a notice.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* A decker with INT 6, MPCP 8 (pool 4) and Computer 2 → 💻 System Test: the pool field reads *0-2* with the "Capped at 2" line; typing 4 spends 2.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* ⚔ Cybercombat: utility rating 1 → the pool field's ceiling is 1; raise the rating to 3 → ceiling 3. Typing more than the rating spends only the rating, with a notice.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* IC attack card: the decker's corner offers no more Hack pool dice than their Cybercombat rating (0 without the skill), and charges no more than that.
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: left: the note on the tab)* User mode **Tortoise** → the Matrix tab says why there is no Hacking Pool, the pool reads 0 and every dialog offers 0. Back to VR-Hot → the pool returns, spent dice still spent.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* User mode **Tortoise** → the Matrix tab says why there is no Hacking Pool, the pool reads 0 and every dialog offers 0. Back to VR-Hot → the pool returns, spent dice still spent.
 
 **Tar Baby and Tar Pit (SR3 p.228-230)**
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* IC sheet → type **Tar Baby** → a *Targets utility type* picker appears; set *operational*. Killer → no picker.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* ⚔ Roll Attack → the dialog lists the decker's rated utilities, operational ones first, others and Armor / Sleaze marked ⚠. No damage anywhere.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* IC wins → *crashes* card: Player2 (and the GM) can click *Mark … crashed*; Loaded Programs shows ⚠ crashed and ↻ Reload, which clears it. The GM's *undeploy* button removes the IC from the cybercombat target list; Player2 cannot click it.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* Utility wins (or ties) → *holds* card; only the GM sees the whispered Sensor Test line.
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: left: the ⏳ panel)* **Tar Pit**, IC wins → a *Tar Pit Test (GM)* button, also in the ⏳ panel; it rolls IC Rating dice vs MPCP + Hardening. 0 successes → *Mark crashed*; 1+ → *Mark corrupted*, which marks **every** program of that name.
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`: it reloads; left: the warning text)* ↻ Reload on a corrupted program while still logged on → a warning, and it still reloads.
-- [ ] A TN of 7+ on either side → the ⏳ explosions card waits for both 💥 before the result posts.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* **Tar Pit**, IC wins → a *Tar Pit Test (GM)* button, also in the ⏳ panel; it rolls IC Rating dice vs MPCP + Hardening. 0 successes → *Mark crashed*; 1+ → *Mark corrupted*, which marks **every** program of that name.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* ↻ Reload on a corrupted program while still logged on → a warning, and it still reloads.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* A TN of 7+ on either side → the ⏳ explosions card waits for both 💥 before the result posts.
 
 ### User modes (Matrix tab)
 
@@ -1399,12 +1399,12 @@ Firewall and soak pool shown read-only in each corner for reference.
 **In:** "Attack" with Multiplier 4 and Rating 5 → damage `5S` pre-filled. No attack utility, MPCP 8 → damage `8L`.
 
 ### Attack utilities do damage at the level bought (MDF pp.29-30)
-- [ ] Drag the pack's **Attack** (Multiplier 0) onto a decker, rating 6. ⚔ Cybercombat: the dialog asks for the Damage Level (Light preselected) and says why; pick Serious → the card's damage reads `6S`.
-- [ ] A decker with only Browse or Decrypt attacks with `(MPCP)L`; rolling Browse from the Matrix tab shows successes only, no IC target.
-- [ ] A program named **Black Hammer**: the card's hit reads Biofeedback and offers the Willpower soak (VR-Hot Physical, VR-Cold Stun, AR immune); against IC it says there is no user.
-- [ ] Roll an Attack program from the sheet with a host Alert up: the window starts at **TN 4** (plus your own deck damage), and the Alert adds nothing.
-- [ ] An agent whose operator has an Attack utility uses it, with the same level question on the agent's ⚔.
-- [ ] A program rolled from a utility slot keeps its multiplier (x3 reads Moderate).
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Drag the pack's **Attack** (Multiplier 0) onto a decker, rating 6. ⚔ Cybercombat: the dialog asks for the Damage Level (Light preselected) and says why; pick Serious → the card's damage reads `6S`.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* A decker with only Browse or Decrypt attacks with `(MPCP)L`; rolling Browse from the Matrix tab shows successes only, no IC target.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* A program named **Black Hammer**: the card's hit reads Biofeedback and offers the Willpower soak (VR-Hot Physical, VR-Cold Stun, AR immune); against IC it says there is no user.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Roll an Attack program from the sheet with a host Alert up: the window starts at **TN 4** (plus your own deck damage), and the Alert adds nothing.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* An agent whose operator has an Attack utility uses it, with the same level question on the agent's ⚔.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* A program rolled from a utility slot keeps its multiplier (x3 reads Moderate).
 
 ### MCM penalty pre-applied to decker TN
 
@@ -2536,7 +2536,7 @@ editable):
 ⚠ **Left alone on purpose:** **Missile Parry** avoids damage (excluded by p.125, and not the dodge,
 whose own example works the wound in, p.113). `tests/wound-modifiers.test.mjs` + the
 `cybercombat-attack-ignores-wounds` mutant.
-- [ ] Give a decker 3 Stun boxes → Cybercombat → their corner starts at TN 6, the defender's at 4.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Give a decker 3 Stun boxes → Cybercombat → their corner starts at TN 6, the defender's at 4.
 - [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the starting TN; not picking another actor)* Contested roll from a wounded actor's sheet → the TN box starts at 4 + the wound; pick another actor and it follows.
 - [ ] MIJI with a wounded intruder rigger → the intruder corner's TN is the deck rating + the wound.
 - [ ] A wounded rigger fires a vehicle weapon → the pool is NOT reduced; the card's TN is +the wound and its label says so.
@@ -3472,11 +3472,11 @@ Orthodox decker with no deck item uses `system.orthodoxDeck.mccp`. The ruleset s
 **Prerequisites:** the **Combat Decker** from Reference → Sample Characters in the world (CMT Avatar equipped); a disposable
 copy is fine. Note the world's current `matrixRuleset` and restore it afterwards.
 
-- [ ] **Defragged** (default): Derived Stats → Hacking Pool reads **7** (tooltip "INT … + floor(MPCP … / 3) (MDF p.11)").
-- [ ] **Orthodox** (Configure Settings → Matrix ruleset, restart): the Hacking Pool reads **4** (tooltip "floor((INT … + MPCP …) / 3) (SR3 p.207)"), on the character tab **and** the Orthodox Matrix tab's Derived Stats — the same number.
-- [ ] **One value everywhere (Orthodox):** an Orthodox cybercombat/IC roll dialog offers up to **4** Hacking Pool dice; spend 2 → the sheet reads 2 / 4.
-- [ ] **Actor-held deck:** under Orthodox, an actor with no deck item and `orthodoxDeck.mccp` 6, INT 5 → pool **3**. Under Defragged the same actor has no pool.
-- [ ] Restore the original ruleset setting and restart.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* **Defragged** (default): Derived Stats → Hacking Pool reads **7** (tooltip "INT … + floor(MPCP … / 3) (MDF p.11)").
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* **Orthodox** (Configure Settings → Matrix ruleset, restart): the Hacking Pool reads **4** (tooltip "floor((INT … + MPCP …) / 3) (SR3 p.207)"), on the character tab **and** the Orthodox Matrix tab's Derived Stats — the same number.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* **One value everywhere (Orthodox):** an Orthodox cybercombat/IC roll dialog offers up to **4** Hacking Pool dice; spend 2 → the sheet reads 2 / 4.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* **Actor-held deck:** under Orthodox, an actor with no deck item and `orthodoxDeck.mccp` 6, INT 5 → pool **3**. Under Defragged the same actor has no pool.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Restore the original ruleset setting and restart.
 
 ## 77. Mods installed inside an item (TODO 276, branch `claude/quirky-mayer-32wuvg`)
 
@@ -4244,8 +4244,8 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
       `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
 - [ ] The visible-threat badge (TODO 321) is where it was.
 ## 101. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
-- [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the pack's data, not the open sheets)* Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
-- [ ] An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; a VR-Hot decker)* A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
   VR-Hot target → "… Physical Biofeedback" and **🛡 Resist Biofeedback (Willpower)**, no armour; VR-Cold → Stun Biofeedback; AR → "immune to Biofeedback (MDF p.27)", no button.
@@ -4272,9 +4272,9 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; −10 in pass 2, the typed −5 applied; not the ⏳ count)* Fail a Hacking test: Overwatch +1 as before; the **Security Sheaf** card shows "Initiative offset for the triggered IC" prefilled
   with −10 × phases past (0 in pass 1); change it to −5 and 📢 Public → the IC join with rolled Initiative − 5, no extra dialog.
   The ⏳ panel lists the Sheaf card as one GM step until any of its three buttons is clicked, then none.
-- [ ] Host sheet Overview → Memory: "Stocked IC: n, X Mp of Y Mp"; untick Mainframe Support with a Gray IC stocked → the Gray/Black ⚠ line.
+- [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Host sheet Overview → Memory: "Stocked IC: n, X Mp of Y Mp"; untick Mainframe Support with a Gray IC stocked → the Gray/Black ⚠ line.
 - [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
-- [ ] Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-deck.spec.mjs`)* Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
 
 ## 103. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* An Orthodox IC's type list offers **Black IC (Lethal)** and **Black IC (Non-lethal)**.
@@ -5850,9 +5850,9 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`, `tests/e2e/new-in-0100-more.spec.mjs`; left: the log on card)* Tortoise mode: every matrix dialog names *Tortoise +2* and its TN is 2 higher; the log on card too.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* A decker with Computer listed above Hacking: ⚡ Hacking rolls Hacking. With no Hacking skill the default window opens.
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`)* With a host alert up, a Computer node prompt's TN is unchanged and a Hacking one is +2. Reboot Node asks for Hacking.
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; left: sixes rolled on)* Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`, `tests/e2e/new-in-0100-more.spec.mjs`, `tests/e2e/mdf-matrix.spec.mjs`)* Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Generate a Matrix Defragged host at System Rating 4: its IC's damage reads 4L, 4M or 4S (Ripper also 4L Biofeedback).
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: its Initiative dice, and a Red host with a hand-stocked IC)* Deploy a hand-stocked IC on a Red host: its sheet's tier reads Red and it rolls 4 Initiative dice. Change the tier by hand: it stays.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`, `tests/e2e/new-in-0100-more.spec.mjs`, `tests/e2e/mdf-matrix.spec.mjs`)* Deploy a hand-stocked IC on a Red host: its sheet's tier reads Red and it rolls 4 Initiative dice. Change the tier by hand: it stays.
 ## 262. 🩹 Healing by the book: patches, specialisations, Spell Pool (SR3 pp.82, 129, 181, 305; JS, **reload all clients**)
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): steps 1, 2 (no dermal armor) and 4, on the cards.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): step 3 (First Aid specialization dice, named on the card). The rest is not covered.*

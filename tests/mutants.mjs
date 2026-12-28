@@ -13178,4 +13178,12 @@ MUTANTS.push(
     id: 'cart-preview-counts-the-store', suite: 'cart', was: "a mixed cart's preview counted the store's lines in the contact's time and price (SR3 pp.272-273)",
     source: { file: 'scripts/SR3EPurchase.js', to: 'const asked = split.contact.length ? split.contact : lot;', from: 'const asked = lot;' },
   },
+  {
+    id: 'dumpshock-window-stun-for-immune', suite: 'dump-shock', was: 'the Dumpshock window told a Tortoise or AR user the damage was Stun; they are immune (MDF p.27)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "DumpShock.defragged(this.system.matrixUserMode, 6).track ?? 'none, immune (MDF p.27)'", from: "isStun ? 'Stun' : 'Physical'" },
+  },
+  {
+    id: 'biofeedback-on-ic-reads-stun', suite: 'dump-shock', was: 'a Biofeedback hit on IC read "Stun Biofeedback", though IC has no user (MDF p.30)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "isBio && !['ic', 'agent'].includes(loser?.type) ?", from: 'isBio ?' },
+  },
 );
