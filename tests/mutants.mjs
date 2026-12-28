@@ -13215,4 +13215,8 @@ MUTANTS.push(
     ...CYBERCAP, method: 'activeVcr',
     impl(items, activeId = '') { return activeId ? [...(items ?? [])].find(i => (i?.id ?? i?._id) === activeId) ?? null : null; },
   },
+  {
+    id: 'open-sense-blames-force-for-its-tn', suite: 'detection-spells', was: 'a Detection spell with nothing ticked rolled at the table\'s 6 but its card said "Force 6"',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'if (openSense)                                             tnSource', from: 'if (false)                                                 tnSource' },
+  },
 );

@@ -6088,14 +6088,15 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const primaryTarget  = hardest ?? null;
     const parsedPrimary  = primaryTarget ? parseFor(primaryTarget) : null;
     const primaryShield  = primaryTarget ? shields[SpellPerTarget.key(primaryTarget)] : 0;
+    // A new sense with nothing ticked: the spell's own number (Clairvoyance's 6; the Detection table's out of sight).
+    const openSense      = !parsedPrimary && takesSense ? SpellTarget.resolve({ token: spellTarget, spellName: this.name, spellType, force }) : null;
     let tn               = parsedPrimary ? parsedPrimary.tn + primaryShield
-      // Nothing targeted: the spell's own number (Clairvoyance's 6; the Detection table's out of sight).
-      : takesSense ? SpellTarget.resolve({ token: spellTarget, spellName: this.name, spellType, force }).tn
-        : Math.max(2, force);
+      : openSense?.tn ?? Math.max(2, force);
     const tnsDiffer      = new Set(Object.values(targetTNs)).size > 1;
     // Human-readable source of the cast TN, shown on the result card.
     let tnSource;
-    if (!parsedPrimary || parsedPrimary.attrLabel === 'Force') tnSource = `Force ${force}`;
+    if (openSense)                                             tnSource = openSense.source;
+    else if (!parsedPrimary || parsedPrimary.attrLabel === 'Force') tnSource = `Force ${force}`;
     else if (parsedPrimary.attrLabel.startsWith('Fixed'))      tnSource = 'fixed';
     else if (['attr', 'blank'].includes(parsedPrimary.kind))   tnSource = `${primaryTarget.name}'s ${parsedPrimary.attrLabel}`;
     else tnSource = `${primaryTarget.name}: ${parsedPrimary.source}${parsedPrimary.check ? ' ⚠' : ''}`;

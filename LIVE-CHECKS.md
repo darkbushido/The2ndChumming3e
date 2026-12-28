@@ -2759,13 +2759,13 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Player casts Flamethrower at the NPC → after the target, **before** the Spell Pool prompt, the GM
       gets the window titled with the spell. Groups: Target, Attacker, Conditions — **no Gear**. Base TN 4,
       and the note says "regardless of range".
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; partial cover; not the smoke)* GM ticks Partial cover and picks Thermal Smoke → the TN follows; ✓ → the cast card rolls at that TN
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* GM ticks Partial cover and picks Thermal Smoke → the TN follows; ✓ → the cast card rolls at that TN
       and its TN source reads "GM +N cover/visibility".
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* GM presses **Cancel attack** → nothing is cast, no Spell Pool spent.
-- [ ] Fireball → the window shows Attacker and Conditions only (no Target); on Cancel the purple area
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* Fireball → the window shows Attacker and Conditions only (no Target); on Cancel the purple area
       marker is removed.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; a touch Health spell; not an elemental or a personal one)* A touch-range elemental spell → no window. A personal-range spell → no window.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Manabolt; not Manaball)* **0.6.2 — every spell asks** (p.182, rules check 0.6.2): a **Manabolt** at the NPC → the window opens,
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* A touch-range elemental spell → no window. A personal-range spell → no window.
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **0.6.2 — every spell asks** (p.182, rules check 0.6.2): a **Manabolt** at the NPC → the window opens,
       Target/Attacker/Conditions, and the note says the caster must see the target; Partial cover moves the
       roll's TN. A **Manaball** → the window **keeps Target** (only an elemental area drops it), and its note
       says a target completely hidden is not affected.
@@ -2870,7 +2870,7 @@ owned by Player2. JS only — reload the tab, no restart.
 
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* The sheet has a **📒 Ledger** tab at the end of the tab bar. It lists **every** entry, newest first,
       with date and time, From → To and By.
-- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the Ledger tab's row; Bio's not read)* Type a new Nuyen value in the box → its row's **Why** reads **By hand**, never a dash (both tabs).
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* Type a new Nuyen value in the box → its row's **Why** reads **By hand**, never a dash (both tabs).
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* The **Bio** tab shows only the latest **8**, then "… and N older — see the 📒 Ledger tab"; the link
       switches to the tab.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* As the **GM**, each row on the Ledger tab has a ✕. Click one → a confirm names the change, its reason
@@ -2891,7 +2891,7 @@ nuyen; a second live character owned by Player3. JS/CSS only — reload the tabs
       (Attributes) are greyed and cannot be typed into; the tooltip says only the GM edits them.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Still as Player2: edit **Nuyen** → it saves and the 📒 Ledger line appears (the sheet submit still works,
       and Good Karma / Karma Pool did not change).
-- [ ] Roll a skill, tick **Use Karma Pool**, add a die → the pool's "left" box drops and the roll gets the die.
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* Roll a skill, tick **Use Karma Pool**, add a die → the pool's "left" box drops and the roll gets the die.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* As the **GM** on the same sheet all four boxes are editable; type a Karma Pool → it saves.
 
 ### Why Combat Pool is lower (TODO 213)
@@ -2901,7 +2901,7 @@ nuyen; a second live character owned by Player3. JS/CSS only — reload the tabs
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Add a **Gyro Mount** (Gear tab, not in Storage): the pool reads 2 / 2 and the block says **"5 halved by gyro ·
       Gyro Mount"**; the hover text has "Gyro harness (Gyro Mount): only half the pool … ⌊5 ÷ 2⌋ = 2 (SR3 p.282…)".
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Send the Gyro Mount to **Storage**: back to 5 / 5, note gone.
-- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; armour alone; not with the gyro as well)* Wear armour heavy enough to cost dice (SR3 p.285): the note reads "N lost to armour (…)" and the hover
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* Wear armour heavy enough to cost dice (SR3 p.285): the note reads "N lost to armour (…)" and the hover
       text has an "Armour −N" line. With both, the hover shows armour then the gyro halving.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Spend some pool (type a lower left value): hover text ends "Spent N → M left of T".
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* An adept with Combat Sense +3: a "Combat Sense +3 (SR3 p.169)" line. The number itself is unchanged from before.
@@ -2953,7 +2953,7 @@ and a Combat spell (Manabolt), and a second actor on the scene. No restart neede
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; single targets in `cast-windows.spec.mjs`)* A buff (Increase Reflexes, Invisibility, Heal) cast at a player-owned ally, a Friendly-disposition NPC token, and as an
       **area** over several of them: each is ticked by default and none gets a Resist Spell button. An NPC with neutral
       or hostile disposition is unticked.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; no Resist button; the line itself not asserted)* Any non-Elemental spell cast at a **vehicle**: no Resist Spell button, a line says it is not living (p.183).
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* Any non-Elemental spell cast at a **vehicle**: no Resist Spell button, a line says it is not living (p.183).
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* An **area** non-damaging spell lists every target in the radius (the caster included) with its own tick.
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Press **Cancel** or Esc on the willing dialog: the cast is cancelled and no Spell Pool is spent.
 
@@ -3017,7 +3017,7 @@ could not be laid) — the Region still works.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Type **2**, then **0**: each reads back exactly.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Put the gyro in Storage: the box shows the full pool; type **4** and it reads **4** with a modifier of
       the plain difference (base 5 → −1) — behaviour without a gyro is unchanged.
-- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; Karma Pool; not Spell Pool)* Karma Pool and Spell Pool total boxes still accept a typed total as before.
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* Karma Pool and Spell Pool total boxes still accept a typed total as before.
 
 ## 51. Vehicle collisions (TODO 189, SR3 p.142-148)
 
@@ -3140,19 +3140,19 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs` and `cast-windows.spec.mjs`)* **Heal** / **Treat** at a target with Essence 6: after the target pick, a "target number" dialog shows
       "10 − Essence 6 (p.193) → TN 4"; Cast. The card's TN source reads the same. Essence 5.5 gives TN 5 (rounds up).
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* **Decrease Attribute (Body)**: TN 10 − Essence; the target's Resist Spell button rolls **Body** (the Attribute affected).
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; not the off-scene default)* **Detect Life** (or any Detect): the dialog lists the Detection table rows (in sight 4 / out of sight 6 / different plane
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **Detect Life** (or any Detect): the dialog lists the Detection table rows (in sight 4 / out of sight 6 / different plane
       10) with a "behind an astral barrier (+ Force)" tick. The default is **in sight** for a visible token on the scene,
       **out of sight** for an off-scene target. Pick "different plane": TN 10. Tick the barrier at Force 5 on "in sight": 9.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; rows, familiarity; not the Force-too-low warning)* **Analyze Device**: the dialog lists the Object Resistance Table (3 / 5 / 8 / 10) with a familiarity (−2) tick; the card
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **Analyze Device**: the dialog lists the Object Resistance Table (3 / 5 / 8 / 10) with a familiarity (−2) tick; the card
       states the Force needed (half the Resistance, rounded down) and warns, never refuses, when Force is below it.
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Body and half Armor are now applied: 8 + 3 + 1 = TN 12)* A **Physical** spell cast at a **vehicle** actor: the dialog offers the Object Resistance rows (vehicles add Body and
       half Armor — stated, not applied).
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Detox and Cure Disease)* **Detox**, **Antidote**, **Cure Disease**: a number field for the toxin Strength / disease Power. Leave it blank: TN 2 and the
       card says it was not entered. Enter 6: TN 6.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Strength and Reaction)* **Increase Attribute (Strength)** / Cybered / **Increase Reaction** / **Increase Reflexes**: TN is the target's rating in that
+- [ ] *(partly live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`: Strength, Reaction and Reflexes; left: a Cybered one)* **Increase Attribute (Strength)** / Cybered / **Increase Reaction** / **Increase Reflexes**: TN is the target's rating in that
       Attribute / Reaction, shown on the card; no dialog beyond the adjustment.
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* **Stabilize**: minutes field; 3 minutes gives TN 7.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; object, bands, window, dodge on Impact; not "another object" or the soak)* **Fling** (a ranged attack, SR3 p.197): the cast dialog offers the object flung (a thrown weapon from the caster's items, or "another
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **Fling** (a ranged attack, SR3 p.197): the cast dialog offers the object flung (a thrown weapon from the caster's items, or "another
       object" with a Damage Code field, the GM's call) and the range band (4/5/6/9); with a thrown weapon chosen each band shows its
       metres at Strength = Force and the band pre-selects from the token distance. The GM's cover/visibility window opens. On a hit the
       target gets the **dodge** declaration (not Resist Spell), then Resist Damage against the object's code on **Impact** armour
@@ -3197,7 +3197,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 **Prerequisites:** a character with Good Karma ~60, a skill (say Pistols 3, Quickness 4) with one specialisation at base +2 (rolls 5).
 
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **Attribute Maximum.** Spend Karma for a troll's Body (limit 11): the row says "past max" only above **17**, not above 16.
-- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the stored bonus; not the dice pool dialog)* **A base raise leaves the specialisation where it was.** Spend Karma, raise Pistols 3 → 4. The skill's specialisation still
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **A base raise leaves the specialisation where it was.** Spend Karma, raise Pistols 3 → 4. The skill's specialisation still
       rolls **5** (its bonus drops from +2 to +1); the dice pool dialog's Specialization tier reads 5 dice, not 6.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Raise Pistols again to 5: the specialisation rolls 5 (bonus +0, "Lv0" on the item sheet). Raise it to 6: still +0, still listed.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **↺ Undo** the base raises (GM): rating and specialisation come back together as they were.
@@ -3226,11 +3226,11 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** an Awakened character with Magic 5, `Initiate grade` 2 (Magic tab) — and a second Awakened character with grade 0. Two players for the multi-client steps.
 
-- [ ] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`; both sheets and the hover text; not editing the two boxes)* **Sheet.** The initiate's Derived Pools shows **Initiate Astral Pool 2 / 2** beside **Astral Combat Pool** (the old "Astral Pool", still ⌊(INT+CHA+WIL)/2⌋). The grade-0 character shows only the Astral Combat Pool. Hover text names the book page. Editing the left box changes spent; the right box adds a manual modifier.
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **Sheet.** The initiate's Derived Pools shows **Initiate Astral Pool 2 / 2** beside **Astral Combat Pool** (the old "Astral Pool", still ⌊(INT+CHA+WIL)/2⌋). The grade-0 character shows only the Astral Combat Pool. Hover text names the book page. Editing the left box changes spent; the right box adds a manual modifier.
 - [x] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`)* **Astral Initiative.** Switch to **Astral** mode and roll initiative: the card reads "INT n + grade 2 (Astral Reaction) + 20", the score is Intelligence + 2 + 20 + 1D6. The grade-0 character still gets Intelligence + 20 + 1D6. Dual and Physical modes are unchanged.
 - [x] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`)* **Astral Perception.** Click **Assensing**: the dialog has "✦ Initiate Astral Pool +[0] of 2 left". Enter 2 and roll: the card label says "+2 Initiate Astral Pool", the pool is Intelligence + 2 dice and the sheet now shows 0 / 2. The grade-0 character's Assensing dialog has no such row.
 - [x] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`)* **A general test while perceiving.** Dual Nat. mode, roll an attribute and a non-magical skill from the sheet: the row appears and charges. In Physical mode it does not appear. Roll **Sorcery** with dice entered: a warning says Astral Pool dice can't be used on Magical Skill Tests and the pool stays unspent.
-- [ ] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`; the pools and what is charged, (Strength)M and (Charisma)M; not a spirit's or a weapon focus's damage, nor asking for too many)* **Astral Combat pool kind (SR3 p.174, fix after 0.8.0).** Astral Combat with both fighters on **Dual Nat.** (or no mode — an astrally perceiving adept): each corner reads "+ Combat Pool (avail. N)", N the sheet's available Combat Pool; resolving charges the **Combat Pool** and leaves the Astral Combat Pool untouched. With the attacker set to **Astral** (projecting mage): that corner reads "+ Astral Combat Pool (avail. N)" and resolving charges the Astral Combat Pool. A corner asked for more than is available warns and rolls only what was deducted. **Damage field (SR3 p.176):** a perceiving adept (Dual Nat. or no mode) reads **(Strength)M** (effective Strength), a projecting mage **(Charisma)M**, a spirit **(Force)M**; a dual being with an active weapon focus reads the weapon's own code, a projector Charisma + the focus. The field stays editable.
+- [x] *(live 2026-12-28, `tests/e2e/spells-and-pools.spec.mjs`)* **Astral Combat pool kind (SR3 p.174, fix after 0.8.0).** Astral Combat with both fighters on **Dual Nat.** (or no mode — an astrally perceiving adept): each corner reads "+ Combat Pool (avail. N)", N the sheet's available Combat Pool; resolving charges the **Combat Pool** and leaves the Astral Combat Pool untouched. With the attacker set to **Astral** (projecting mage): that corner reads "+ Astral Combat Pool (avail. N)" and resolving charges the Astral Combat Pool. A corner asked for more than is available warns and rolls only what was deducted. **Damage field (SR3 p.176):** a perceiving adept (Dual Nat. or no mode) reads **(Strength)M** (effective Strength), a projecting mage **(Charisma)M**, a spirit **(Force)M**; a dual being with an active weapon focus reads the weapon's own code, a projector Charisma + the focus. The field stays editable.
 - [x] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`)* **Astral Combat (two clients).** (Put both fighters in **Astral** mode for this step.) Initiate attacks, a second Awakened actor defends: the initiate's corner has "+ Astral Combat Pool" and "+ Initiate Astral Pool (avail. 2)"; the defender's corner (grade 0) has only the first. Submit 1 initiate die, resolve: the roll uses skill dice + Astral Combat Pool dice + 1, the initiate pool drops to 1 / 2 from the **player's own** client.
 - [x] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`)* **Refresh.** With the pool spent, advance to the next Combat Turn (or end combat): it returns to 2 / 2. **↺ Reset All Pools** also refills it.
 

@@ -104,4 +104,5 @@ export async function run(t) {
   const sheet = read('scripts/sheets/SR3EItemSheet.js');
   t.ok('and the sheet offers both', /'extendedSense'/.test(sheet) && /'senseLOS'/.test(sheet));
   t.ok('a willing detected target gets the table too', /resolvesUnresisted\(sc, targetId\)\) \{\s*if \(sc\.isDetection\)/.test(actor));
+  t.ok('a sense with nothing ticked says the table it read, not "Force N"', /if \(openSense\)\s+tnSource = openSense\.source;/.test(item));
 }
