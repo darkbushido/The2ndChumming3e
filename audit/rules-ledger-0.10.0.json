@@ -115890,7 +115890,7 @@
       ],
       "hash": "a544f91a38",
       "text": "| Rangefinder (Weapon) | Top |  | - | 0.1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |",
-      "verdict": "match",
+      "verdict": "diverges",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -115931,7 +115931,7 @@
           "snippet": "\"cost\": 150,"
         }
       ],
-      "note": "Corrected in 9c032505; every figure in the row is the printed one."
+      "note": "Top only since 9c032505, as printed. Weight: the page image reads 1 and the OCR text .1; the pack has 0.1. Every other figure agrees."
     },
     {
       "id": "gear/weapon-mods.md#39",
