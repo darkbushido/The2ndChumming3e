@@ -134,6 +134,12 @@ function allScripts(dir, out = []) {
   return out;
 }
 
+/** File text and folder listings, read once: a check runs hundreds of searches over the same scripts, and nothing changes meanwhile. */
+const textCache = new Map(), listCache = new Map();
+const once = (cache, key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
+const textOf = p => once(textCache, p, () => readFileSync(p, 'utf8'));
+const scriptsUnder = dir => once(listCache, dir, () => allScripts(dir));
+
 function faults(e, current) {
   const f = [];
   if (!VERDICTS.includes(e.verdict)) return [`verdict must be one of ${VERDICTS.join(', ')}`];
@@ -163,7 +169,7 @@ function faults(e, current) {
   for (const c of e.code ?? []) {
     const p = path.join(ROOT, c.file);
     if (!existsSync(p)) { f.push(`code file missing: ${c.file}`); continue; }
-    const lines = readFileSync(p, 'utf8').split('\n');
+    const lines = textOf(p).split('\n');
     const win = lines.slice(Math.max(0, c.line - 6), c.line + 5).join(' ');
     if (!c.snippet || c.snippet.length < 8) f.push(`code snippet too short (${c.file}:${c.line})`);
     else if (!norm(win).includes(norm(c.snippet))) f.push(`code snippet NOT FOUND within 5 lines of ${c.file}:${c.line}`);
@@ -176,9 +182,9 @@ function faults(e, current) {
       // `except`: a file-path regex the search skips — only for generated prose (the 0.9.2 `*-descriptions.mjs` item notes
       // name features in words, "By hand: the GM resolves it"). The report prints it, so the exclusion is never hidden.
       const skip = s.except ? new RegExp(s.except) : null;
-      const hits = allScripts(path.join(ROOT, s.path ?? 'scripts'))
+      const hits = scriptsUnder(path.join(ROOT, s.path ?? 'scripts'))
         .filter(p => !(skip && skip.test(path.relative(ROOT, p).replace(/\\/g, '/'))))
-        .filter(p => re.test(readFileSync(p, 'utf8')));
+        .filter(p => re.test(textOf(p)));
       if (hits.length) f.push(`search /${s.pattern}/ FOUND in ${hits.map(h => path.relative(ROOT, h)).join(', ')} — so it is not "not implemented"`);
     }
   }
