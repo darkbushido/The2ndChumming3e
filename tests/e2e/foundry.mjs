@@ -75,7 +75,7 @@ export async function joinAs(browser, userName) {
   //
   // So WAIT for one of the two possible end states instead of testing for one of them:
   // either the join form has rendered, or this context is already in a live session.
-  const select = page.locator('select[name="userid"]');
+  const select = page.locator('select[name="userid" i]');
   await Promise.race([
     select.waitFor({ state: 'attached', timeout: 60_000 }),
     page.waitForFunction(() => globalThis.game?.ready === true, null, { timeout: 60_000 }),
@@ -85,7 +85,7 @@ export async function joinAs(browser, userName) {
     // A user already connected elsewhere is rendered disabled; selecting them throws a
     // timeout that reads as "option not found", so say what actually happened.
     const disabled = await page.evaluate(name => {
-      const o = [...document.querySelectorAll('select[name="userid"] option')]
+      const o = [...document.querySelectorAll('select[name="userid" i] option')]
         .find(x => x.textContent.trim() === name);
       return o ? o.disabled : 'missing';
     }, userName);

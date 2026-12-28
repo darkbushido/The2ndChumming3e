@@ -124,10 +124,10 @@ await fetch('/setup', { method: 'POST', headers: { 'Content-Type': 'application/
   body: JSON.stringify({ action: 'launchWorld', world: 'test-shadowrun' }) }).then(r => r.text());
 ```
 
-**2 — Join.** On `/join` (the form is built by JS — wait until `select[name="userid"]` exists):
+**2 — Join.** On `/join` (the form is built by JS — wait until `select[name="userid" i]` exists):
 
 ```js
-const sel = document.querySelector('select[name="userid"]');
+const sel = document.querySelector('select[name="userid" i]');
 sel.value = [...sel.options].find(o => o.textContent.trim() === 'mcp-api').value;
 sel.dispatchEvent(new Event('change', { bubbles: true }));
 [...document.querySelectorAll('button')].find(b => /join game/i.test(b.textContent)).click();
