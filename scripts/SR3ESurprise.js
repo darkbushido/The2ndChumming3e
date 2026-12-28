@@ -52,8 +52,13 @@ export class SR3ESurprise {
     const combat = game.combat;
     const me = SR3ESurprise.cidOf(combat, defender);
     if (!me) return null;
-    const found = Surprise.blocksDefence(SR3ESurprise.record(combat), me, SR3ESurprise.cidOf(combat, attacker));
-    return Surprise.defenceText(defender.name, attacker?.name ?? 'the attacker', found);
+    // A vehicle's gun: the vehicle, or else its driver, may be the one who surprised him — as `rollVehicleWeapon` warns.
+    const driver = attacker?.type === 'vehicle' ? actorFrom(attacker.system?.driverActorId?.trim() ?? '') : null;
+    for (const who of [attacker, driver].filter(Boolean)) {
+      const found = Surprise.blocksDefence(SR3ESurprise.record(combat), me, SR3ESurprise.cidOf(combat, who));
+      if (found) return Surprise.defenceText(defender.name, who.name, found);
+    }
+    return null;
   }
 
   /** Say it now (a notification) and hand it back for the window. */

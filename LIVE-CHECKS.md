@@ -5665,12 +5665,12 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): one card rewritten as four people roll; who is surprised by whom, ties, and *completely surprised*; the tracker tags on the GM's and a player's screens; the GM-only button; the warnings; the line on the Damage Resistance card; a tag going when the turn ends; **Clear surprise**. Not covered: exploding dice, a hidden token, unlinked copies, the attack windows, a new round.*
 - [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`; left: a 💥 counting in the final number)* Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100.spec.mjs`, `tests/e2e/new-in-0100-rest.spec.mjs`)* The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`; left: the tooltip naming the surprisers)* The combat tracker tags the surprised; the tooltip names the surprisers. The **⚡ Surprise** button shows for the GM only.
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; left: the line on the melee card)* A surprised character attacks the one who surprised him: a warning on picking the target and a line above Combat Pool (ranged), both lines on the melee boxing card; the attack still goes through. Attacking someone he beat warns of nothing.
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`; left: the dodge window, a vehicle weapon, a spell)* The surpriser attacks the surprised: the dodge window and the Damage Resistance card carry the no Combat Pool line (try a vehicle-mounted weapon and a spell too).
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* The combat tracker tags the surprised; the tooltip names the surprisers. The **⚡ Surprise** button shows for the GM only.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* A surprised character attacks the one who surprised him: a warning on picking the target and a line above Combat Pool (ranged), both lines on the melee boxing card; the attack still goes through. Attacking someone he beat warns of nothing.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* The surpriser attacks the surprised: the dodge window and the Damage Resistance card carry the no Combat Pool line (try a vehicle-mounted weapon and a spell too).
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Two unlinked copies of one NPC: only the token that rolled is tagged and warned.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100.spec.mjs`, `tests/e2e/new-in-0100-rest.spec.mjs`)* End the surprised character's turn (the player's End Turn and the GM's): the tag and warnings go. A new round: all gone without touching anything.
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100.spec.mjs`, `tests/e2e/new-in-0100-rest.spec.mjs`; left: sides, and *action passed*)* GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
 
 ## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): a cancelled shot hands its Combat Pool back once and posts nothing; a cancelled soak leaves its button working.*
@@ -5680,19 +5680,19 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`)* With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
 - [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
 - [x] *(live 2026-12-28, `tests/e2e/cancel-cards.spec.mjs`)* Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
-- [ ] Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
-- [ ] A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
+- [ ] *(partly live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`: melee; left: astral, a Matrix test)* Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
 
 ## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
 *Seen live 2026-12-27 (`tests/e2e/page-tooltips.spec.mjs`): the page on an Attribute, a Skill, a gun, Initiative and the Firearms heading, named once and unchanged after an edit; none on Edit, Delete and the tabs; a page on a vehicle, host, agent, IC and ward sheet (Defragged). Not covered: Orthodox pages, a vehicle's gun.*
 
 - [x] *(live 2026-12-27, `tests/e2e/page-tooltips.spec.mjs`)* On a character sheet, hover 🎲 on an Attribute, a Skill, a gun and Initiative: each shows its hover text, if it had one, then the book and page. Edit, delete and the tabs show no page.
-- [ ] *(partly live 2026-12-27, `tests/e2e/page-tooltips.spec.mjs`; left: *Reset All Pools* itself)* Hover *Reset All Pools*: one tooltip, not two. Change a number so the sheet re-renders: the page is still named once.
-- [ ] Heal / Perception / Surprise, which already cite a page, show it once.
-- [ ] *(partly live 2026-12-27, `tests/e2e/page-tooltips.spec.mjs`; left: the headings besides Firearms)* Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
-- [ ] Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
-- [ ] *(partly live 2026-12-27, `tests/e2e/page-tooltips.spec.mjs`; left: the vehicle gun and the Orthodox IC)* A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* Hover *Reset All Pools*: one tooltip, not two. Change a number so the sheet re-renders: the page is still named once.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* Heal / Perception / Surprise, which already cite a page, show it once.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
+- [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
 
 ## 246. ⏻ Orthodox host side: shutdown (Matrix p.112, TODO 441; JS and CSS, **reload all clients**; `matrixRuleset` = orthodox)
 *Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): the shutdown from start to dump, with the stale card; paydata; the random sheaf (Replace) and Nasty Surprise; the trigger-step card, its alert and shutdown buttons. Not covered: the new-round reminder, an unlinked NPC decker, Add after.*

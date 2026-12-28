@@ -13232,4 +13232,9 @@ MUTANTS.push(
     id: 'soak-armour-type-changes-nothing', suite: 'elemental-spells', was: 'picking Ballistic or Impact on the Damage Resistance card left its TN as it was',
     source: { file: 'scripts/sr3e.js', to: 'tn.value = sel.selectedOptions[0].dataset.tn', from: 'void sel.selectedOptions[0].dataset.tn' },
   },
+  {
+    id: 'surprise-vehicle-gun-says-nothing', suite: 'surprise', was: 'a surprised target shot by a vehicle gun got no Combat Pool warning: the van was looked up, not its driver',
+    module: '../scripts/SR3ESurprise.js', klass: 'SR3ESurprise', method: 'defenceNote', needsOriginal: '_defenceNoteOriginal',
+    impl(defender, attacker) { return attacker?.type === 'vehicle' ? null : this._defenceNoteOriginal(defender, attacker); },
+  },
 );

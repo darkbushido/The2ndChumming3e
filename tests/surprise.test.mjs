@@ -131,6 +131,10 @@ export async function run(t) {
     await record({ combatId: 'f', ref: 'goon', successes: 1, _requesterId: 'gm' });
     t.eq('two results, sides from the tokens', flags.surprise.people.map(p => [p.cid, p.successes, p.side]), [['pc', 3, 'A'], ['goon', 1, 'B']]);
     t.eq('one card for the Combat Turn, rewritten', [cards.length, /completely surprised/.test(cards[0].content)], [1, true]);
+    // A vehicle's gun is fired by its driver: he surprised the goon, so the goon's cards say so (found live 2026-12-28 — they said nothing).
+    const goon = { ...list[1].actor, name: 'Goon' }, van = driverActorId => ({ id: 'van', name: 'Van', type: 'vehicle', system: { driverActorId } });
+    list[0].actor.name = 'Runner';
+    t.eq('shot by the driver who surprised him; by an empty van', [SR3ESurprise.defenceNote(goon, van('pc'))?.startsWith('Goon was surprised by Runner'), SR3ESurprise.defenceNote(goon, van(''))], [true, null]);
     t.is('a player cannot set surprise by hand', (await CONFIG.queries['sr3e.surprise.set']({ combatId: 'f', rows: [], _requesterId: 'pc' })).ok, false);
     await SR3ESurprise.actionOver(fight, 'goon');
     t.is('the goon\'s turn ending is saved', flags.surprise.people.find(p => p.cid === 'goon').done, true);
