@@ -13,6 +13,7 @@
  *
  * Pure — no Foundry. `fixActor(actor)` returns an update delta or null.
  */
+import { VehicleArt } from './vehicle-art.mjs';
 import { VmDescriptions, NOTE_CLASS } from './vehicle-matrix-descriptions.mjs';
 
 const NOTE_RE = new RegExp(`<div class="${NOTE_CLASS}">[\\s\\S]*?</div>`);
@@ -63,7 +64,12 @@ export const PackFixes0100 = {
       && (!r.type || r.type[0] === actor.system?.vehicleType));
     if (!row) return null;
     const delta = {};
-    if (row.to) delta.name = row.to;
+    if (row.to) {
+      delta.name = row.to;
+      // The drawn art is matched by NAME and its own entry (0.8.0) ran before this rename: give the restored name its picture now.
+      Object.assign(delta, VehicleArt.fixActor({ type: 'vehicle', name: row.to, img: actor.img, isToken: actor.isToken,
+        prototypeToken: actor.prototypeToken, system: { vehicleType: row.type?.[1] ?? actor.system?.vehicleType } }));
+    }
     if (row.type) {
       delta['system.vehicleType'] = row.type[1];
       // Rebuild the generated note only if it is still exactly what the pack generated for the old type.

@@ -6645,7 +6645,7 @@ _prepareCharacter(sys, attr) {
     if (!(successes > 0)) {
       return `<div class="sr-staging-result sr-soak-blocked">💨 No successes — the ram misses (SR3 p.143).</div>`;
     }
-    // speeds in km/ct; standard SR3 impact table in km/ct
+    // speeds in m/turn; standard SR3 impact table in m/turn
     const speedDiff = ctx.speedDiff ?? Math.abs((ctx.attackerSpeed ?? 0) - (ctx.defenderSpeed ?? 0));
     const { power, level: baseLevel, rammerPower } = SR3EActor.ramCollision({ speedDiff, successes, rammerBody: ctx.attackerBody ?? 0 });
 
@@ -6663,7 +6663,7 @@ _prepareCharacter(sys, attr) {
 
     let html = `
       <div class="sr-staging-result">
-        💥 Speed difference: ${Math.round(speedDiff * 1.2)} km/h (${speedDiff.toFixed(1)} km/ct) → Base damage: <strong>${power}${baseLevel} Physical</strong>
+        💥 Speed difference: ${Math.round(speedDiff * 1.2)} km/h (${speedDiff.toFixed(1)} m/turn) → Base damage: <strong>${power}${baseLevel} Physical</strong>
       </div>
       <div class="sr-staging-result">
         ${accident

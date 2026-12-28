@@ -133,6 +133,9 @@ export const DOCWAGON_MEDKIT = {
   name: 'Medkit [Rating 5]', rating: '5', weight: '5', cost: 280, availability: '4/24hrs', bookPage: 'mm.138',
 };
 
+/** Its shipped medkit's name: plain, or with its level since names follow the rating (a contact dragged in from an old pack). */
+const DOCWAGON_SHIPPED = ['Medkit', 'Medkit [3]'];
+
 /** Vehicle / drone actor corrections: `{ name, fixes: [{ path, from, to }] }`, paths relative to the actor. */
 export const ACTOR_CORRECTIONS = [
   /* ── Vehicles · SR3 pp.309-311 ────────────────────────────────────────────────── */
@@ -140,10 +143,8 @@ export const ACTOR_CORRECTIONS = [
     { path: 'system.attributes.cargo.value', from: 70, to: 72 },
     { path: 'system.attributes.cargo.base', from: 70, to: 72 },
   ] },
-  { name: 'Northrup Wasp PRC-42B', fixes: [
-    { path: 'system.attributes.load.value', from: 72, to: 68 },
-    { path: 'system.attributes.load.base', from: 72, to: 68 },
-  ] },
+  // The Northrup Wasp's Load is NOT here: 0.7.0 took it 72 → 68 (SR3 p.311), then the maintainer chose Rigger 3's 72 (`book-corrections-092`).
+  // Keeping both made every forced run write it twice, back and forth.
   // Both G12A variants print one Availability, 3/72 hrs (SR3 p.311); the pack said 4/96 hrs.
   { name: 'Chrysler-Nissan G12A(cargo)', fixes: [{ path: 'system.availability', from: '4/96 hrs', to: '3/72 hrs' }] },
   { name: 'Chrysler-Nissan G12A(passenger)', fixes: [{ path: 'system.availability', from: '4/96 hrs', to: '3/72 hrs' }] },
@@ -232,7 +233,7 @@ export class PackFixes070 {
     const isParamedic = actor?.name === 'DocWagon Paramedic'
       || String(actor?._stats?.compendiumSource ?? '').endsWith('evde7uJkZD9DBlpe');
     const s = item?.system ?? {};
-    return item?.type === 'medical' && item?.name === 'Medkit' && isParamedic
+    return item?.type === 'medical' && DOCWAGON_SHIPPED.includes(item?.name) && isParamedic
       && same(s.rating, '3') && same(s.cost, 200) && same(s.bookPage, 'sr3.304');
   }
 

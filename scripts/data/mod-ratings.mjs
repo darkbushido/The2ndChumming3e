@@ -38,7 +38,7 @@ import { VirtualInstructor } from './virtual-instructor.mjs';
  * one upstream stray after it (`Protocol Emulation Module [10]  1`). Only a BRACKET counts — a bare
  * trailing number is a model ("Ares Predator 2").
  */
-const LEVEL = /^(.*?)\s*(?:\b(?:Rating|Lvl|Lv)\s*)?\[(\d+)\](?:\s+\d+)?\s*$/;
+const LEVEL = /^(.*?)\s*(?:\b(?:Rating|Lvl|Lv)\s*)?\[(?:Rating\s+)?(\d+)\](?:\s+\d+)?\s*$/;
 
 /**
  * The same level written WITHOUT a bracket — "Medkit Rating 6", "Alpha Hospital Rating 3" (the upstream generator

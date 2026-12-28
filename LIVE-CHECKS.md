@@ -355,7 +355,7 @@ Formula: `⌊(INT + MPCP) / 3⌋` where MPCP comes from the equipped cyberdeck. 
 
 ## 4. Initiative - Passed
 
-- [ ] **Tie order** (SR3 p.102): two combatants with the same score and the same Reaction, one of them augmented (lower natural Quickness/Intelligence) → the other acts first with no tie-break card; equal on both → the 1D6 card appears.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Tie order** (SR3 p.102): two combatants with the same score and the same Reaction, one of them augmented (lower natural Quickness/Intelligence) → the other acts first with no tie-break card; equal on both → the 1D6 card appears.
 
 ### Physical (default) - passed
 Formula: `REA + woundMod` base + `initiativeDice d6` (wired reflexes add to REA and grant extra dice)
@@ -1169,7 +1169,7 @@ card pre-filled **TN 7** (3 + 4, said on the card); dropping all cleared the sta
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Player-seat: a player sees 🔒 and 🎲 Keep enabled for their own caster, disabled on someone else's.
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`, the melee window; 2026-12-25, `tests/e2e/burst-soak.spec.mjs`, the dodge prompt and the soak card)* Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the card shows Force with a 🔒 note, the roll adds the +2)* A target sustaining one spell resists a combat spell → the resist card's TN is Force **+2** (the maintainer's ruling, 2026-09-14).
-- [ ] A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
+- [ ] *(partly live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`: the MIJI corner; left: cybercombat and the other EW tests)* A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the notification, not the Magic tab's amber line)* Sustain more than the Sorcery rating → an amber warning on the Magic tab and a notification; nothing is refused.
 
 ---
@@ -2478,7 +2478,7 @@ card with a 💥, Flux untouched; the click exploded the 6 to 10, then the resul
 (Flux 20 → 19, restored after). A MIJI pair at TN 8 — the ⏳ card and a 💥 card for the intruder only;
 the click (6 → 7), then the MIJI result once, below it.
 - [ ] Infiltration with a rigger at TN 7+ (Protocol below the target's Deck): the allocation dialog opens only after the last 💥.
-- [ ] Chase Scene: roll Driver Points until a 6 comes up → the card offers 💥, the chase shows the points only after the last wave, and another player's copy of the card shows the button disabled.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* Chase Scene: roll Driver Points until a 6 comes up → the card offers 💥, the chase shows the points only after the last wave, and another player's copy of the card shows the button disabled.
 
 **Found during the live check — old 💥 buttons re-roll after a reload.** The one-shot guard
 (`_usedButtons`) is in memory and resets on reload by design, so after an F5 an old wave card's 💥
@@ -2538,8 +2538,8 @@ whose own example works the wound in, p.113). `tests/wound-modifiers.test.mjs` +
 `cybercombat-attack-ignores-wounds` mutant.
 - [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Give a decker 3 Stun boxes → Cybercombat → their corner starts at TN 6, the defender's at 4.
 - [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the starting TN; not picking another actor)* Contested roll from a wounded actor's sheet → the TN box starts at 4 + the wound; pick another actor and it follows.
-- [ ] MIJI with a wounded intruder rigger → the intruder corner's TN is the deck rating + the wound.
-- [ ] A wounded rigger fires a vehicle weapon → the pool is NOT reduced; the card's TN is +the wound and its label says so.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* MIJI with a wounded intruder rigger → the intruder corner's TN is the deck rating + the wound.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* A wounded rigger fires a vehicle weapon → the pool is NOT reduced; the card's TN is +the wound and its label says so.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* Knockdown on a wounded target → the TN box includes their wound, and the dialog says so.
 
 ## F6. Wrong range-TN fallback array — FIXED 2026-09-14 (0.5.2)
@@ -3111,25 +3111,25 @@ Needs a world stamped **before 0.7.0** holding: a Sap, a Monofilament Whip, a Sh
 packs), a copy of the **DocWagon Paramedic** contact, a second character with an ordinary core Medkit, and a drone named
 "Cyberspace Designs Dalmation" on a scene. Log in as the GM and reload once (the migration runs on the active GM's load).
 
-- [ ] The console reports the 0.7.0 migration; the notification says it migrated documents.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: an old owned copy)* Sap damage reads **(STR+2)M Stun**; the Monofilament Whip has **Reach 2**; the Shock Glove's damage is
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* The console reports the 0.7.0 migration; the notification says it migrated documents.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* Sap damage reads **(STR+2)M Stun**; the Monofilament Whip has **Reach 2**; the Shock Glove's damage is
       **(STR-1)M Stun** and its notes carry the extra **+7S Stun** (the roller handles one code — the GM adds the 7S).
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: an old owned copy)* The Combat Axe is now **Pole Arms/Staff** (POL); its Thrusting Point is **Concealability 12, Reach 0, POL**.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: an old owned copy)* The Str Min 3 bow is **5M**; a Str Min 2 bow is still **4M**. Heavy Crossbow **6S**.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the Uzi III in the pack; left: the Taser, an old owned copy)* The Taser fires **SS**, the Uzi III **SA/BF**.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the drone prices in the pack; left: Cargo 72, the renamed drone on its scene)* Hughes WK-2 Cargo **72**; the Generic Surveillance Drone costs **8,125¥**; the old "Dalmation" is now
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* The Combat Axe is now **Pole Arms/Staff** (POL); its Thrusting Point is **Concealability 12, Reach 0, POL**.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* The Str Min 3 bow is **5M**; a Str Min 2 bow is still **4M**. Heavy Crossbow **6S**.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* The Taser fires **SS**, the Uzi III **SA/BF**.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* Hughes WK-2 Cargo **72**; the Generic Surveillance Drone costs **8,125¥**; the old "Dalmation" is now
       "Cyberspace Designs Dalmatian" (still on its scene, not deleted), 16,000¥, Speed 105.
-- [ ] The Paramedic's medkit is **Medkit [Rating 5]**; the other character's ordinary Medkit is **still Rating 3**.
-- [ ] A value the GM had typed beforehand (e.g. a Sap at (STR+3)M) is **not** changed. Reloading again changes nothing.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* The Paramedic's medkit is **Medkit [5]**; the other character's ordinary Medkit is **still Rating 3**.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* A value the GM had typed beforehand (e.g. a Sap at (STR+3)M) is **not** changed. Reloading again changes nothing.
 - [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: price and Availability; left: Cargo, Load, seats)* In the vehicle compendium there is a **Chrysler-Nissan G12A(passenger)** (57,000¥, Cargo 12, Load 250, 10 seats)
       beside the cargo variant, and only one Dalmatian in the drones.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: old copies and the fire dialog)* Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`, `tests/e2e/old-copies-and-aircraft.spec.mjs`: the pack values and old copies; left: the fire dialog)* Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
       **Recoil Comp 2** on the item sheet, the **Ingram Valiant 3**; the FN HAR's accessories no longer list a Fold Stock.
       The fire-mode dialog's weapon-comp field opens at that figure. A copy whose Recoil Comp the GM set is untouched.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Gear compendium: **Imaging Scope, Low-Light** and **Imaging Scope, Thermographic** (1,500¥, Concealability -2, Top mount,
       sr3.282) replace the single untyped "Imaging Scope"; the Rating 1-3 magnification scopes are unchanged. An
       "Imaging Scope" already on an actor is left as it was (its kind cannot be known).
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: both pack entries; left: a world copy)* Both **Chrysler-Nissan G12A** variants show Availability **3/72 hrs** (a world copy at the old 4/96 hrs is corrected).
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* Both **Chrysler-Nissan G12A** variants show Availability **3/72 hrs** (a world copy at the old 4/96 hrs is corrected).
 
 ## 54. Spell cast target numbers from the Target code (rules check 0.7.0, SR3 pp.182, 192-197)
 
@@ -3260,12 +3260,12 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 **Prerequisites:** a world with a vehicle copied from the **old** packs (an owned Cessna C750(Cargo) with Speed 135, or any aircraft made before this change), a fresh Cessna C750(Cargo) from the Vehicles pack, a GM and a player who can drive it.
 
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* **Packs.** The new Cessna C750(Cargo) shows **Speed 340** and **Stall Speed 135** on its Stats tab (the book row is 135/340, SR3 p.310). GMC Banshee: Speed 1000, Stall 250. A Cunard liner / any boat: Stall Speed 0, Speed unchanged.
-- [ ] **Migration.** Load the world with the old Cessna: it becomes Speed 340 / Stall 135. Then edit its Speed to 200 by hand and run `game.sr3e.SR3EMigrations.force()`: Speed stays 200 (the GM's value), Stall Speed stays 135.
-- [ ] **Editable.** Type a Stall Speed on any vehicle; it saves and survives a reload. Blank/0 means none.
-- [ ] **Speed rating.** In a Chase Scene give the Cessna a speed of 200 m/turn × 1.2 = 240 km/h: the Accel/Brake dialog's "Exceeds speed rating" tick is **off** (it was on while Speed held 135). At 500 km/h (417 m/turn) it ticks on (above 340).
-- [ ] **Below stall.** In the Chase Scene type 120 km/h (100 m/turn) in the Cessna's speed box and press Tab: a warning appears and a chat card "below its stall speed" with a **💥 Crash Test** button; clicking it opens the Crash dialog (nothing is rolled by itself). Re-typing the same speed does not post a second card; type 300 km/h then 100 again and it posts once more. A speed of 0 posts nothing.
-- [ ] **Braking.** Run the 💥 Collision tool as an accident with the Cessna at 300 km/h so the Braking Test leaves it under 135 m/turn: the Braking card carries the same stall warning and a Crash Test button (one button, not two, when the deceleration already called for a Crash Test).
-- [ ] A thunderbird (GMC Harpy Scout LAV): same stall speed 250, and the card says the stall speed applies only at 75 m or higher.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Migration.** Load the world with the old Cessna: it becomes Speed 340 / Stall 135. Then edit its Speed to 200 by hand and run `game.sr3e.SR3EMigrations.force()`: Speed stays 200 (the GM's value), Stall Speed stays 135.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Editable.** Type a Stall Speed on any vehicle; it saves and survives a reload. Blank/0 means none.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Speed rating.** In a Chase Scene give the Cessna a speed of 200 m/turn × 1.2 = 240 km/h: the Accel/Brake dialog's "Exceeds speed rating" tick is **off** (it was on while Speed held 135). At 500 km/h (417 m/turn) it ticks on (above 340).
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Below stall.** In the Chase Scene type 120 km/h (100 m/turn) in the Cessna's speed box and press Tab: a warning appears and a chat card "below its stall speed" with a **💥 Crash Test** button; clicking it opens the Crash dialog (nothing is rolled by itself). Re-typing the same speed does not post a second card; type 300 km/h then 100 again and it posts once more. A speed of 0 posts nothing.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Braking.** Run the 💥 Collision tool as an accident with the Cessna at 300 km/h so the Braking Test leaves it under 135 m/turn: the Braking card carries the same stall warning and a Crash Test button (one button, not two, when the deceleration already called for a Crash Test).
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* A thunderbird (GMC Harpy Scout LAV): same stall speed 250, and the card says the stall speed applies only at 75 m or higher.
 
 ## 65. The Remington Roomsweeper follows the shotgun rules (rules check 0.7.0, SR3 p.277-278)
 
@@ -3287,12 +3287,12 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a Shock Glove from the Melee pack (and one owned before this change), an attacker with Unarmed Combat equipped with it, a target, a GM.
 
-- [ ] *(partly live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`: the glove and the Club; not an old owned glove)* **Item sheet.** The Shock Glove shows Damage `(STR-1)M Stun` and **Extra Damage** `7S Stun`; an ordinary Club's Extra Damage is blank. The old owned glove gains `7S Stun` on load (or after `game.sr3e.SR3EMigrations.force()`); a hand-typed extra code survives.
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* **Item sheet.** The Shock Glove shows Damage `(STR-1)M Stun` and **Extra Damage** `7S Stun`; an ordinary Club's Extra Damage is blank. The old owned glove gains `7S Stun` on load (or after `game.sr3e.SR3EMigrations.force()`); a hand-typed extra code survives.
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* **Fight.** Attack with the glove and win the exchange. The Result card shows the fist's staged damage and its **Resist Damage** button, then a second line "Extra 7S Stun ... resisted separately" with its own **Resist the Shock** button. Both buttons work (the second after the first; each once).
-- [ ] **Staging.** With 2 net hits the fist code (STR-1)M stages to S and the extra 7S to D; the tie case (net 0) shows both at base.
-- [ ] *(partly live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`: the Shock card's TN at half Impact; not the fist's)* **Armour.** The target wears Impact 4 armour: the fist card's TN is Power − 4; the **Shock** card says "Impact armour at half (4 → 2)" and its TN is 7 − 2 = 5.
-- [ ] **Defender's glove.** Equip the glove on the defender and let the defender win: the extra 7S Stun is offered against the attacker. A defender without a glove, winning, offers only its own code.
-- [ ] No damage is applied by itself, and the 8-discharge limit is not enforced (stated on the card).
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`)* **Staging.** With 2 net hits the fist code (STR-1)M stages to S and the extra 7S to D; the tie case (net 0) shows both at base.
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`)* **Armour.** The target wears Impact 4 armour: the fist card's TN is Power − 4; the **Shock** card says "Impact armour at half (4 → 2)" and its TN is 7 − 2 = 5.
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`)* **Defender's glove.** Equip the glove on the defender and let the defender win: the extra 7S Stun is offered against the attacker. A defender without a glove, winning, offers only its own code.
+- [x] *(live 2026-12-28, `tests/e2e/shock-stun.spec.mjs`; the discharges have been counted since TODO 239)* No damage is applied by itself; the card counts the 8 discharges.
 
 ## 67. The bracketed Recoil Compensation — integral accessories (rules check 0.7.0, SR3 p.276-279)
 
@@ -4689,11 +4689,11 @@ One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some
 - [x] *(live 2026-12-25, `tests/e2e/initiation-tests.spec.mjs`)* A second player (not the owner) sees the card's buttons disabled.
 
 ## 145. 📖 Learning hand-off, Spell Points foci and spirits, permanent set-aside (TODO 382 — SR3 pp.54-60, 97, 178, 180; needs a FULL Foundry restart: `startingSpirits` is new; player + GM)
-- [ ] Full Magician with Sorcery and **Magic Background**: Spend Karma → learn a spell. The dialog shows the Magic Background tick, the formula availability, and an amber line when no Hermetic Library (Sorcery) / Shaman Lodge of rating ≥ Force is on the sheet (green-grey when there is one).
-- [ ] *🎲 Roll Sorcery Test*: Sorcery rolls, then Magic Background (only if Sorcery scored), then a card: successes (with the Background share), days, nuyen "not deducted", and **📖 Learn … — charge N Karma**. Nothing is charged before it. With a TN of 7+ the 💥 waves still end in the card.
-- [ ] Press it: Karma and Force change, the ledger line and GM ↺ work, nuyen is unchanged. With too little Karma it warns and the button stays usable. Another player cannot press it.
-- [ ] No successes: the card says days wasted (teacher still paid), no button.
-- [ ] Magic tab: Spell Points shows spells · foci · spirits. A bonded focus counts its bonding Karma; unticking it removes it. **+ Starting spirit** Force 4, 4 services = 12; the rows survive closing the sheet; 7 services, Force 7 or a 7th spirit warn. A Conjurer sees the panel too. *bought* shows 25,000¥ each.
+- [x] *(live 2026-12-28, `tests/e2e/spell-points.spec.mjs`)* Full Magician with Sorcery and **Magic Background**: Spend Karma → learn a spell. The dialog shows the Magic Background tick, the formula availability, and an amber line when no Hermetic Library (Sorcery) / Shaman Lodge of rating ≥ Force is on the sheet (green-grey when there is one).
+- [x] *(live 2026-12-28, `tests/e2e/spell-points.spec.mjs`)* *🎲 Roll Sorcery Test*: Sorcery rolls, then Magic Background (only if Sorcery scored), then a card: successes (with the Background share), days, nuyen "not deducted", and **📖 Learn … — charge N Karma**. Nothing is charged before it. With a TN of 7+ the 💥 waves still end in the card.
+- [x] *(live 2026-12-28, `tests/e2e/spell-points.spec.mjs`)* Press it: Karma and Force change, the ledger line and GM ↺ work, nuyen is unchanged. With too little Karma it warns and the button stays usable. Another player cannot press it.
+- [x] *(live 2026-12-28, `tests/e2e/spell-points.spec.mjs`)* No successes: the card says days wasted (teacher still paid), no button.
+- [x] *(live 2026-12-28, `tests/e2e/spell-points.spec.mjs`)* Magic tab: Spell Points shows spells · foci · spirits. A bonded focus counts its bonding Karma; unticking it removes it. **+ Starting spirit** Force 4, 4 services = 12; the rows survive closing the sheet; 7 services, Force 7 or a 7th spirit warn. A Conjurer sees the panel too. *bought* shows 25,000¥ each.
 - [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; with Heal cast from the sheet, 1 set aside, Cancel; Spell Defense not yet)* Cast a Permanent spell (not Heal through the Healing window) at a target: instead of the Resist button, **⏳ Set aside successes**. Pick 2 of 4: the card says permanent after base ÷ 2 turns and the Resist button carries 2. Cancel leaves the button usable. With a Spell Defense mage in the scene, the button comes after the defense card.
 
 ## 146. 🔎 Extended Sense and non-damaging spell results (TODO 383/384 — MitS p.140, SR3 p.183; needs a FULL Foundry restart: `extendedSense`, `senseLOS` are new)

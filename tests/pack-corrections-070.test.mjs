@@ -285,6 +285,7 @@ export async function run(t) {
   t.ok('…also found by its compendium source when the actor was renamed',
     !!fx(medkit({ name: 'Doc', _stats: { compendiumSource: 'Compendium.The2ndChumming3e.sr3e-mr-johnsons-contacts.Actor.evde7uJkZD9DBlpe' } })));
   t.is('a runner\'s own core medkit (any other actor) is NOT touched', fx(medkit({ name: 'Mox' })), null);
+  t.is('…also once its name carries the level', fx(it('medical', 'Medkit [3]', { rating: '3', cost: 200, bookPage: 'sr3.304' }, { parent: { name: 'DocWagon Paramedic' } }))?.['system.rating'], '5');
   t.is('a world medkit with no owner is NOT touched', fx(medkit(null)), null);
   t.is('a medkit the GM already changed on the Paramedic is left alone',
     fx(it('medical', 'Medkit', { rating: '4', cost: 200, bookPage: 'sr3.304' }, { parent: { name: 'DocWagon Paramedic' } })), null);
@@ -297,8 +298,7 @@ export async function run(t) {
   t.eq('…only the part still at 70 (a GM-raised value stays)', fa(veh('Hughes WK-2', { cargo: { value: 90, base: 70 } })),
     { 'system.attributes.cargo.base': 72 });
   t.is('…an already-72 Stallion is left alone', fa(veh('Hughes WK-2', { cargo: { value: 72, base: 72 } })), null);
-  t.eq('Northrup Wasp Load 72 → 68', fa(veh('Northrup Wasp PRC-42B', { load: { value: 72, base: 72 } })),
-    { 'system.attributes.load.value': 68, 'system.attributes.load.base': 68 });
+  t.is('a Northrup Wasp at the ruled Load 72 is left alone (0.9.2 chose Rigger 3\'s figure)', fa(veh('Northrup Wasp PRC-42B', { load: { value: 72, base: 72 } })), null);
   t.eq('Generic Surveillance Drone: 8,125¥, Street Index 1', fa(veh('Generic Surv. Drone VTOL', {}, { cost: 6250, streetIndex: 0.75 })),
     { 'system.cost': 8125, 'system.streetIndex': 1 });
   const dalmation = fa(veh('Cyberspace Designs Dalmation',

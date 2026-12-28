@@ -131,7 +131,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
 
     // Speed → in-place score update
     el.querySelector(`#p-${pid}-speed`)?.addEventListener('input', ev => {
-      p.speed = (parseFloat(ev.target.value) || 0) / 1.2; // store as km/ct
+      p.speed = (parseFloat(ev.target.value) || 0) / 1.2; // store as m/turn
       this._refreshScores(p);
       this._refreshStrip();
     });
@@ -911,7 +911,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     const autonav    = vehicleStat(vehicle, 'autonav');
     const speedAttr  = OffRoad.speedRating(vehicle);
     const damageInfo = this._vehicleDamageInfo(p.vehicleActorId);
-    const maxSpeedKmct = +(speedAttr * damageInfo.speedMod).toFixed(2); // km/ct
+    const maxSpeedKmct = +(speedAttr * damageInfo.speedMod).toFixed(2); // m/turn
     const exceedsSpeed = p.speed > maxSpeedKmct;
     const { maneuver } = this._scores(p);
     return { p, driver, vehicle, skillPool, skillLabel, vcrRating, handling, autonav, speedAttr, maxSpeedKmct, exceedsSpeed, maneuver, damageInfo };
@@ -1050,7 +1050,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           </label>
           <div class="act-check-row act-full" id="act-exceed-row">
             <input type="checkbox" id="act-exceed" ${exceedChecked}/>
-            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+1 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> km/ct</label>
+            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+1 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> m/turn</label>
           </div>
           <div class="act-check-row${info0?.autonav ? '' : ' act-disabled'}" id="act-autonav-row">
             <input type="checkbox" id="act-autonav"/>
@@ -1181,14 +1181,14 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           <div class="act-info-row"><span>Skill</span><span id="act-is">${info0?.skillLabel ?? ''}</span></div>
           <div class="act-info-row"><span>Handling (base TN)</span><span id="act-ih">${info0?.handling ?? 4}</span></div>
           <div class="act-info-row"><span>Max Speed</span>
-            <span id="act-imx">${Math.round((info0?.maxSpeedKmct ?? 0) * 1.2)} km/h (${info0?.speedAttr ?? 0} km/ct)</span></div>
+            <span id="act-imx">${Math.round((info0?.maxSpeedKmct ?? 0) * 1.2)} km/h (${info0?.speedAttr ?? 0} m/turn)</span></div>
           <div class="act-info-row"><span>Current Speed</span><span id="act-ics">${Math.round((info0?.p.speed ?? 0) * 1.2)} km/h</span></div>
           <div class="act-info-row"><span>Damage</span><span id="act-idmg">${this._dmgInfoText(info0?.damageInfo)}</span></div>
         </div>
         <div class="act-grid">
           <div class="act-check-row act-full" id="act-exceed-row">
             <input type="checkbox" id="act-exceed" ${exceedChecked}/>
-            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+1 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> km/ct</label>
+            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+1 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> m/turn</label>
           </div>
           <div class="act-check-row${info0?.autonav ? '' : ' act-disabled'}" id="act-autonav-row">
             <input type="checkbox" id="act-autonav"/>
@@ -1240,7 +1240,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           el.querySelector('#act-id')?.replaceChildren(document.createTextNode(info.driver?.name  ?? '?'));
           el.querySelector('#act-is')?.replaceChildren(document.createTextNode(info.skillLabel));
           el.querySelector('#act-ih')?.replaceChildren(document.createTextNode(info.handling));
-          el.querySelector('#act-imx')?.replaceChildren(document.createTextNode(`${Math.round(info.maxSpeedKmct * 1.2)} km/h (${info.speedAttr} km/ct)`));
+          el.querySelector('#act-imx')?.replaceChildren(document.createTextNode(`${Math.round(info.maxSpeedKmct * 1.2)} km/h (${info.speedAttr} m/turn)`));
           el.querySelector('#act-ics')?.replaceChildren(document.createTextNode(`${Math.round(info.p.speed * 1.2)} km/h`));
           el.querySelector('#act-maxspd')?.replaceChildren(document.createTextNode(info.speedAttr));
           el.querySelector('#act-idmg')?.replaceChildren(document.createTextNode(this._dmgInfoText(info.damageInfo)));
@@ -1313,7 +1313,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           <div class="act-info-row"><span>Vehicle</span><span id="act-div">${oi.vehicle?.name ?? '?'}</span></div>
           <div class="act-info-row"><span>Driver</span><span id="act-did">${oi.driver?.name ?? '?'}</span></div>
           <div class="act-info-row"><span>Current Speed</span><span id="act-dspd">${Math.round(oi.p.speed * 1.2)} km/h</span></div>
-          <div class="act-info-row"><span>Max Speed</span><span id="act-dmx">${Math.round(oi.maxSpeedKmct * 1.2)} km/h (${oi.speedAttr} km/ct)</span></div>
+          <div class="act-info-row"><span>Max Speed</span><span id="act-dmx">${Math.round(oi.maxSpeedKmct * 1.2)} km/h (${oi.speedAttr} m/turn)</span></div>
           <div class="act-info-row"><span>Handling</span><span id="act-dh">${oi.handling}</span></div>
           <div class="act-info-row"><span>Body</span><span id="act-db">${defBody}</span></div>
           <div class="act-info-row"><span>VCR Rating / Active</span><span id="act-dvcr">${oi.vcrRating || 'None'}${oi.p.vcrActive ? ' ✓' : ''}</span></div>
@@ -1345,7 +1345,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           <div class="act-info-row"><span>VCR Rating</span><span id="act-ivcr">${info0?.vcrRating || 'None'}</span></div>
           <div class="act-info-row"><span>Current Speed</span><span id="act-ics">${Math.round((info0?.p.speed ?? 0) * 1.2)} km/h</span></div>
           <div class="act-info-row"><span>Max Speed</span>
-            <span id="act-imx">${Math.round((info0?.maxSpeedKmct ?? 0) * 1.2)} km/h (${info0?.speedAttr ?? 0} km/ct)</span></div>
+            <span id="act-imx">${Math.round((info0?.maxSpeedKmct ?? 0) * 1.2)} km/h (${info0?.speedAttr ?? 0} m/turn)</span></div>
           <div class="act-info-row"><span>Damage</span><span id="act-idmg">${this._dmgInfoText(info0?.damageInfo)}</span></div>
           <label class="act-info-row" style="cursor:default;">
             <span>Attacker Soak Pool</span>
@@ -1355,7 +1355,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
         <div class="act-grid">
           <div class="act-check-row act-full" id="act-exceed-row">
             <input type="checkbox" id="act-exceed" ${exceedChecked}/>
-            <label for="act-exceed" id="act-exceed-lbl">Attacker exceeds speed rating (+1 TN) — current km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> km/ct</label>
+            <label for="act-exceed" id="act-exceed-lbl">Attacker exceeds speed rating (+1 TN) — current km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> m/turn</label>
           </div>
           <div class="act-check-row${info0?.autonav ? '' : ' act-disabled'}" id="act-autonav-row">
             <input type="checkbox" id="act-autonav"/>
@@ -1435,7 +1435,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           el.querySelector('#act-ia')?.replaceChildren(document.createTextNode(info.autonav));
           el.querySelector('#act-ivcr')?.replaceChildren(document.createTextNode(info.vcrRating || 'None'));
           el.querySelector('#act-ics')?.replaceChildren(document.createTextNode(`${Math.round(info.p.speed * 1.2)} km/h`));
-          el.querySelector('#act-imx')?.replaceChildren(document.createTextNode(`${Math.round(info.maxSpeedKmct * 1.2)} km/h (${info.speedAttr} km/ct)`));
+          el.querySelector('#act-imx')?.replaceChildren(document.createTextNode(`${Math.round(info.maxSpeedKmct * 1.2)} km/h (${info.speedAttr} m/turn)`));
           el.querySelector('#act-maxspd')?.replaceChildren(document.createTextNode(info.speedAttr));
           el.querySelector('#act-idmg')?.replaceChildren(document.createTextNode(this._dmgInfoText(info.damageInfo)));
           const atkVehicle = actorFrom(info.p.vehicleActorId);
@@ -1449,7 +1449,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           const exChk = el.querySelector('#act-exceed');
           if (exChk) exChk.checked = info.exceedsSpeed;
           const excLbl = el.querySelector('#act-exceed-lbl');
-          if (excLbl) excLbl.innerHTML = `Attacker exceeds speed rating (+1 TN) — current km/h ÷ 1.2 &gt; <span id="act-maxspd">${info.speedAttr}</span> km/ct`;
+          if (excLbl) excLbl.innerHTML = `Attacker exceeds speed rating (+1 TN) — current km/h ÷ 1.2 &gt; <span id="act-maxspd">${info.speedAttr}</span> m/turn`;
           const oppSel = el.querySelector('#act-opponent');
           if (oppSel) oppSel.innerHTML = this._opponentSelectHtml(pid);
           const aRow = el.querySelector('#act-autonav-row');
@@ -1539,7 +1539,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
 
   /**
    * 💥 Collision (TODO 189) — the shared tool, seeded with this chase's vehicles and speeds
-   * (km/ct × 1.2 = km/h), so a car that hits a pedestrian mid-chase starts from the speed it has.
+   * (m/turn × 1.2 = km/h), so a car that hits a pedestrian mid-chase starts from the speed it has.
    */
   _actionCollision() {
     const speeds = {};
@@ -1746,7 +1746,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           </label>
           <div class="act-check-row act-full" id="act-exceed-row">
             <input type="checkbox" id="act-exceed" ${exceedChecked}/>
-            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+2 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> km/ct</label>
+            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+2 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> m/turn</label>
           </div>
           <label class="act-field act-full">Terrain
             <select id="act-terrain">${terrainOpts}</select>
@@ -1929,7 +1929,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           </label>
           <div class="act-check-row act-full" id="act-exceed-row">
             <input type="checkbox" id="act-exceed" ${exceedChecked}/>
-            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+4 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> km/ct</label>
+            <label for="act-exceed" id="act-exceed-lbl">Exceeds speed rating (+4 TN) — km/h ÷ 1.2 &gt; <span id="act-maxspd">${info0?.speedAttr ?? 0}</span> m/turn</label>
           </div>
           <label class="act-field act-full">Terrain
             <select id="act-terrain">${terrainOpts}</select>

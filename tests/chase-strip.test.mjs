@@ -63,7 +63,7 @@ export async function run(t) {
   /* ── the window: wired into the tracker, display only ─────────────────────── */
   const src = read('scripts/SR3EVehicleChase.js');
   t.ok('the tracker builds the strip into its markup, above the participants', /<div class="chase-strip" id="chase-strip">\$\{this\._buildStrip\(\)\}<\/div>\s*<div class="chase-participants">/.test(src));
-  t.ok('a typed distance or speed redraws only the strip (no focus-stealing re-render)', /p\.distance = parseInt\(ev\.target\.value\) \|\| 0;\s*this\._refreshStrip\(\);/.test(src) && /store as km\/ct\s*this\._refreshScores\(p\);\s*this\._refreshStrip\(\);/.test(src));
+  t.ok('a typed distance or speed redraws only the strip (no focus-stealing re-render)', /p\.distance = parseInt\(ev\.target\.value\) \|\| 0;\s*this\._refreshStrip\(\);/.test(src) && /store as m\/turn\s*this\._refreshScores\(p\);\s*this\._refreshStrip\(\);/.test(src));
   t.ok('the strip reads the tracker\'s own state — token picture, Acceleration, damage and the damage info — and writes nothing', /prototypeToken\?\.texture\?\.src/.test(src) && /vehicleStat\(v, 'accel'\)/.test(src) && /this\._vehicleDamageInfo\(p\.vehicleActorId\)/.test(src)
     && !/_buildStrip\(\) \{[\s\S]*?(\.update\(|ChatMessage\.create|p\.distance =)[\s\S]*?\n  \}\n\n  \/\*\* Redraw/.test(src));
   t.ok('the window takes each caption from ChaseStrip.where, never from a place that may be null', /const where = ChaseStrip\.where\(l\);/.test(src) && !/\bl\.place\./.test(src));

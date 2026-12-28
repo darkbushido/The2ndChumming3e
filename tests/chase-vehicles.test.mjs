@@ -19,6 +19,7 @@ export async function run(t) {
   t.ok('every row names a driving skill to look for', CHASE_VEHICLES.every(v => v.skills.length));
 
   const chase = read('scripts/SR3EVehicleChase.js');
+  t.ok('the chase windows give speeds in metres a turn, never "km/ct" (SR3 p.147)', !/km\/ct/.test(chase));
   t.ok('the chase window takes its rows, scores, default and skills from the module',
     chase.includes('CHASE_VEHICLES.map(vt =>') && chase.includes('ChaseVehicles.score(p.chaseVehicleType)')
     && chase.includes('ChaseVehicles.defaultKey(vActor.system.vehicleType)') && chase.includes('ChaseVehicles.skills(p.chaseVehicleType)'));

@@ -293,6 +293,7 @@ export async function run(t) {
   t.is('…and a blank one (medical\'s string field)', sync('Medkit [5]', '', 'medical'), 'Medkit');
   t.is('a medical string rating is a rating', sync('Medkit', '7', 'medical'), 'Medkit [7]');
   t.is('a custom name keeps its text, only the bracket changes', sync('Doc Holliday\'s Kit [2]', 8), 'Doc Holliday\'s Kit [8]');
+  t.is('a contact\'s "[Rating 5]" is a level too, never doubled', sync('Medkit [Rating 5]', 5, 'medical'), 'Medkit [5]');
   t.is('idempotent', sync(sync('Medkit', 5), 5), 'Medkit [5]');
   t.is('…unchanged when already right', sync('Medkit [5]', 5), 'Medkit [5]');
   t.is('legacy rating 0 leaves the name (itemRating reads it then)', sync('Medkit [6]', 0), 'Medkit [6]');

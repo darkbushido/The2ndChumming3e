@@ -51,7 +51,9 @@ export async function run(t) {
   t.eq('a drone "P" is only renamed', PackFixes0100.fixActor({ type: 'vehicle', name: 'P', system: { vehicleType: 'drone', bookPage: 'r3.176' } }),
     { name: 'Pratt & Whitney Sundowner' });
   t.eq('Lockheed C-260 keeps its name and changes type only', Object.keys(PackFixes0100.fixActor(shipped('Lockheed C-260 Transport', 'r3.178', 'car')) ?? {}), ['system.vehicleType', 'system.notes']);
-  t.eq('a GM-edited note is left, the type still fixed', Object.keys(PackFixes0100.fixActor({ ...a, system: { ...a.system, notes: 'my own text' } }) ?? {}), ['name', 'system.vehicleType']);
+  const own = { img: 'worlds/mine.webp', prototypeToken: { texture: { src: 'worlds/mine.webp' }, width: 1, height: 1 } };
+  t.eq('a GM-edited note and a chosen picture are left, the type still fixed', Object.keys(PackFixes0100.fixActor({ ...a, ...own, system: { ...a.system, notes: 'my own text' } }) ?? {}), ['name', 'system.vehicleType']);
+  t.ok('a restored name gets its drawn picture in the same pass, so a second run finds nothing', /vehicles\/airliner-orange\.svg$/.test(d.img ?? '') && d['prototypeToken.width'] === 30);
   t.eq('a GM who retyped it is left alone', PackFixes0100.fixActor({ ...a, system: { ...a.system, vehicleType: 'military' } }), null);
   t.eq('a different "A" (another book page) is not touched', PackFixes0100.fixActor({ ...a, system: { ...a.system, bookPage: 'sr3.1' } }), null);
   t.eq('a renamed copy is not touched', PackFixes0100.fixActor({ ...a, name: 'My jet' }), null);

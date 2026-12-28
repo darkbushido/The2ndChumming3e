@@ -13186,4 +13186,23 @@ MUTANTS.push(
     id: 'biofeedback-on-ic-reads-stun', suite: 'dump-shock', was: 'a Biofeedback hit on IC read "Stun Biofeedback", though IC has no user (MDF p.30)',
     source: { file: 'scripts/documents/SR3EActor.js', to: "isBio && !['ic', 'agent'].includes(loser?.type) ?", from: 'isBio ?' },
   },
+  {
+    id: 'renamed-vehicle-keeps-stock-picture', suite: 'r3-vehicle-names', was: 'a Rigger 3 vehicle given its printed name back kept the stock picture, because the drawn art is matched by name and had already run',
+    module: '../scripts/data/pack-corrections-0-10-0.mjs', klass: 'PackFixes0100', method: 'fixActor', needsOriginal: '_orig',
+    impl(actor) { const d = this._orig(actor); if (d) for (const k of Object.keys(d)) if (k === 'img' || k.startsWith('prototypeToken')) delete d[k]; return d; },
+  },
+  {
+    id: 'wasp-load-ping-pong', suite: 'pack-corrections-070', was: 'the 0.7.0 correction took the Northrup Wasp from Load 72 to 68 and 0.9.2 took it back, so every forced run wrote it twice',
+    ...PACKFIX, method: 'fixActor', needsOriginal: '_orig',
+    impl(actor) { return actor?.name === 'Northrup Wasp PRC-42B' ? { 'system.attributes.load.value': 68 } : this._orig(actor); },
+  },
+  {
+    id: 'bracketed-rating-word-is-not-a-level', suite: 'mod-ratings', was: 'a contact\'s "Medkit [Rating 5]" became "Medkit [Rating 5] [5]" once it was dragged onto a character or its rating was edited',
+    ...MODRATE, method: 'splitName', needsOriginal: '_orig',
+    impl(name) { return /\[Rating \d+\]/.test(String(name ?? '')) ? null : this._orig(name); },
+  },
+  {
+    id: 'chase-speed-in-km-per-turn', suite: 'chase-vehicles', was: 'the chase windows printed a Speed Rating of 340 metres a turn as "340 km/ct"',
+    source: { file: 'scripts/SR3EVehicleChase.js', to: 'id="act-maxspd">${info.speedAttr}</span> m/turn', from: 'id="act-maxspd">${info.speedAttr}</span> km/ct' },
+  },
 );

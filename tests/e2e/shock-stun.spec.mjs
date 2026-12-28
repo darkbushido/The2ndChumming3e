@@ -42,7 +42,7 @@ test.describe('shock weapons', () => {
   });
 
   /** One exchange the attacker all but cannot lose (TN 2 against 6). `called`: the sub-target. Returns the result card's id. */
-  const win = async (p2, p3, gm, weapon, called = '') => {
+  const win = async (p2, p3, gm, weapon, called = '', { atk = 4, def = 0, atkTn = 2, defTn = 6 } = {}) => {
     const had = await p2.evaluate(() => game.messages.contents.map(m => m.id));
     await fireAndForget(p2, `const a = game.actors.getName(${JSON.stringify(ATK)}); await game.sr3e.SR3EItem.rollMeleeAttack(a, a.items.getName(${JSON.stringify(weapon)}));`);
     await selectTarget(p2, DEF);
@@ -52,15 +52,15 @@ test.describe('shock weapons', () => {
     await c.getByRole('button', { name: /confirm/i }).click();
     const g = titled(gm, /^GM — /);
     await g.waitFor({ timeout: 30_000 });
-    await g.evaluate(el => { el.querySelector('#gmm-atk-tn').value = 2; el.querySelector('#gmm-def-tn').value = 6; });
+    await g.evaluate((el, [a, d]) => { el.querySelector('#gmm-atk-tn').value = a; el.querySelector('#gmm-def-tn').value = d; }, [atkTn, defTn]);
     await g.getByRole('button', { name: /set target numbers/i }).click();
     const id = await p2.waitForFunction(h => game.messages.contents.find(m => !h.includes(m.id) && m.content.includes('data-twocorner="melee"'))?.id ?? null, had, { timeout: 30_000 }).then(h => h.jsonValue());
     const card = `${CHAT_LOG} .message[data-message-id="${id}"] [data-twocorner="melee"]`;
     for (const p of [p2, p3]) await p.locator(card).waitFor({ state: 'attached' });
-    await p2.evaluate(s => { const i = document.querySelector(`${s} .sr-melee-atk-tn`); if (i) i.value = 2; }, card);   // a called shot's +4 would let sixes explode
-    await setCardField(p2, card, 'sr-melee-atk-pool', 4);
+    await p2.evaluate(({ s, v }) => { const i = document.querySelector(`${s} .sr-melee-atk-tn`); if (i) i.value = v; }, { s: card, v: atkTn });   // a called shot's +4 would let sixes explode
+    await setCardField(p2, card, 'sr-melee-atk-pool', atk);
     await clickCardButton(p2, card, '.sr-corner-submit-btn[data-role="attacker"]');
-    await setCardField(p3, card, 'sr-melee-def-pool', 0);
+    await setCardField(p3, card, 'sr-melee-def-pool', def);
     await clickCardButton(p3, card, '.sr-corner-submit-btn[data-role="defender"]');
     return p2.waitForFunction(({ h, c }) => game.messages.contents.find(m => !h.includes(m.id) && m.id !== c && /sr-soak-btn/.test(m.content))?.id ?? null, { h: had, c: id }, { timeout: 25_000 }).then(h => h.jsonValue());
   };
@@ -242,5 +242,26 @@ test.describe('shock weapons', () => {
     expect(await line('Stun Baton')).toBe('');
     await set('Stun Baton', { 'system.chargeMax': 3 });
     expect(await line('Stun Baton')).toMatch(/^3 of 3/);
+  });
+
+  test('the glove: both codes stage, the fist meets full Impact, and a defender who wins with one shocks the attacker (SR3 pp.124, 275)', async ({ player2, player3, janitor }) => {
+    const p2 = player2.page, p3 = player3.page, gm = janitor.page, all = [p2, p3, gm];
+    const dice = f => Promise.all(all.map(p => p.evaluate(f => { const A = game.sr3e.SR3EActor.prototype; globalThis.__trueWave ??= A._rollWave; A._rollWave = f ? function (...a) { const was = Math.random; Math.random = () => (f - 0.5) / 6; try { return globalThis.__trueWave.apply(this, a); } finally { Math.random = was; } } : globalThis.__trueWave; }, f)));
+    await gm.evaluate(async ({ a, d }) => { const o = (await game.packs.get('The2ndChumming3e.sr3e-sr3-melee').getDocuments()).find(i => i.name === 'Shock Glove').toObject();
+      for (const n of [a, d]) { const who = game.actors.getName(n); const [g] = await who.createEmbeddedDocuments('Item', [{ name: o.name, type: o.type, system: { ...o.system } }, { name: 'Unarmed Combat', type: 'skill', system: { rating: 5, linkedAttribute: 'strength' } }]); await g.update({ 'system.ready': true }); await who.update({ 'system.attributes.strength.base': 10 }); } }, { a: ATK, d: DEF });
+    await p2.waitForFunction(({ a, d }) => [a, d].every(n => game.actors.getName(n).system.attributes.strength.value === 10), { a: ATK, d: DEF });
+    const text = id => gm.evaluate(i => game.messages.get(i).content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), id);
+    try {
+      await dice(5);
+      // The pool box is Combat Pool on top of the skill (Unarmed 5, Edged 3). Two net hits, 7 against 5: 9M to 9S, 7S to 7D.
+      let id = await win(p2, p3, gm, 'Shock Glove', '', { atk: 2, def: 2, defTn: 2 }); const two = await text(id); console.log('ZTWO', two); expect(two).toMatch(/9S/); expect(two).toMatch(/7D/);
+      const soaks = p3.locator(`${CHAT_LOG} .message[data-message-id="${id}"] .sr-soak-btn`); await expect(soaks).toHaveCount(2); await soaks.nth(0).evaluate(e => e.click()); const fist = await soak(p3, false); console.log('ZFIST', fist.tn, fist.text); expect(fist.armor).toBe('impact'); expect(fist.tn, 'Power 9 less Impact 4').toBe(5);
+      // Level on successes: the attacker hits, both codes at base.
+      await clearChatAll(gm); id = await win(p2, p3, gm, 'Shock Glove', '', { atk: 1, def: 3, defTn: 2 }); const tie = await text(id); console.log('ZTIED', tie); expect(tie).toMatch(/net 0|tie/i); expect(tie).toMatch(/9M/); expect(tie).toMatch(/7S/);
+      // The defender wins: with the katana its own code only, with a glove the shock as well, both on the attacker.
+      await clearChatAll(gm); id = await win(p2, p3, gm, 'Club', '', { atk: 0, atkTn: 6, def: 0, defTn: 2 }); const blade = await text(id); console.log('ZBLADE', blade); expect(await p2.locator(`${CHAT_LOG} .message[data-message-id="${id}"] .sr-soak-btn`).count()).toBe(1);
+      await gm.evaluate(n => { const d = game.actors.getName(n); return d.update({ 'system.equippedMelee': d.items.getName('Shock Glove').id }); }, DEF); await p2.waitForFunction(n => { const d = game.actors.getName(n); return d.system.equippedMelee === d.items.getName('Shock Glove').id; }, DEF);
+      await clearChatAll(gm); id = await win(p2, p3, gm, 'Club', '', { atk: 0, atkTn: 6, def: 0, defTn: 2 }); const back = await text(id); console.log('ZBACK', back); const mine = p2.locator(`${CHAT_LOG} .message[data-message-id="${id}"] .sr-soak-btn`); await expect(mine).toHaveCount(2); await expect(mine.nth(1)).toBeEnabled(); await expect(p3.locator(`${CHAT_LOG} .message[data-message-id="${id}"] .sr-soak-btn`).nth(1)).toBeDisabled(); expect(await gm.evaluate(ns => ns.flatMap(n => ['physical', 'stun'].map(k => game.actors.getName(n).system.wounds[k].value)), [ATK, DEF]), 'nothing is applied').toEqual([0, 0, 0, 0]); expect(back).toMatch(/Extra 7S Stun \(Shock Glove\)/);
+    } finally { await dice(null); }
   });
 });
