@@ -5684,6 +5684,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
 
 ## 246. ⏻ Orthodox host side: shutdown (Matrix p.112, TODO 441; JS and CSS, **reload all clients**; `matrixRuleset` = orthodox)
+*Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): the shutdown from start to dump, with the stale card; paydata; the random sheaf (Replace) and Nasty Surprise; the trigger-step card, its alert and shutdown buttons. Not covered: the new-round reminder, an unlinked NPC decker, Add after.*
 *Setting an Orthodox host to Shutdown did nothing.*
 
 - [ ] On an Orthodox host sheet, the Shutdown alert button opens the countdown window with rolled, editable turns (Security Value ÷ 2 dice, added) and a final warning of 1-3. Cancel starts nothing.
@@ -5705,6 +5706,7 @@ Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
 - [ ] An unlinked NPC decker's token passing a step also prompts.
 
 ## 247. 🔎 Data search (Matrix pp.129-131, TODO 441; JS only, **reload all clients**)
+*Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): the window, the wrong area hidden, too many searches, the card, paying once and only by the owner, the GM's button. Orthodox world only. Not covered: a 💥 on a detailed search, the wrong-party roll itself, the private card.*
 Rules, card and fees are unit-tested (`data-search`); this is what only a client shows. Run it in each ruleset.
 - [ ] Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
 - [ ] Dice start from Computer (Search Operations); the TN line follows every tick. Switching to *One database*
@@ -5718,6 +5720,7 @@ Rules, card and fees are unit-tested (`data-search`); this is what only a client
 - [ ] *Result card to the GM and me only* hides the card from other players.
 
 ## 248. 🛡 Orthodox IC options — armor, shield, shift, expert, cascading, trap, party cluster (Matrix pp.83-87, TODO 441; data model, **restart Foundry, then reload all clients**; Orthodox world)
+*Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): armor, shield with Penetration and Chaser, a party cluster with Area, expert offense in the IC's window, and a trap sprung from a full monitor. Not covered: shift, expert defense, cascading, the sheet's ticks.*
 Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it, a decker logged on with an Attack utility.
 - [ ] The IC sheet's **IC Options** section keeps each tick and number after closing and reopening. Shield with Shift, and both expert ratings at once, show a ⚠ and are not refused.
 - [ ] Armor: the decker's ⚔ Cybercombat card says *Armor −2 Power*; a Power 6 attack gives the IC's corner TN 4. With **Area** ticked in the dialog it is −4.
@@ -5729,6 +5732,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A Defragged world's IC sheet is unchanged.
 
 ## 249. 🧠 Orthodox decker interface: pure DNI, reality filter, trodes, ICCM, RAS (Matrix pp.18-21, TODO 441; Orthodox world, data model, **restart Foundry, then reload all clients**)
+*Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): the four Initiative figures; the RAS figures (not in each roll window); the ICCM filter's two buttons and the jack-out test, greyed for another player.*
 *An Orthodox character with a deck (MPCP 6, Response 1), Reaction 5, Intelligence 6, Willpower 4, on the Matrix tab, user mode VR-Hot.*
 
 - [ ] With nothing ticked, Initiative is as before (7 + 2D6) and the Interface row is all unticked.
@@ -5770,6 +5774,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Search the Matrix with Shadowland and the data haven both ticked: −2 once, not −4.
 
 ### Worms (Matrix pp.92-94, Orthodox world; JS and CSS)
+*Seen live 2026-12-27 (`tests/e2e/orthodox-extras.spec.mjs`): a player's three entries and the GM's six, planting in a program, the worm's try at a deck, a deathworm's +2 on cybercombat, removal. Not covered: subsystems, crashworm, spawnworm.*
 *A decker with a deck (MPCP 6, Hardening 2, Sensor 4), Computer 6, Attack and Armor utilities, on a host.*
 
 - [ ] The Matrix tab has 🪱 Worms; a Defragged world has none. The player sees only Plant, Check and Remove; the GM sees the three GM entries too.

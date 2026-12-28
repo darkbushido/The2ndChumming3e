@@ -621,3 +621,26 @@ export async function clearChatAll(page) {
   if (res.error) throw new Error(`clearChatAll: ${res.error}`);
   return res;
 }
+
+/**
+ * Put the world in the Orthodox Matrix ruleset for one spec file: `E2E_ORTHODOX=1 npx playwright test orthodox`. The sheets are registered at
+ * load, so the three seats reload after the switch and again after it is put back. Without the variable the world is left alone and the
+ * specs skip themselves — nobody else's client is told about the switch, so run it with only the test seats connected.
+ */
+export function orthodoxWorld(test) {
+  let was = null;
+  const swap = async (value, janitor, ...rest) => {
+    await janitor.page.evaluate(({ s, value }) => game.settings.set(s, 'matrixRuleset', value), { s: SYSTEM, value });
+    for (const { page } of [janitor, ...rest]) {
+      await page.reload();
+      await page.waitForFunction(() => globalThis.game?.ready === true, null, { timeout: 60_000 });
+    }
+  };
+  test.beforeAll(async ({ janitor, player2, player3 }) => {
+    was = await janitor.page.evaluate(s => game.settings.get(s, 'matrixRuleset'), SYSTEM);
+    if (process.env.E2E_ORTHODOX === '1' && was !== 'orthodox') await swap('orthodox', janitor, player2, player3);
+  });
+  test.afterAll(async ({ janitor, player2, player3 }) => {
+    if (process.env.E2E_ORTHODOX === '1' && was && was !== 'orthodox') await swap(was, janitor, player2, player3);
+  });
+}
