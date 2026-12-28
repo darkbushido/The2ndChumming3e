@@ -546,7 +546,7 @@ Data-model change: **full Foundry restart** first. **Walked by the agent 2026-09
 - [x] Compendium sheets show the Book / Page box with the citation beneath: *Physics* SR3 p.90 · *Analyze* Matrix Defragged p.30 · *Fuchi Cyber-6* Matrix Defragged p.35 · *Wired Reflexes [1]* SR3 p.302 — one box each.
 - [x] A quality (a layout that never had the field) gets the box; typing `sr3.312,r3.172` saves and shows *SR3 p.312 · R3 p.172*.
 - [x] A Little Black Book contact's Bio tab (as GM): `lbb.59` with *Little Black Book p.59*.
-- [ ] …as a player, shown only when set.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* …as a player, shown only when set.
 - [x] A skill added to a character from the pack keeps `sr3.90`.
 - ⚠ Looking pack entries up by name in the install can land on its **null-`_id` duplicate** (install drift, `npm run packs:fix`) — filter `x._id`.
 
@@ -557,11 +557,11 @@ Data-model change: **full Foundry restart** first. **Walked by the agent 2026-09
 First, **with Foundry closed**: `node tools/build-default-gear.mjs --install` (writes the install's
 packs and `system.json`), then `npm run packs:check`. New packs and a data-model change (gear
 `category` / `concealability`) → **full restart**.
-- [ ] The Compendium sidebar shows *Weapons & Gear → Gear / Ammunition / Medical* folders, one pack per book, labelled with the book's name.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* The Compendium sidebar shows *Weapons & Gear → Gear / Ammunition / Medical* folders, one pack per book, labelled with the book's name.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Configure Source Books → untick Cannon Companion → `sr3e-cc-gear` and `sr3e-cc-ammunition` disappear; re-tick → back.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Drag *Medkit* (Shadowrun 3rd → Medical) onto a character → the 🩹 Healing flow finds it.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Drag *15-Rnd Clip (APDS)* onto a character with an Ares Predator, tracking on → ↻ Reload offers it as one reload of 15, and the gun loads 15 APDS.
-- [ ] Drag *APDS Rnds* → it is 10 rounds at 70¥; reloading a break-action or internal-magazine gun from it tops up round by round.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Drag *APDS Rnds* → it is 10 rounds at 70¥; reloading a break-action or internal-magazine gun from it tops up round by round.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Drag *Arrows* onto a bow-user → ↻ Reload on the bow nocks one.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Open *Gyro Mount* (SR3 gear) → two entries, reading *Gyro Mount [5]* and *[6]*; the sheet shows Category *Firearms Accessories*, the Rating field filled. *(One entry since TODO 261: its Level picks 5 or 6.)*
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Open *ACTH* (Man & Machine drugs) → one item carrying tolerance **and** vector, with *Also listed* in its notes. *(The later pack has nothing left to list twice.)*
@@ -591,7 +591,7 @@ Then open the same dialog **twice at once** where that is possible — both copi
 - [x] Grenade roll options: at 60 m, Standard / Aerodynamic / Launcher → TN 9 / 8 / 5. 2026-09-13.
 - [x] Called shot: "Specific sub-target" shows the sub-target row. 2026-09-13.
 - [x] Fire Mode: FA shows its section; the recoil preview follows rounds and compensation. 2026-09-13.
-- [ ] Ward attack: Sorcery / Spirit shows the extra row.
+- [x] *(live 2026-12-28, `tests/e2e/astral-pool-and-objects.spec.mjs`)* Ward attack: the window asks who attacks and their weapon focus's Force (the Sorcery / Spirit row this box named went with TODO 428, SR3 p.176).
 - [ ] Browse Orthodox Cyberdecks, Browse Orthodox Programs (Orthodox ruleset). *(Browse Skills 419 → 4 on "pistol", the compendium picker 132 → 18 on "ares" ✓ 2026-09-13)*
 - [x] Drone Comprehension: the TN readout follows TN. 2026-09-13.
 - [x] Chunky Salsa (the canvas draws), Barrier Damage, Falling Damage, Escape Artist (each readout recomputes). 2026-09-13.
@@ -610,7 +610,7 @@ Then open the same dialog **twice at once** where that is possible — both copi
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* An adept with Improved Physical Attribute 3: the gold chip names the power *and its level*.
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* An active Attribute Boost shows as an amber chip with its turns left.
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* Wired Reflexes and Improved Reflexes both: the dropped one listed as *not applied (SR3 p.169)* (unit-tested).
-- [ ] Layered armour: the Quickness *+N TN* chip names the pieces worn.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Layered armour: the Quickness *+N TN* chip names the pieces worn.
 
 ---
 
@@ -2537,7 +2537,7 @@ editable):
 whose own example works the wound in, p.113). `tests/wound-modifiers.test.mjs` + the
 `cybercombat-attack-ignores-wounds` mutant.
 - [x] *(live 2026-12-28, `tests/e2e/mdf-matrix.spec.mjs`)* Give a decker 3 Stun boxes → Cybercombat → their corner starts at TN 6, the defender's at 4.
-- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the starting TN; not picking another actor)* Contested roll from a wounded actor's sheet → the TN box starts at 4 + the wound; pick another actor and it follows.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Contested roll from a wounded actor's sheet → the TN box starts at 4 + the wound; pick another actor and it follows.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* MIJI with a wounded intruder rigger → the intruder corner's TN is the deck rating + the wound.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* A wounded rigger fires a vehicle weapon → the pool is NOT reduced; the card's TN is +the wound and its label says so.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* Knockdown on a wounded target → the TN box includes their wound, and the dialog says so.
@@ -4309,7 +4309,7 @@ Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all tick
 - [x] Troll on thermo shoots a target standing in an unlit corner (Darkness 1, no lamp): the GM window offers **Full Darkness** with "💡 No light on the target…" and **Thermographic (natural)** pre-selected (+2).
 - [x] Switch the troll to normal vision (👁 palette) and shoot again: **Normal** is pre-selected (+8), not his thermo.
 - [x] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
-- [ ] Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
 - [x] Ultrasound or astral attacker: **Normal** with the amber "no column … GM's call" note.
 - [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
 - [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
@@ -4529,7 +4529,7 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: unwounded; only a character whose Magic type is Adept gets the box)* Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
-- [ ] An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
+- [ ] *(partly live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`: no such row; left: the wound modifier)* An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
 
 ## 130. 📖 Skill descriptions — TODO 377 — needs a live pass
 
@@ -4735,12 +4735,12 @@ Setup: a human player character with Total Karma 0, Karma Pool 1.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Type Total Karma 34 and Pool 9 (GM). Bio → Resources shows the amber "Karma Pool 9 is more than the 4…" line. The player's sheet does not show it.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **Set Pool to 4…** → Cancel changes nothing; again → Set it: Pool 4, one 📒 line "Karma Pool corrected to Total Karma", the line goes.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Pool 2 on the same character: no line (burned points are normal).
-- [ ] 🛒 or a world **Virt Instr Gen.** with its "At the table" note: pick Level 7 — the price changes and the note stays. Same for a cyberware item with a level (e.g. Cerebral Booster 2) and its "In this system" note.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* 🛒 or a world **Virt Instr Gen.** with its "At the table" note: pick Level 7 — the price changes and the note stays. Same for a cyberware item with a level (e.g. Cerebral Booster 2) and its "In this system" note.
 - [ ] Prod, Ploder: read their 📒 Ledger, set Total Karma to what was really awarded, then use the button (TODO 410).
 
 ## 151. 🪨 A sling is kept, and a grenade is reduced against a vehicle (TODO 363/364 — CC p.13, SR3 pp.149-150; reload all clients)
 Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a shuriken stack; a scene with a car, a troll NPC and a PC with grenades.
-- [ ] *(partly live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`; still to see: 🎯 quick attack at quantity 0)* The Sling Shot is listed with the bows, with no ×quantity. Fire it twice: it is still on the sheet, its quantity unchanged, and it is still offered by 🎯 quick attack at quantity 0. The shuriken stack still counts down.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* The Sling Shot is listed with the bows, with no ×quantity. Fire it twice: it is still on the sheet, its quantity unchanged, and it is still offered by 🎯 quick attack at quantity 0. The shuriken stack still counts down.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the blast entered at the roll; the car's resist card shows its Armor, the test itself not rolled)* Throw an Offensive grenade (10S) by the car: the card shows the car's code as half Power and M, and the troll's as 10S less distance. Resist for the car: its Armor still comes off the Power.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: behind a wall the card now gives the Power reaching the wall and says a vehicle halves the rest (§152))* Repeat with a launched mini-grenade, and with a grenade behind a wall ("the wall fell" lists the car's reduced code).
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`)* A blast whose code is Light (set a grenade to 10L) by the car alone: the card says "no effect — Light damage cannot affect a vehicle", with no resist button and no "No one caught".
@@ -4883,7 +4883,7 @@ Setup: an Awakened projector (Magic 4) in astral mode and a second astral being 
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* The same result left at **Serious Stun**, or **Deadly Physical** (a physical attack), shows no button. A **dual being** (perceiving, not projecting) soaking Deadly Stun shows none either.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; Stunbolt, since Manabolt is Physical; the spirit not checked)* A mana spell (Manabolt) at the projector that stages Deadly Stun after Spell Resistance: the resist result card offers the same button. A Magic 0 target or a spirit is not offered it.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the dialog opened from code; the Magic 0 refusal not checked)* Magic tab → **🧪 Stimpatch day…**: enter `4, 6`. The Magic dice roll against TN 10; with **0 successes** a card offers **🎲 Magic Loss check — stimpatch overuse (MitS p.31)**; with ≥1 success it says no check. Enter one rating (`5`): a warning says one patch calls for no test, and it rolls anyway. A Magic 0 actor is refused.
-- [ ] Magic tab → 🎲 Magic Loss check…: *disrupted on an astral quest (MitS p.93)* is in the list and posts a card with the note and button.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Magic tab → 🎲 Magic Loss check…: *disrupted on an astral quest (MitS p.93)* is in the list and posts a card with the note and button.
 - ⚠ Not built, on purpose: the book names **no Magic Loss check for projecting while jacked into a rigger interface** (MitS p.31 — a Willpower (10) Test, then control of the interface is lost); see the leftover in TODO.md.
 
 
@@ -5266,7 +5266,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the frame, the vents' warning and install; left: the 🔧 tooltip, a Carbine)* A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Drop a **Voice Activation** (no price on the item) on a gun: a note "50 DP × 8 = 400¥", the price is on the mod, and a dialog offers the install test: gunsmith, Electronics B/R dice, TN 6, 24 h, contact rate. **Not now** closes it with nothing changed; **Roll** posts the card with time = base ÷ successes. A mod with two skills (Safe Target System) rolls twice, one after the other.
 - [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the Laser Sight opens no dialog; left: an internal smartgun's price)* A **listed** accessory (Laser Sight from the gear pack) installs at its own price with no install dialog; an **internal smartgun** is priced from the gun as before.
-- [ ] Take a gas vent off (⏏): the removal dialog still offers TN 5, 24 h (now read from the gunsmithing table).
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Take a gas vent off (⏏): the removal dialog still offers TN 5, 24 h (now read from the gunsmithing table).
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Sawed-off barrel on a shotgun: the warning about +1 to target numbers when installed with a kit.
 
 
@@ -5830,10 +5830,10 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *A projecting magician with a bonded, active (STR+3)M weapon focus, Charisma 6, Strength 4, Sorcery 6 and an Astral Combat specialization; a second magician; a spirit in astral form.*
 
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`)* The projector's armed attack is 9M (Charisma + 3). Perceiving instead of projecting, it is 7M (Strength + 3).
-- [ ] The card rolls the better of the weapon skill (with the focus's Force) and Sorcery with its specialization. A spirit in astral form rolls its Force and is not asked to default.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* The card rolls the better of the weapon skill (with the focus's Force) and Sorcery with its specialization. A spirit in astral form rolls its Force and is not asked to default.
 - [x] *(live 2026-12-28, `tests/e2e/astral-pool-and-objects.spec.mjs`)* An equal number of successes: the attacker wins at base damage and the other side gets the resist button.
 - [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; left: Dispelling)* Spell Defense with 2 Sorcery and 5 Spell Pool dice: a warning, and 2 Spell Pool dice are used. Dispelling offers no more than the Sorcery dice.
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; left: buying it with Karma first)* A Spellcasting specialization bought with Karma adds its dice to a cast.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* A Spellcasting specialization bought with Karma adds its dice to a cast.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs` — the card posted directly, no spell cast)* An elemental spell at a shielded target: the resist card has the shielding dice, named.
 - [x] *(live 2026-12-28, `tests/e2e/ritual-sorcery.spec.mjs`)* A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
 
@@ -5845,9 +5845,9 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`)* A Rating 2 IC and a Rating 8 IC both show ten damage boxes; so does the agent. With 3 boxes filled the IC's cybercombat card is at TN 6.
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`)* An agent with *Attack: Deadly (Overload)* attacks at (its Rating)D; with no utilities and no better deck utility, at (Rating)L.
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: the ARis)* An IC with its damage field cleared attacks with its stat block's code (Killer: Serious, ARis: Light).
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* An IC with its damage field cleared attacks with its stat block's code (Killer: Serious, ARis: Light).
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`)* An IC deployed but not listed as stocked resists with the host's Security Threshold as Firewall.
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`, `tests/e2e/new-in-0100-more.spec.mjs`; left: the log on card)* Tortoise mode: every matrix dialog names *Tortoise +2* and its TN is 2 higher; the log on card too.
+- [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Tortoise mode: every matrix dialog names *Tortoise +2* and its TN is 2 higher; the log on card too.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* A decker with Computer listed above Hacking: ⚡ Hacking rolls Hacking. With no Hacking skill the default window opens.
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`)* With a host alert up, a Computer node prompt's TN is unchanged and a Hacking one is +2. Reboot Node asks for Hacking.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`, `tests/e2e/new-in-0100-more.spec.mjs`, `tests/e2e/mdf-matrix.spec.mjs`)* Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.
