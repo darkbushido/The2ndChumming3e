@@ -27,6 +27,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { manifestDiff } from './lib/manifest-diff.mjs';
 
 const HERE  = dirname(fileURLToPath(import.meta.url));
 const REPO  = join(HERE, '..');
@@ -76,8 +77,10 @@ if (gone.length || added.length) {
   }
   console.log('  --force: syncing anyway');
 } else {
-  console.log(`packs:    ${B.size}, unchanged`);
+  console.log(`packs:    ${B.size}, the same names`);
 }
+console.log('differs:');
+for (const d of manifestDiff(a, b)) console.log(`  ${d}`);
 
 if (CHECK) {
   console.log('\n--check: nothing written.');
