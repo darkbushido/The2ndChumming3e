@@ -410,7 +410,7 @@ export class SR3EHealing {
     const SA = globalThis.game?.sr3e?.SR3EActor;
     let r = SA?.racialDermalArmor?.(actor?.system?.metatype) ?? 0;
     const pats = globalThis.game?.sr3e?.SR3E?.dermalArmorImplants ?? [/^\s*dermal\s+(plating|sheath)\b/i];
-    for (const i of CyberCapacity.flatten(actor?.items ?? [])) {   // built into a limb too (TODO 276)
+    for (const i of CyberCapacity.fitted(actor?.items ?? [])) {   // built into a limb too (TODO 276)
       if (i.type === 'cyberware' && pats.some(re => re.test(String(i.name ?? '')))) r += itemRating(i) || 1;
     }
     return r;
@@ -419,7 +419,7 @@ export class SR3EHealing {
   /** Rating of an installed blood filter ("Filter: Blood", SR3 p.302), built into a limb or not; 0 without one. */
   static bloodFilterRating(actor) {
     let r = 0;
-    for (const i of CyberCapacity.flatten(actor?.items ?? [])) {
+    for (const i of CyberCapacity.fitted(actor?.items ?? [])) {
       if ((i.type === 'cyberware' || i.type === 'bioware') && /^\s*(filter:\s*blood|blood\s+filter)/i.test(String(i.name ?? ''))) r += itemRating(i) || 1;
     }
     return r;

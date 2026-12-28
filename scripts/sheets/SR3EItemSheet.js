@@ -283,7 +283,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
         `min="0" step="0.05" placeholder="${limb ?? ''}" data-tooltip="${kind === 'essence' ? 'Essence of eye / ear mods held free (SR3 p.299)' : 'Equipment Capacity Units (M&M p.37); blank = the book\'s'}"`)
       : '';
     const table = CyberCapacity.ecuOf({ ...item, system: { ...s, ecu: null } });
-    const takes = item.system?.cyberwareCategory === 'Cyberlimb Mods' || Number.isFinite(s.ecu) || table !== null
+    const takes = CyberCapacity.kind(item._sr3eHost) === 'ecu' || item.system?.cyberwareCategory === 'Cyberlimb Mods' || Number.isFinite(s.ecu) || (item.type === 'cyberware' && table !== null)
       ? this._f('Takes (ECU)', 'ecu', Number.isFinite(s.ecu) ? s.ecu : '', 'number',
         `min="0" step="0.25" placeholder="${table ?? '?'}" data-tooltip="Built into a cyberlimb, it takes this many ECU (M&M p.36); blank = the book's. Unknown: micro .5, small 1, medium 3, large 5 (M&M p.37)."`)
       : '';
@@ -1504,6 +1504,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._modRatingField(s)}
           ${this._instructionField(s)}
           ${this._modForField(s)}
+          ${this._capacityFields(s)}
           ${this._mountField(s)}
           ${this._focusFields(s)}
           ${this._f('Quantity', 'quantity', s.quantity, 'number', 'min="0"')}

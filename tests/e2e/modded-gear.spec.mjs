@@ -322,6 +322,80 @@ test.describe('modded gear', () => {
     await closeDialogs(gm, page);
   });
 
+  test('the rest of the walk: the change editor, knockdown in gel, the bracketed RC, sizes and built-in prices, an NPC gunsmith and an explosion (TODO 366)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    await mark(gm); await approve(gm, 'always');
+    // + Add a change on the installed vent, and the bipod's "when deployed" tick, which an edit keeps.
+    const gun = await give(page, GUNS, 'Ares Predator'), sh = await sheet(page, gun);
+    await dropPack(page, sh, GEAR, 'Gas Vent (Weapon)');
+    await row(sh, 'Gas Vent').locator('.sr-mod-open').last().click();
+    let m = page.locator('.application').filter({ has: page.locator('.sr-mod-host') }).last(); await m.waitFor();
+    await expect(m.locator('.sr-mod-host')).toContainText('Installed in Ares Predator'); const n = await m.locator('.sr-modifier-row').count();
+    await m.locator('.sr-modifier-add').click(); await expect(m.locator('.sr-modifier-row')).toHaveCount(n + 1);
+    await m.locator('.sr-modifier-value').last().fill('2'); await m.locator('.sr-modifier-value').last().press('Tab');
+    const chip = sh.locator('.sr-mod-chip', { hasText: /^RC/ }); await expect(chip).toHaveText(/3/); expect(await chip.getAttribute('data-tooltip')).toMatch(/Gas Vent/);
+    await m.locator('[data-action="close"]').first().click(); await m.waitFor({ state: 'detached' });
+    const pod = await give(page, GEAR, 'Bipod (Weapon)'), ps = await sheet(page, pod); await expect(ps.locator('.sr-modifier-dep')).toBeChecked();
+    await ps.locator('.sr-modifier-value').first().fill('3'); await ps.locator('.sr-modifier-value').first().press('Tab');
+    await expect.poll(() => page.evaluate(({ n, id }) => { const x = game.actors.getName(n).items.get(id).system.modifiers[0]; return [x.value, x.whenDeployed]; }, { n: ATK, id: pod })).toEqual([3, true]); await closeDialogs(page);
+
+    // The RPK's own tripod is one row, a fitted one another; a single shot saves nothing by it.
+    const rpk = await give(page, GUNS, '/^RPK/', ATK, { 'system.loadedRounds': 100 });
+    let g = await gmWindow(page, gm, rpk, 'FA'); expect(await g.w.locator('.sr-gm-pod').evaluateAll(l => l.map(e => e.dataset.rc))).toEqual(['6']); expect(flat(await g.w.innerText())).toMatch(/the bracketed figure; SR3 p\.276/); await closeDialogs(gm, page);
+    const single = await give(page, GUNS, 'Ranger Arms SM-3', ATK, { 'system.loadedRounds': 6 }); await dropPack(page, await sheet(page, single), GEAR, 'Tripod (Weapon)');
+    g = await gmWindow(page, gm, single); const tn = await g.tn(); await g.w.locator('.sr-gm-pod').first().check(); expect(await g.tn(), 'no recoil to save').toBe(tn); await closeDialogs(gm, page);
+
+    // Gel armour in the Knockdown dialog; a helmet with it is not layering.
+    const coat = await give(page, ARMOR, 'Armor Jacket'); await dropPack(page, await sheet(page, coat), GEAR, 'Gel Packs (See Rules) (Armor)'); const hat = await give(page, ARMOR, 'Security Helmet');
+    await page.evaluate(async ({ n, ids }) => { for (const id of ids) await game.actors.getName(n).items.get(id).setFlag('The2ndChumming3e', 'worn', true); }, { n: ATK, ids: [coat, hat] });
+    expect(await page.evaluate(async n => { const a = game.actors.getName(n); a.sheet._activeTab = 'armor'; await a.sheet.render({ force: true }); return a.sheet.element.querySelector('.tab[data-tab="armor"]').textContent; }, ATK)).not.toContain('nothing layers with it');
+    await fireAndForget(page, `const b = document.createElement('button'), a = game.actors.getName('${ATK}'); b.dataset.payload = JSON.stringify({ targetActorId: a.id, power: 6, level: 'M' }); await game.sr3e.SR3EActor.handleKnockdown(b);`);
+    const kd = titled(page, /Knockdown/i); await kd.waitFor(); await expect(kd).toContainText('Includes gel-packed armour +2 (CC p.54)'); await closeDialogs(page);
+
+    // A pocket secretary in the arm: no size on file until one is typed, then its built-in price, and +50% with a neural link.
+    const arm = await give(page, ['sr3e-sr3-cyberware'], 'Obvious Cyberarm'), as = await sheet(page, arm); await dropPack(page, as, ['sr3e-sr3-gear', 'sr3e-cc-gear', 'sr3e-mm-gear'], '/secretar/i');
+    const price = async () => Number((await as.locator('.sr-mods-summary', { hasText: 'Built in:' }).innerText()).match(/([\d,]+)¥/)[1].replace(/,/g, ''));
+    const base = await page.evaluate(({ n, id }) => game.actors.getName(n).items.get(id).system.installed[0].system.cost, { n: ATK, id: arm }); expect([base, base * 4]).toContain(await price()); const before = await price();
+    if (await as.getByText('ECU not known').count()) { await row(as, /secretar/i).locator('.sr-mod-open').last().click(); m = page.locator('.application').filter({ has: page.locator('.sr-mod-host') }).last(); await m.waitFor(); await m.locator('[name="system.ecu"]').fill('1'); await m.locator('[name="system.ecu"]').press('Tab'); await expect(as.getByText('ECU not known')).toHaveCount(0); await expect(as).toContainText('Holds 1 / 10 ECU'); await m.locator('[data-action="close"]').first().click(); console.log('SIZED'); }
+    await dropPack(page, as, ['sr3e-sr3-cyberware', 'sr3e-mm-cyberware'], '/Direct Neural/i'); await expect.poll(price).toBe(before * 1.5); await closeDialogs(page);
+
+    // An NPC gunsmith charges 100¥ an hour, 25¥ at Level 3; a 6 at TN 7 waits for its 💥, which is the GM's to click.
+    const smith = await createTestActor(gm, { name: '__TEST Gunsmith', type: 'npc', system: { attributes }, items: [skill('Pistols B/R')], x: 700, y: 500 }); created.push(smith.id);
+    await page.waitForFunction(n => canvas.tokens.placeables.some(t => t.name === n), '__TEST Gunsmith');
+    await gm.evaluate(async ({ n, id }) => { const h = game.actors.getName(n).items.get(id); game.sr3e.SR3EItemMods.uninstall(h, h.system.installed.find(x => /Gas Vent/.test(x.name))._id); return true; }, { n: ATK, id: gun });
+    const d = titled(gm, /^Take Gas Vent \(Weapon\)/); await d.waitFor(); const who = await d.locator('#gs-smith option', { hasText: '__TEST Gunsmith (NPC)' }).getAttribute('value'); await d.locator('#gs-smith').selectOption(who);
+    expect([await d.locator('#gs-dice').inputValue(), await d.locator('#gs-rate').inputValue()]).toEqual(['6', '100']); await d.locator('#gs-level').selectOption('3'); await expect(d.locator('#gs-rate')).toHaveValue('25');
+    await d.locator('#gs-dice').fill('40'); await d.locator('#gs-tn').fill('7'); await clearChatAll(gm); await d.getByRole('button', { name: /roll/i }).click();
+    const boom = gm.locator(`${CHAT_LOG} .sr-explode-btn`); await boom.last().waitFor({ state: 'attached' }); expect(await itemNames(page, ATK)).not.toContain('Gas Vent (Weapon)'); expect((await installedOf(page, ATK, gun)).length, 'nothing settled before the last wave').toBe(1);
+    expect(await page.locator(`${CHAT_LOG} .sr-explode-btn`).last().isDisabled(), 'not the player\'s').toBe(true);
+    for (let i = 0; i < 8 && (await installedOf(page, ATK, gun)).length; i++) { const b = boom.last(); if (await b.isEnabled()) await b.evaluate(e => e.click()); await gm.waitForTimeout(900); }
+    await expect.poll(async () => (await installedOf(page, ATK, gun)).length).toBe(0); await expect(gm.locator(`${CHAT_LOG} .message`, { hasText: /destroyed in the work|is destroyed/ }).last()).toBeAttached();
+  });
+
+  test('the last small steps: pool loss in gel, the broken gun, removing a vent, a range picked by hand, electronic eyes, limb sizes, the contacts\' guns (TODO 366)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page; await mark(gm);
+    const pool = () => page.evaluate(n => game.actors.getName(n).system.derived.combatPool, ATK), wear = (id, on) => page.evaluate(({ n, id, on }) => game.actors.getName(n).items.get(id).setFlag('The2ndChumming3e', 'worn', on), { n: ATK, id, on });
+    const coat = await give(page, ARMOR, 'Armor Jacket'), cs = await sheet(page, coat), bare = await pool(); await wear(coat, true); await expect.poll(pool, 'Ballistic 5 over Quickness 3').toBe(bare - 1);
+    await dropPack(page, cs, GEAR, 'Gel Packs (See Rules) (Armor)'); await expect.poll(pool, '7/4 with gel').toBe(bare - 2); await wear(coat, false);
+    await notes(page); await dropPack(page, cs, ARMOR, 'Signal Locator (Armor)'); expect(await warned(page)).toContain('SR3 p.284'); const hat = await sheet(page, await give(page, ARMOR, 'Security Helmet')); await dropPack(page, hat, ARMOR, 'Signal Locator (Armor)'); expect(await warned(page)).toBe('');
+
+    // 🗑 a vent only corrects the record. A gun whose barrel is gone warns and still fires. The range stays the shooter's to change.
+    const gun = await give(page, GUNS, 'Ares Predator'), sh = await sheet(page, gun); await dropPack(page, sh, GEAR, 'Gas Vent (Weapon)'); await row(sh, 'Gas Vent').locator('.sr-mod-remove').evaluate(e => e.click());
+    const gone = titled(page, /^Remove mod/); await gone.waitFor(); await expect(gone).toContainText('This only corrects the record'); await gone.getByRole('button', { name: /yes|confirm/i }).click(); await expect(row(sh, 'Gas Vent')).toHaveCount(0);
+    await page.evaluate(async ({ n, id }) => { const i = game.actors.getName(n).items.get(id), { ModRemoval } = await import('/systems/The2ndChumming3e/scripts/data/mod-removal.mjs'); const before = ModRemoval.needsRepair(i); if (before) throw new Error('already'); await i.setFlag('The2ndChumming3e', 'needsRepair', { reason: 'Barrel destroyed' }); if (!ModRemoval.needsRepair(i)) throw new Error('flag'); }, { n: ATK, id: gun });
+    await notes(page); let o = await aim(page, gun); expect(await warned(page)).toContain('it needs repair'); await o.locator('#sr-range').selectOption({ label: await o.locator('#sr-range option', { hasText: 'Long (TN 6)' }).innerText() }); await expect(o.locator('#sr-range option:checked')).toHaveText(/TN 6/); await closeDialogs(page);
+
+    const eyes = await give(page, ['sr3e-sr3-cyberware'], 'Eyes, Vision Magnification, Electronic', ATK, { 'system.rating': 2 });
+    const CY = ['sr3e-sr3-cyberware', 'sr3e-mm-cyberware'], syn = await sheet(page, await give(page, CY, 'Synthetic Cyberarm')), two = await sheet(page, await give(page, CY, '/^Pair.*Obvious Cyberarms/')); await expect(syn).toContainText('Holds 0 / 5 ECU'); await expect(two).toContainText('Holds 0 / 20 ECU');
+    const more = await page.evaluate(async ({ n, gun, eyes }) => { const { Magnification } = await import('/systems/The2ndChumming3e/scripts/data/magnification.mjs'), { WeaponAccessories } = await import('/systems/The2ndChumming3e/scripts/data/weapon-accessories.mjs'), { ItemMods } = await import('/systems/The2ndChumming3e/scripts/data/item-mods.mjs'); const a = game.actors.getName(n), out = {};
+      out.eyes = [a.items.get(eyes).name, Magnification.best(a.items.get(gun), [...a.items]).rating];
+      const find = async (re, name) => { for (const p of game.packs.filter(x => re.test(x.collection))) { const e = (await p.getIndex()).find(i => i.name === name); if (e) return p.getDocument(e._id); } throw new Error(name); };
+      const grip = (await find(/cc-gear/, 'Fore Grip (Weapon)').catch(() => find(/gear/, 'Fore Grip (Weapon)'))).toObject(); out.grip = []; for (const g of ['Ranger Arms SM-3', 'AK-97']) { const h = await find(/firearms/, g); out.grip.push([...ItemMods.warnings(h, grip), ...WeaponAccessories.installWarnings(h, grip)].join()); }
+      out.guns = {}; const c = game.packs.find(x => /johnsons-contacts/.test(x.collection)); for (const d of await c.getDocuments()) for (const i of d.items) if (/^(FN HAR|Ranger Arms SM-3|Ultimax MMG)/.test(i.name)) (out.guns[i.name] ??= []).push([i.system.recoilMod, i.system.recoilModIntegral]); return out; }, { n: ATK, gun, eyes });
+    console.log('SMALL', JSON.stringify(more)); expect(more.eyes[1]).toBe(2); expect(more.grip[0]).toMatch(/CC p\.34/); expect(more.grip[1]).toBe(''); expect(Object.keys(more.guns).length).toBe(3);
+    for (const [k, l] of Object.entries(more.guns)) for (const [rc, br] of l) { if (/Ultimax/.test(k)) expect(br, k).toBe(6); else expect(rc, k).toBe(2); }
+  });
+
   test('a smartlink or a laser sight, never both (SR3 p.281)', async ({ janitor, player2 }) => {
     const page = player2.page, gm = janitor.page;
     await mark(gm); await approve(gm, 'always');

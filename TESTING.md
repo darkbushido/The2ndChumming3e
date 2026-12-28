@@ -2614,12 +2614,12 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 - [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`)* **Full auto with the `cc` book OFF cannot be paired:** with FA chosen the Fire-both box does nothing and the shot is one gun, one Complex. (With it on, §142.)
 - [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`)* **Quick-drawing two (p.107).** Both guns holstered → the not-ready dialog offers **Draw both**; ticked → two Reaction (6) tests
       (4 +2 each; holstered), one Quick Draw charged; a test that clears readies and offers 🎯 Fire for that gun, a fumble can't fire.
-- [ ] **Matched implant blades (p.121).** A character with two Spurs (or Spur + Hand Razors), Strength 6: the melee called-shot dialog
+- [x] *(live 2026-12-28, `tests/e2e/melee-options.spec.mjs`)* **Matched implant blades (p.121).** A character with two Spurs (or Spur + Hand Razors), Strength 6: the melee called-shot dialog
       shows "Matched implant blades +3 Power", ticked; the boxing card's attacker code reads 9M (6M +3). Unticked → 6M. The defender
       with a pair gets it automatically and a note says so. One spur alone: no row.
-- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; equipped, in hand, the Simple charged; not ✋ away, nor the migration)* **Equip = in hand (TODO 49).** ⚔ Equip a sheathed katana → it is readied (✋ lit) and a Simple is charged in the phase;
+- [x] *(live 2026-12-28, `tests/e2e/everyday-combat.spec.mjs`, `tests/e2e/migrations.spec.mjs`)* **Equip = in hand (TODO 49).** ⚔ Equip a sheathed katana → it is readied (✋ lit) and a Simple is charged in the phase;
       ✋ it away → it is unequipped ("Defends with" falls back). The 0.10.0 migration readies an already-equipped sheathed blade.
-- [ ] After merging, `npm run packs:install` (Foundry closed) so the install's weapons carry `hands`.
+- [x] *(installed 2026-12-27)* After merging, `npm run packs:install` (Foundry closed) so the install's weapons carry `hands`.
 - [x] **Gyro (TODO 18):**
   - [x] Give a character a compendium *Gyro Mount* (sr3 gear, rating 5). The Combat Pool halves, rounded
         down. The soak card's armour rises by 1/1. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (armour read from `armorRatings`, the soak card not opened)
@@ -3487,7 +3487,7 @@ the gear compendium; a second user (Player2) owning the character.
       tooltips, the fire dialog, Vision climbs, the world-item / unlinked-token copies, dragging a gun over a gun.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Install from the compendium:** open the Predator's sheet; **Installed mods** says "Nothing installed". Drag Gas Vent II
       from the compendium onto that section → it is listed (mount **Barrel**), the inventory does NOT gain a Gas Vent.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the sheet's "Installed in" line and the RC chip; not "+ Add a change")* **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
       Close it: the Predator's row shows **RC 2** in Changes, the summary chip "RC 2" (tooltip "RC 2: Gas Vent II +2").
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: a Level 3 vent reads 3, 4 typed saves 1; not the tooltip)* **The fire dialog:** fire the Predator SA → Recoil comp → Weapon reads **2** (tooltip names the Gas Vent). Type 3 over it,
       fire: reopen the gun's sheet — its own RC is **1**, not 3 (the vent's 2 is never baked in).
@@ -3497,57 +3497,60 @@ the gear compendium; a second user (Player2) owning the character.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Mount warning, never a refusal:** install a second barrel accessory (a Silencer) → a warning "The barrel mount already
       holds Gas Vent II…", and it is installed anyway. Its row's mount reads amber **⚠ Barrel** (tooltip: wants the barrel mount,
       which already holds the Gas Vent) — not "—" / "No weapon mount" (fixed 2026-10-27).
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the mod's own sheet; not the figures in the gun's list)* **A Level picked on an installed mod sets its price:** ✎ the Gas Vent, Level 3 → 700¥, Conceal (-2), 0.75 kg on its sheet
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **A Level picked on an installed mod sets its price:** ✎ the Gas Vent, Level 3 → 700¥, Conceal (-2), 0.75 kg on its sheet
       AND in the gun's Installed mods (it kept level 1's 250¥ before the 2026-10-27 fix — the form's own submit put it back).
-- [ ] **Wrong kind warns:** drop an armour mod (Chemical Seal (Armor)) on the Predator → "is a mod for armour, not a weapon", installed.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Wrong kind warns:** drop an armour mod (Chemical Seal (Armor)) on the Predator → "is a mod for armour, not a weapon", installed.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`; the 🗑 in `mods-installed.spec.mjs`)* **⏏ Take out:** ⏏ the Silencer → it is in the inventory again, gone from the gun. **🗑** the Chemical Seal → confirm → gone entirely.
-- [ ] **It travels:** drag the Predator to another actor → its mods are there. Drag it to the Items sidebar → the world item
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **It travels:** drag the Predator to another actor → its mods are there. Drag it to the Items sidebar → the world item
       shows the same mods. An unlinked token of an NPC with a modded gun: install in the token's copy; the sidebar NPC's gun is unchanged.
-- [ ] **Vision climbs:** on the Cybereyes' sheet, drop any gear item into Installed mods, ✎ it, add a change **Thermographic
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Vision climbs:** on the Cybereyes' sheet, drop any gear item into Installed mods, ✎ it, add a change **Thermographic
       vision**. Fire at a target in darkness: the GM window's vision reminder / pre-selected vision offers **thermo** from
       "Cybereyes (…)". Move the Cybereyes to Storage → it is gone.
-- [ ] **Player2** (owning the character, not the GM): installs, ✎ edits, ⏏ and 🗑 all work. Player2 opening a GM-only item's mod sees it read-only.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Player2** (owning the character, not the GM): installs, ✎ edits, ⏏ and 🗑 all work. Player2 opening a GM-only item's mod sees it read-only.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Dragging a gun over a gun** on the Combat tab still only sorts — nothing is installed.
+
+- [x] *(live 2026-12-28, `tests/e2e/mods-installed.spec.mjs`)* **An implant in Storage does nothing:** cybereyes, a plated cyberarm or a cyberskull's rig
+      put away → no thermographic vision, no dermal armour, no VCR. Its Essence stays spent.
 
 ### 77b. Armour with mods (TODO 276, armour slice — the maintainer's rulings of 2026-10-27; CC pp.51-54)
 
 **Full restart** (ArmorData gained `hardened`, modifiers gained `perRating`). Use an Armor Jacket (5/3, 900¥, 3/36hrs, SI .75,
 Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear compendium Fire Resistance, Insulation, Gel Packs.
 
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the jacket's "With mods" line; not the per-level tick)* **Rated mod:** drop Fire Resistance on the jacket's sheet (Installed mods), ✎ it, Level 3 → its Changes row reads "Power − vs fire", 1, **per level** ticked
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Rated mod:** drop Fire Resistance on the jacket's sheet (Installed mods), ✎ it, Level 3 → its Changes row reads "Power − vs fire", 1, **per level** ticked
       (untick and re-tick it: it stays a per-level change); the jacket reads "With mods: 5B / 3I · Conceal 6 · 2 kg · 1,200¥ · Avail 4/48hrs · SI 1 · mod points 3 / 8".
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Insulation [3]:** Conceal 5, weight 3.5 kg, Avail 5/60hrs (each mod once), mod points 6 / 8.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Caps warn, never refuse:** set Fire Resistance to 6 → amber "one mod may be at most 5"; add more to pass 8 total → "at most 8".
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: hardened, Conceal, mod points and both warnings; not weight, cost or Avail)* **Gel packs:** install → "hardened", Conceal halved (5 → 2), weight +25%, cost 4,500¥ + the other mods, Avail TN ×2 / time ×4,
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Gel packs:** install → "hardened", Conceal halved (5 → 2), weight +25%, cost 4,500¥ + the other mods, Avail TN ×2 / time ×4,
       mod points unchanged. Install a second set → warned. Drop gel on a Form-fitting Shirt / Diving Armor → warned, installed.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: hardened, Protects and the Lined Coat warning; not the Combat Pool loss or a helmet)* **Wearing it:** Combat tab → Currently Worn says "(hardened — CC p.51)" and "Protects: Fire res. −3 · Insulation −3";
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Wearing it:** Combat tab → Currently Worn says "(hardened — CC p.51)" and "Protects: Fire res. −3 · Insulation −3";
       Combat Pool loss reads the gel figures (7/4 vs Quickness 3 → −2) — the jacket alone was −1. Wear a Lined Coat too → amber
       "nothing layers with it". A helmet with it → no warning.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Power 5 stopped, 6 not, the burst compared at 5, the protections note; not APDS)* **Soak — deflected:** shoot the wearer with a 6M pistol SA → the soak card says "🛡 Deflected (hardened): Power 6 … does not
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Soak — deflected:** shoot the wearer with a 6M pistol SA → the soak card says "🛡 Deflected (hardened): Power 6 … does not
       exceed the hardened armour's … — no damage" only when the Power ≤ 5; a burst (6M + 3) still compares 6, not 9. APDS: compared
       to half (2). Nothing is applied — the GM still decides. The protections note lists Fire / Insulation for the GM.
-- [ ] **Knockdown** with gel armour: the dialog says "Includes gel-packed armour +2 (CC p.54)".
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Knockdown** with gel armour: the dialog says "Includes gel-packed armour +2 (CC p.54)".
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Military armour:** the CC compendium's Heavy Military Armor has Hardened ticked; worn alone, a 9M ranged shot reads deflected.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the Secure Jacket and the helmet; not the Signal Locator)* **Host warnings:** Fire Resistance on a Secure Jacket → "SecureTech armour clothing takes no modifications", installed anyway;
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Host warnings:** Fire Resistance on a Secure Jacket → "SecureTech armour clothing takes no modifications", installed anyway;
       on a Security Helmet → helmets warning. A Signal Locator (Armor) on the jacket → "SR3 p.284 prints it as an option for security
       armour and helmets"; on the helmet → nothing.
-- [ ] **Migration:** in a 0.8.0 world, an owned Fire Resistance (Armor) / Gas Vent II with no Changes gains them on load; one a GM
+- [x] *(live 2026-12-28, `tests/e2e/migrations.spec.mjs`)* **Migration:** in a 0.8.0 world, an owned Fire Resistance (Armor) / Gas Vent II with no Changes gains them on load; one a GM
       edited keeps the GM's; an owned Heavy Military Armor becomes Hardened.
-- [ ] **Concealment view / encumbrance** read the gel jacket at Conceal 2 and its +25% weight.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Concealment view / encumbrance** read the gel jacket at Conceal 2 and its +25% weight.
 
 
 ### 77c. One Gas Vent, the rifle stock, the 🔧 tooltip (TODO 276 — the maintainer's rulings of 2026-10-27)
 
 **Full restart** (packs changed). Cannon Companion ON to start.
 
-- [ ] **One item:** the SR3 gear compendium has ONE "Gas Vent (Weapon)" (no I/II/III); the Cannon Companion gear compendium has no
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **One item:** the SR3 gear compendium has ONE "Gas Vent (Weapon)" (no I/II/III); the Cannon Companion gear compendium has no
       Gas Vent IV. Its sheet's Level dropdown offers **1-4**; picking 3 sets 700¥, Conceal (-2), 0.75 kg; picking 4 sets 1,000¥ and
       Book cc.35. Its Changes row: Recoil Compensation 1, **per level** — installed in a gun, the gun's RC rises by the level.
-- [ ] **Cannon Companion OFF** (Configure Source Books): the Level dropdown and 🛒 Buy gear offer **1-3** only; a vent already at
+- [x] *(live 2026-12-28, `tests/e2e/mods-installed.spec.mjs`: the level list itself; 🛒 not opened with the book off)* **Cannon Companion OFF** (Configure Source Books): the Level dropdown and 🛒 Buy gear offer **1-3** only; a vent already at
       level 4 still shows 4 selected.
-- [ ] **Migration:** in a 0.8.0 world, an owned "Gas Vent II (Weapon)" becomes "Gas Vent (Weapon) [2]", level 2, linked to the
+- [x] *(live 2026-12-28, `tests/e2e/migrations.spec.mjs`)* **Migration:** in a 0.8.0 world, an owned "Gas Vent II (Weapon)" becomes "Gas Vent (Weapon) [2]", level 2, linked to the
       new document (its sheet's compendium link opens it); an owned "Gas Vent IV (Weapon)" becomes "Gas Vent (Weapon) [4]".
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the AK-97 refused and the Uzi III; a shotgun has been refused too since §77l)* **No stock on a rifle:** drop "Stock (Rigid (Weapon)" on an assault rifle's Installed mods (or its row) → a red
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **No stock on a rifle:** drop "Stock (Rigid (Weapon)" on an assault rifle's Installed mods (or its row) → a red
       "cannot go on …: a rifle has its own stock (SR3 p.277)", nothing installed, the stock stays in the inventory. On an SMG it installs.
       On a shotgun it still installs (not ruled).
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: its text; not the hover)* **The 🔧 tooltip:** hover the 🔧1 after a modded gun's name on the Combat tab → a Foundry tooltip: "Installed mods",
@@ -3558,29 +3561,29 @@ Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear
 
 **F5 is enough** (no data-model change). An Ares Predator with "Gas Vent (Weapon)" installed (level 2); a character with Pistols B/R.
 
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: a player's own gunsmith, and contact Level 2; not an NPC or Level 3)* **⏏ on the vent** opens "Take Gas Vent (Weapon) off Ares Predator": gunsmith list (the scene's characters first, NPCs marked),
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **⏏ on the vent** opens "Take Gas Vent (Weapon) off Ares Predator": gunsmith list (the scene's characters first, NPCs marked),
       Pistols B/R dice pre-filled from the chosen gunsmith, TN 5, base 24 h, labour 0 for a player character; picking an NPC sets
       100¥/h; contact Level 2 → 50, 3 → 25.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* The dialog's text says a failure destroys **the barrel, and the vent with it** (it said "the vent stays" until 2026-10-27).
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Success** (≥1): the card says the vent is off and **destroyed** — it is gone from Installed mods and NOT in the inventory;
       time = 24 ÷ successes; labour shown, nothing deducted.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: everything but firing the broken gun)* **Failure** (0 successes — set the TN high): the card says the **barrel is destroyed, and the vent with it** — the vent is
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Failure** (0 successes — set the TN high): the card says the **barrel is destroyed, and the vent with it** — the vent is
       gone from Installed mods (and not in the inventory); the Combat tab row shows "⚠ needs repair" (tooltip says why); firing it
       warns but still fires; the gun's sheet shows the banner with **✔ Repaired** → a dialog with the repair cost pre-filled at
       **50% of the gun's own cost** (a 450¥ Predator → 225¥; editable — the interim ruling, TODO 278/279) → a card "repaired for N¥ … Not deducted", and the mark is gone.
-- [ ] **An explosion** (TN 7+, a 6): the result card waits for the last 💥, then resolves as above.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Player2 start to finish; not an NPC's 💥)* **Player2 as the gunsmith on their own gun** works start to finish; an NPC gunsmith's 💥 is the GM's to click.
-- [ ] **🗑 on the vent** asks for confirmation and says it only corrects the record.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **An explosion** (TN 7+, a 6): the result card waits for the last 💥, then resolves as above.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Player2 as the gunsmith on their own gun** works start to finish; an NPC gunsmith's 💥 is the GM's to click.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **🗑 on the vent** asks for confirmation and says it only corrects the record.
 
 ### 77e. Image magnification (TODO 276, SR3 p.110 — the highest device counts, TODO 235)
 
 **Full restart** (packs). A rifle with an Imaging Scope installed (Level 2), a target measured at Long range.
 
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the shift and its line; not picking Long by hand)* **Scope:** attack → the roll dialog's Range is **Short** (TN 4), with "🔭 … magnification 2: Long → Short (SR3 p.110; the best
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Scope:** attack → the roll dialog's Range is **Short** (TN 4), with "🔭 … magnification 2: Long → Short (SR3 p.110; the best
       device only)"; pick Long by hand → TN 6 (still editable).
-- [ ] **Never below Short:** a Level 3 scope at Medium → Short.
-- [ ] **Helmet:** no scope; wear a Security Helmet with Electronic Magnification (Armor) installed → shifted 3. Take it off → no shift.
-- [ ] **Cybereyes:** Eyes, Vision Magnification, Electronic at Level 2 → shifted 2.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Never below Short:** a Level 3 scope at Medium → Short.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Helmet:** no scope; wear a Security Helmet with Electronic Magnification (Armor) installed → shifted 3. Take it off → no shift.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Cybereyes:** Eyes, Vision Magnification, Electronic at Level 2 → shifted 2.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **No stacking:** scope 2 + helmet 3 → shifted **3**, not 5; the note names the helmet.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **The helmet is worn by its Wear toggle** (the `worn` flag) — before the 2026-10-27 fix a worn helmet's magnification and
       vision never reached the character (`passesToActor` read a `system.worn` nothing writes).
@@ -3593,11 +3596,11 @@ GM approves target numbers (`gmApprovesTN` on).
 
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* The gun's Installed mods: Bipod "RC +2 (set up)" and "GM: when set up" (no tick); the summary RC leaves them out.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Fire dialog:** no pod tick — a line says the GM decides; the Weapon comp leaves the pods out.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the SS shot)* **GM's window:** "Bipod (Weapon) set up — shooter stationary (RC 2…)" and "Tripod … (RC 6…, prone or seated)", unticked.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **GM's window:** "Bipod (Weapon) set up — shooter stationary (RC 2…)" and "Tripod … (RC 6…, prone or seated)", unticked.
       Fire 10 rounds FA: the base note shows the recoil; tick the tripod → "−12 recoil" and the TN drops by 12 (heavy: 20 → 8).
       Tick nothing → no change. An SS shot (no recoil) → ticking saves nothing.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Next shot: both unticked again (nothing remembered).
-- [ ] **Changes editor:** a Bipod's row has "when deployed" ticked; editing its value keeps the tick.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Changes editor:** a Bipod's row has "when deployed" ticked; editing its value keeps the tick.
 
 ### 77g. Cyberlimbs and cybereyes — what they hold (TODO 276, M&M pp.36-37, SR3 p.299, p.303)
 
@@ -3605,21 +3608,21 @@ GM approves target numbers (`gmApprovesTN` on).
 and eye options (loose).
 
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: the eyes hold .5 (Standard) / .25 (Delta); two options use .4 / .2.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the synthetic arm and the pair)* **The arm's sheet:** "Holds (ECU)" blank with placeholder 10; Installed mods empty, "Holds 0 / 10 ECU". A Synthetic arm → 5;
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **The arm's sheet:** "Holds (ECU)" blank with placeholder 10; Installed mods empty, "Holds 0 / 10 ECU". A Synthetic arm → 5;
       a Pair of arms → 20.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: as Player2 with the GM on line)* **Install** a Smartlink (Internal) (Cyberlimb) from the inventory into the arm → "Holds .5 / 10 ECU"; its sheet's "Takes (ECU)"
       placeholder .5. Essence on the Attributes tab rises by its .25 (it did before, as a loose item — unchanged), nothing double.
       **No "adds … to the Essence hole" notice**, and ⏏ it back out → Essence and the hole unchanged (fixed 2026-10-27: the move
       was recorded as a removal). As **Player2** with the GM on line, the same — the GM's hook reads the move's `sr3eModMove` option.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Over capacity:** fill a Cyber Hand (2 ECU) with a Foot Anchor (4) → warned, installed; the line shows over.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the warning; typing the size not walked)* **Unknown size:** install something not on the table → "ECU not known", set "Takes (ECU)" on it → counted.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Unknown size:** install something not on the table → "ECU not known", set "Takes (ECU)" on it → counted.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: 9 / 8 / 7.5 by grade since ruling Q15; no "match their host" warning in a limb since the ruling of 2026-12-12, M&M p.45)* **Grade:** make the arm Alpha → "Holds … / 8 ECU (Alpha …)"; install a Standard smartlink → "match their host" warning.
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the raise; the tooltip not read)* **Strength Enhancement** installed in the arm still raises Strength (Attributes tab source tooltip names it).
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the Delta eye. Found and fixed: a new implant dropped straight into a host never cost its Essence)* **Eyes:** install Low-Light and Thermographic (.2 each) into the replacement → "Holds .4 / .5 Essence free"; the character's
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Eyes:** install Low-Light and Thermographic (.2 each) into the replacement → "Holds .4 / .5 Essence free"; the character's
       Essence counts only the eyes' .2 (it counted .6 with them loose). Add a third .2 option → ".1 Essence over, charged".
       A Delta eye: holds .25, delta options at half — the same number fit.
-- [ ] **Vision:** a "Low-Light" module inside the eyes still shows as cyber low-light in the GM window's vision reminder.
-- [ ] **Built-in price:** install a pocket secretary (gear) into the arm → "Built in: … ×4" with Man & Machine off, the normal price
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Vision:** a "Low-Light" module inside the eyes still shows as cyber low-light in the GM window's vision reminder.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Built-in price:** install a pocket secretary (gear) into the arm → "Built in: … ×4" with Man & Machine off, the normal price
       with it on; add a Direct Neural Interface to the arm → "+50% DNI" on top.
 
 ### 77h. Built-ins everywhere — weapons, Stress, slots, Concealment, VCR, healing (TODO 276, step a)
@@ -3636,13 +3639,13 @@ works, and the same implant **built in** now does it too.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **An entry made before step a** (or one deleted by hand): the ⚔ offer row reads "built into Obvious Cyberarm"; clicking it arms it.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Stress read from the item's data, not its sheet)* **Stress** (M&M p.126): the target list shows "Smartlink (Internal) (in Obvious Cyberarm)"; apply 2 → its card; the arm's
       Installed list (open the smartlink's sheet) shows Stress 2. The arm itself is unchanged apart from that.
-- [ ] **Cybersystem slots:** the arm and its smartlink are separate entries; an eye's options do not appear on their own — the eye's
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Cybersystem slots:** the arm and its smartlink are separate entries; an eye's options do not appear on their own — the eye's
       entry grows only by Essence over its .5.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Concealment** (GM tool): a Datajack built into a cyberhand appears as "Datajack (in …)", note "Built into …"; storing the
       hand removes it.
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the rig is found in the skull; the vehicle sheet and the chase not opened)* **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
       and its Control Pool; the chase's driver row, too.
-- [ ] **Healing:** Dermal Plating 2 built into the arm (unusual, but a GM's call) counts in the permanent-damage test's dermal armour.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Healing:** Dermal Plating 2 built into the arm (unusual, but a GM's call) counts in the permanent-damage test's dermal armour.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Removing the limb:** delete the arm with built-ins → its weapon entries go; the Essence hole grows by the arm's own cost only
       (open question in TODO 276 — note what the maintainer rules).
 
@@ -3650,15 +3653,15 @@ works, and the same implant **built in** now does it too.
 
 **Foundry CLOSED first: `npm run packs:install`**, then start it. The 0.9.0 migration runs on load (a branch world re-runs it).
 
-- [ ] **Compendium:** open the Ares Crusader (CC Firearms) → Installed mods: "Laser Sight (Weapon)" on Top, "Gas Vent (Weapon)"
-      on Barrel, each tagged **integral**, their change in brackets "(Laser sight)", "(RC +2)". The Accessories text unchanged.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Compendium:** open the Ares Crusader (CC Firearms) → Installed mods: "Gas Vent (Weapon) [2]"
+      on Barrel, tagged **integral**, its change in brackets "(RC +2)" (CC p.18 prints no laser). The Accessories text unchanged.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Not counted:** fire the Crusader from a character → the fire dialog's RC is the printed figure, not +2 on top. The 🔧
       chip's totals show no RC from the vent.
-- [ ] **An owned copy** made before this build (a character's gun from an older import): after the load it holds the same
+- [x] *(live 2026-12-28, `tests/e2e/migrations.spec.mjs`)* **An owned copy** made before this build (a character's gun from an older import): after the load it holds the same
       integral mods. Reload again → nothing doubles.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the scope going Under)* **Mounts:** the Ranger Arms SM-3 (gas vent + silencer, both Barrel) shows both on Barrel, no ⚠. Drop a Sound Suppresser on
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Mounts:** the Ranger Arms SM-3 (gas vent + silencer, both Barrel) shows both on Barrel, no ⚠. Drop a Sound Suppresser on
       it → warned, "the barrel mount already holds Gas Vent". A Laser Sight onto a gun with an integral top scope → goes Under.
-- [ ] **Pods:** the RPK HMG's integral tripod is NOT offered in the GM's TN window (its RC is the bracketed RC — the fire
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Pods:** the RPK HMG's integral tripod is NOT offered in the GM's TN window (its RC is the bracketed RC — the fire
       dialog's integral tick). A tripod the GM installs IS.
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the ⏏ half, on a TZ-115)* **⏏ an integral laser sight** → an ordinary Laser Sight in the inventory (no "integral" tag), and a warning "…its
       laser-sight flag still includes it". 🗑 the gas vent → "…its RC still includes it". Reload → they do not come back.
@@ -3671,14 +3674,14 @@ works, and the same implant **built in** now does it too.
 
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Compendium:** CC Firearms → the Ares Crusader's RC reads **2**; the Colt Cobra TZ-110 **2**, its bracketed RC **3**; the
       Sandler TMP RC 0, bracketed **1**; the Ares Thunderer **3**.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the Crusader; brackets are now the GM's tick, §77m)* **Fire it:** the Crusader from a character, burst fire → the fire dialog counts RC 2 (its integral gas vent is shown in 🔧,
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Fire it:** the Crusader from a character, burst fire → the fire dialog counts RC 2 (its integral gas vent is shown in 🔧,
       not added again — §77i). The TZ-110 with "Integral accessories in use" ticked → RC 3; unticked → 2.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the Legality)* **The Panther:** CC Firearms lists **Panther Assault Cannon [Bipod]** (bracketed RC 2, a Bipod mod) and **[Shoulder Strap
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **The Panther:** CC Firearms lists **Panther Assault Cannon [Bipod]** (bracketed RC 2, a Bipod mod) and **[Shoulder Strap
       Hip-Brace]** (bracketed RC 1, a Hip Pad Bracing System mod); no plain "Panther Assault Cannon". Both read Legality 2-H.
-- [ ] **An owned copy** of the Crusader with RC 0 (from an older import) → RC 2 after the load. One with RC typed as 1 → still 1.
+- [x] *(live 2026-12-28, `tests/e2e/migrations.spec.mjs`)* **An owned copy** of the Crusader with RC 0 (from an older import) → RC 2 after the load. One with RC typed as 1 → still 1.
       Reload → nothing changes.
-- [ ] **Contacts:** a Little Black Book contact's FN HAR / Ranger Arms SM-3 → RC 2; the Ultimax MMG → bracketed 6.
-- [ ] **An old Panther** (a world item or a character's, named "Panther Assault Cannon", from before the split) → after the
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Contacts:** a Little Black Book contact's FN HAR / Ranger Arms SM-3 → RC 2; the Ultimax MMG → bracketed 6.
+- [x] *(live 2026-12-28, `tests/e2e/migrations.spec.mjs`)* **An old Panther** (a world item or a character's, named "Panther Assault Cannon", from before the split) → after the
       load it reads **Panther Assault Cannon [Bipod]**, bracketed RC 2, accessories "Folding Bipod(2RC)", a Bipod integral mod
       in 🔧 (no Hip Pad Bracing System), Legality 2-H. A mod the GM had installed on it is still there. Reload → nothing changes.
 
@@ -3693,7 +3696,7 @@ JS only — F5 is enough.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **The GM's TN window:** a smartlinked shooter fires that Predator → Gear has **Smartlink** ticked, **Laser sight** not. Tick
       Laser sight → Smartlink unticks and the TN goes up by 1; tick Smartlink → Laser sight unticks. Never both ticked.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **No receptor:** a shooter with no smartlink or goggles fires it → Laser sight is pre-ticked (the smartgun is dead weight).
-- [ ] **No underbarrel** (SR3 pp.278-279, ruled the same day): drop a Bipod onto a Remington 750 → warned "…has no underbarrel mount
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **No underbarrel** (SR3 pp.278-279, ruled the same day): drop a Bipod onto a Remington 750 → warned "…has no underbarrel mount
       (SR3 pp.278-279)", and it installs. The same on a Defiance T-250. A Laser Sight (Top/Under) on the 750 → no warning (top).
 
 ### 77l. What each weapon class takes (TODO 276 — SR3 pp.276-280, CC pp.34, 82-83; the maintainer's rulings of 2026-11-07)
@@ -3703,16 +3706,16 @@ JS only — F5 is enough. Every one of these installs; only the shotgun stock is
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: hold-out, revolver, SMG/shotgun silencer vs suppresser, scope on the
       Ingram 20T; the Enfield stock refused (CC p.83) — a real install returns false, one red notice, nothing added; internal
       smartgun 450¥, Smartlink-2 675¥. Not covered: fore grip, "Cost typed first", the second scope going Under.
-- [ ] **Hold-out:** drop a Laser Sight onto a Streetline Special → warned "Hold-out pistols cannot mount any accessories (SR3 p.276)".
-- [ ] **Pistol:** a Bipod onto an Ares Predator → warned "…no underbarrel". A Laser Sight onto it → no warning (goes on top).
-- [ ] **Revolver:** a Silencer onto a Ruger Super Warhawk → warned "Revolvers cannot use silencers or sound suppressers".
-- [ ] **SMG / shotgun:** a Silencer onto an Uzi III → warned; a Sound Suppresser onto it → nothing. Either onto an Enfield AS7 → warned.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the SM-3 half)* **Fore grip** onto a Ranger Arms SM-3 → warned (CC p.34); onto an AK-97 → nothing.
-- [ ] **Stock on a shotgun:** a Stock onto an Enfield AS7 → refused, red, "Rifles and shotguns may not have this modification (CC p.83)".
-- [ ] **Internal smartgun:** make a gear item "Smartgun, internal (Weapon)", Cost 0, and drop it on an Ares Predator (450¥) → "450¥ —
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Hold-out:** drop a Laser Sight onto a Streetline Special → warned "Hold-out pistols cannot mount any accessories (SR3 p.276)".
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Pistol:** a Bipod onto an Ares Predator → warned "…no underbarrel". A Laser Sight onto it → no warning (goes on top).
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Revolver:** a Silencer onto a Ruger Super Warhawk → warned "Revolvers cannot use silencers or sound suppressers".
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **SMG / shotgun:** a Silencer onto an Uzi III → warned; a Sound Suppresser onto it → nothing. Either onto an Enfield AS7 → warned.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Fore grip** onto a Ranger Arms SM-3 → warned (CC p.34); onto an AK-97 → nothing.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Stock on a shotgun:** a Stock onto an Enfield AS7 → refused, red, "Rifles and shotguns may not have this modification (CC p.83)".
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Internal smartgun:** make a gear item "Smartgun, internal (Weapon)", Cost 0, and drop it on an Ares Predator (450¥) → "450¥ —
       100% of Ares Predator's price"; its Cost is 450. Named "Smartlink-2 Modification, Internal (Weapon)" → 675¥. With a Cost typed
       first → left alone.
-- [ ] **Scope:** an Imaging Scope onto an Ingram Smartgun Mod 20T → warned (SR3 p.280). With a scope already on top, a second Imaging Scope
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Scope:** an Imaging Scope onto an Ingram Smartgun Mod 20T → warned (SR3 p.280). With a scope already on top, a second Imaging Scope
       goes Under (CC p.82, Top or Under). A second imaging scope shows ⚠ Top instead (top only, SR3 p.280).
 
 ### 77m. The bracketed RC is the GM's call (TODO 276 — SR3 p.276; the maintainer's ruling of 2026-11-07)
@@ -3723,7 +3726,7 @@ JS only — F5 is enough.
       says "RC 2 → 3 — the GM decides whether they are in use, in the GM's window".
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`)* **GM's TN window:** the same shot → a row "Integral accessories (stock folded out / tripod set up) in use (RC +1 …)". Tick it →
       the TN drops by what one more point of RC saves; the note under it says the recoil saved.
-- [ ] **RPK HMG (6):** its row offers RC +6 (with a tripod mod installed as well, both rows show).
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **RPK HMG (6):** its row offers RC +6 (with a tripod mod installed as well, both rows show).
 
 ### 77n. A higher-grade limb holds less (TODO 276 — M&M p.36; the maintainer's ruling Q15 of 2026-11-07)
 
@@ -3732,7 +3735,7 @@ JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at s
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: arm capacity 10 / 9 / 8 / 7.5 by grade; the Delta eye (§77g line).
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Grade:** set the arm's Grade to Alpha → its capacity reads 9; Beta → 8; Delta → 7.5. Back to Standard → 10.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **A mod's size is not graded:** with the arm at Delta, install a smartgun link → it still takes its printed ECU.
-- [ ] **Eyes keep the old ruling:** a Delta cybereye → its options still fit as many as a Standard eye's.
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Eyes keep the old ruling:** a Delta cybereye → its options still fit as many as a Standard eye's.
 
 ### 77o. Cyberlimb mods and weapon mods are marked (TODOs 256/259 — mods ruling Q22 of 2026-11-07)
 
@@ -3740,9 +3743,9 @@ JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at s
 
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the rows; the opened sheet's line not read)* **🦾:** give a character "Smartlink II" from Cyberlimb Mods and "Smartlink II" from Headware → only the first shows 🦾 on the
       Cyberware row; its tooltip says "Built into a cyberlimb…". Open it → the same line shows above Attribute Bonuses.
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the chips; the Mount field not walked)* **Mount chip:** a Laser Sight on the Gear tab shows "Top/Under"; a Silencer "Barrel". Open the Laser Sight → a Mount field,
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Mount chip:** a Laser Sight on the Gear tab shows "Top/Under"; a Silencer "Barrel". Open the Laser Sight → a Mount field,
       blank, its placeholder "Top/Under"; type "Under" → the chip reads "Under". Plain gear (a Medkit) has no chip and no field.
-- [ ] **Internal smartgun:** "Smartgun, internal (Weapon)" (SR3 gear) and "Smartlink-2 Modification, Internal (Weapon)" (M&M gear) are
+- [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Internal smartgun:** "Smartgun, internal (Weapon)" (SR3 gear) and "Smartlink-2 Modification, Internal (Weapon)" (M&M gear) are
       in the compendium, 0¥, chip "Internal". Drop the first on an Ares Predator (450¥) → its price is filled at 450¥; the second
       → 675¥.
 
@@ -3796,7 +3799,7 @@ below, the typed edit and the Mods tab text all as stated.)*
       Remove the Vehicle Armor → Ablative gives 2 → 4 (Body), not past.
 - [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Sensors [5]** → Sensor "→ 5"; **Sensors [1]** instead → no arrow, a note "no higher than the vehicle's Sensor 2" (the higher of
       the two). **Advanced Drone Pilot [3]** → Pilot 3; **ECM [2]** → the EW footprint line reads ECM 2.
-- [ ] **Rolls use it:** soak a hit on the vehicle → its armour is 8 (base 2 + 6); a vehicle sensor test rolls 5 dice; a drone's
+- [x] *(live 2026-12-28, `tests/e2e/vehicles-in-play.spec.mjs`)* **Rolls use it:** soak a hit on the vehicle → its armour is 8 (base 2 + 6); a vehicle sensor test rolls 5 dice; a drone's
       initiative uses Pilot 3; a chase test's Handling TN is 5.
 - [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Typing a stat** (Armor 2 → 3) saves 3 and the arrow reads 9 — the typed figure stays the vehicle's own; nothing derived is saved.
 - [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Concealed Armor** together with Vehicle Armor → "⚠ Concealed Armor is not compatible with standard vehicle armor (R3R p.132)",
@@ -3819,7 +3822,7 @@ mods). A car with cost 40,000¥, Body 4, Handling 4 / 5 off-road, Speed 100, Acc
       [2]** (Cost 40,000¥; the budget counts 6 CF and 400 kg) → Sig +5. **Active Thermal Masking [1]** → no Sig change, a note
       ("while it runs (55 minutes)"); with no turbocharging, warned.
 - [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Weapon mounts** — an External Hardpoint and a Small Turret → Sig two lower ("weapon mounts", SR3 p.307 in the tooltip).
-- [ ] **Rolls use it:** a chase test's Speed / Handling, a sensor test against this car (its Sig), a collision's Acceleration.
+- [x] *(live 2026-12-28, `tests/e2e/vehicles-in-play.spec.mjs`)* **Rolls use it:** a chase test's Speed / Handling, a sensor test against this car (its Sig), a collision's Acceleration.
 
 ## 79. 🛒 Quantity and the cart (TODO 284, 285, branch `claude/shop-quantity-cart-57b85a`)
 

@@ -120,6 +120,10 @@ test.describe('everyday combat', () => {
     const log = () => gm.evaluate(c => game.sr3e.SR3EActionLedger.ledgerOf(game.combats.get(c).combatant).log.map(e => e.action), combatId);
     await expect.poll(log).toContain('readyWeapon'); expect((await state(page, HERO)).melee).toBe(id);
     expect(await page.evaluate(n => game.actors.getName(n).items.getName('Test Katana').system.ready, HERO)).toBe(true);
+    // ✋ Put away again: no longer what they defend with.
+    await page.evaluate(async ({ n, i }) => { const a = game.actors.getName(n), h = a.sheet.options.actions.toggleReady, t = document.createElement('a'); t.dataset.itemId = i; await (h.handler ?? h).call(a.sheet, new Event('click'), t); }, { n: HERO, i: id });
+    await expect.poll(() => page.evaluate(n => { const a = game.actors.getName(n); return [a.items.getName('Test Katana').system.ready, a.system.equippedMelee === a.items.getName('Test Katana').id]; }, HERO)).toEqual([false, false]);
+    await gm.evaluate(({ n }) => { const a = game.actors.getName(n); return a.update({ 'system.equippedMelee': a.items.getName('Test Katana').id }).then(() => a.items.getName('Test Katana').update({ 'system.ready': true })).then(() => true); }, { n: HERO });
     await gm.evaluate(async c => { await game.combats.get(c)?.delete(); }, combatId);
 
     // Physical dice: the GM resolves with Shift, cancels, and both sides have their Combat Pool dice back; then it rolls.

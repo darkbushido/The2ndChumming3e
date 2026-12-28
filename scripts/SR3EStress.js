@@ -26,7 +26,7 @@ export const SR3EStress = {
    * with the UNAUGMENTED Willpower the test rolls. Null when there is none.
    */
   moveByWire(actor) {
-    const item = (actor?.items ?? []).find(i => MoveByWire.isSystem(i));
+    const item = (actor?.items ?? []).find(i => MoveByWire.isSystem(i) && i.flags?.The2ndChumming3e?.stored !== true);
     if (!item) return null;
     return {
       item,

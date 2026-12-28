@@ -359,6 +359,8 @@ export class GearData extends foundry.abstract.TypeDataModel {
       // Concealability — both columns the generator carries; the default-books gear packs fill them.
       category:       new StringField({ initial: '' }),
       concealability: new StringField({ initial: '' }),
+      // What a device takes built into a cyberlimb: ECU (M&M p.37). Null = not on the book's table, so the limb's sheet asks.
+      ecu:            new NumberField({ nullable: true, initial: null, min: 0 }),
       // ⚠ **Gear had NO rating field until 0.5.2**, so a Medkit [6] carried its rating only in
       // its name, and a TypeDataModel DROPS undeclared keys — the importer's Rating could not
       // have survived even if it had been written. Read it through `itemRating()`

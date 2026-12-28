@@ -208,12 +208,17 @@ export const CyberCapacity = {
     }
   },
 
+  /** `flatten`, less what is in Storage: the implants that are in the body and do something. A stored one is carried, not fitted. */
+  fitted(items) {
+    return [...CyberCapacity.flatten(items)].filter(i => i?.flags?.The2ndChumming3e?.stored !== true);
+  },
+
   /**
    * The character's vehicle control rig — a loose one, or one built in (a VCR in a cyberskull, TODO 276). The first found,
    * as the four finders did before; `null` without one. Read its level with `vcrLevel`.
    */
   findVcr(items) {
-    return [...CyberCapacity.flatten(items)].find(i => i?.type === 'cyberware' && /vcr|vehicle\s*control\s*rig/i.test(String(i.name ?? ''))) ?? null;
+    return CyberCapacity.fitted(items).find(i => i?.type === 'cyberware' && /vcr|vehicle\s*control\s*rig/i.test(String(i.name ?? ''))) ?? null;
   },
 
   /**

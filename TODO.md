@@ -294,11 +294,9 @@ The book inconsistencies listed under #274 are still the maintainer's.
 
 **Group:** 🧪 Live checks · **Systems:** vehicles, e2e
 
-- **Drones:** R3R's drone customisation, not yet built (265's open part).
-- **Still by hand, TESTING §78:** the chips turning amber, the row tooltips with the printed text, and the unread mod's amber "?".
-- **Still by hand, TESTING §78b and §78c, "Rolls use it":** soak on the modded vehicle (armour 8), a vehicle sensor test (5 dice),
-  a drone's initiative (Pilot 3), a chase test's Speed/Handling TN, a sensor test against its Signature, and a collision's
-  Acceleration. The spec checks the prepared figures every roll reads through `vehicleStat`; it does not roll.
+- **Drones:** R3R's drone customisation, not yet built (265's open part). A feature: after the Jan 3 game.
+- The live steps are done: the chips, tooltips and amber "?" (the maintainer, 2026-12-04) and every "Rolls use it" roll (2026-12-28,
+  `tests/e2e/vehicles-in-play.spec.mjs`).
 
 ## 338. Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)
 
@@ -322,11 +320,11 @@ TESTING §86 has two open boxes that no spec can judge:
 
 **Group:** 🧪 Live checks · **Systems:** gear, ranged
 
-- #266's 🧪 list (TODO-DONE #266, 9 steps — full restart).
-- #276: TESTING §77h–§77o, the APDS half, the Delta eye, Player2 opening a GM-only item's mod read-only.
-- #259: after `packs:install`, a shipped Silencer's sheet shows Mount "Barrel" in its field; an Imaging Scope's reads "Top/Under".
 - **Combo imaging scope** (Q11, ruled 2026-11-07: one item, its price the sum of its modes, one top mount) — no document ships to price;
-  needs the CC p.82 mode prices read first.
+  needs the CC p.82 mode prices read first. A feature: after the Jan 3 game.
+- **Walked 2026-12-28** (`mods-installed`, `modded-gear`, `migrations` specs). Left in TESTING §77, by eye: the hover tooltips (🔧, 🦾, the
+  Strength source, the fire dialog's recoil), a built-in CyGun's shot, the vehicle sheet with a skull-mounted rig, an external smartgun
+  onto a gun with a laser.
 
 ## 376. TODO 49's live pass — Foundry was not running when it was built (provisional number) — **filed 2026-12-09**
 

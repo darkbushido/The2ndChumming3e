@@ -287,6 +287,18 @@ export const ModRatings = {
   },
 
   /**
+   * What a NEW copy's name and rating become, or null. A blank rating beside a name that carries a level ("Gas Vent II",
+   * "+Signal Locator 7" from an old export) is not a cleared one: the level moves into the rating. Otherwise the name follows
+   * the rating (`syncName`).
+   */
+  createDelta(item) {
+    const level = ModRatings.levelValue(item);
+    if ((level === null || level === undefined || level === '') && ModRatings.splitName(item?.name)) return ModRatings.renameDelta(item);
+    const name = ModRatings.syncName(item?.name, level, item?.type);
+    return name !== item?.name ? { name } : null;
+  },
+
+  /**
    * What a rename leaves unsaid: a name's level that DISAGREES with a rating someone typed. The rating
    * wins (a GM's houserule) and the name's stale level goes — this is the line the migration logs.
    */

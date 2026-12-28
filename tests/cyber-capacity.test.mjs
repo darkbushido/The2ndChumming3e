@@ -15,7 +15,7 @@ installGame({ sr3e: { SR3E } });
 const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
 
 export const name = 'cyber-capacity';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = rel => readSource(rel);
 
 const cw = (name, system = {}) => ({ type: 'cyberware', name, system: { cyberwareCategory: 'Cyberlimbs', capacity: 0, grade: 'Standard', ...system } });
 const mod = (name, system = {}, extra = {}) => ({ _id: name.replace(/\W/g, ''), type: 'cyberware', name, system: { cyberwareCategory: 'Cyberlimb Mods', grade: 'Standard', ...system }, ...extra });
@@ -62,6 +62,10 @@ export async function run(t) {
       'Mount, Tracking', 'Mount, Tracking (retractable)', 'Optical Memory Chip', 'Personal Comm Unit', 'Pocket Secretary (Basic)', 'Signal Booster', 'Tactical Sense Program', 'Telescoping Cyberlimb']);
   }
   t.is('unknown: null', CyberCapacity.ecuOf(mod('Mystery Box')), null);
+  t.ok('gear can hold a typed ECU, and its sheet shows the field once it is built into a limb (M&M p.37)',
+    /class GearData[\s\S]*?ecu:\s+new NumberField\(\{ nullable: true[\s\S]*?class SkillData/.test(readSource('scripts/data/ItemDataModels.js'))
+      && /CyberCapacity\.kind\(item\._sr3eHost\) === 'ecu'/.test(readSource('scripts/sheets/SR3EItemSheet.js'))
+      && /case 'gear':[\s\S]{0,700}this\._capacityFields\(s\)/.test(readSource('scripts/sheets/SR3EItemSheet.js')));
   const arm = cw('Obvious Cyberarm', { installed: [mod('Smartlink (Internal)'), mod('Heavy Pistol'), mod('Mystery Box')] });
   t.eq('used: 3 ECU, the unknown named', CyberCapacity.used(arm), { used: 3, unknown: ['Mystery Box'] });
 
@@ -87,6 +91,7 @@ export async function run(t) {
   const storedArm = { ...deep, flags: { The2ndChumming3e: { stored: true } } };
   t.ok('a stored limb\'s built-ins read as stored', [...CyberCapacity.flatten([storedArm])].slice(1).every(i => i.getFlag('The2ndChumming3e', 'stored') === true));
   t.ok('…and a fitted limb\'s do not', deepFlat.slice(1).every(i => !i.getFlag('The2ndChumming3e', 'stored')));
+  t.eq('fitted: a stored limb and all in it do nothing', [CyberCapacity.fitted([storedArm]).length, CyberCapacity.fitted([deep, storedArm]).length], [0, 3]);
   const where = CyberCapacity.locate([deep], 'arm.hand.Datajack');
   t.eq('locate reads the path back to the actor\'s item and the mod', [where.top.id, where.path, where.mod.name], ['arm', ['hand', 'Datajack'], 'Datajack']);
   t.eq('…a plain id or a broken path is no built-in', [CyberCapacity.locate([deep], 'arm'), CyberCapacity.locate([deep], 'arm.nope'), CyberCapacity.locate([deep], 'leg.hand')], [null, null, null]);
@@ -98,6 +103,7 @@ export async function run(t) {
   t.is('findVcr: a rig built into a cyberskull', CyberCapacity.findVcr([skull])?.id, 'skull.VehicleControlRig2');
   t.is('…a loose one first, as before', CyberCapacity.findVcr([{ id: 'v', ...cw('VCR [1]') }, skull])?.id, 'v');
   t.is('…none: null', CyberCapacity.findVcr([deep]), null);
+  t.is('…nor one whose skull is in Storage', CyberCapacity.findVcr([{ ...skull, flags: { The2ndChumming3e: { stored: true } } }]), null);
 
   /* ── Warnings ─────────────────────────────────────────────────────────────── */
   const full = cw('Obvious Cyber Hand', { installed: [mod('Foot Anchor')] });
@@ -119,9 +125,9 @@ export async function run(t) {
   /* ── Wiring (source-level) ────────────────────────────────────────────────── */
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('Essence adds each host\'s built-ins through nestedEssence', /total \+= CyberCapacity\.nestedEssence\(item, graded\);/.test(actor));
-  t.ok('attribute bonuses read built-ins', /for \(const item of CyberCapacity\.flatten\(this\.items \?\? \[\]\)\) \{\s*if \(item\.type !== 'cyberware' && item\.type !== 'bioware'\) continue;/.test(actor));
-  t.ok('implant and dermal armour read built-ins', /static implantArmor\(items\) \{[\s\S]{0,120}CyberCapacity\.flatten\(items/.test(actor) && /static dermalArmorSources\(actor\)[\s\S]{0,400}CyberCapacity\.flatten\(actor\?\.items/.test(actor));
-  t.ok('vision names read built-ins', /const named\s+= \[\.\.\.CyberCapacity\.flatten\(items\)\];/.test(read('scripts/SR3ECombatModifiers.js')));
+  t.ok('attribute bonuses read built-ins', /for \(const item of CyberCapacity\.fitted\(this\.items \?\? \[\]\)\) \{[^\n]*\s*if \(item\.type !== 'cyberware' && item\.type !== 'bioware'\) continue;/.test(actor));
+  t.ok('implant and dermal armour read built-ins', /static implantArmor\(items\) \{[\s\S]{0,120}CyberCapacity\.fitted\(items/.test(actor) && /static dermalArmorSources\(actor\)[\s\S]{0,400}CyberCapacity\.fitted\(actor\?\.items/.test(actor));
+  t.ok('vision names read built-ins', /const named\s+= CyberCapacity\.fitted\(items\);/.test(read('scripts/SR3ECombatModifiers.js')));
   for (const [file, re] of [['scripts/documents/SR3EActor.js', /vcrLevelOf\(CyberCapacity\.findVcr\(rigger\.items\)\)/],
     ['scripts/documents/SR3EItem.js', /: CyberCapacity\.findVcr\(pilotActor\.items\);/],
     ['scripts/sheets/SR3EVehicleSheet.js', /droneRolls \? null : CyberCapacity\.findVcr\(driver\.items\)/],
@@ -130,7 +136,7 @@ export async function run(t) {
   }
   t.ok('no VCR finder searches the loose items only', !['scripts/documents/SR3EActor.js', 'scripts/documents/SR3EItem.js', 'scripts/sheets/SR3EVehicleSheet.js', 'scripts/SR3EVehicleChase.js']
     .some(f => /items\.find\(i\s*=>\s*i\.type === 'cyberware' &&\s*(\/vcr|\(i\.name\.toLowerCase\(\)\.includes\('vcr'\))/.test(read(f))));
-  t.ok('dermal plating built into a limb counts for healing', /for \(const i of CyberCapacity\.flatten\(actor\?\.items \?\? \[\]\)\)/.test(read('scripts/SR3EHealing.js')));
+  t.ok('dermal plating built into a limb counts for healing', /for \(const i of CyberCapacity\.fitted\(actor\?\.items \?\? \[\]\)\)/.test(read('scripts/SR3EHealing.js')));
   const stress = read('scripts/SR3EStress.js');
   t.ok('Stress lists built-ins, not stored ones', /implants\(actor\) \{\s*return \[\.\.\.CyberCapacity\.flatten\(actor\?\.items \?\? \[\]\)\]\.filter[\s\S]{0,140}'stored'\)\)/.test(stress));
   t.ok('…and writes a built-in\'s Stress into its limb', /where\.top\.update\(\{ 'system\.installed': CyberCapacity\.patched\(where\.top, where\.path, \{ 'system\.stress': after \}\) \}\)/.test(stress));

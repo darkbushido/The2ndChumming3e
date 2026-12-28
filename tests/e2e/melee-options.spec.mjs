@@ -140,7 +140,7 @@ test.describe('melee declarations', () => {
     expect(await line()).not.toContain('Ambidexterity');
   });
 
-  test('two spurs: the matched blades, or a second weapon, never both (SR3 p.121)', async ({ player2 }) => {
+  test('two spurs: the matched blades, or a second weapon, never both (SR3 p.121)', async ({ player2, janitor }) => {
     const page = player2.page;
     await hold(page, ['Spur', 'Second Spur']);
     const d = await declare(page, 'Spur');
@@ -155,6 +155,16 @@ test.describe('melee declarations', () => {
     await expect(pair).toBeEnabled();
     await d.getByRole('button', { name: /confirm/i }).click();
     expect((await card(page)).damage, '(STR+2)M at Strength 6, +3').toMatch(/11M/);
+
+    // Unticked it is the plain code; a defender with a pair gets the bonus and a note; one spur alone has no row.
+    const gm = janitor.page; await clearChatAll(gm);
+    await gm.evaluate(async ({ def, items }) => { const f = game.actors.getName(def), made = await f.createEmbeddedDocuments('Item', items); await f.update({ 'system.equippedMelee': made.find(i => i.type === 'melee').id }); }, { def: DEF, items: [skill('Cyber Implant Combat', 5), blade('Left Spur', 'CYB'), blade('Right Spur', 'CYB')] });
+    await page.evaluate(() => { window.__info = []; const was = ui.notifications.info.bind(ui.notifications); ui.notifications.info = (m, o) => { window.__info.push(String(m)); return was(m, o); }; });
+    const again = await declare(page, 'Spur'); await again.locator('#sr-bladepair-cs').uncheck(); await again.getByRole('button', { name: /confirm/i }).click();
+    const plain = await card(page); console.log('PAIRS', plain.damage, '|', plain.text.slice(0, 700)); expect(plain.damage).toMatch(/\b8M/);
+    expect(await page.evaluate(() => window.__info.join('|'))).toMatch(new RegExp(`Matched implant blades \\(SR3 p\\.121\\): ${DEF} \\+3 Power`));
+    await gm.evaluate(n => game.actors.getName(n).items.getName('Second Spur').delete(), ATK); await page.waitForFunction(n => !game.actors.getName(n).items.getName('Second Spur'), ATK); await clearChatAll(gm);
+    await expect((await declare(page, 'Spur')).locator('#sr-bladepair-cs')).toHaveCount(0);
   });
 
   test('no GM window: each declared mover\'s figure is in the target numbers, with a line saying so (SR3 p.108)', async ({ player2, janitor }) => {

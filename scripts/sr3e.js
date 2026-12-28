@@ -688,8 +688,8 @@ Hooks.on('preCreateItem', (document, data) => {
  * re-fires nothing, so there is no loop. Registered AFTER the rating fill above, so it sees the filled rating. */
 Hooks.on('preCreateItem', (document, _data, options) => {
   if (ModRatings.inPack(document, options)) return;
-  const name = ModRatings.syncName(document.name, ModRatings.levelValue(document), document.type);
-  if (name !== document.name) document.updateSource({ name });
+  const delta = ModRatings.createDelta(document);
+  if (delta) document.updateSource(delta);
 });
 // Magical Power can never be regained once Magic loss took it to 0 (MitS p.22, TODO 397): said, never refused.
 Hooks.on('createItem', (document, _options, userId) => {

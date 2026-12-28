@@ -75,7 +75,8 @@ delete / create, and both Essence hooks skip it. Options already charged as loos
 
 ⚠ **Built-in implants have no document** (TODO 276): any reader of "the character's cyberware" goes through
 `CyberCapacity.flatten` (ids are paths, `"<limb>.<mod>[.<mod>]"`; a stored limb's built-ins carry `stored`). Write one back
-with `CyberCapacity.locate` + `patched` into the top item's `system.installed` — never `actor.items.get(path)`. Already
+with `CyberCapacity.locate` + `patched` into the top item's `system.installed` — never `actor.items.get(path)`. ⚠ **A reader that gives an EFFECT uses
+`CyberCapacity.fitted`** — `flatten` less what is in Storage (carried, not in the body; Essence alone still counts it). Already
 routed: Essence, bonuses, armour, vision, cyber-weapons, Stress, cybersystem slots, Concealment, VCR (`findVcr`), healing.
 
 **Near the edge** (TODO 103, `SR3EActor.essenceState`): below 1 is legal (SR3 p.55) → **amber**; 0 or less

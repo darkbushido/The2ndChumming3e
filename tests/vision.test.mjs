@@ -25,6 +25,9 @@ export async function run(t) {
   });
   const cols = list => list.map(v => v.column).join(',');
 
+  const inBox = { system: { metatype: 'elf' }, items: [{ type: 'cyberware', name: 'Eyes, Cyber Replacement', flags: { The2ndChumming3e: { stored: true } } }, { type: 'cyberware', name: 'Eyes, Thermographic', flags: { The2ndChumming3e: { stored: true } } }] };
+  t.eq('cybereyes in Storage see nothing and replace nothing', [cols(detectVision(inBox).cyber), detectVision(inBox).replacedBy, cols(detectVision(inBox).natural)], ['', null, 'lowLight']);
+
   /* ── Racial vision · SR3 p.56 ─────────────────────────────────────────────────────── */
   t.is('elf: natural low-light',          cols(detectVision(actor('elf')).natural),   'lowLight');
   t.is('ork: natural low-light',          cols(detectVision(actor('ork')).natural),   'lowLight');

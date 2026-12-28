@@ -2335,7 +2335,7 @@ _prepareCharacter(sys, attr) {
   const reactionExclusiveItems = [];
   const otherReactionEnhancers = [];
   // Built-in implants too — a Strength Enhancement inside a cyberarm still raises Strength (TODO 276, `CyberCapacity.flatten`).
-  for (const item of CyberCapacity.flatten(this.items ?? [])) {
+  for (const item of CyberCapacity.fitted(this.items ?? [])) {   // never one in Storage
     if (item.type !== 'cyberware' && item.type !== 'bioware') continue;
     const s = item.system;
     cyberBonus.bod      += s.bonusBod      ?? 0;
@@ -9381,7 +9381,7 @@ _prepareCharacter(sys, attr) {
    */
   static implantArmor(items) {
     const out = { impact: 0, ballistic: 0, sources: [] };
-    for (const i of CyberCapacity.flatten(items ?? [])) {   // a cyberlimb's built-in armour too (TODO 276)
+    for (const i of CyberCapacity.fitted(items ?? [])) {   // a cyberlimb's built-in armour too (TODO 276)
       if (i?.type !== 'cyberware' && i?.type !== 'bioware') continue;
       const s = i.system ?? {};
       let fromMods = null;
@@ -9647,7 +9647,7 @@ _prepareCharacter(sys, attr) {
     if (SR3EActor.racialDermalArmor(actor?.system?.metatype) > 0) out.push('troll dermal armor');
     const pats = globalThis.game?.sr3e?.SR3E?.dermalArmorImplants
       ?? [/^\s*dermal\s+(plating|sheath)\b/i, /^\s*d\.\s*sheath\b/i, /^\s*dermal\s+armou?r\b/i];
-    for (const i of CyberCapacity.flatten(actor?.items ?? [])) {
+    for (const i of CyberCapacity.fitted(actor?.items ?? [])) {
       if (i?.type !== 'cyberware') continue;
       if (pats.some(re => re.test(String(i.name ?? '')))) out.push(i.name);
     }
@@ -9967,7 +9967,7 @@ _prepareCharacter(sys, attr) {
            Re-rolling replaces it, and only the new one will charge Drain.
          </div>` : '';
 
-    const cyber = [...CyberCapacity.flatten(actor.items ?? [])].some(i =>
+    const cyber = CyberCapacity.fitted(actor.items ?? []).some(i =>
       (i.type === 'cyberware' || i.type === 'bioware')
       && (i.system?.[{ body: 'bonusBod', quickness: 'bonusQui', strength: 'bonusStr' }[attribute]] ?? 0) > 0);
     const cyberWarn = cyber

@@ -306,7 +306,10 @@ export async function run(t) {
   t.is('the migration\'s "ECCM [3]" with rating 3 is already right', sync('ECCM [3]', 3, 'vehiclemod'), 'ECCM [3]');
   const hookSrc = read('scripts/sr3e.js');
   const hookAt = ev => { const i = hookSrc.indexOf(`Hooks.on('${ev}', (document, `, hookSrc.indexOf('NAME follows its level')); return hookSrc.slice(i, hookSrc.indexOf('\n});', i) + 4); };
-  t.ok('preCreateItem syncs the name — from the level\'s own field (an adept power\'s `level`)', /syncName\(document\.name, ModRatings\.levelValue\(document\), document\.type\)/.test(hookAt('preCreateItem')));
+  t.ok('preCreateItem syncs the name — from the level\'s own field (an adept power\'s `level`)', /ModRatings\.createDelta\(document\)/.test(hookAt('preCreateItem')));
+  const made = (name, rating, type = 'gear') => ModRatings.createDelta({ name, type, system: { rating } });
+  t.eq('a new copy with no rating keeps the level its old name carries', [made('Gas Vent II (Weapon)', null), made('+Signal Locator 7', null, 'armor')], [{ name: 'Gas Vent (Weapon) [2]', 'system.rating': 2 }, { name: 'Signal Locator [7]', 'system.rating': 7 }]);
+  t.eq('…a rating given names it; a plain name with none is left alone', [made('Medkit', 5), made('Medkit [3]', 5), made('Medkit', null)], [{ name: 'Medkit [5]' }, { name: 'Medkit [5]' }, null]);
   t.ok('preUpdateItem syncs the name — only when the name or the level field is in the change', /const path = `system\.\$\{ModRatings\.levelField\(document\)\}`[\s\S]*hasProperty\(changes, 'name'\)[\s\S]*hasProperty\(changes, path\)[\s\S]*if \(!hasName && !hasRating\) return;[\s\S]*changes\.name = name/.test(hookAt('preUpdateItem')));
   t.ok('…and leaves an adept power with no printed levels alone ("Killing Hands" never becomes "Killing Hands [1]")',
     /document\.type === 'adeptpower' && !ModRatings\.levelsOf\(document\)\) return;/.test(hookAt('preUpdateItem'))

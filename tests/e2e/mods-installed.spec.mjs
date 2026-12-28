@@ -252,6 +252,86 @@ test.describe('mods installed inside an item (TODO 276)', () => {
     await expect.poll(async () => (await melee()).length, { timeout: 20_000 }).toBeLessThanOrEqual(1);
   });
 
+  test('§77-§77i: what a mod does from inside its host — scope, helmet, eyes, plating, skull rig, pods, the unlinked copy, storage', async ({ janitor, player2 }) => {
+    const p = player2.page, gm = janitor.page;
+    const ref = (packs, n) => packRef(p, packs, n);
+    const [pred, rpk, scope, tripod, helmet, mag, eyes, thermo, arm, plate, skull, vcr, smart] = await Promise.all([
+      ref(GUNS, 'Ares Predator'), ref(GUNS, '/^RPK/'), ref(GEAR, 'Imaging Scope (Weapon)'), ref(GEAR, '/^Tripod/'),
+      ref(ARMOR, 'Security Helmet'), ref(ARMOR, 'Electronic Magnification (Armor)'), ref(CYBER, 'Eyes, Cyber Replacement'),
+      ref(CYBER, 'Eyes, Thermographic'), ref(CYBER, 'Obvious Cyberarm'), ref(CYBER, '/^Dermal Plating/'), ref(CYBER, '/skull/i'),
+      ref(CYBER, '/^Vehicle Control Rig/'), ref(CYBER, '/^Smartlink/')]);
+    const ids = [];
+    for (const r of [pred, rpk, helmet, eyes, arm, skull]) ids.push((await giveItems(p, OWNER, [r.uuid]))[0]);
+    const [gun, hmg, hat, eye, limb, head] = ids;
+    for (const [h, m] of [[gun, scope], [hmg, tripod], [hat, mag], [eye, thermo], [limb, plate], [limb, smart], [head, vcr]]) expect(await install(p, OWNER, h, m.uuid), m.name).toBe(true);
+    await p.evaluate(async ({ n, gun, hat, limb }) => { const a = game.actors.getName(n), M = game.sr3e.SR3EItemMods;
+      for (const [id, re, r] of [[gun, /Scope/, 3], [hat, /Magnif/, 3], [limb, /Dermal/, 2]]) { const h = a.items.get(id); await M.temporaryItem(h, h.system.installed.find(m => re.test(m.name))).update({ 'system.rating': r }); }
+      await a.items.get(hat).setFlag('The2ndChumming3e', 'worn', true); }, { n: OWNER, gun, hat, limb });
+    const read = () => p.evaluate(async ({ SYS, n, gun, hmg }) => {
+      const { Magnification } = await import(`${SYS}magnification.mjs`), { CyberCapacity } = await import(`${SYS}cyber-capacity.mjs`), { IntegralRC } = await import(`${SYS}integral-rc.mjs`), { ItemMods } = await import(`${SYS}item-mods.mjs`);
+      const { detectVision } = await import('/systems/The2ndChumming3e/scripts/SR3ECombatModifiers.js'), { SR3EHealing } = await import('/systems/The2ndChumming3e/scripts/SR3EHealing.js'), { SR3EStress } = await import('/systems/The2ndChumming3e/scripts/SR3EStress.js');
+      const a = game.actors.getName(n), g = a.items.get(gun), h = a.items.get(hmg), carried = [...a.items];
+      return { scope: Magnification.best(g, []), shift: [2, 1].map(b => Magnification.shift(b, 3)), body: Magnification.best(h, carried), vision: JSON.stringify(detectVision(a)),
+        dermal: SR3EHealing.dermalArmorRating(a), vcr: CyberCapacity.findVcr(a.items)?.name, vcrLevel: game.sr3e.SR3EActor.riggerVcrLevel(a),
+        slots: SR3EStress.slotEntries(a).map(e => e.name ?? e.label ?? JSON.stringify(e)), pods: ItemMods.pods(h).map(x => x.rc), integral: [IntegralRC.podEntry(h.system)].flat().map(x => x.rc), book: h.system.installed.filter(m => m.system?.integral).map(m => m.name) };
+    }, { SYS, n: OWNER, gun, hmg });
+    let r = await read(); console.log('INSIDE', JSON.stringify(r));
+    expect(r.scope.rating).toBe(3); expect(r.shift, 'never below Short').toEqual([0, 0]);
+    expect(r.body.rating, 'the worn helmet').toBe(3); expect(r.vision).toMatch(/Eyes, Cyber/); expect(r.vision).toMatch(/thermo/);
+    expect(r.dermal, 'plating 2 in the arm').toBe(2); expect(r.vcr).toMatch(/Vehicle Control Rig/); expect(r.vcrLevel).toBeGreaterThan(0);
+    expect(r.pods, 'the added tripod').toEqual([6]); expect(r.integral, 'its own, bracketed').toEqual([6]);
+    expect(r.slots.join('|')).toMatch(/Cyberarm/); expect(r.slots.join('|')).toMatch(/Smartlink/); expect(r.slots.join('|'), 'an eye option is not its own entry').not.toMatch(/Eyes, Thermographic/);
+    // The helmet off, the eyes in storage: both stop.
+    await p.evaluate(async ({ n, hat, eye }) => { const a = game.actors.getName(n); await a.items.get(hat).setFlag('The2ndChumming3e', 'worn', false); await a.items.get(eye).setFlag('The2ndChumming3e', 'stored', true); }, { n: OWNER, hat, eye });
+    r = await read(); console.log('OFF', JSON.stringify([r.body, r.vision])); expect(r.body.rating).toBe(0); expect(r.vision, 'eyes in Storage').not.toMatch(/thermo|Eyes, Cyber/);
+    await p.evaluate(({ n, limb, head }) => Promise.all([limb, head].map(id => game.actors.getName(n).items.get(id).setFlag('The2ndChumming3e', 'stored', true))), { n: OWNER, limb, head }); r = await read(); expect([r.dermal, r.vcrLevel, r.slots.length]).toEqual([0, 0, 0]);
+
+    // The world copy carries the mods; an unlinked token's own gun changes, the sidebar's does not.
+    const out = await gm.evaluate(async ({ n, gun, scope, vent }) => {
+      const w = await Item.implementation.create({ ...game.actors.getName(n).items.get(gun).toObject(), name: '__TEST World Predator' }); const mods = w.system.installed.map(m => m.name); await w.delete();
+      const npc = await Actor.implementation.create({ name: '__TEST Mods Goon', type: 'npc', prototypeToken: { actorLink: false } }); await npc.createEmbeddedDocuments('Item', [(await fromUuid(vent)).toObject()]);
+      const [t] = await game.scenes.active.createEmbeddedDocuments('Token', [(await npc.getTokenDocument({ x: 3000, y: 2000 })).toObject()]);
+      try { await game.sr3e.SR3EItemMods.install(t.actor.items.contents[0], await fromUuid(scope)); return { mods, token: t.actor.items.contents[0].system.installed.length, sidebar: npc.items.contents[0].system.installed.length }; }
+      finally { await t.delete(); await npc.delete(); }
+    }, { n: OWNER, gun, scope: scope.uuid, vent: pred.uuid });
+    expect(out).toEqual({ mods: ['Imaging Scope (Weapon)'], token: 1, sidebar: 0 });
+  });
+
+  test('§77b-§77c, §77h-§77o: gel armour weighed and hidden, the vent by book, printed figures in the compendium, mounts', async ({ player2 }) => {
+    const p = player2.page, ref = (packs, n) => packRef(p, packs, n);
+    const [jacket, gel, vent, ventRef, crusader, panther, strap, supp, sil, sm3] = await Promise.all([ref(ARMOR, 'Armor Jacket'), ref([...GEAR, 'sr3e-cc-gear'], '/^Gel Packs/i'), ref(GEAR, '/^Gas Vent/'), ref(['sr3e-sr3-gear'], '/^Gas Vent/'),
+      ref(GUNS, 'Ares Crusader'), ref(GUNS, 'Panther Assault Cannon [Bipod]'), ref(GUNS, '/^Panther Assault Cannon \\[Shoulder/'), ref(GEAR, 'Sound Suppresser (Weapon)'), ref(GEAR, 'Silencer (Weapon)'), ref(GUNS, '/SM-3/')]);
+    const r = await p.evaluate(async ({ SYS, u }) => {
+      const { ArmorMods } = await import(`${SYS}armor-mods.mjs`), { ModRatings } = await import(`${SYS}mod-ratings.mjs`), { CarriedLoad } = await import(`${SYS}carried-load.mjs`), C = await import(`${SYS}concealment.mjs`);
+      const d = Object.fromEntries(await Promise.all(Object.entries(u).map(async ([k, v]) => [k, await fromUuid(v)])));
+      const o = d.jacket.toObject(), g = d.gel.toObject(); g._id = 'gelgelgelgelgel1'; o.system.installed = [g]; const worn = new Item.implementation(o), plain = d.jacket;
+      const Conceal = Object.values(C).find(x => typeof x?.rows === 'function'), levels = f => Object.keys(ModRatings.levelsFor(d.vent, f));
+      const mods = i => i.system.installed.map(m => [m.name, m.flags?.The2ndChumming3e?.integral === true, m.system.rating]), all = [];
+      for (const pk of game.packs.filter(x => /firearms|gear/.test(x.collection))) for (const e of await pk.getIndex()) if (/^Gas Vent|^Panther Assault/.test(e.name)) all.push(e.name);
+      return { hard: ArmorMods.hardened(worn), kd: ArmorMods.knockdownTN([worn]), w: [ArmorMods.weight(plain, 5), ArmorMods.weight(worn, 5), CarriedLoad.itemWeight(worn, 5)], cost: [ArmorMods.cost(plain), ArmorMods.cost(worn)], avail: [plain.system.availability, ArmorMods.availability(worn)], con: [ArmorMods.concealability(plain), ArmorMods.concealability(worn)],
+        rows: Conceal.rows([worn], { wornIds: [worn.id] }).map(x => JSON.stringify(x)).join(), vent: [levels(() => true), levels(c => c !== 'cc')], names: all.sort(), crus: [mods(d.crusader), d.crusader.system.accessories], pan: [d.panther, d.strap].map(x => [x.system.rcIntegral ?? x.system.recoilComp ?? null, x.system.legality, x.system.installed.map(m => m.name)]), mount: [d.sil.system.mount] };
+    }, { SYS, u: { jacket: jacket.uuid, gel: gel.uuid, vent: ventRef.uuid, crusader: crusader.uuid, panther: panther.uuid, strap: strap.uuid, sil: sil.uuid } });
+    console.log('BOOKS', JSON.stringify(r));
+    expect(r.hard).toBe(true); expect(r.kd).toBe(2); expect(r.w[1]).toBeCloseTo(r.w[0] * 1.25, 2); expect(r.w[2]).toBeCloseTo(r.w[1], 2);
+    expect(r.vent).toEqual([['1', '2', '3', '4'], ['1', '2', '3']]);
+    expect(r.names).toEqual(['Gas Vent (Weapon)', expect.stringMatching(/^Panther Assault Cannon \[Bipod\]/), expect.stringMatching(/^Panther Assault Cannon \[Shoulder/)]);
+    expect(r.crus[0], 'CC p.18: a Rating 2 gas vent, no laser').toEqual([['Gas Vent (Weapon)', true, 2]]); expect(r.cost).toEqual([900, 4500]); expect(r.avail).toEqual(['3/36hrs', '6/144hrs']); expect(r.con.map(c => c.value)).toEqual([6, 3]);
+    expect(r.pan.map(x => x[1])).toEqual(['2-H', '2-H']); expect(r.pan[0][2].join()).toMatch(/Bipod/); expect(r.pan[1][2].join()).toMatch(/Hip Pad/);
+
+    // Its sheet: one Gas Vent, a Level of 1-4 that sets the printed figures; the silencer's Mount field.
+    const [v, s] = await giveItems(p, OWNER, [vent.uuid, sil.uuid]);
+    const show = async id => { const dom = await p.evaluate(async ({ n, id }) => { const x = game.actors.getName(n).items.get(id).sheet; await x.render({ force: true }); return x.element.id; }, { n: OWNER, id }); return p.locator(`[id="${dom}"]`); };
+    const sh = await show(v), sel = sh.locator('.mod-rating-select'); await sel.waitFor(); expect(await sel.locator('option').evaluateAll(l => l.map(o => o.value))).toEqual(['1', '2', '3', '4']);
+    for (const [lv, cost, book] of [['3', 700, /sr3/i], ['4', 1000, /cc/i]]) { await sel.selectOption(lv); await expect.poll(() => p.evaluate(({ n, id }) => game.actors.getName(n).items.get(id).system.cost, { n: OWNER, id: v })).toBe(cost); expect(await p.evaluate(({ n, id }) => game.actors.getName(n).items.get(id).system.bookPage, { n: OWNER, id: v })).toMatch(book); }
+    const m = (await show(s)).locator('[name="system.mount"]'); await m.waitFor(); console.log('MOUNT', await m.inputValue(), await m.getAttribute('placeholder')); expect(`${await m.inputValue()}${await m.getAttribute('placeholder')}`).toMatch(/Barrel/);
+    await p.evaluate(({ n, ids }) => Promise.all(ids.map(id => game.actors.getName(n).items.get(id).sheet.close())), { n: OWNER, ids: [v, s] });
+
+    // A scope on top sends the laser under; a suppresser on the SM-3 finds its barrel full.
+    const [pr, sm] = await giveItems(p, OWNER, [(await ref(GUNS, 'Ares Predator')).uuid, sm3.uuid]); await notes(p); await install(p, OWNER, sm, supp.uuid); expect((await notes(p)).map(x => x.msg).join('\n')).toMatch(/barrel mount already holds/i);
+    const mounts = id => p.evaluate(async ({ SYS, n, id }) => { const { ItemMods } = await import(`${SYS}item-mods.mjs`); return ItemMods.assignMounts(ItemMods.installed(game.actors.getName(n).items.get(id))).map(x => [x.name, x.mount]); }, { SYS, n: OWNER, id });
+    await install(p, OWNER, pr, (await ref(GEAR, 'Imaging Scope (Weapon)')).uuid); await install(p, OWNER, pr, (await ref(GEAR, 'Laser Sight (Weapon)')).uuid); console.log('MOUNTS', JSON.stringify([await mounts(pr), await mounts(sm)])); expect((await mounts(pr))[0]).toEqual(['Imaging Scope (Weapon)', 'Top']);
+  });
+
   test('APDS: hardened armour counts at half (CC p.51)', async ({ player2 }) => {
     const p = player2.page;
     const hma = await packRef(p, ARMOR, 'Heavy Military Armor');

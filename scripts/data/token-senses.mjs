@@ -148,6 +148,7 @@ export function mundaneSenses(actor, vision = {}) {
   // A power shut off by its broken geas grants no sense (MitS p.33).
   for (const i of AdeptGeasa.liveItems(actor?.items, actor?.system?.powerGeasa)) {
     const name = String(i?.name ?? '');
+    if (i?.flags?.The2ndChumming3e?.stored === true) continue;   // in Storage: not in the body, not worn
     if ((i?.type === 'cyberware' || i?.type === 'bioware') && ULTRA.test(name)) {
       sources.ultrasound.push(name);
       sources.ultrasoundEssence.push(name);   // bought with Essence — a mana Silence fools it (M&M p.18)

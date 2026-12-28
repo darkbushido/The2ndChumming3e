@@ -54,9 +54,9 @@ export async function giveItems(page, actorName, uuids) {
     const a = game.actors.getName(n);
     const data = [];
     for (const u of uuids) data.push((await fromUuid(u)).toObject());
-    // `createEmbeddedDocuments` does not promise its input order: match by name.
+    // `createEmbeddedDocuments` does not promise its input order: match by name (a levelled item arrives as "Gas Vent (Weapon) [1]").
     const left = [...await a.createEmbeddedDocuments('Item', data)];
-    return data.map(d => left.splice(Math.max(0, left.findIndex(i => i.name === d.name)), 1)[0].id);
+    return data.map(d => left.splice(Math.max(0, left.findIndex(i => i.name === d.name || i.name.startsWith(`${d.name} [`))), 1)[0].id);
   }, { n: actorName, uuids });
 }
 

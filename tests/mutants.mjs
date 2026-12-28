@@ -12993,6 +12993,22 @@ module: '../scripts/data/armor-outfits.mjs', klass: 'ArmorOutfits', method: 'com
     was: 'After a secret detection spell the other spells of the same action were never cast (SR3 p.181; 2026-12-28)',
     source: { file: 'scripts/documents/SR3EItem.js', to: "if (!multi?.group.charged) game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);\n      if (multi) { multi.group.charged = true; multi.cast = true; }\n      await SR3EDetection", from: "game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);\n      await SR3EDetection" },
   },
+  {
+    id: 'stored-implant-still-works', suite: 'cyber-capacity',
+    was: 'An implant moved to Storage went on raising attributes, armour and sight (found live 2026-12-28)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'for (const item of CyberCapacity.fitted(this.items ?? [])) {', from: 'for (const item of CyberCapacity.flatten(this.items ?? [])) {' },
+  },
+  {
+    id: 'old-copy-loses-its-level', suite: 'mod-ratings',
+    was: 'An old "Gas Vent II" copied in with no rating had its level cut off the name and thrown away (found live 2026-12-28)',
+    ...MODRATE, method: 'createDelta',
+    impl(item) { const n = this.syncName(item.name, this.levelValue(item), item.type); return n !== item.name ? { name: n } : null; },
+  },
+  {
+    id: 'built-in-gear-has-no-size-field', suite: 'cyber-capacity',
+    was: 'A device built into a cyberarm was "ECU not known — set it on the item", and a gear item had no such field (M&M p.37; found live 2026-12-28)',
+    source: { file: 'scripts/sheets/SR3EItemSheet.js', to: "CyberCapacity.kind(item._sr3eHost) === 'ecu' || ", from: '' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

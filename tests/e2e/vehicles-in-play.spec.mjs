@@ -72,6 +72,31 @@ test.describe('vehicles in play', () => {
     const card = gm.locator(`${CHAT_LOG} .message`, { hasText: WALKER }).last(); await card.waitFor(); await gm.waitForTimeout(800); const t = flat(await gm.locator(CHAT_LOG).innerText()); console.log('RAM', t.slice(0, 900)); expect(t).toMatch(/Walker/); expect(t).toMatch(/1[05][SM]|\d+[LMSD]/);
   });
 
+  test('the rolls read a modded figure: soak, sensors, a drone\'s Initiative, the chase, a collision (TODO 337, §78b-c; R3R pp.131-137)', async ({ janitor }) => {
+    const gm = janitor.page;
+    await gm.evaluate(async ({ car, drone }) => {
+      const get = async (name, rating) => { for (const p of game.packs.filter(x => /(r3|sr3)-vehicle-mods$/.test(x.collection))) { const e = (await p.getIndex()).find(i => i.name.startsWith(name)); if (e) { const o = (await p.getDocument(e._id)).toObject(); o.system.rating = rating; return { name: o.name, type: o.type, system: o.system }; } } throw new Error(name); };
+      const c = game.actors.getName(car), d = game.actors.getName(drone);
+      await c.update({ 'system.attributes.armor.base': 2, 'system.attributes.sensor.base': 2 }); await d.update({ 'system.attributes.pilot.base': 1 });
+      await c.createEmbeddedDocuments('Item', [await get('Vehicle Armor', 6), await get('Sensors', 5), await get('Turbocharging', 2)]); await d.createEmbeddedDocuments('Item', [await get('Advanced Drone Pilot', 3)]);
+    }, { car: CAR, drone: DRONE });
+    // A 14S hit from the soak button: Armor 2 + 6 off the Power.
+    await gm.evaluate(({ car, by }) => game.actors.getName(car)._postSoakCard({ targetActorId: game.actors.getName(car).id, attackerActorId: by, stagedPower: 14, stagedLevel: 'S', isStun: false, rawDamage: '14S' }), { car: CAR, by: id[WALKER] });
+    const soak = gm.locator(`${CHAT_LOG} .message`, { hasText: CAR }).last(); await soak.waitFor(); const said = `${flat(await soak.innerText())} FIELDS ${(await soak.locator('input').evaluateAll(l => l.map(i => `${i.className}=${i.value}`))).join(' ')}`; console.log('SOAK', said.slice(0, 900)); expect(said).toMatch(/armou?r[^.]{0,40}\b8\b/i);
+
+    await clearChatAll(gm); await fireAndForget(gm, `await game.actors.getName('${DRONE}').rollInitiative({});`); const ini = gm.locator(`${CHAT_LOG} .message`, { hasText: DRONE }).last(); await ini.waitFor(); const it = flat(await ini.innerText()); console.log('DRONEINIT', it.slice(0, 400)); expect(it).toMatch(/Pilot[^0-9]{0,12}3/i);
+    await fireAndForget(gm, `const { SR3EDroneNetwork } = await import('/systems/The2ndChumming3e/scripts/SR3EDroneNetwork.js'); await SR3EDroneNetwork.sensorTest(game.actors.getName('${CAR}'), 'active');`);
+    let d = titled(gm, /Active Sensor Test/); await d.waitFor(); expect(flat(await d.innerText())).toMatch(/ 5 dice/); await closeDialogs(gm);
+
+    await gm.evaluate(async ({ car, cop, vent, fare }) => { const c = game.sr3e.SR3EVehicleChase.open(); c._participants.length = 0; for (const [v, dr] of [[cop, fare], [car, vent]]) { c._addParticipant(); Object.assign(c._participants.at(-1), { vehicleActorId: v, driverActorId: dr }); } await c.render({ force: true }); }, { car: id[CAR], cop: id[COP], vent: id[VENT], fare: id[FARE] });
+    await gm.locator('#chase-action-relocate').waitFor(); const pid = await gm.evaluate(() => game.sr3e.SR3EVehicleChase.instance._participants.map(p => p.id));
+    await gm.locator('#chase-action-relocate').evaluate(e => e.click()); d = titled(gm, /Relocating/); await d.waitFor();
+    await d.locator('#act-participant').selectOption(pid[0]); await d.locator('#act-opponent').selectOption(pid[1]); await expect(d.locator('#act-tn'), 'Signature 4, less 2 for the turbocharger').toHaveValue('2');
+    await d.locator('#act-participant').selectOption(pid[1]); await expect(d.locator('#act-pool'), 'its own Sensors 5').toHaveValue('5'); await closeDialogs(gm);
+    await gm.locator('#chase-action-ram').evaluate(e => e.click()); d = titled(gm, /^Ramming/); await d.waitFor(); await d.locator('#act-participant').selectOption(pid[1]); await expect(d.locator('#act-ih'), 'Handling 3, +1 for the armour').toHaveText('4'); await closeDialogs(gm);
+    expect(await gm.evaluate(async n => { const { SR3ECollision } = await import('/systems/The2ndChumming3e/scripts/SR3ECollision.js'); return SR3ECollision.context({ kind: 'barrier', how: 'accident', vehicle: game.actors.getName(n), speedMct: 60 }).accel; }, CAR), 'Acceleration 10 + 2').toBe(12);
+  });
+
   test('a vehicle\'s gun: the turret halves, a second burst adds up, unlinked it doubles, a pintle and an adjuster; lasers do not ask (SR3 p.153; R3R pp.88, 137, 140)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;
     await gm.evaluate(async n => { const v = game.actors.getName(n), get = async (packs, name) => { for (const p of game.packs.filter(x => packs.some(k => x.collection.endsWith(k)))) { const e = (await p.getIndex()).find(i => i.name.startsWith(name)); if (e) { const o = (await p.getDocument(e._id)).toObject(); return { name: o.name, type: o.type, system: o.system }; } } throw new Error(name); };

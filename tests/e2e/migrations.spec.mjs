@@ -114,6 +114,30 @@ test.describe('world migrations', () => {
       expect(stillSame.dice).toBe(2);
     });
 
+  test('an old sheet: vents, armour options, printed RC and accessories, the old Panther, the sheathed blade (TODO 49, 276, 280)', async ({ janitor }) => {
+    const page = janitor.page;
+    const read = () => page.evaluate(n => Object.fromEntries(game.actors.getName(n).items.map(i => { const s = i.system; return [i.getFlag('The2ndChumming3e', 'tag'), { name: i.name, level: s.rating ?? null, rc: s.recoilMod ?? null, bracket: s.recoilModIntegral ?? null, ready: s.ready ?? null,
+      text: s.accessories ?? '', legal: s.legality ?? '', hard: s.hardened ?? null, mods: (s.installed ?? []).map(m => `${m.name}${m.flags?.The2ndChumming3e?.integral ? '*' : ''}`), changes: (s.modifiers ?? []).map(m => `${m.target} ${m.value}${m.perRating ? ' per' : ''}`) }]; })), SUBJECT);
+    await page.evaluate(async n => {
+      const a = game.actors.getName(n), get = async (re, name) => { for (const p of game.packs.filter(x => re.test(x.collection))) { const e = (await p.getIndex()).find(i => i.name === name); if (e) { const o = (await p.getDocument(e._id)).toObject(); return { name: o.name, type: o.type, system: o.system }; } } throw new Error(name); };
+      const old = (tag, o, name, sys = {}) => ({ ...o, name, flags: { The2ndChumming3e: { tag } }, system: { ...o.system, ...sys } });
+      const vent = await get(/sr3-gear$/, 'Gas Vent (Weapon)'), cru = await get(/cc-firearms$/, 'Ares Crusader'), pan = await get(/cc-firearms$/, 'Panther Assault Cannon [Bipod]'), scope = await get(/sr3-gear$/, 'Imaging Scope (Weapon)');
+      const fire = await get(/cc-(gear|armor)$/, 'Fire Resistance (Armor)'), hma = await get(/cc-armor$/, 'Heavy Military Armor'), loc = await get(/armor$/, 'Signal Locator (Armor)'), kat = await get(/sr3-melee/, 'Katana');
+      const made = await a.createEmbeddedDocuments('Item', [old('vent2', vent, 'Gas Vent II (Weapon)', { rating: 0, modifiers: [] }), old('vent4', vent, 'Gas Vent IV (Weapon)', { rating: null, modifiers: [] }), old('fire', fire, fire.name, { modifiers: [] }),
+        old('fireGM', fire, fire.name, { modifiers: [{ target: 'resistFire', value: 9 }] }), old('hma', hma, hma.name, { modifiers: [], hardened: false }), old('loc', loc, '+Signal Locator 7', { rating: 0, modFor: '' }), old('kat', kat, 'Katana', { ready: false }),
+        old('cru', cru, cru.name, { recoilMod: 0, installed: [] }), old('cruGM', cru, cru.name, { recoilMod: 1, installed: [] }),
+        old('pan', pan, 'Panther Assault Cannon', { recoilMod: 0, recoilModIntegral: null, accessories: 'Either: Folding Bipod(2RC) or Shoulder Strap & Hip Brace(1RC)', installed: [{ _id: 'gmscopegmscopegm', ...scope }] })]);
+      await a.update({ 'system.equippedMelee': made.find(i => i.name === 'Katana').id });
+      await game.sr3e.SR3EMigrations.force();
+    }, SUBJECT);
+    const r = await read(); console.log('OLDSHEET', JSON.stringify(r));
+    expect(r.vent2).toMatchObject({ name: 'Gas Vent (Weapon) [2]', level: 2 }); expect(r.vent4).toMatchObject({ name: 'Gas Vent (Weapon) [4]', level: 4 }); expect(r.vent2.changes[0]).toMatch(/^rc 1 per/);
+    expect(r.fire.changes).toEqual(['resistFire 1 per']); expect(r.fireGM.changes, 'the GM keeps theirs').toEqual(['resistFire 9']); expect(r.hma.hard).toBe(true); expect(r.loc).toMatchObject({ name: 'Signal Locator (Armor) [7]', level: 7 });
+    expect(r.kat.ready, 'equipped, so in hand').toBe(true); expect(r.cru).toMatchObject({ rc: 2, mods: ['Gas Vent (Weapon)*'] }); expect(r.cruGM.rc, 'typed, kept').toBe(1);
+    expect(r.pan).toMatchObject({ name: 'Panther Assault Cannon [Bipod]', bracket: 2, legal: '2-H' }); expect(r.pan.mods.join()).toMatch(/Imaging Scope/); expect(r.pan.mods.join()).toMatch(/Bipod[^,]*\*/); expect(r.pan.mods.join()).not.toMatch(/Hip Pad/);
+    expect(await page.evaluate(() => game.sr3e.SR3EMigrations.force()), 'a reload changes nothing').toBe(0); expect(await read()).toEqual(r);
+  });
+
   test('an UNLINKED token actor is migrated too — the population unit tests cannot reach',
     async ({ janitor }) => {
       const page = janitor.page;

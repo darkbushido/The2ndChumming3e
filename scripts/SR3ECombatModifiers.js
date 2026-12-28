@@ -237,7 +237,7 @@ export function detectVision(actor) {
   const racial   = SR3E_RACIAL_VISION[metatype] ?? null;
   const items    = [...(actor?.items ?? [])];
   // Built-in implants are found by name too (TODO 276) — a cybereye's "Low-Light" module inside it.
-  const named    = [...CyberCapacity.flatten(items)];
+  const named    = CyberCapacity.fitted(items);
 
   let replacedBy = null;
   const natural = [];
