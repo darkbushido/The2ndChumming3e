@@ -34,14 +34,14 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**38 open.** 405 done — see [TODO-DONE.md](TODO-DONE.md).
+**35 open.** 408 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[442](#442) Magic after Essence loss: a point per point lost, or a cap? |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[441](#441) Orthodox Matrix: what upstream built in December 2026 |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules |
-| 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number) |
+| 🧪 Live checks | [337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[327](#327) Import one real generator export per metatype |
@@ -271,25 +271,6 @@ played, with Karma spent, is past creation: the report should say so and skip th
 
 ### 🧪 Live checks
 
-## 328. Walk #267's step 3 from Player2's seat — **found in the TODO audit, 2026-12-02**
-
-**Group:** 🧪 Live checks · **Systems:** e2e
-
-Remainder of [#267](TODO-DONE.md#267) (Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God), closed
-on c28cd56c's live walk. Not walked: step 3 from **Player2's** seat — a character's Bio → Resources shows "Karma Pool L / S"
-read-only, and the award summary is read-only and unnamed for a player. TESTING §71's two open boxes.
-**Live 2026-12-03** (`tests/e2e/karma-seat.spec.mjs`): from Player2's seat the Bio → Resources "Karma Pool L / S" is read-only and unnamed and a typed value never reaches the actor, → Attributes switches tabs, an NPC shows its Pool without Good/Total Karma; `force()` leaves a burned Pool alone (§71 box ticked). **Left:** §71's by-eye box — the NPC's Resources row layout.
-
-## 334. Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)
-
-**Group:** 🧪 Live checks · **Systems:** e2e, packs
-
-TESTING §75's open boxes: the riggers' **rigged** Reaction and Control Pool (fixed by [#346](TODO-DONE.md#346); the live pack check is §75's 0.10.0 step);
-one sample's weapons **rolling** in a real combat (the count-down and ↻ Reload from spare rounds are walked by
-`tests/e2e/core-archetypes.spec.mjs`); and the pack count — it now holds **20** (non-book entries such as
-"Parasecurity Expert Elf" with Karma Pool 4 and no token sight); decide whether they belong in this pack.
-The book inconsistencies listed under #274 are still the maintainer's.
-
 ## 337. Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)
 
 **Group:** 🧪 Live checks · **Systems:** vehicles, e2e
@@ -297,14 +278,6 @@ The book inconsistencies listed under #274 are still the maintainer's.
 - **Drones:** R3R's drone customisation, not yet built (265's open part). A feature: after the Jan 3 game.
 - The live steps are done: the chips, tooltips and amber "?" (the maintainer, 2026-12-04) and every "Rolls use it" roll (2026-12-28,
   `tests/e2e/vehicles-in-play.spec.mjs`).
-
-## 338. Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)
-
-**Group:** 🧪 Live checks · **Systems:** vehicles, e2e
-
-TESTING §80: a mod with no design figure (Cannon Companion / SOTA) showing ⚠ and 0 points, then typed; the 0.9.0 migration's
-"55 per level" Design Cost on an owned Nitrous. TESTING §82: the re-save offer with **Pintle Mount** added in the designer; the
-one-entry-per-mod list after `packs:install` and Amphibious Package's levels; the Amphibious migration.
 
 ## 349. Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)
 
@@ -1375,6 +1348,8 @@ ruling beside what the book prints (book, page, the difference), and the maintai
   calls `diverges` with a ruling in the note (`audit/rules-ledger-0.10.0.json`).
 - **Known in the gear:** the Firing Mode Table rows (about 17), cyber-melee weapons at 0¥ (about 17), Gas Vent I at 250¥, per-round prices
   rounded to whole nuyen, the Defragged Attack multiplier.
+- **Which skill fires a machine pistol:** the system uses Submachine Guns. The book never says (SR3 p.86, p.278; CC p.18), but its own Combat
+  Decker carries a Ceska Black Scorpion with Pistols 5 and no Submachine Guns skill (SR3 p.326), so that sample defaults here.
 - **Already changed on a second look:** imaging scopes and the Rangefinder are top mount only (SR3 p.280, CC p.33; were top or under).
 
 **Done when:** every ruling is in one table with the book's wording in our own words, the page and the difference, and the maintainer has marked

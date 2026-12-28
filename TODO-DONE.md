@@ -10641,7 +10641,7 @@ Etiquette Test per item or one for the slowest. Overlaps TODO 283 (a host and it
 **Live check 2026-12-03 — `tests/e2e/vehicle-design.spec.mjs`:** §80 (three ways in incl. the sheet's 🛠 Design, Steffi's points,
 the over-maximum warning with Create still working, Create as Player2, the re-save offer) and §82 (catalogue groups, Ballast,
 Special Machinery override, Storage, Hybrid, Fin Drive, Removed Manual Controls, Airlock and Structural Agility warnings,
-Create with Ring ×2 and Nitrous 6) pass live at 08ce8569. Closed: the remaining steps are [#338](TODO.md#338).
+Create with Ring ×2 and Nitrous 6) pass live at 08ce8569. Closed: the remaining steps are [#338](#338).
 
 [#265](#265) built **customization** (mods on an existing vehicle) and left R3R's *Vehicle Design* out on purpose. This is
 that: build a vehicle or drone from scratch. Branch `claude/vehicle-design-1c2fa2`.
@@ -11574,6 +11574,15 @@ actor's Initiate Grade and techniques; the Guard's armour is Light Security Armo
 Trid Pirate's line is the CMT Avatar deck and an Electronic Shop (LBB p.42); the three categories are gear with a GM
 note. The Goggles were already one pack item (#86). Psychometry (SotA2063 p.49) is recorded, not offered to learn.
 
+## 328. Walk #267's step 3 from Player2's seat — **found in the TODO audit, 2026-12-02** ✅ a9987897
+
+**Group:** 🧪 Live checks · **Systems:** e2e
+
+Remainder of [#267](#267) (Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God), closed
+on c28cd56c's live walk. Not walked: step 3 from **Player2's** seat — a character's Bio → Resources shows "Karma Pool L / S"
+read-only, and the award summary is read-only and unnamed for a player. TESTING §71's two open boxes.
+**Live 2026-12-03** (`tests/e2e/karma-seat.spec.mjs`): from Player2's seat the Bio → Resources "Karma Pool L / S" is read-only and unnamed and a typed value never reaches the actor, → Attributes switches tabs, an NPC shows its Pool without Good/Total Karma; `force()` leaves a burned Pool alone (§71 box ticked). The by-eye box (the NPC's Resources row) was ticked by the maintainer on 2026-12-04.
+
 ## 329. ✅ The sample Combat Decker ships with no deck equipped — **found by the e2e visual specs, 2026-12-03** — `7bcff27a`
 
 `sr3e-sr3-archetypes` → Combat Decker has `equippedCyberdeck: ""`, so the CMT Avatar is carried, not equipped, and the
@@ -11600,6 +11609,19 @@ Step 6: in a world stamped 0.7.0 with a vehicle dragged in before the art (old t
 after the bump — the vehicle gets its picture and real size, the drone keeps its picture, a chosen picture is untouched.
 Needs a 0.7.0-stamped world; not reachable from `tests/e2e/vehicle-art.spec.mjs`.
 
+## 334. Sample characters: the steps the e2e spec does not reach — remainder of [#274](#274) ✅ cc15c813
+
+**Group:** 🧪 Live checks · **Systems:** e2e, packs
+
+TESTING §75's open boxes: the riggers' **rigged** Reaction and Control Pool (fixed by [#346](#346); the live pack check is §75's 0.10.0 step);
+one sample's weapons **rolling** in a real combat (the count-down and ↻ Reload from spare rounds are walked by
+`tests/e2e/core-archetypes.spec.mjs`); and the pack count — it now holds **20** (non-book entries such as
+"Parasecurity Expert Elf" with Karma Pool 4 and no token sight); decide whether they belong in this pack.
+The book inconsistencies listed under #274 are still the maintainer's.
+
+**Done 2026-12-28:** a sample fires on its Turn in a real combat, and old copies get their deck, rig and spell limits from the update
+(`tests/e2e/core-archetypes.spec.mjs`). The 20 stay in one pack (settled by [#314](#314)); the four non-core ones now have token sight.
+
 ## 335. Token senses: the map looks and line-of-sight steps — remainder of [#299](#299) ✅ `d7266f38` (TESTING §93 walked, maintainer 2026-12-04)
 
 `tests/e2e/token-senses.spec.mjs` now also walks the column from Player2's seat, its clicks (perceive/back, Thermographic
@@ -11612,6 +11634,17 @@ auras; the adept rows (with/without Astral Perception). The ultrasound range fie
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
+
+## 338. Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](#287) ✅ a9987897
+
+**Group:** 🧪 Live checks · **Systems:** vehicles, e2e
+
+TESTING §80: a mod with no design figure (Cannon Companion / SOTA) showing ⚠ and 0 points, then typed; the 0.9.0 migration's
+"55 per level" Design Cost on an owned Nitrous. TESTING §82: the re-save offer with **Pintle Mount** added in the designer; the
+one-entry-per-mod list after `packs:install` and Amphibious Package's levels; the Amphibious migration.
+
+**Done 2026-12-28**, all of it in `tests/e2e/vehicle-design.spec.mjs`. Found and fixed on the way: a mod named with its level ("… [6]") was skipped
+by the update that fills the design figures.
 
 ## 339. ✅ Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason — **found 2026-12-03 (e2e, TESTING §86)**
 
