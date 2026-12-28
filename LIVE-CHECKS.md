@@ -578,7 +578,7 @@ Configure Source Books → untick one book that ships gear, one with vehicles an
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* An item sheet's *Pick from compendium* lists none of its entries.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Character sheet → add a vehicle: its vehicles are not in the compendium groups.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Character sheet → link an archetype: its archetypes are not listed. *(No switchable book ships one; the vehicle list stands for the actor packs.)*
-- [ ] Vehicle Designer mod shop (once `claude/vehicle-designer-shop` lands): none of its mods.
+- [x] *(live 2026-12-28, `tests/e2e/vehicle-shop.spec.mjs`: the France Sourcebook's VAUBAN is listed only with the book on)* Vehicle Designer mod shop (once `claude/vehicle-designer-shop` lands): none of its mods.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Re-tick the book → everything comes back, no reload.
 
 ## Dialog wiring — TODO 20 (0.5.2) — needs a live pass
@@ -2848,7 +2848,7 @@ book (say `sota2`) switched OFF. Open **🛒 Buy gear…** from the Bio tab with
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* A **🔎 Search the gear compendiums** box sits above the Item field. Type `predator`: after "Reading the
       compendiums…" a list of matches appears (name · type · Availability · book page), best match first.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Type `ares viper` (two words): only names containing both appear. Clear the box: the list empties.
-- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the fields; not the contact turning amber)* Click a hit: Item, Availability TN/time/unit, Base cost and Street Index fill in, the preview line updates,
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Click a hit: Item, Availability TN/time/unit, Base cost and Street Index fill in, the preview line updates,
       and a contact poor for that type turns amber. Every field stays editable.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **Press Enter in the search box** with hits showing: the top hit is taken and the dialog does NOT submit.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; with Cannon Companion off)* Search for something that exists only in the switched-off book: **no hit**, "Nothing in the allowed books
@@ -2858,9 +2858,9 @@ book (say `sota2`) switched OFF. Open **🛒 Buy gear…** from the Bio tab with
       form **still fills** (ruled 2026-10-17). Drag an **Actor** or a scene: nothing changes.
 - [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the drop and its warning; not the sidebar)* With the book off, its packs are hidden in the sidebar; if one is still reachable (an item's link in a
       journal), dragging it warns "from a book that is switched off … filled in anyway" and **fills the form**.
-- [ ] Find a source for a searched item, negotiate and **💴 Pay**: the item lands on the sheet, price in the ledger.
-- [ ] Open Buy gear from an item's own row: it still pre-fills from that item; searching replaces it.
-- [ ] The medkit **Buy Medkit Supplies** button still fills the form and still refills the medkit on payment.
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Find a source for a searched item, negotiate and **💴 Pay**: the item lands on the sheet, price in the ledger.
+- [x] *(retired 2026-12-28: no item row opens Buy gear any more; it opens from the sheet, from 🛒 Buy ammo and from Buy modded, each with its own test)* Open Buy gear from an item's own row: it still pre-fills from that item; searching replaces it.
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* The medkit **Buy Medkit Supplies** button still fills the form and still refills the medkit on payment.
 
 
 ## 46. The 📒 Ledger tab and the GM's ✕ (TODO 153, `feature/ledger-tab`)
@@ -3382,7 +3382,7 @@ need `npm run packs:install` (Foundry closed) and a restart.
       "🏪 At the store" card at ¥900 with 💴 Pay; paying adds the jacket and the 📒 Ledger line. No Etiquette roll.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Search "ares predator" (6P-E): the dialog opens on 🤝 **Through a contact**; the legality note says a permit is
       needed. Switch to 🏪: the note turns amber but the button still works (warn, never refuse).
-- [ ] Switch a Legal item to 🤝: the contact flow runs as before (Etiquette, Street Index, 🤝 haggle for the discount).
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Switch a Legal item to 🤝: the contact flow runs as before (Etiquette, Street Index, 🤝 haggle for the discount).
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* The haggle's result card counts the dice: "N vs M — net K" matches the two roll cards' successes, and the price moves
       5% per net success (it read "0 vs 0 — no movement" whatever was rolled until 2026-10-26).
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* The item sheet of a Katana shows Legality "5-B", editable. A clip of Regular rounds reads "As Weapon".
@@ -3390,11 +3390,11 @@ need `npm run packs:install` (Foundry closed) and a restart.
       it reads 6P-E afterwards; one whose Legality was typed keeps it.
 
 **One item per level** (restart Foundry after `npm run packs:install`)
-- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: the Levels and price; left: the name on dragging)* The SR3 gear compendium has ONE "Pocket Computer". Its sheet's Level dropdown reads 10 Mp, 25 Mp … 1000 Mp, and
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* The SR3 gear compendium has ONE "Pocket Computer". Its sheet's Level dropdown reads 10 Mp, 25 Mp … 1000 Mp, and
       picking 250 Mp sets the cost to 25,000¥. Dragged onto a character it reads "Pocket Computer [10]".
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* 🛒 Buy gear → search "pocket computer": one hit; the Level picker says "250 Mp"; buying it adds
       "Pocket Computer [250]" at 25,000¥ list.
-- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: left: the Virtual Instrument chips)* Same for Wrist Computer, Telecom, Table Top PC, headware Memory (cyberware), ECCM, a SkillSoft Jukebox (its
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Same for Wrist Computer, Telecom, Table Top PC, headware Memory (cyberware), ECCM, a SkillSoft Jukebox (its
       ports) and the Virtual Instrument chips.
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* The SR3 adept powers have ONE "Imp. Reflexes": dropped on an adept it reads "Imp. Reflexes [1]"; picking level 3
       on its sheet makes it "Imp. Reflexes [3]", 5 Power Points, +3 Initiative dice, and on a Magic 2 adept the sheet
@@ -3837,7 +3837,7 @@ JS only — no restart.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Gun sheet → 🛒 Buy ammo → pick its 10-Rnd Clip (¥31 list) → **Quantity 4**, 🏪 at the store. Preview and card read *(The clip is ¥25 now, so ¥125.)*
       **¥155** (4 × ¥31 = ¥124, +25% troll on the total, SR3 p.272). 💴 Pay: nuyen −155, ONE clip item on the sheet with
       **4 reloads** ("4 reloads × 10 rounds"), stamped with the gun's class; the 📒 reason reads "Bought 4 × 10-Rnd Clip".
-- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: two blades are two items; left: loose rounds, a stack)* Buy gear → a box of loose rounds × 3: one item with 3× the rounds. A stackable item (grenade, medkit) × 2: one item,
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Buy gear → a box of loose rounds × 3: one item with 3× the rounds. A stackable item (grenade, medkit) × 2: one item,
       quantity 2. A gun × 2: two copies.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **Cart.** Buy gear → pick the clip, Qty 2, **➕ Add to cart**; pick an armour jacket, Qty 1, ➕; pick a Predator (form
       left filled). Through a contact: the preview's TN and base time are the **slowest** item's (the highest TN, the longest
@@ -3875,7 +3875,7 @@ GM seat plus one player. Full Foundry restart first (two new world settings).
 
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* GM tools (Rollable Tables tab) show **⏱ Downtime (instant)** and **📦 Orders (0)** to the GM only. Click ⏱: it reads
       **⏱ In session (time passes)**; the player's 🛒 Buy gear dialog shows the In session note.
-- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the order, the sheet list, the count; left: 📝 on the negotiated card)* In session, player buys **through a contact**: the Source found card's money button reads **📝 Place order — ¥X due at
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* In session, player buys **through a contact**: the Source found card's money button reads **📝 Place order — ¥X due at
       delivery**. Click: nuyen unchanged, nothing on the sheet; a 📝 chat line; the Gear tab shows **📦 On order** with the
       delivery time; GM's 📦 Orders lists it. 🤝 Negotiate first: the negotiated card also offers 📝.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* In session, **🏪 at the store**: 💴 Pay as before — instant.
@@ -4153,7 +4153,7 @@ Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants).
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Search "Predator", pick it; search mods — only weapon mods are offered. Add Gas Vent and an Internal Smartgun: the
       breakdown shows the smartgun "from the host" at the gun's price, a Total, and "Sourced against the slowest part".
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Add a second barrel mod: an amber mount warning, and both still count in the total.
-- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the vehicle picked from the search, level 2 at 50%; left: dropping it on the window)* Drop a vehicle from a compendium onto the dialog, then Drive-by-Wire: a level dropdown; level 2 is 50% of the vehicle's price.
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Drop a vehicle from a compendium onto the dialog, then Drive-by-Wire: a level dropdown; level 2 is 50% of the vehicle's price.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Armour Vest + Gel Packs: the total is the vest ×5, Availability ×2/×4.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **Add without paying**: the gun lands on the sheet with its mods inside (open it — the mods list); nuyen unchanged.
 - [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **🛒 Buy…** opens Buy gear with one cart line "<host> (+N mods)" at the total; at the store → 💴 Pay: nuyen falls by the
@@ -5158,7 +5158,7 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* **Maneuver pool cap** (SR3 p.44): against a decker with more Hacking Pool than Sensor, "Its Hacking Pool" tops out at the Sensor dice (lower the Sensor dice and the ceiling follows); typing more spends only the cap.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* **Slow TNs** (SR3 p.222): pick Slow in the attack dialog → the TN field shows the Security Value (plus your wounds and Matrix CM); the IC's dice then roll against the Slow Rating, not the same number.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-cybercombat.spec.mjs`)* **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
-- [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).
+- [x] *(covered by a unit test, `tests/orthodox-maneuvers.test.mjs`: both costs are Simple)* Each of these costs the decker a **Simple** action in the action ledger (not Complex).
 
 ## 190. 🔫 Vehicle weapons recoil (TODO 282 — SR3 pp.151, 153; R3R pp.88, 137, 142; reload all clients, no restart)
 Open a vehicle with an **MMG or HMG** vehicle weapon (FA) and a **Small Turret**; link the weapon to the turret on the Weapons tab.
@@ -5230,7 +5230,7 @@ Setup: a character with three contacts saved before this build, with Loyalty 1, 
 
 ## 197. 🌀 Gyros: the Cyberarm Gyromount, vehicle gyro-stabilization, and #18's last live steps (TODO 368 — SR3 p.113, p.280; M&M pp.36-37; R3 p.142; **a new pack entry**: run `npm run packs:build`/`packs:install` with Foundry **closed**, then a **full Foundry restart**; reload all clients)
 **#18's two leftovers come first** (they are the maintainer's, because they need Foundry closed or a hand-built shotgun):
-- [ ] After merging 0.10.0: with Foundry **closed**, `npm run packs:install`, then restart Foundry fully. The mod shop and compendium list **Vehicle Gyro-Stabilization (Vehicle)** (R3 pack vehicle mods), rating 1-12.
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`: the installed pack lists it with levels 1-12)* After merging 0.10.0: with Foundry **closed**, `npm run packs:install`, then restart Foundry fully. The mod shop and compendium list **Vehicle Gyro-Stabilization (Vehicle)** (R3 pack vehicle mods), rating 1-12.
 - [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* The shotgun-shot smartlink row (TODO 57's boxes in §40): with a smartlink and a smartgun shotgun firing **shot**, the GM window pre-ticks *Smartlink, shotgun firing shot −1*, not −2; with slugs it pre-ticks −2.
 
 **The Cyberarm Gyromount (M&M p.36).** Give a character a compendium **Cyberarm (Obvious)** (cyberlimbs), then drag **Cyberarm Gyromount (Cyberlimb)** onto it so it is installed in the limb.
@@ -5261,11 +5261,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 199. 🛠 Gunsmithing in play — design from a frame, the gun's FCU, unlisted mods (TODO 360 — CC pp.74-84; **full Foundry restart**: firearms gained `system.fcu`; reload all clients)
 - [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Web designer → Weapon → 🛠 Design from a frame.** Pick Shotgun; tick Ammo Loading (Clip), Firing Mode (SA/BF), Heavy Barrel, Increased Power level 2, Selectable Clip, Metahuman Design: the chips read Design Points **475**, FCU left **0.25 of 2.5**. Tick Improved Ammo Capacity 10, Foregrip, Shock/Hip Pads: **585 DP, 2,925¥, RC 3** (CC p.78's Thunderer). Tick Full-Auto: a warning that it cannot be built into a design.
-- [ ] *(partly live 2026-12-28, `tests/e2e/designer-page.spec.mjs`: the link in a fresh tab; left: the import into Foundry)* Copy the link, open it in a fresh tab: the same frame page and totals. **📥 Import design** in Foundry: the preview shows the gun, 2,925¥ and the built-in mods; Import onto a character puts a firearm there with its mods inside (marked *integral*) and RC 3.
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* Copy the link, open it in a fresh tab: the same frame page and totals. **📥 Import design** in Foundry: the preview shows the gun, 2,925¥ and the built-in mods; Import onto a character puts a firearm there with its mods inside (marked *integral*) and RC 3.
 - [x] *(live 2026-12-28, `tests/e2e/pistols-and-cards.spec.mjs`)* That gun's sheet: **Base FCU** field and "FCU n used · n left of 2.5" under Installed mods; with nothing over, no warning.
-- [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the frame, the vents' warning and install; left: the 🔧 tooltip, a Carbine)* A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
+- [ ] *(partly live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`: the 🔧 tooltip's FCU line, the Carbine; left: the tooltip in amber when over)* A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Drop a **Voice Activation** (no price on the item) on a gun: a note "50 DP × 8 = 400¥", the price is on the mod, and a dialog offers the install test: gunsmith, Electronics B/R dice, TN 6, 24 h, contact rate. **Not now** closes it with nothing changed; **Roll** posts the card with time = base ÷ successes. A mod with two skills (Safe Target System) rolls twice, one after the other.
-- [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the Laser Sight opens no dialog; left: an internal smartgun's price)* A **listed** accessory (Laser Sight from the gear pack) installs at its own price with no install dialog; an **internal smartgun** is priced from the gun as before.
+- [x] *(live 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`)* A **listed** accessory (Laser Sight from the gear pack) installs at its own price with no install dialog; an **internal smartgun** is priced from the gun as before.
 - [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Take a gas vent off (⏏): the removal dialog still offers TN 5, 24 h (now read from the gunsmithing table).
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Sawed-off barrel on a shotgun: the warning about +1 to target numbers when installed with a kit.
 
@@ -5420,7 +5420,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 - [x] In the Cyberware compendiums, a **Commlink**, **Radio**, **Voice Modulator**, **Hand Blade**, **Spur** and **Hand Razors** show the item sheet's *Neurological* box ticked; a **Cyberlimb Mod** such as *Personal Comm Unit (Cyberlimb)* is clear.
 - [ ] After the 0.10.0 migration an owned Commlink and Hand Blade are ticked; one a GM unticked by hand stays unticked on a later run only if it was ticked-then-cleared after the migration (the migration only sets, never clears).
-- [ ] Archetype characters (Street Samurai, The Face) import with their commlinks and blades ticked.
+- [x] *(checked in the pack 2026-12-28, `tests/e2e/buy-and-build-odds.spec.mjs`: every commlink, blade, datajack and smartlink is ticked, except ones built into a cyberlimb, clear by the ruling in `neuro-implants.mjs` (M&M pp.38, 41))* Archetype characters (Street Samurai, The Face) import with their commlinks and blades ticked.
 
 ## 214. ⚡ Simsense Vertigo and Combat Paralysis reach the Initiative roll (TODO 436 — SRComp pp.25, 22; JS only, **reload all clients**; a character with Reaction 5 and 1d6, a second with 3 dice of wired reflexes, in an encounter)
 *Live 2026-12-22 (mcp-api, driven from the console): the -1, the paralysis minimum, No, and not asking twice all pass for a one-die character; three dice and a Shift-click are still to do.*
