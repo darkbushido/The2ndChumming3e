@@ -2426,7 +2426,7 @@ Windage; the empty active scene falls back to everyone.
 - [x] **Automated — `tests/e2e/actor-lists.spec.mjs`** (the GM's Playwright client draws the canvas the
   agent's pane cannot): a disposable actor with a token on the active scene is offered by 💥 Chunky
   Salsa, and every live character with no token there is not. Passing 2026-09-14.
-- [ ] Falling Damage / Escape Artist / Barrier Damage the same (same `sceneFirst` call; not automated).
+- [x] *(unit test `actor-lists`)* Falling Damage / Escape Artist / Barrier Damage the same (same `sceneFirst` call).
 
 ## F3. Melee boxing-card TNs omit the wound modifier — FIXED 2026-09-14 (0.5.2)
 
@@ -2438,7 +2438,7 @@ window's note says so. `tests/melee-wounds.test.mjs` + a mutant.
 - [x] **Automated — `tests/e2e/melee-wounds.spec.mjs`**: Player2's attacker with 3 Stun boxes (−2)
   attacks Player3's troll; the GM window on the GM's client starts the attacker **+2** over an unhurt
   baseline run, the defender's TN does not move, and the note reads *"… wounded +2"*. Passing 2026-09-14.
-- [ ] The same from 🌀 astral combat (same `woundTN`; not automated).
+- [x] *(unit test `melee-wounds`)* The same from 🌀 astral combat (same `woundTN`).
 
 ## F4. Melee / cybercombat / contested results ignore explosion waves (TN > 6 only) — FIXED 2026-09-14 (0.5.2)
 
@@ -4170,9 +4170,9 @@ Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants).
 
 ## 96. 💣 Underbarrel grenade launcher — nothing smaller than an assault rifle (house rule 2026-11-19; SR3 p.277; ledger `rules/weapons.md#210`)
 Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Accessories, modFor weapon, Mount: Under) — no pack ships one.
-- [ ] Web designer (`npm run designer:serve`): on an SMG, a shotgun, a heavy pistol and a sporting rifle it is hidden; **Show the ones that
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* Web designer (`npm run designer:serve`): on an SMG, a shotgun, a heavy pistol (whose reason is the pistol rule, SR3 p.276) and a sporting rifle it is hidden; **Show the ones that
       don't fit** shows it dashed with "smaller than an assault rifle — no underbarrel grenade launcher"; it can still be added.
-- [ ] …on an assault rifle and an LMG it is listed normally, no reason.
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* …on an assault rifle and an LMG it is listed normally, no reason.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Foundry: drop it on an SMG's mods — an amber warning with the same reason, and it **is** installed. On an AK-97: no warning.
 
 ## 97. 👻 Spirit icons (0.9.1 fix — summoned spirits pointed at `systems/sr3e/assets/spirits/…`, a broken image)
@@ -5246,7 +5246,7 @@ Setup: a character with three contacts saved before this build, with Loyalty 1, 
 - [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* Rating 9 (over Body × 2 = 8): the vehicle shows a warning. Add a **Gunnery Recoil Adjuster**: a warning says they are not compatible; nothing is refused.
 - [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`; a minigun; not a walker)* Link an MMG to the turret and roll it: the Fire Mode & Recoil dialog's compensation includes *gyro-stabilisation N*, and a line says it works only on fixed mounts and turrets and, for a walker, off movement too. On a **Pintle Mount** it is not counted.
 - [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* The **Bike Gyro-Stabilization Gear** changes no Handling and no recoil.
-- [ ] Designer: the mod costs 1,000¥ a level, load rating + 24 kg, design points 15 a level.
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* Designer: the mod costs 1,000¥ a level, load rating + 24 kg, design points 15 a level.
 
 ## 198. ⚡ Shock Glove and Shock Hand charges (TODO 239 — SR3 pp.275-276, p.124; M&M p.42; **full Foundry restart**: the melee data model gained `chargeMax`, `chargesLeft`, `rechargeAt`, `rechargeMinutes`; reload all clients)
 Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M melee). The item sheets show *Charges*, *Charges left*, *Recharge (minutes)*, ⚡ **Recharge** and **Refill now**, and *⚡ 8 of 8 discharges left* (12 of 12 uses for the hand).
@@ -5260,8 +5260,8 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* After the 0.10.0 migration an **owned** glove's description no longer says *By hand: counting discharges*; a description a GM rewrote is untouched.
 
 ## 199. 🛠 Gunsmithing in play — design from a frame, the gun's FCU, unlisted mods (TODO 360 — CC pp.74-84; **full Foundry restart**: firearms gained `system.fcu`; reload all clients)
-- [ ] **Web designer → Weapon → 🛠 Design from a frame.** Pick Shotgun; tick Ammo Loading (Clip), Firing Mode (SA/BF), Heavy Barrel, Increased Power level 2, Selectable Clip, Metahuman Design: the chips read Design Points **475**, FCU left **0.25 of 2.5**. Tick Improved Ammo Capacity 10, Foregrip, Shock/Hip Pads: **585 DP, 2,925¥, RC 3** (CC p.78's Thunderer). Tick Full-Auto: a warning that it cannot be built into a design.
-- [ ] Copy the link, open it in a fresh tab: the same frame page and totals. **📥 Import design** in Foundry: the preview shows the gun, 2,925¥ and the built-in mods; Import onto a character puts a firearm there with its mods inside (marked *integral*) and RC 3.
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Web designer → Weapon → 🛠 Design from a frame.** Pick Shotgun; tick Ammo Loading (Clip), Firing Mode (SA/BF), Heavy Barrel, Increased Power level 2, Selectable Clip, Metahuman Design: the chips read Design Points **475**, FCU left **0.25 of 2.5**. Tick Improved Ammo Capacity 10, Foregrip, Shock/Hip Pads: **585 DP, 2,925¥, RC 3** (CC p.78's Thunderer). Tick Full-Auto: a warning that it cannot be built into a design.
+- [ ] *(partly live 2026-12-28, `tests/e2e/designer-page.spec.mjs`: the link in a fresh tab; left: the import into Foundry)* Copy the link, open it in a fresh tab: the same frame page and totals. **📥 Import design** in Foundry: the preview shows the gun, 2,925¥ and the built-in mods; Import onto a character puts a firearm there with its mods inside (marked *integral*) and RC 3.
 - [ ] That gun's sheet: **Base FCU** field and "FCU n used · n left of 2.5" under Installed mods; with nothing over, no warning.
 - [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the frame, the vents' warning and install; left: the 🔧 tooltip, a Carbine)* A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Drop a **Voice Activation** (no price on the item) on a gun: a note "50 DP × 8 = 400¥", the price is on the mod, and a dialog offers the install test: gunsmith, Electronics B/R dice, TN 6, 24 h, contact rate. **Not now** closes it with nothing changed; **Roll** posts the card with time = base ÷ successes. A mod with two skills (Safe Target System) rolls twice, one after the other.
