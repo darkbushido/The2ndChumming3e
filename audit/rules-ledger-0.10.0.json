@@ -23,7 +23,8 @@
       ],
       "hash": "800990842d",
       "text": "**[Open the Gear Designer](https://darkbushido.github.io/The2ndChumming3e/designer/latest/)** — a web page\nfor building a customised weapon, vehicle, armour or cyberdeck away from the table, then bringing it into\nThe 2nd Chumming in Foundry with one paste. Each release publishes its own frozen copy\nat `designer/<version>/` (for example `designer/v0.9.0/`); `designer/latest/` is the newest.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Describes the web page (what it is for, its tabs and buttons); states no game rule."
     },
     {
       "id": "gear-designer.md#3",
@@ -70,7 +71,8 @@
       ],
       "hash": "47c508a99d",
       "text": "The page has five tabs: **🔫 Weapon**, **🚗 Vehicle (R3R)**, **🛡 Armour**, **💻 Deck** and **📀 Program**. Every\ndesign ends with two buttons: **🔗 Copy link** and **💾 Download JSON**.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Describes the web page (what it is for, its tabs and buttons); states no game rule."
     },
     {
       "id": "gear-designer.md#7",
