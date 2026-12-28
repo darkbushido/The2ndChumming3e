@@ -224,4 +224,23 @@ test.describe('the rest of 0.10.0', () => {
     expect(r.dice, 'Sorcery 5 + 3; Tactics 3 + 1; Car 4 + 1').toEqual([8, 4, 5]); expect(r.raised, 'the specialisation keeps its own rating').toEqual([[7, [1]], [5, [1]]]);
     await fireAndForget(gm, `const v = game.actors.get('${r.v}'); await v.sheet.render({ force: true });`); const b = gm.locator('[data-action="rollDriving"], [data-action="drivingTest"]').first(); await b.waitFor({ state: 'attached' }); await press(b); const d = box(gm, /Driving Test/i); await d.waitFor(); expect(flat(await d.innerText())).toMatch(/Car 4 \+ 1 \(Test Wagon\)/);
   });
+
+  test('…and jumped into a vehicle\'s gun, out of handcuffs; the skill window\'s category tick adds and removes its die (SR3 pp.82, 154; M&M p.66)', async ({ janitor }) => {
+    const gm = janitor.page; await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM);
+    const id = await make(gm, { name: HERO, x: 1500, y: 1500, items: [skill('Gunnery', 4, { specialisations: [{ name: 'Ares Vengeance', level: 3 }] }), skill('Athletics', 4, { linkedAttribute: 'body', category: 'Physical Skills', specialisations: [{ name: 'Escape Artist', level: 3 }] }), skill('Car', 4, { linkedAttribute: 'reaction', category: 'Vehicle Skills' }),
+      { name: 'Enhanced Articulation', type: 'bioware', system: { improvedSkillCategory: 'Combat skills, Physical skills, Technical skills, Build/Repair skills, Vehicle skills', improvedSkillDice: 1 } }] });
+    await make(gm, { name: GOON, type: 'npc', x: 1700, y: 1500 });
+    const st = n => ({ base: n }); const v = await make(gm, { name: '__TEST Wagon', type: 'vehicle', x: 1400, y: 1700, system: { vehicleType: 'car', driverActorId: id, controlMode: 'vcr', attributes: { handling: st(3), speed: st(120), body: st(4), pilot: st(6), sensor: st(3) } } });
+    await gm.evaluate(async v => { for (const p of game.packs.filter(x => /vehicle-weapons$/.test(x.collection))) { const e = (await p.getIndex()).find(i => i.name.startsWith('Ares Vengeance')); if (e) { const o = (await p.getDocument(e._id)).toObject(); await game.actors.get(v).createEmbeddedDocuments('Item', [{ name: o.name, type: o.type, system: o.system }]); return; } } throw new Error('no gun'); }, v);
+    await fireAndForget(gm, `const w = game.actors.get('${v}').items.find(i => i.name.startsWith('Ares Vengeance')); await w.rollVehicleWeapon();`); await selectTarget(gm, GOON); const shot = lastCard(gm, /Ares Vengeance/);
+    await expect.poll(async () => { if (await shot.count()) return true; const d = gm.locator('.application.dialog, dialog[open]').last(); if (await d.count()) await press(d.locator('footer button').first()).catch(() => {}); return false; }, { timeout: 30_000 }).toBe(true);
+    expect(flat(await shot.innerText())).toMatch(/Gunnery 4 \(7\) — Ares Vengeance/);
+
+    await closeDialogs(gm); await gm.evaluate(() => { const b = document.querySelector('.sr3e-escape-btn, #sr3e-escape-btn'); if (!b) throw new Error('no Escape Artist button'); b.click(); }); let d = box(gm, /Escape Artist/); await d.waitFor(); await d.locator('#ea-actor').selectOption({ label: HERO });
+    await expect(d.locator('#ea-preview-pool')).toHaveText('7 (Athletics +3 spec)'); await d.locator('#ea-restraint').selectOption('1'); await press(d.locator('footer button').first()); const out = lastCard(gm, /Escape Artist \(Handcuffs\)/); await out.waitFor({ state: 'attached' }); expect(flat(await out.innerText())).toMatch(/7 dice vs TN 6/);
+
+    await closeDialogs(gm); await fireAndForget(gm, `const a = game.actors.get('${id}'); await a.sheet.constructor._onRollSkill.call({ actor: a }, {}, { dataset: { itemId: a.items.getName('Athletics').id } });`); d = box(gm, /Roll Skill/); await d.waitFor(); const pool = () => d.locator('#sr-pool').inputValue(), cat = d.locator('#sr-cat');
+    expect([await cat.isChecked(), await pool()], 'on by itself').toEqual([true, '5']); await cat.evaluate(e => e.click()); expect(await pool()).toBe('4'); await cat.evaluate(e => e.click()); await d.locator('#sr-spec').selectOption({ index: 1 }); expect(await pool(), '4 + 3 + 1').toBe('8');
+    await d.locator('#sr-skill').selectOption(await gm.evaluate(i => game.actors.get(i).items.getName('Car').id, id)); expect([await cat.isChecked(), await pool()], 'a Vehicle skill asks first').toEqual([false, '4']);
+  });
 });
