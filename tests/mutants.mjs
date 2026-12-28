@@ -12925,6 +12925,13 @@ MUTANTS.push(
     source: { file: 'scripts/SR3EMatrixGenerator.js', to: "const deck = made.find(i => i.type === 'cyberdeck');", from: "const deck = made[3];" },
     was:    'the generated decker could equip a skill as the cyberdeck: created items need not come back in the order given',
   },
+  {
+    id:     'heading-page-lost-behind-the-drag-handle',
+    suite:  'page-refs',
+    was:    'A heading with a drag handle in front of it (Firearms) showed no page: the text was matched from its first character (seen live 2026-12-27).',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'headingKey',
+    impl:   text => ['Firearms', 'Sorcery'].find(k => String(text).trim().startsWith(k)),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

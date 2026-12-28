@@ -93,6 +93,16 @@ test.describe('grenades, prone and a dodging rigger (TODO 373)', () => {
     await toss(true);
     expect(await count(gm, '.sr-detonate-btn'), 'nothing to wait for').toBe(0);
     expect(await count(gm, '.sr-soak-btn')).toBeGreaterThan(0);
+
+    // A blast is resisted on Impact (SR3 p.119): the real throw's own card, in a 5/3 jacket. At the target's own spot the Power is 10.
+    await gm.evaluate(async ({ id, s }) => { const [j] = await game.actors.get(id).createEmbeddedDocuments('Item', [{ name: 'Test Jacket', type: 'armor', system: { ballistic: 5, impact: 3 } }]); await j.setFlag(s, 'worn', true); }, { id: m.id, s: SYSTEM });
+    const box = player3.page.locator(`${CHAT_LOG} .message`, { has: player3.page.locator('.sr-soak-btn') }).last();
+    const said = (await box.innerText()).replace(/\s+/g, ' ');
+    await box.locator('.sr-soak-btn', { hasText: MARK }).last().evaluate(e => e.click());
+    const tn = player3.page.locator(`${CHAT_LOG} .sr-soak-tn`).last(); await tn.waitFor({ state: 'attached' });
+    const card = player3.page.locator(`${CHAT_LOG} .message`, { has: player3.page.locator('.sr-soak-tn') }).last();
+    console.log('THROWN', said.slice(0, 500), '##', (await card.innerText()).replace(/\s+/g, ' ').slice(0, 500), 'TN', await tn.inputValue());
+    expect(await card.locator('select option:checked').allInnerTexts().then(x => x.join(' '))).toMatch(/Impact/);
   });
 
   test('a mini-grenade under five metres does not arm, unless its safety is off; the optional rule rolls half the Power (SR3 pp.118-119)', async ({ janitor }) => {

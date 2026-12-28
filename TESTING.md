@@ -5674,7 +5674,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
 
 ## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
-*Checked by unit and source tests only; nothing here has been seen in a live client.*
+*Seen live 2026-12-27 (`tests/e2e/page-tooltips.spec.mjs`): the page on an Attribute, a Skill, a gun, Initiative and the Firearms heading, named once and unchanged after an edit; none on Edit, Delete and the tabs; a page on a vehicle, host, agent, IC and ward sheet (Defragged). Not covered: Orthodox pages, a vehicle's gun.*
 
 - [ ] On a character sheet, hover 🎲 on an Attribute, a Skill, a gun and Initiative: each shows its hover text, if it had one, then the book and page. Edit, delete and the tabs show no page.
 - [ ] Hover *Reset All Pools*: one tooltip, not two. Change a number so the sheet re-renders: the page is still named once.
@@ -5799,7 +5799,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 ## 259. 💥 Blasts on Impact armour, and Stress for bioware (SR3 p.119, M&M pp.126-128; JS, **reload all clients**; the Long Haul note needs `npm run packs:install` with Foundry closed)
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): a flechette blast against 5/3 armour uses twice Impact.*
-*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): the Damage Resistance card of a blast opens on Impact at Power − 3, a shot on Ballistic. Not covered: a thrown grenade, flechette, Chunky Salsa, Stress, electrical damage.*
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): the Damage Resistance card of a blast opens on Impact at Power − 3, a shot on Ballistic. A thrown frag grenade's card opens on Impact too (`grenades-prone.spec.mjs`). Not covered: a thrown (f) grenade, Chunky Salsa, Stress, electrical damage.*
 *A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
 
 - [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.

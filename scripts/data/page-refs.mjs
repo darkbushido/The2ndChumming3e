@@ -227,6 +227,12 @@ export const PageRefs = {
     else el.setAttribute('data-tooltip', ref);
   },
 
+  /** The HEADING_REFS key a heading's text starts with, past a drag handle (⋮⋮) or icon in front of it; undefined for none. */
+  headingKey(text) {
+    const heading = String(text ?? '').replace(/^[^\p{L}]+/u, '');
+    return Object.keys(HEADING_REFS).find(k => heading.startsWith(k));
+  },
+
   /** Called from each sheet's `_onRender` with its rendered element and its kind. */
   apply(root, kind, ruleset = PageRefs.ruleset()) {
     if (!root) return;
@@ -236,8 +242,7 @@ export const PageRefs = {
       if (entry) PageRefs.merge(el, PageRefs.text(entry, context));
     }
     for (const el of root.querySelectorAll('.section-hdr')) {
-      const heading = el.textContent.trim();
-      const key = Object.keys(HEADING_REFS).find(k => heading.startsWith(k));
+      const key = PageRefs.headingKey(el.textContent);
       if (key) PageRefs.merge(el, PageRefs.text(HEADING_REFS[key], context));
     }
   },

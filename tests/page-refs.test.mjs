@@ -87,6 +87,9 @@ export async function run(t) {
 
   /* ── The text ───────────────────────────────────────────────────────────────────── */
   t.is('book first, then page', PageRefs.text(['sr3', '123']), 'SR3 p.123');
+  t.is('a heading behind its drag handle is found', PageRefs.headingKey(' \u22ee\u22eeFirearms (2)'), 'Firearms');
+  t.is('a heading behind an icon is found', PageRefs.headingKey('\u2726 Sorcery'), 'Sorcery');
+  t.is('a heading with no page', PageRefs.headingKey('\u22ee\u22eeGear'), undefined);
   t.is('a range reads "pp."', PageRefs.text(['sr3', '109-114']), 'SR3 pp.109-114');
   t.is('two books are both named', PageRefs.text(PAGE_REFS.shockRecharge), 'SR3 pp.124,276 · M&M p.42');
   t.is('a vehicle gun is gunnery', PageRefs.text(PAGE_REFS.rollWeapon, { kind: 'vehicle' }), 'SR3 pp.151-153');
