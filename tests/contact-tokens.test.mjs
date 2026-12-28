@@ -25,6 +25,11 @@ export async function run(t) {
   t.is("the contacts pack still holds its 62 NPCs and the 8 Matrix contacts (the fixture isn't vacuous)", actors.length, 70);
   const blind = actors.filter(g => g.doc.prototypeToken?.sight?.enabled !== true).map(g => g.doc.name);
   t.is('every contact token has vision on', blind.join(', '), '');
+  // Every pack, not only the contacts: four characters moved in from the old example pack were still blind (TODO 334).
+  const src3e = join(ROOT, 'packs-src');
+  const unseeing = readdirSync(src3e, { recursive: true }).filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(join(src3e, f), 'utf8')))
+    .filter(g => g._key?.startsWith('!actors!') && ['character', 'npc'].includes(g.doc.type) && g.doc.prototypeToken?.sight?.enabled === false).map(g => g.doc.name);
+  t.is('no character or NPC in any pack ships a blind token', unseeing.join(', '), '');
   const ringless = actors.filter(g => g.doc.prototypeToken?.ring?.enabled !== true).map(g => g.doc.name);
   t.is('every contact token wears the dynamic ring', ringless.join(', '), '');
 
