@@ -1,0 +1,203 @@
+{
+  "cgmethod": "priorities",
+  "plevel": 2,
+  "race": "Human",
+  "street_name": "Made Up",
+  "priorities": {
+    "Race": "E",
+    "Magic": "D",
+    "Attributes": "B",
+    "Skills": "A",
+    "Resources": "C"
+  },
+  "magicalChoice": "None",
+  "magical": false,
+  "adept": false,
+  "magicalTradition": false,
+  "attributes": {
+    "Body": 5,
+    "Quickness": 6,
+    "Strength": 4,
+    "Charisma": 3,
+    "Intelligence": 4,
+    "Willpower": 5,
+    "Magic": 0
+  },
+  "karma": 0,
+  "karmaPool": 1,
+  "karmaSpent": 0,
+  "karmaPoolBurned": 0,
+  "initiateGrade": 0,
+  "log": [],
+  "skills": [
+    {
+      "name": "Pistols",
+      "rating": 6,
+      "attribute": "QCK",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Stealth",
+      "rating": 6,
+      "attribute": "QCK",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Athletics",
+      "rating": 5,
+      "attribute": "BOD",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Edged Weapons",
+      "rating": 4,
+      "attribute": "STR",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Electronics",
+      "rating": 4,
+      "attribute": "INT",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Computer",
+      "rating": 4,
+      "attribute": "INT",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Negotiation",
+      "rating": 3,
+      "attribute": "CHA",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Etiquette",
+      "rating": 3,
+      "attribute": "CHA",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Intimidation",
+      "rating": 3,
+      "attribute": "CHA",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Unarmed Combat",
+      "rating": 4,
+      "attribute": "STR",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Submachine Guns",
+      "rating": 6,
+      "attribute": "QCK",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "Car",
+      "rating": 2,
+      "attribute": "REA",
+      "type": "Active",
+      "specialization": ""
+    },
+    {
+      "name": "ST:Gangs",
+      "rating": 6,
+      "attribute": "INT",
+      "type": "Knowledge",
+      "specialization": ""
+    },
+    {
+      "name": "AK:Docks",
+      "rating": 6,
+      "attribute": "INT",
+      "type": "Knowledge",
+      "specialization": ""
+    },
+    {
+      "name": "IN:Old Films",
+      "rating": 4,
+      "attribute": "INT",
+      "type": "Knowledge",
+      "specialization": ""
+    },
+    {
+      "name": "English",
+      "rating": 4,
+      "type": "Language",
+      "specialization": ""
+    },
+    {
+      "name": "Japanese",
+      "rating": 2,
+      "type": "Language",
+      "specialization": ""
+    }
+  ],
+  "gear": [
+    {
+      "Name": "Ares Predator (HPist)",
+      "Type": "Firearms",
+      "Ammunition": "15(c)",
+      "Cost": "450",
+      "Amount": 1
+    },
+    {
+      "Name": "15-Rnd Clip (Regular)",
+      "Type": "Ammunition",
+      "Cost": "5",
+      "Amount": 3
+    },
+    {
+      "Name": "Low Lifestyle",
+      "Type": "Lifestyles",
+      "Cost": "1000",
+      "Amount": 1
+    }
+  ],
+  "weapons": [],
+  "cyberware": [
+    {
+      "Name": "Datajack",
+      "Cost": 1000,
+      "EssCost": 0.2
+    }
+  ],
+  "bioware": [],
+  "powers": [],
+  "spells": [],
+  "foci": [],
+  "vehicles": [],
+  "drones": [],
+  "contacts": [
+    {
+      "Name": "A",
+      "Level": 1
+    },
+    {
+      "Name": "B",
+      "Level": 1
+    }
+  ],
+  "edges": [],
+  "flaws": [],
+  "cash": 0,
+  "chargenCash": 90000,
+  "cashSpent": 0,
+  "purchasedSpellPoints": 0,
+  "purchasedPowerPoints": 0
+}

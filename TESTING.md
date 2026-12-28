@@ -5656,6 +5656,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
 
 ## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): two unlinked copies, only the one that rolled tagged; a hidden token called *someone unseen*; the ranged attack window's warning, and none against someone he beat; successes typed in the GM window; a name ticked by hand for someone who never rolled (it was lost on Save until this date); tags going at the end of the turn and in a new round. Still not covered: exploding dice, the melee, vehicle and spell windows, sides and *action passed* in the GM window.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): one card rewritten as four people roll; who is surprised by whom, ties, and *completely surprised*; the tracker tags on the GM's and a player's screens; the GM-only button; the warnings; the line on the Damage Resistance card; a tag going when the turn ends; **Clear surprise**. Not covered: exploding dice, a hidden token, unlinked copies, the attack windows, a new round.*
 - [ ] Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
 - [ ] The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
@@ -5676,7 +5677,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
 - [ ] Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
 - [ ] A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
-- [ ] Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
 
 ## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
 *Seen live 2026-12-27 (`tests/e2e/page-tooltips.spec.mjs`): the page on an Attribute, a Skill, a gun, Initiative and the Firearms heading, named once and unchanged after an edit; none on Edit, Delete and the tabs; a page on a vehicle, host, agent, IC and ward sheet (Defragged). Not covered: Orthodox pages, a vehicle's gun.*
@@ -5751,6 +5752,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A Matrix Defragged world shows none of this.
 
 ## 250. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): a Street Vendor firing with Pistols 2 and no defaulting window; an old Freedom Fighter and two old Street Vendors through the update, the raised skill keeping its 4. Not covered: the Triad Member's staff and old copy, the Ghoul, the Firefighter's coat, unlinked tokens.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the installed pack's Freedom Fighter, Mercenary, Triad Member (Quickness 7, Reaction 9) and Street Vendor (Pistols 2). Not covered: firing with them, and contacts already in a world.*
 
 - [ ] A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
@@ -5758,15 +5760,16 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
 - [ ] The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
 - [ ] After the update, the same contacts already in a world (sidebar and unlinked tokens) read the same, the Triad Member has no "Mystic Armor" skill, and a skill the GM had raised is left as it was.
-- [ ] A second reload changes nothing (no new "0.10.0" lines in the console).
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; the update run a second time writes nothing)* A second reload changes nothing (no new "0.10.0" lines in the console).
 
 ## 251. 📚 Printed stats corrected (2026-12-26; **restart Foundry**; the packs need `npm run packs:install` with Foundry closed; the last two steps need a world stamped below 0.10.0)
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): an old Sony CTY-360, Flex Hands and Nightvision take the printed figures in the update. Their "At the table" text was not looked at.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the pack figures for the Sony CTY-360, Nightvision and the Power Cord. The migration is not covered.*
 *Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
 
 - [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
 - [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
-- [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
 
 ## 252. 🖧 Matrix contacts (Matrix pp.126-129, TODO 441; JS and the compendium pack; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed)
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the Matrix Contacts folder and its eight entries. The rest is not covered.*
@@ -5795,10 +5798,10 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): a faulty export's card, its faults and pages, a name with `<` as text, whispered to the importer and the GMs only. Not covered: a legal export, the generator methods, real adepts and magicians.*
 *Made-up exports only: a legal human street samurai, and a copy with two categories on one priority letter, a specialised skill, a clip of the wrong size and no language above 2.*
 
-- [ ] Import the legal one: a whispered *Creation check* card says nothing is over a limit, lists what passed and the money left; a player who is not the importer and not a GM does not see it.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Import the legal one: a whispered *Creation check* card says nothing is over a limit, lists what passed and the money left; a player who is not the importer and not a GM does not see it.
 - [ ] Import the faulty one: the card lists each fault under *Over the limit* or *Worth a look* with its page, and a pop-up gives the counts. Names with `<` in them show as text.
 - [ ] The actor's ratings, nuyen and items are the same as before this change (the specialised skill keeps its rating).
-- [ ] A character with Karma spent: one "past creation" line and no budget lines.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* A character with Karma spent: one "past creation" line and no budget lines.
 - [ ] One real export from each generator method in use (priority, point-based, Sum to Ten): note what its `cgmethod` says, and that no budget error is false.
 - [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.
 
@@ -5809,11 +5812,12 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 - [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
 - [ ] The (f) grenade: the card uses the flechette armour (the higher of Ballistic and twice Impact), whichever row is chosen.
-- [ ] Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
-- [ ] Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
 - [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
 
 ## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): 2 Sorcery and 5 Spell Pool dice declared for Spell Defense: the warning, and 2 used. Dispelling was not tried.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): 9M projecting and 7M perceiving with a (STR+3)M weapon focus. The rest is not covered.*
 *Seen live 2026-12-28 (`tests/e2e/astral-pool-and-objects.spec.mjs`): the equal roll — to the attacker, base damage, the other side resists.*
 *A projecting magician with a bonded, active (STR+3)M weapon focus, Charisma 6, Strength 4, Sorcery 6 and an Astral Combat specialization; a second magician; a spirit in astral form.*
@@ -5823,10 +5827,11 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] An equal number of successes: the attacker wins at base damage and the other side gets the resist button.
 - [ ] Spell Defense with 2 Sorcery and 5 Spell Pool dice: a warning, and 2 Spell Pool dice are used. Dispelling offers no more than the Sorcery dice.
 - [ ] A Spellcasting specialization bought with Karma adds its dice to a cast.
-- [ ] An elemental spell at a shielded target: the resist card has the shielding dice, named.
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs` — the card posted directly, no spell cast)* An elemental spell at a shielded target: the resist card has the shielding dice, named.
 - [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
 
 ## 261. 🖧 Matrix Defragged by the book: IC, agents and the decker (MDF pp.10-36; JS, **reload all clients**; ruleset Matrix Defragged)
+*Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): a host generated at System Rating 4: every IC with a damage code reads 4 and a level.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): ten boxes and the TN from an icon's own damage; an agent's own Attack and the plain (Rating)L; a blank IC damage field; Firewall and tier from the host it runs on, and a tier changed by hand staying; Tortoise and alerts in the node prompts; Reboot Node on Hacking. Not covered: Overwatch, the generator, logging on.*
 *A decker with Hacking and Computer at different ratings and a cyberdeck; a host with a deployed IC and an agent.*
 

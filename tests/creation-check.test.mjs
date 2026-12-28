@@ -4,6 +4,7 @@
  * Every character here is made up: one legal human street samurai, and copies of it each holding one mistake. The last block runs the
  * real importer macro, to show the card is posted and the import itself comes out as before.
  */
+import { readFileSync } from 'node:fs';
 import { readSource } from './helpers/source.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
@@ -21,31 +22,8 @@ export const name = 'creation-check';
 
 /* ── A legal character ─────────────────────────────────────────────────────────
  * Human (E), no magic (D), Attributes B (27), Skills A (50), Resources C (90,000¥). Intelligence 4: 20 Knowledge and 6 Language points. */
-const skill = (n, rating, attribute, type = 'Active', specialization = '') => ({ name: n, rating, attribute, type, specialization });
-const LEGAL = {
-  cgmethod: 'priorities', plevel: 2, race: 'Human', street_name: 'Made Up',
-  priorities: { Race: 'E', Magic: 'D', Attributes: 'B', Skills: 'A', Resources: 'C' },
-  magicalChoice: 'None', magical: false, adept: false, magicalTradition: false,
-  attributes: { Body: 5, Quickness: 6, Strength: 4, Charisma: 3, Intelligence: 4, Willpower: 5, Magic: 0 },
-  karma: 0, karmaPool: 1, karmaSpent: 0, karmaPoolBurned: 0, initiateGrade: 0, log: [],
-  // The Active skills cost exactly 50 by the Skill Cost Table.
-  skills: [
-    skill('Pistols', 6, 'QCK'), skill('Stealth', 6, 'QCK'), skill('Athletics', 5, 'BOD'), skill('Edged Weapons', 4, 'STR'),
-    skill('Electronics', 4, 'INT'), skill('Computer', 4, 'INT'), skill('Negotiation', 3, 'CHA'), skill('Etiquette', 3, 'CHA'),
-    skill('Intimidation', 3, 'CHA'), skill('Unarmed Combat', 4, 'STR'), skill('Submachine Guns', 6, 'QCK'),
-    skill('Car', 2, 'REA'),
-    skill('ST:Gangs', 6, 'INT', 'Knowledge'), skill('AK:Docks', 6, 'INT', 'Knowledge'), skill('IN:Old Films', 4, 'INT', 'Knowledge'),
-    skill('English', 4, undefined, 'Language'), skill('Japanese', 2, undefined, 'Language'),
-  ],
-  gear: [
-    { Name: 'Ares Predator (HPist)', Type: 'Firearms', Ammunition: '15(c)', Cost: '450', Amount: 1 },
-    { Name: '15-Rnd Clip (Regular)', Type: 'Ammunition', Cost: '5', Amount: 3 },
-    { Name: 'Low Lifestyle', Type: 'Lifestyles', Cost: '1000', Amount: 1 },
-  ],
-  weapons: [], cyberware: [{ Name: 'Datajack', Cost: 1000, EssCost: 0.2 }], bioware: [], powers: [], spells: [], foci: [], vehicles: [], drones: [],
-  contacts: [{ Name: 'A', Level: 1 }, { Name: 'B', Level: 1 }],
-  edges: [], flaws: [], cash: 0, chargenCash: 90000, cashSpent: 0, purchasedSpellPoints: 0, purchasedPowerPoints: 0,
-};
+/** The Active skills cost exactly 50 by the Skill Cost Table. Shared with the live import test (`new-in-0100-rest.spec.mjs`). */
+const LEGAL = JSON.parse(readFileSync(new URL('./fixtures/creation-legal.json', import.meta.url), 'utf8'));
 
 const ATTR = { QCK: 'quickness', STR: 'strength', CHA: 'charisma', INT: 'intelligence', BOD: 'body', REA: 'reaction', WIL: 'willpower' };
 /** The importer's parsed form of an export, as far as the check reads it. */

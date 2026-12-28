@@ -267,7 +267,8 @@ What the hand check found, so what it must catch at least:
 Build the rules as a pure module with those three mistakes as made-up fixtures (never the players' own files). A character already
 played, with Karma spent, is past creation: the report should say so and skip the budget lines.
 
-**Built** (`scripts/data/creation-check.mjs`, card on import, TESTING §258). **Left:** the live walk of §258 with real exports, and the maintainer's call on importing a specialized skill with its base lowered.
+**Built** (`scripts/data/creation-check.mjs`, card on import, TESTING §258). Seen live with made-up legal, faulty and played exports (2026-12-28). **Left:** one real export
+from each generator method and a real magician adept and aspected magician (§258), and the maintainer's call on importing a specialized skill with its base lowered.
 
 ### 🧪 Live checks
 

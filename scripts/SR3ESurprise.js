@@ -95,7 +95,7 @@ export class SR3ESurprise {
   static async postCard(combat, record) {
     const lines = record.people
       .filter(p => combat.combatants.get(p.cid) && !combat.combatants.get(p.cid).hidden)
-      .map(p => `<div class="sr-roll-meta"><strong>${esc(SR3ESurprise.nameOf(combat, p.cid))}</strong> (${p.successes}): ${
+      .map(p => `<div class="sr-roll-meta"><strong>${esc(SR3ESurprise.nameOf(combat, p.cid))}</strong> (${p.successes ?? 'no test'}): ${
         esc(Surprise.describe(record, p.cid, c => SR3ESurprise.nameOf(combat, c)))}</div>`);
     const content = `<div class="sr-roll-card sr-surprise-card"><div class="sr-roll-header">⚡ Surprise — Combat Turn ${record.round}</div>
       ${lines.join('') || '<div class="sr-roll-meta">Nobody is recorded as surprised.</div>'}
@@ -222,7 +222,7 @@ export class SR3ESurprise {
       window: { title: `⚡ Surprise — Combat Turn ${record.round}` },
       position: { width: 520 },
       content: `<p style="font-size:12px">More successes than an opponent: you can act against them. The same or fewer: you can't (${Surprise.PAGE}).
-          Leave Successes empty for anyone who did not test.</p>
+          Leave Successes empty for anyone who did not test; a name ticked by hand still counts.</p>
         <div style="max-height:55vh;overflow-y:auto">${rows || 'Nobody in this encounter can be surprised.'}</div>`,
       buttons: [
         { label: 'Save', action: 'save', default: true, callback: (_e, _b, d) => { save = read(d.element); } },

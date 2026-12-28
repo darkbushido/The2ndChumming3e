@@ -66,8 +66,12 @@ export async function run(t) {
     { cid: 'goonA', side: 'B', successes: 5, hand: false, by: [], complete: true },
     { cid: 'idle', side: 'B', successes: '', hand: false, by: [] },
   ]);
-  t.eq('a row left empty is dropped; a hand-set list keeps only rows that stay, never itself', set.people.map(p => [p.cid, p.successes, p.by, p.complete]),
+  t.eq('a row left empty is dropped; a hand-set list keeps only rows shown, never itself', set.people.map(p => [p.cid, p.successes, p.by, p.complete]),
     [['tess', 0, ['goonA'], false], ['goonA', 5, null, false]]);
+  const unrolled = Surprise.fromRows(2, [{ cid: 'tess', side: 'A', successes: '', hand: true, by: ['goonA'] }, { cid: 'goonA', side: 'B', successes: '', hand: false, by: [] },
+    { cid: 'blank', side: 'A', successes: '', hand: true, by: [] }]);
+  t.eq('an ambush set by hand, nobody having rolled, is kept', unrolled.people.map(p => [p.cid, p.successes, p.by]), [['tess', null, ['goonA']]]);
+  t.ok('…and warned about', blocked(unrolled, 'tess', 'goonA') && !!Surprise.blocksDefence(unrolled, 'tess', 'goonA'));
   t.ok('the hand-set result wins over the successes (0 would be complete surprise)', blocked(set, 'tess', 'goonA') && !blocked(set, 'tess', 'bystander'));
   t.eq('clearing leaves nothing', Surprise.fromRows(2, []), { round: 2, people: [] });
 

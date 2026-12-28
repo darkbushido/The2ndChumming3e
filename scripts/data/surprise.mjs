@@ -99,17 +99,18 @@ export const Surprise = {
   },
 
   /**
-   * The GM's window: one row per combatant → the record. A row with no successes is left out. A row ticked "by hand" keeps its own
-   * list, limited to the rows that stay.
+   * The GM's window: one row per combatant → the record. A row ticked "by hand" keeps its own list, limited to the rows shown,
+   * and stays even with no successes: an ambush the GM ruled on without a test. Any other row with no successes is left out.
    */
   fromRows(round, rows) {
-    const kept = (rows ?? []).filter(r => r.successes !== '' && r.successes !== null && r.successes !== undefined && Number.isFinite(Number(r.successes)));
-    const ids = new Set(kept.map(r => r.cid));
+    const tested = r => r.successes !== '' && r.successes !== null && r.successes !== undefined && Number.isFinite(Number(r.successes));
+    const kept = (rows ?? []).filter(r => tested(r) || (r.hand && (r.complete || r.by?.length)));
+    const ids = new Set((rows ?? []).map(r => r.cid));
     return {
       round: Surprise.turnOf(round),
       people: kept.map(r => {
         const by = r.hand ? (r.by ?? []).filter(c => ids.has(c) && c !== r.cid) : null;
-        return { cid: r.cid, successes: Math.max(0, Math.trunc(Number(r.successes))), side: r.side ?? '', by, complete: !!r.hand && !!r.complete, done: !!r.done };
+        return { cid: r.cid, successes: tested(r) ? Math.max(0, Math.trunc(Number(r.successes))) : null, side: r.side ?? '', by, complete: !!r.hand && !!r.complete, done: !!r.done };
       }),
     };
   },

@@ -12477,6 +12477,11 @@ MUTANTS.push(
   },
   // ── Surprise, TODO 440 (SR3 p.109) ──
   {
+    id: 'surprise-hand-tick-lost', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'fromRows', needsOriginal: 'fromRowsOriginal',
+    was: 'a GM ticking "surprised by" for someone who had not rolled saw it dropped on Save',
+    impl(round, rows) { return this.fromRowsOriginal(round, (rows ?? []).filter(r => r.successes !== '' && r.successes != null)); },
+  },
+  {
     id: 'surprise-tie-lets-you-act', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'computed', needsOriginal: 'computedOriginal',
     was: 'Equal successes must not let either side act against the other',
     impl(rec, cid) { const r = this.computedOriginal(rec, cid); const me = this.person(rec, cid); return { ...r, by: r.by.filter(o => this.person(rec, o).successes > me.successes) }; },

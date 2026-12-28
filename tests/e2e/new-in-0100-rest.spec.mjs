@@ -1,0 +1,165 @@
+/**
+ * What the first two 0.10.0 specs left — TESTING.md §§243, 244, 250, 251, 258, 261: surprise with unlinked copies, a hidden token and the
+ * GM's window; typed initiative; a legal import; old contacts and items through the update; a generated Defragged host's IC.
+ */
+import { readFileSync } from 'node:fs';
+import { test, expect } from './fixtures.mjs';
+import { CHAT_LOG, SYSTEM, fireAndForget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs, selectTarget } from './foundry.mjs';
+
+const HERO = '__TEST Rest Hero', GOON = '__TEST Rest Goon';
+const flat = s => s.replace(/\s+/g, ' ').trim();
+const box = (page, re) => page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('.window-title', { hasText: re }) }).last();
+const press = loc => loc.evaluate(e => e.click());
+const recordNote = page => page.evaluate(() => { window.__notes = []; for (const k of ['info', 'warn', 'error']) { const was = ui.notifications[k]; ui.notifications[k] = function (m, o) { window.__notes.push(String(m)); return was.call(this, m, o); }; } });
+const attributes = { body: { base: 4 }, quickness: { base: 5 }, strength: { base: 4 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 } };
+const skill = (name, rating, more = {}) => ({ name, type: 'skill', system: { rating, linkedAttribute: 'intelligence', category: 'Active', ...more } });
+
+test.describe('the rest of 0.10.0', () => {
+  test.describe.configure({ timeout: 240_000 });
+  let created = [], combatId = null, was = null;
+  test.beforeEach(async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page;
+    for (const p of [gm, player2.page, player3.page]) p.setDefaultTimeout(20_000);
+    await closeDialogs(player2.page, player3.page, gm); await clearChatAll(gm); await sweepTestActors(gm); created = []; combatId = null;
+    was = await gm.evaluate(s => ({ gmApprovesTN: game.settings.get(s, 'gmApprovesTN'), matrixRuleset: game.settings.get(s, 'matrixRuleset') }), SYSTEM);
+  });
+  test.afterEach(async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page;
+    for (const p of [gm, player2.page]) await p.evaluate(s => game.settings.set(s, 'physicalDice', false), SYSTEM).catch(() => {});
+    await gm.evaluate(async ({ s, was, c }) => { for (const [k, v] of Object.entries(was ?? {})) if (game.settings.get(s, k) !== v) await game.settings.set(s, k, v); await game.combats.get(c)?.delete(); }, { s: SYSTEM, was, c: combatId });
+    await closeDialogs(player2.page, player3.page, gm); await deleteActors(gm, created); await sweepTestActors(gm); await clearChatAll(gm);
+  });
+  const make = async (gm, o) => { const a = await createTestActor(gm, { ownerUserName: null, system: { attributes }, ...o }); created.push(a.id); return a.id; };
+  const lastCard = (page, re) => page.locator(`${CHAT_LOG} .message`, { hasText: re }).last();
+
+  test('surprise: unlinked copies apart, a hidden token unnamed, the attack windows, the GM\'s own edits, a new round (SR3 p.109)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page;
+    await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM);
+    const hero = await make(gm, { name: HERO, ownerUserName: 'Player2', x: 1500, y: 1500, items: [skill('Pistols', 6, { linkedAttribute: 'quickness' }),
+      { name: 'Test Pistol', type: 'firearm', system: { damage: '9M', category: 'HPist', mode: 'SS', ammunition: '15(c)', loadedAmmoType: 'regular', loadedRounds: 15, ready: true } }] });
+    const goon = await make(gm, { name: GOON, type: 'npc', x: 1600, y: 1500 });
+    const set = await gm.evaluate(async ({ hero, goon }) => { const sc = canvas.scene, one = sc.tokens.find(t => t.actorId === goon); await one.update({ actorLink: false, name: '__TEST Goon A', disposition: -1 });
+      const [b, h] = await sc.createEmbeddedDocuments('Token', [['__TEST Goon B', false], ['__TEST Lurker', true]].map(([name, hidden], i) => { const o = one.toObject(); delete o._id; return { ...o, name, hidden, x: 1700 + i * 100, actorLink: false, disposition: -1 }; })).then(l => ['__TEST Goon B', '__TEST Lurker'].map(n => l.find(t => t.name === n)));
+      const me = sc.tokens.find(t => t.actorId === hero); await me.update({ disposition: 1 });
+      const c = await Combat.create({ scene: sc.id, active: true }); await c.createEmbeddedDocuments('Combatant', [me, one, b, h].map((t, i) => ({ actorId: t.actorId, tokenId: t.id, sceneId: sc.id, hidden: t.hidden, initiative: 24 - i })));
+      await c.startCombat(); return { id: c.id, me: me.id, a: one.id, b: b.id, h: h.id }; }, { hero, goon });
+    combatId = set.id; await page.waitForFunction(id => game.combat?.id === id && game.combat.combatants.size === 4, combatId);
+    const record = (tok, n) => gm.evaluate(async ({ tok, n }) => { const c = game.combat.combatants.find(x => x.tokenId === tok); await game.sr3e.SR3ESurprise.rolled({ actorId: c.actor.isToken ? c.actor.uuid : c.actor.id }, { successes: n }); }, { tok, n });
+    const tags = p => p.evaluate(() => Object.fromEntries([...ui.combat.element.querySelectorAll('[data-combatant-id]')].map(r => [game.combat.combatants.get(r.dataset.combatantId).name, r.querySelector('.sr3e-surprise-tag')?.textContent ?? ''])));
+    await record(set.me, 3); await record(set.a, 1);
+    await expect.poll(async () => { const t = await tags(gm); return [t['__TEST Goon A'], t['__TEST Goon B']]; }, 'only the token that rolled').toEqual([expect.stringMatching(/urprised/), '']);
+    await record(set.h, 5);
+    const said = flat(await lastCard(page, /Surprise — Combat Turn/).innerText()); expect(said, 'the hidden one is not named').not.toMatch(/Lurker/);
+
+    // The surprised hero shoots at someone he beat: no warning. Then the GM makes A the one who surprised him.
+    const shoot = async () => { await fireAndForget(page, `await game.actors.get('${hero}').items.getName('Test Pistol').rollWeapon();`); await selectTarget(page, '__TEST Goon A');
+      const d = box(page, /Weapon Roll Options|Called Shot|Roll Options/); await d.waitFor(); const text = flat(await d.innerText()); await closeDialogs(page); return text; };
+    const free = await shoot(); expect(free).not.toMatch(/surprised/i);
+    await gm.evaluate(() => { game.sr3e.SR3ESurprise.openWindow(game.combat); }); const w = box(gm, /Surprise — Combat Turn/); await w.waitFor();
+    const row = n => w.locator('.sr-su-row').filter({ has: gm.locator('legend', { hasText: n }) });
+    await row('Goon A').locator('.sr-su-hits').fill('9'); await row('Goon A').locator('.sr-su-hits').press('Tab');
+    await expect(row(HERO).locator('.sr-su-by:checked'), 'follows the figures: the lurker and now A').toHaveCount(2);
+    await row('Goon B').locator('.sr-su-by').first().check(); await expect(row('Goon B').locator('.sr-su-hand')).toBeChecked();
+    await press(w.locator('footer button').first()); await w.waitFor({ state: 'detached' });
+    await expect.poll(async () => { const t = await tags(page); return [!!t[HERO], !!t['__TEST Goon B']]; }).toEqual([true, true]);
+    const caught = await shoot(); expect(caught).toMatch(/surprised/i);
+    // The player's own End Turn passes his action.
+    await gm.evaluate(async t => { await game.combat.update({ turn: game.combat.turns.findIndex(x => x.tokenId === t) }); }, set.me);
+    await gm.evaluate(() => game.combat.nextTurn()); await expect.poll(async () => (await tags(page))[HERO]).toBe('');
+    await gm.evaluate(() => game.combat.nextRound()); await expect.poll(async () => Object.values(await tags(gm)).join(''), 'a new round').toBe('');
+  });
+
+  test('typed initiative from the tracker: one window for each of mine, Cancel leaves no score (TODO 439)', async ({ janitor }) => {
+    const gm = janitor.page, a = await make(gm, { name: HERO, x: 1500, y: 1500 }), b = await make(gm, { name: GOON, type: 'npc', x: 1600, y: 1500 });
+    combatId = await gm.evaluate(async ids => { await game.settings.set('The2ndChumming3e', 'physicalDice', true); const sc = canvas.scene, c = await Combat.create({ scene: sc.id, active: true });
+      await c.createEmbeddedDocuments('Combatant', ids.map(i => sc.tokens.find(t => t.actorId === i)).map(t => ({ actorId: t.actorId, tokenId: t.id, sceneId: sc.id }))); return c.id; }, [a, b]);
+    await fireAndForget(gm, 'await game.combat.rollInitiative(game.combat.combatants.map(c => c.id));');
+    const d = box(gm, /Initiative|Physical/i), titles = [];
+    for (const act of ['confirm', 'cancel']) { await d.waitFor(); titles.push(flat(await d.innerText()).slice(0, 160)); if (act === 'confirm') await d.locator('input[type="number"]').first().fill('14'); await press(d.locator(`button[data-action="${act}"]`)); await gm.waitForTimeout(700); }
+    await expect(d).toHaveCount(0);
+    const scores = await gm.evaluate(() => game.combat.combatants.map(c => c.initiative)); expect(scores.filter(s => s === null || s === undefined)).toHaveLength(1);
+  });
+
+  test('a legal export: nothing over a limit, what passed, the money left; the ratings as bought (TODO 437)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, fx = f => JSON.parse(readFileSync(new URL(`../fixtures/${f}`, import.meta.url), 'utf8'));
+    const json = { ...fx('nullsheen-full-export.json'), ...fx('creation-legal.json'), name: '', street_name: '__TEST Legal', raceBonuses: {} };
+    await gm.waitForFunction(() => /CreationCheck/.test(game.macros.getName('Import Nullsheen 3e Character json')?.command ?? ''), null, { timeout: 60_000 });
+    const run = async j => { await clearChatAll(gm); await fireAndForget(gm, 'await game.macros.getName(\'Import Nullsheen 3e Character json\').execute();'); const area = gm.locator('#sr3json'); await area.fill(JSON.stringify(j)); await press(gm.locator('.application.dialog').filter({ has: area }).getByRole('button', { name: /^import/i }));
+      const c = lastCard(gm, /Creation check/); await c.waitFor({ state: 'attached', timeout: 60_000 }); return flat(await c.innerText()); };
+    const said = await run(json);
+    expect(said).toMatch(/Nothing over a limit/i); expect(said).toMatch(/Attribute Points 27\/27/); expect(said).toMatch(/¥[^.]*left/);
+    expect(await player2.page.locator(`${CHAT_LOG} .message:visible`, { hasText: /Creation check/ }).count()).toBe(0);
+    const got = await gm.evaluate(() => { const a = game.actors.getName('__TEST Legal'); const n = x => a.items.find(i => i.type === 'skill' && i.name === x)?.system.rating; return [a.system.attributes.quickness.base, n('Pistols'), n('Submachine Guns')]; }); expect(got).toEqual([6, 6, 6]);
+    const played = await run({ ...json, street_name: '__TEST Played', karmaSpent: 25 }); expect(played).toMatch(/past creation/i); expect(played).not.toMatch(/Attribute Points/);
+  });
+
+  test('old contacts and old items through the update; a GM\'s figure kept; the second run writes nothing (LBB pp.46-54, MDF p.35)', async ({ janitor }) => {
+    const gm = janitor.page;
+    const r = await gm.evaluate(async () => {
+      const pack = game.packs.get('The2ndChumming3e.sr3e-mr-johnsons-contacts'), docOf = async n => pack.getDocument([...pack.index].find(e => e.name === n)._id);
+      const load = async (n, name) => { const o = (await docOf(n)).toObject(); const id = o._id; delete o._id; o._stats = { compendiumSource: `Compendium.${pack.collection}.Actor.${id}` }; return Actor.create({ ...o, name }); };
+      const ff = await load('Freedom Fighter', 'Freedom Fighter'), sv = await load('Street Vendor', 'Street Vendor'), kept = await load('Street Vendor', 'Street Vendor'), ids = [ff, sv, kept].map(a => a.id);
+      const now = [ff.system.attributes.quickness.value, ff.system.attributes.strength.value];
+      await ff.update({ 'system.attributes.quickness.base': 5 });
+      const pist = a => a.items.find(i => i.type === 'skill' && /^Pistol/.test(i.name));
+      await pist(sv).update({ name: 'Pistol' }); await pist(kept).update({ name: 'Pistol', 'system.rating': 4 });
+      const find = async (re, name) => { for (const p of game.packs.filter(x => re.test(x.collection))) { const e = [...p.index].find(i => i.name === name); if (e) { const o = (await p.getDocument(e._id)).toObject(); delete o._id; return o; } } throw new Error(name); };
+      const owner = await Actor.create({ name: '__TEST Old Owner', type: 'character' }); ids.push(owner.id);
+      const deck = await find(/mdf-cyberdecks/, 'Sony CTY-360'), hands = await find(/mm-cyberware/, 'Flex Hands'), night = await find(/mits-spells/, 'Nightvision');
+      const oldDeck = resp => { const d = foundry.utils.deepClone(deck); Object.assign(d.system.attributes.firewall, { base: 1, value: 1 }); Object.assign(d.system.attributes.response, { base: resp, value: resp }); return d; };
+      await owner.createEmbeddedDocuments('Item', [oldDeck(0), { ...oldDeck(9) }, { ...hands, system: { ...hands.system, cost: 0 } }, { ...night, system: { ...night.system, target: '6(R)', drain: '+1(M)' } }]);
+      await game.sr3e.SR3EMigrations.force(); const again = await game.sr3e.SR3EMigrations.force();
+      const it = n => owner.items.filter(i => i.name.startsWith(n));
+      return { ids, now, again, ff: [ff.system.attributes.quickness.value, ff.system.attributes.strength.value], sv: [pist(sv).name, pist(sv).system.rating], kept: [pist(kept).name, pist(kept).system.rating],
+        decks: it('Sony').map(d => [d.system.attributes.firewall.base, d.system.attributes.response.base]).sort((x, y) => x[1] - y[1]), hands: it('Flex')[0].system.cost, night: [it('Nightvision')[0].system.target, it('Nightvision')[0].system.drain] };
+    });
+    created.push(...r.ids);
+    expect(r.now).toEqual([5, 7]); expect(r.ff).toEqual([5, 7]); expect(r.sv).toEqual(['Pistols', 2]); expect(r.kept[1], 'raised by the GM').toBe(4);
+    expect(r.decks).toEqual([[0, 1], [0, 9]]); expect(r.hands).toBe(8000); expect(r.night).toEqual(['6(V)', '+1(L)']); expect(r.again).toBe(0);
+  });
+
+  test('a contact fires with the printed skill: no defaulting window (LBB p.52)', async ({ janitor }) => {
+    const gm = janitor.page; await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM);
+    await make(gm, { name: HERO, x: 1500, y: 1500 });
+    const id = await gm.evaluate(async () => { const pack = game.packs.get('The2ndChumming3e.sr3e-mr-johnsons-contacts'), o = (await pack.getDocument([...pack.index].find(e => e.name === 'Street Vendor')._id)).toObject(); delete o._id;
+      const a = await Actor.create({ ...o, name: '__TEST Vendor' }); await a.unsetFlag('The2ndChumming3e', 'isTemplate'); await a.createEmbeddedDocuments('Item', [{ name: 'Test Pistol', type: 'firearm', system: { damage: '9M', category: 'HPist', mode: 'SS', ammunition: '15(c)', loadedAmmoType: 'regular', loadedRounds: 15, ready: true } }]);
+      await a.items.getName('Test Pistol').update({ 'system.ready': true }); await canvas.scene.createEmbeddedDocuments('Token', [(await a.getTokenDocument({ x: 1600, y: 1500 })).toObject()]); return a.id; }); created.push(id);
+    await fireAndForget(gm, `await game.actors.get('${id}').items.getName('Test Pistol').rollWeapon();`); await selectTarget(gm, HERO);
+    const c = lastCard(gm, /Test Pistol/), seen = [];
+    await expect.poll(async () => { if (await c.count()) return true; const d = gm.locator('.application.dialog, dialog[open]').last(); if (await d.count()) { seen.push(flat(await d.locator('.window-title').innerText().catch(() => ''))); await press(d.locator('footer button').first()).catch(() => {}); } return false; }, { timeout: 30_000 }).toBe(true);
+    const said = flat(await c.innerText()); expect(seen.join()).not.toMatch(/Default/i); expect(said).toMatch(/Pistols/);
+  });
+
+  test('a generated Defragged host at System Rating 4: its IC hit at their own Rating (MDF pp.40-44)', async ({ janitor }) => {
+    const gm = janitor.page; await gm.evaluate(s => game.settings.set(s, 'matrixRuleset', 'defragged'), SYSTEM);
+    const r = await gm.evaluate(async () => { const { SR3EMatrixGenerator: M } = await import('/systems/The2ndChumming3e/scripts/SR3EMatrixGenerator.js'); const { host } = await M.create({ orthodox: false, name: '__TEST Gen Host', systemRating: 4, securityTierName: 'Orange', securityTierColor: '', securityTierThreshold: 3, mainframeSupport: true, memoryTotal: 4000, icCount: 6 });
+      const ic = game.actors.filter(a => a.type === 'ic' && a.system.activeHostId === host.id); return { ids: [host.id, ...ic.map(a => a.id)], ic: ic.map(a => [a.name, a.system.rating, a.system.damage, a.system.biofeedbackDamage]) }; });
+    created.push(...r.ids); expect(r.ic.length).toBeGreaterThan(0); for (const [n, rating, d] of r.ic) if (d) expect(d, n).toMatch(new RegExp(`^${rating}[LMSD]$`));
+  });
+
+  test('Chunky Salsa from the sidebar: each target resists its own Power on Impact armour; Stress on cosmetic bioware is one die (SR3 p.119, M&M p.126)', async ({ janitor }) => {
+    const gm = janitor.page, id = await make(gm, { name: HERO, x: 1500, y: 1500, items: [{ name: 'Test Jacket', type: 'armor', system: { ballistic: 5, impact: 3 } },
+      { name: 'Test Clean Skin', type: 'bioware', system: { biowareCategory: 'Cosmetic', grade: 'Basic' } }] });
+    const plain = await gm.evaluate(async ({ id, s }) => { const a = game.actors.get(id), i = a.items.getName('Test Clean Skin'); await a.items.getName('Test Jacket').setFlag(s, 'worn', true); const { SR3EStress: T } = await import('/systems/The2ndChumming3e/scripts/SR3EStress.js');
+      const roll = async () => { const n = game.messages.size; await T.apply(a, `item:${i.id}`, 2); return game.messages.contents.slice(n).map(m => m.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).join(' | '); };
+      const one = await roll(); await i.update({ 'system.grade': 'Cultured' }); return [one, await roll()]; }, { id, s: SYSTEM });
+    expect(plain[0]).toMatch(/\b1 di(e|ce)\b|\b1d/i); expect(plain[1]).toMatch(/\b4 dice\b|\b4d/i);
+
+    await clearChatAll(gm); await fireAndForget(gm, 'await game.sr3e.openChunkySalsa();'); const d = box(gm, /Chunky Salsa/); await d.waitFor(); await d.locator('#cs-power').fill('12'); await d.locator('#cs-level').selectOption('M');
+    await d.locator(`.cs-actor-toggle[data-id="${id}"]`).check(); await press(d.locator('footer button').first());
+    const c = lastCard(gm, /Chunky Salsa|Confined/); await c.waitFor({ state: 'attached' }); const said = flat(await c.innerText());
+    await press(c.locator('button', { hasText: /resist/i }).first()); const soak = lastCard(gm, /Rest Hero — Resist Damage/); await soak.waitFor({ state: 'attached' });
+    const got = { armour: await soak.locator('.sr-soak-armor-type').inputValue(), tn: Number(await soak.locator('.sr-soak-tn').inputValue()), text: flat(await soak.innerText()).slice(0, 200) };
+    expect(got.armour).toBe('impact'); expect(said).toMatch(new RegExp(`\\b${got.tn + 3}M`));
+  });
+
+  test('Spell Defense: Spell Pool stops at the Sorcery dice; shielding meets an elemental spell (SR3 p.183, MitS p.79)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page, magic = { ...attributes, charisma: { base: 6 }, intelligence: { base: 6 }, willpower: { base: 6 }, magic: { base: 6 } };
+    const id = await make(gm, { name: HERO, ownerUserName: 'Player2', x: 1500, y: 1500, system: { attributes: magic, magicType: 'Full Magician' }, items: [skill('Sorcery', 6, { linkedAttribute: 'willpower' })] });
+    await fireAndForget(page, `const a = game.actors.get('${id}'); await a.constructor.promptSpellDefenseFor(a);`); const d = box(page, /Declare Spell Defense/); await d.waitFor();
+    await recordNote(page); await d.locator('#sd-sor').fill('2'); await d.locator('#sd-spl').fill('5'); await press(d.locator('footer button').first());
+    await expect.poll(() => gm.evaluate(i => game.actors.get(i).system.spellDefensePool, id)).toBe(4); const notes = await page.evaluate(() => window.__notes); expect(notes.join(' ')).toMatch(/Spell Pool/);
+    await gm.evaluate(async i => { const a = game.actors.get(i); await a.update({ 'system.shieldingDice': 3, 'system.shieldingSubjects': [i], 'system.initiateGrade': 1 }); await a._postSoakCard({ targetActorId: i, stagedPower: 6, stagedLevel: 'M', isStun: false, rawDamage: '6M', elemental: true }); }, id);
+    const c = lastCard(gm, /Rest Hero — Resist Damage/); await c.waitFor({ state: 'attached' }); const said = flat(await c.innerText()); expect(said).toMatch(/Shielding \+3 dice/);
+  });
+});

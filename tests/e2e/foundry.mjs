@@ -413,7 +413,9 @@ export async function createTestActor(gmPage, {
   name, ownerUserName, system = {}, items = [], withToken = true, x = 1000, y = 1000,
   type = 'character',
 }) {
-  const res = await gmPage.evaluate(async ({ n, owner, sys, its, tok, tx, ty, ty2 }) => {
+  // Started here, its answer polled for: an awaited evaluate loses the reply now and then just after a login ("Resulting promise was
+  // garbage collected"), though the actor was made. Holding a reference to the promise did not help (2026-12-28).
+  await gmPage.evaluate(args => { window.__sr3eMade = null; (async ({ n, owner, sys, its, tok, tx, ty, ty2 }) => {
     if (!game.user.isGM) return { error: `${game.user.name} is not a GM — cannot create actors.` };
 
     const user = game.users.find(u => u.name === owner);
@@ -461,8 +463,9 @@ export async function createTestActor(gmPage, {
       astralPool: actor.system?.derived?.astralPool ?? null,
       skills: actor.items.filter(i => i.type === 'skill').map(i => i.name),
     };
-  }, { n: name, owner: ownerUserName, sys: system, its: items, tok: withToken, tx: x, ty: y, ty2: type });
+  })(args).then(r => { window.__sr3eMade = r; }, e => { window.__sr3eMade = { error: String(e?.stack ?? e) }; }); }, { n: name, owner: ownerUserName, sys: system, its: items, tok: withToken, tx: x, ty: y, ty2: type });
 
+  const res = await (await gmPage.waitForFunction(() => window.__sr3eMade, null, { timeout: 30_000, polling: 50 })).jsonValue();
   if (res.error) throw new Error(`createTestActor(${name}): ${res.error}`);
   if (withToken && !res.hasToken) {
     throw new Error(`createTestActor(${name}): no token was placed, so this actor cannot be `
