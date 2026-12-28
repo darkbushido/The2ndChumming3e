@@ -5877,3 +5877,14 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 6. Add **Bike Gyro-Stabilization Gear** to a 12,000¥ bike: 3,000¥.
 7. A **Rangefinder** on a gun with a top accessory warns that the top mount is taken.
 8. The world update: an old Net Rnds (Large) at 3,000¥ is 300¥, an old "Supplies 21" is *Savior Supplies*, and a price you typed yourself is unchanged.
+
+## 265. 🎯 Specialisations give their dice (bug fix, 2026-12-28, SR3 pp.82, 245; JS only, **reload all clients**)
+*A specialisation bought with Karma or added on the skill's sheet showed there and gave no dice; the Roll Skill window's controls changed nothing. `tests/e2e/new-in-0100-rest.spec.mjs` covers the boxes ticked below.*
+*A character with Pistols 6 (a gun you own at +1), Athletics 4 (Running +1), a blade skill with that blade at +3.*
+
+- [x] *(live 2026-12-28)* Fire the gun: the card reads *Pistols 6 (7)* with the specialisation's name. The blade's melee dice are its skill + 3.
+- [x] *(live 2026-12-28)* 🎲 on a skill: the window lists every specialisation with its dice; picking one changes the pool, and picking another skill starts again without one. The card names the one used.
+- [x] *(live 2026-12-28)* 🏃 Sprint rolls Running's dice; without Athletics its card says *defaulting to Body*.
+- [x] *(live 2026-12-28, the rating raised directly, not through Spend Karma)* Raise Pistols by one with Karma: the gun's total stays 7 (SR3 p.245). A specialisation picked from the skill sheet's own dropdown does the same.
+- [ ] *(seen live 2026-12-28: the Driving Test's window; the dice of a chase, a ward and the IVIS Test, read from the code. Not covered: Gunnery, Escape Artist)* A vehicle's Driving Test, a chase, a vehicle weapon's Gunnery, Escape Artist, a ward and the IVIS Test each add the matching specialisation at its own level.
+- [ ] In the Roll Skill window, a character with Enhanced Articulation: the category tick adds and removes its die.

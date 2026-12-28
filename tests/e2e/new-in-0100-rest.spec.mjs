@@ -192,4 +192,36 @@ test.describe('the rest of 0.10.0', () => {
       await game.sr3e.SR3EMigrations.force(); return { ids: out.map(a => a.id), now, got: out.map(a => [a.system.attributes.willpower.base, a.system.attributes.charisma.base]) }; });
     created.push(...r.ids); expect(r.now).toEqual([3, 2]); expect(r.got).toEqual([[3, 2], [2, 5]]);
   });
+
+  test('a specialisation bought with Karma gives its dice: the gun, the blade, Sprint, the skill window (SR3 pp.82, 245)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page; await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM);
+    const spec = (name, level) => ({ name, level });
+    const id = await make(gm, { name: HERO, ownerUserName: 'Player2', x: 1500, y: 1500, items: [skill('Pistols', 6, { linkedAttribute: 'quickness', specialisations: [spec('Test Pistol', 1), spec('Colt', 3)] }), skill('Athletics', 4, { linkedAttribute: 'body', specialisations: [spec('Running', 1)] }),
+      skill('Edged Weapons', 5, { linkedAttribute: 'strength', specialisations: [spec('Test Blade', 3)] }), { name: 'Test Blade', type: 'melee', system: { damage: '(STR)M', category: 'EDG', ready: true } },
+      { name: 'Test Pistol', type: 'firearm', system: { damage: '9M', category: 'HPist', mode: 'SS', ammunition: '15(c)', loadedAmmoType: 'regular', loadedRounds: 15, ready: true } }] });
+    await make(gm, { name: GOON, type: 'npc', x: 1600, y: 1500 }); await page.waitForFunction(i => game.actors.get(i)?.items.size === 5, id);
+    expect(await page.evaluate(i => { const a = game.actors.get(i), I = game.sr3e.SR3EItem; return [I._buildMeleePoolInfo(a, a.items.getName('Test Blade')).skillDice, I.maxAim(a, a.items.getName('Test Pistol'))]; }, id), 'the blade 5 + 3; aim half of 7').toEqual([8, 3]);
+    await fireAndForget(page, `await game.actors.get('${id}').items.getName('Test Pistol').rollWeapon();`); await selectTarget(page, GOON); const c = lastCard(page, /Test Pistol/);
+    await expect.poll(async () => { if (await c.count()) return true; const d = page.locator('.application.dialog, dialog[open]').last(); if (await d.count()) await press(d.locator('footer button').first()).catch(() => {}); return false; }, { timeout: 30_000 }).toBe(true);
+    expect(flat(await c.innerText())).toMatch(/Pistols 6 \(7\) — Test Pistol/);
+
+    await closeDialogs(page); await fireAndForget(page, `const a = game.actors.get('${id}'); await a.sheet.constructor._onRollSkill.call({ actor: a }, {}, { dataset: { itemId: a.items.getName('Pistols').id } });`); const d = box(page, /Roll Skill/); await d.waitFor(); const pool = () => d.locator('#sr-pool').inputValue();
+    expect([await d.locator('#sr-spec option').allInnerTexts(), await pool()]).toEqual([['No specialisation used', 'Test Pistol (+1 dice)', 'Colt (+3 dice)'], '6']);
+    await d.locator('#sr-spec').selectOption({ label: 'Colt (+3 dice)' }); expect(await pool()).toBe('9'); await d.locator('#sr-skill').selectOption({ label: 'Athletics' }).catch(async () => { await d.locator('#sr-skill').selectOption({ index: 0 }); });
+    expect([(await d.locator('#sr-spec option').allInnerTexts())[1], await pool()], 'another skill starts without').toEqual(['Running (+1 dice)', '4']);
+    await d.locator('#sr-spec').selectOption({ index: 1 }); await clearChatAll(gm); await press(d.locator('footer button').first()); const r = lastCard(page, /Athletics/); await r.waitFor({ state: 'attached' }); const said = flat(await r.innerText()); expect(said).toMatch(/4 \(5\) — Running/); expect(said).toMatch(/5 dice vs/);
+    const dice = await page.evaluate(async i => { const A = game.sr3e.SR3EActor, was = A.rollThen; let got = null; A.rollThen = (_a, p) => { got = p; }; await A.sprint(game.actors.get(i)); A.rollThen = was; return got; }, id); expect(dice, 'Athletics 4, Running +1').toBe(5);
+  });
+
+  test('…and at the wheel, in a chase, at a ward, for IVIS; a base raised with the specialisation left where it was (SR3 pp.82, 245)', async ({ janitor }) => {
+    const gm = janitor.page, id = await make(gm, { name: HERO, x: 1500, y: 1500, items: [skill('Car', 4, { linkedAttribute: 'reaction', specialisations: [{ name: 'Test Wagon', level: 1 }] }), skill('Sorcery', 5, { linkedAttribute: 'willpower', specialisations: [{ name: 'Astral Combat', level: 3 }] }),
+      skill('Small Unit Tactics', 3, { specialisations: [{ name: 'Vehicle Tactics', level: 1 }] }), skill('Pistols', 6, { linkedAttribute: 'quickness', specialisations: [{ name: 'Colt', level: 2 }] }), skill('Rifles', 4, { linkedAttribute: 'quickness', specialisation: 'Remington' })] });
+    const r = await gm.evaluate(async id => { const a = game.actors.get(id), at = f => import(`/systems/The2ndChumming3e/scripts/${f}`); const v = await Actor.create({ name: '__TEST Wagon', type: 'vehicle', system: { vehicleType: 'car', driverActorId: id } });
+      const ward = Object.values(await at('documents/SR3EWard.js')).find(x => x?._astralSkillInfo), miji = Object.values(await at('SR3EMIJI.js')).find(x => x?._smallUnitTactics), chase = Object.values(await at('SR3EVehicleChase.js')).find(x => x?.prototype?._driverSkillPool);
+      const dice = [ward._astralSkillInfo(a).skillDice, miji._smallUnitTactics(a).rating, chase.prototype._driverSkillPool.call({}, { driverActorId: id, vehicleActorId: v.id, chaseVehicleType: 'car' }).pool];
+      for (const n of ['Pistols', 'Rifles']) { const s = a.items.getName(n); await s.update({ 'system.rating': s.system.rating + 1 }); }
+      return { v: v.id, dice, raised: ['Pistols', 'Rifles'].map(n => { const s = a.items.getName(n).system; return [s.rating, s.specialisations.map(x => x.level)]; }) }; }, id); created.push(r.v);
+    expect(r.dice, 'Sorcery 5 + 3; Tactics 3 + 1; Car 4 + 1').toEqual([8, 4, 5]); expect(r.raised, 'the specialisation keeps its own rating').toEqual([[7, [1]], [5, [1]]]);
+    await fireAndForget(gm, `const v = game.actors.get('${r.v}'); await v.sheet.render({ force: true });`); const b = gm.locator('[data-action="rollDriving"], [data-action="drivingTest"]').first(); await b.waitFor({ state: 'attached' }); await press(b); const d = box(gm, /Driving Test/i); await d.waitFor(); expect(flat(await d.innerText())).toMatch(/Car 4 \+ 1 \(Test Wagon\)/);
+  });
 });

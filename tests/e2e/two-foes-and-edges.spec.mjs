@@ -37,7 +37,7 @@ test.describe('two opponents, and the Edges', () => {
       await expect(async () => { if (await d.isVisible()) await d.getByRole('button', { name: /confirm/i }).click(); expect(await w.isVisible(), JSON.stringify([await titles(page), await titles(gm)])).toBe(true); }).toPass({ timeout: 30_000, intervals: [500] });
       const out = { multi: Number(await w.locator('#gmm-multi').inputValue()), tn: Number(await w.locator('#gmm-atk-tn').inputValue()) };
       await w.locator('button').filter({ hasText: /set|confirm|roll/i }).last().click();
-      await page.waitForFunction(({ n, t }) => { const id = canvas.scene.tokens.find(x => x.name === t || x.actor?.name === t)?.id; return JSON.stringify(game.actors.getName(n).system.targetsThisPhase).includes(id); }, { n: ONE, t: whom });
+      await page.waitForFunction(({ n, t }) => { const id = canvas.scene?.tokens.find(x => x.name === t || x.actor?.name === t)?.id; return JSON.stringify(game.actors.getName(n).system.targetsThisPhase).includes(id ?? '-'); }, { n: ONE, t: whom });
       return out;
     };
     const first = await punch(A), second = await punch(B), again = await punch(A);

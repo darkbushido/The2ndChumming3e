@@ -6473,14 +6473,14 @@ _prepareCharacter(sys, attr) {
     const sk = actor.items.find(i => i.type === 'skill' && /athletics/i.test(i.system?.skillName || i.name));
     const rated = (Number(sk?.system?.rating) || 0) > 0;
     const body = actor.system.attributes?.body?.value ?? actor.system.attributes?.body?.base ?? 1;
-    const spec = rated && /running/i.test(String(sk.system.specialisation ?? ''));
-    const pool = Math.max(1, rated ? sk.system.rating + (spec ? 2 : 0) : body);
+    const spec = rated ? SkillRules.specBonus(sk.system, /running/i) : 0;
+    const pool = Math.max(1, rated ? sk.system.rating + spec : body);
     const tn = Movement.SPRINT_TN + (rated ? 0 : 4) + SR3EActor.woundTN(actor) + SR3EActor.standingTN(actor);
     game.sr3e.SR3EActionLedger?.begin(actor);
     await game.sr3e.SR3EActionLedger?.charge(actor, 'useSkill', 'Athletics (Running)');
     await SR3EActor.rollThen(actor, pool, tn, {
       label: `🏃 ${actor.name} — Athletics (Running), TN ${tn}${rated ? '' : ' (defaulting to Body)'}`,
-      followUp: { kind: 'sprint', ctx: { actorId: actorRef(actor), tn } },
+      followUp: { kind: 'sprint', ctx: { actorId: actorRef(actor), tn, how: rated ? '' : ' (defaulting to Body)' } },
     });
   }
 
@@ -6493,7 +6493,7 @@ _prepareCharacter(sys, attr) {
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="sr-roll-card">
-        <div class="sr-roll-header">🏃 ${actor.name} — Athletics (Running)</div>
+        <div class="sr-roll-header">🏃 ${actor.name} — Athletics (Running), TN ${ctx.tn}${ctx.how ?? ''}</div>
         <div class="sr-roll-result">${res?.successes ?? 0} success${res?.successes === 1 ? '' : 'es'} vs ${ctx.tn}:
           ${r.boost ? `Quickness +${r.boost} for this Combat Phase (${r.quickness}).` : 'no extra Quickness.'}
           Walk ${r.walk} m, run ${r.run} m a turn${passes > 1 ? ` — ${r.perPassWalk} / ${r.perPassRun} m a pass` : ''} (SR3 p.108).</div>

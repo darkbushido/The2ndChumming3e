@@ -1,3 +1,4 @@
+import { SkillRules } from '../data/skill-rules.mjs';
 import { actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
 import { Foci } from '../data/foci.mjs';
@@ -29,7 +30,7 @@ import { GrantedOwnership } from '../data/granted-ownership.mjs';
  */
 export class SR3EWard {
 
-  /** Sorcery (+2 if "Astral Combat" specialisation) — same lookup astral combat already uses. */
+  /** Sorcery (plus its "Astral Combat" specialisation) — same lookup astral combat already uses. */
   static _astralSkillInfo(actor) {
     const sorcery = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === 'sorcery');
     if (sorcery) {
@@ -37,8 +38,8 @@ export class SR3EWard {
       // import SR3EItem without recreating the circular dependency.
       const rating  = (sorcery.system.skillRating ?? sorcery.system.rating ?? 1)
         + (game.sr3e?.SR3EItem?._skillBonusDice?.(actor, sorcery) ?? 0);
-      const hasSpec = (sorcery.system.specialisation ?? '').toLowerCase() === 'astral combat';
-      return { skillName: hasSpec ? 'Sorcery (Astral Combat spec)' : 'Sorcery', skillDice: hasSpec ? rating + 2 : rating, isDefault: false };
+      const spec = SkillRules.specBonus(sorcery.system, /astral.?combat/i);
+      return { skillName: spec ? 'Sorcery (Astral Combat spec)' : 'Sorcery', skillDice: rating + spec, isDefault: false };
     }
     const wil = actor.system.attributes?.willpower?.base ?? 1;
     return { skillName: 'Sorcery (defaulting)', skillDice: Math.max(1, wil), isDefault: true };

@@ -1,3 +1,4 @@
+import { SkillRules } from '../data/skill-rules.mjs';
 import { vcrLevel, displayName } from '../data/item-rating.mjs';
 import { DroneNetwork } from '../data/drone-network.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
@@ -1197,13 +1198,12 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const skills   = droneRolls ? [] : driver.items.filter(i => i.type === 'skill');
 
     let matchedSkill     = null;
-    let useSpecialisation = false;
+    let spec              = null;
 
     for (const skill of skills) {
       if (VehicleTypes.drives(vType, skill.system.skillName || skill.name)) {
         matchedSkill = skill;
-        const spec = (skill.system.specialisation || '').toLowerCase();
-        if (spec && actor.name.toLowerCase().includes(spec)) useSpecialisation = true;
+        spec = SkillRules.specFor(skill.system, actor.name);
         break;
       }
     }
@@ -1217,10 +1217,10 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       poolLabel   = `Pilot ${pilotRating}${driver ? ` (RCD — ${driver.name} in the captain's chair)` : ' (drone on its own)'}`;
     } else if (matchedSkill) {
       const rating    = matchedSkill.system.rating ?? 1;
-      const specBonus = useSpecialisation ? 2 : 0;
+      const specBonus = spec?.level ?? 0;
       skillDice   = rating + specBonus;
       skillRating = rating;   // plain Vehicle Skill rating → the cap on Control Pool dice (p.44)
-      const specNote = useSpecialisation ? ` + spec (${matchedSkill.system.specialisation})` : '';
+      const specNote = spec ? ` + ${specBonus} (${spec.name})` : '';
       poolLabel = `${matchedSkill.system.skillName || matchedSkill.name} ${rating}${specNote}`;
     } else {
       // SR3 Default Table — let the user choose specialization / skill / attribute.

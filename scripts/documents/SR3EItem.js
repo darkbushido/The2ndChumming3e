@@ -111,7 +111,8 @@ export class SR3EItem extends Item {
     const attrValue = isLan ? 0 : (actor.system.attributes?.[attrKey]?.value ?? 0);
 
     let basePool = s.rating || 0;
-    if (s.specialisation && basePool > 0) basePool += 2;
+    const specLevel = SkillRules.specs(s)[0]?.level ?? 0;
+    if (basePool > 0) basePool += specLevel;
 
     s.dicePool        = basePool;
     // Category-derived (see _skillTypeOf) — a stored skillType of 'active' may just be
@@ -121,7 +122,7 @@ export class SR3EItem extends Item {
     s.defaultingPool  = s.canDefault ? Math.max(1, attrValue) : 0;
     s.skillRating     = s.rating || 0;
     s.attributeValue  = attrValue;
-    s.specializationBonus = (s.specialisation && s.rating > 0) ? 2 : 0;
+    s.specializationBonus = s.rating > 0 ? specLevel : 0;
   }
 
   /**
@@ -161,16 +162,17 @@ export class SR3EItem extends Item {
       // Caller-supplied pool — already includes any bonus dice (see
       // SR3EActorSheet._promptSkillRollOptions). Adding them again here would double-count.
       pool   = Math.max(1, options.pool);
-      label += s.specialisation
-        ? ` ${s.skillRating} (${s.skillRating + 2}) — ${s.specialisation}`
+      label += options.spec
+        ? ` ${s.skillRating} (${s.skillRating + options.spec.level}) — ${options.spec.name}`
         : ` (Rating ${s.skillRating} = ${pool} dice)`;
     } else {
       // Rolling the skill directly off the item: build the pool here, bonus dice included.
       const bonusDice = SR3EItem._skillBonusDice(actor, this);
       pool   = Math.max(1, (s.skillRating ?? 0) + bonusDice);
       const bonusNote = bonusDice ? ` +${bonusDice}` : '';
-      label += s.specialisation
-        ? ` ${s.skillRating}${bonusNote} (${s.skillRating + bonusDice + 2}) — ${s.specialisation}`
+      const spec = SkillRules.specs(s)[0];
+      label += spec
+        ? ` ${s.skillRating}${bonusNote} (${s.skillRating + bonusDice + spec.level}) — ${spec.name}`
         : ` (Rating ${s.skillRating}${bonusNote} = ${pool} dice)`;
     }
 
@@ -302,9 +304,8 @@ export class SR3EItem extends Item {
     const name  = weapon._getWeaponSkill();
     const skill = SR3EItem.weaponSkill(actor, name);
     const base  = skill?.system?.skillRating ?? 0;
-    const spec  = String(skill?.system?.specialisation ?? '').toLowerCase();
-    const applies = spec && weapon.name.toLowerCase().includes(spec);
-    return TakeAim.max(base, applies ? base + 2 : null);
+    const spec  = SkillRules.specFor(skill?.system, weapon.name);
+    return TakeAim.max(base, spec ? base + spec.level : null);
   }
 
   /** 🎯 Take Aim from the sheet (TODO 341): a Simple Action, held on the character until something ends it. */
@@ -813,13 +814,9 @@ export class SR3EItem extends Item {
     const isDefault = !skill;
     // Defaulting to Strength uses the FULL attribute (SR3); +4 TN and no combat pool.
     const basePool  = isDefault ? Math.max(1, str) : (skill.system.skillRating ?? skill.system.rating ?? 0);
-    let specBonus   = 0;
-    let specName    = '';
-    if (skill?.system?.specialisation &&
-        weapon?.name?.toLowerCase().includes(skill.system.specialisation.toLowerCase())) {
-      specBonus = 2;
-      specName  = skill.system.specialisation;
-    }
+    const spec      = SkillRules.specFor(skill?.system, weapon?.name);
+    const specBonus = spec?.level ?? 0;
+    const specName  = spec?.name ?? '';
     // Improved Ability / augmentation dice, keyed on the skill actually used — which for
     // unarmed may be a martial art rather than Unarmed Combat itself. Not added when
     // defaulting: there is no skill to have improved.
@@ -851,8 +848,7 @@ export class SR3EItem extends Item {
     const offName = TwoWeapon.offHandSkillName(second, info.requiredSkill).toLowerCase();
     const off     = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === offName);
     const rating  = off ? (off.system.skillRating ?? off.system.rating ?? 0) : 0;
-    const spec    = String(off?.system?.specialisation ?? '').toLowerCase();
-    const specDice = spec && second.name.toLowerCase().includes(spec) ? 2 : 0;
+    const specDice = SkillRules.specFor(off?.system, second.name)?.level ?? 0;
     return TwoWeapon.offHandDice({
       offSkill:    rating > 0 ? rating + specDice : null,
       offBonus:    off ? SR3EItem._skillBonusDice(actor, off) : 0,
@@ -1170,10 +1166,7 @@ export class SR3EItem extends Item {
     let pool = skill ? (skill.system.skillRating ?? 0) : Math.max(1, (actor.system.attributes?.strength?.value ?? 1));
 
     // Specialisation bonus
-    if (skill?.system?.specialisation &&
-        weapon.name?.toLowerCase().includes(skill.system.specialisation.toLowerCase())) {
-      pool += 2;
-    }
+    pool += SkillRules.specFor(skill?.system, weapon.name)?.level ?? 0;
 
     return Math.max(1, pool);
   }
@@ -1457,16 +1450,12 @@ export class SR3EItem extends Item {
       // Improved Ability / augmentation dice for this weapon's skill.
       const bonusDice  = SR3EItem._skillBonusDice(actor, skill);
       pool = (skill.system.skillRating || 0) + bonusDice;
-      const skillSpec  = skill.system.specialisation;
+      const spec       = SkillRules.specFor(skill.system, this.name);   // SR3 p.82
       const baseRating = skill.system.skillRating || 0;
       const bonusNote  = bonusDice ? ` +${bonusDice}` : '';
-      const specMatch  = skillSpec && (
-        this.name.toLowerCase() === skillSpec.toLowerCase() ||
-        this.name.toLowerCase().includes(skillSpec.toLowerCase())
-      );
-      if (specMatch) {
-        pool += 2;
-        label += ` (${skill.name} ${baseRating}${bonusNote} (${baseRating + bonusDice + 2}) — ${skillSpec})`;
+      if (spec) {
+        pool += spec.level;
+        label += ` (${skill.name} ${baseRating}${bonusNote} (${baseRating + bonusDice + spec.level}) — ${spec.name})`;
       } else {
         label += ` (${skill.name} ${baseRating}${bonusNote})`;
       }
@@ -1922,16 +1911,12 @@ export class SR3EItem extends Item {
     // Improved Ability / augmentation dice for this weapon's skill.
     const bonusDice  = SR3EItem._skillBonusDice(actor, skill);
     pool = (skill.system.skillRating || 0) + bonusDice;
-    const skillSpec  = skill.system.specialisation;
+    const spec       = SkillRules.specFor(skill.system, this.name);   // SR3 p.82
     const baseRating = skill.system.skillRating || 0;
     const bonusNote  = bonusDice ? ` +${bonusDice}` : '';
-    const specMatch  = skillSpec && (
-      this.name.toLowerCase() === skillSpec.toLowerCase() ||
-      this.name.toLowerCase().includes(skillSpec.toLowerCase())
-    );
-    if (specMatch) {
-      pool += 2;
-      label += ` (${skill.name} ${baseRating}${bonusNote} (${baseRating + bonusDice + 2}) — ${skillSpec})`;
+    if (spec) {
+      pool += spec.level;
+      label += ` (${skill.name} ${baseRating}${bonusNote} (${baseRating + bonusDice + spec.level}) — ${spec.name})`;
     } else {
       label += ` (${skill.name} ${baseRating}${bonusNote})`;
     }
@@ -2151,14 +2136,10 @@ export class SR3EItem extends Item {
         const bonusDice = SR3EItem._skillBonusDice(pilotActor, gunnery);
         const base = (gunnery.system.skillRating ?? gunnery.system.rating ?? 0) + bonusDice;
         const shown = `${gunnery.system.skillRating ?? gunnery.system.rating ?? 0}${bonusDice ? ` +${bonusDice}` : ''}`;
-        const spec  = gunnery.system.specialisation ?? '';
-        const specMatch = spec && (
-          this.name.toLowerCase().includes(spec.toLowerCase()) ||
-          (this.system.weaponType ?? '').toLowerCase().includes(spec.toLowerCase())
-        );
-        pool      = specMatch ? base + 2 : base;
-        poolLabel = specMatch
-          ? `${pilotActor.name} (${modeLabel}): Gunnery ${shown} (${pool}) — ${spec}`
+        const spec  = SkillRules.specFor(gunnery.system, this.name, this.system.weaponType);
+        pool      = base + (spec?.level ?? 0);
+        poolLabel = spec
+          ? `${pilotActor.name} (${modeLabel}): Gunnery ${shown} (${pool}) — ${spec.name}`
           : `${pilotActor.name} (${modeLabel}): Gunnery ${shown}`;
       } else {
         // SR3 Default Table — let the user choose specialization / skill / attribute for the pilot.

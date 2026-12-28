@@ -172,6 +172,6 @@ test.describe('bursts and broken guns', () => {
     await w.getByRole('button', { name: /cancel/i }).click();
     await expect(mine, 'Cancel hands it back').toBeEnabled({ timeout: 10_000 });
     btn = await shot('tires');
-    expect(await btn.count()).toBe(0);
+    await expect(btn).toHaveCount(0);
   });
 });

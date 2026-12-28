@@ -1,3 +1,4 @@
+import { SkillRules } from '../data/skill-rules.mjs';
 import {
   SR3E,
   SR3ESkills,
@@ -1343,9 +1344,9 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             <div class="skill-info-box">
               <strong>${getFullSkillName(currentCat, s.skillName)}</strong>
               <p>Dice Pool:
-                ${s.specialisation
-                  ? `<strong>${s.rating || 0} <span style="color:var(--sr-accent)">(${(s.rating || 0) + 2})</span></strong>
-                     <span style="font-size:11px;color:var(--sr-muted)"> base (with ${s.specialisation})</span>`
+                ${SkillRules.specs(s).length
+                  ? `<strong>${s.rating || 0} <span style="color:var(--sr-accent)">(${SkillRules.specs(s).map(sp => (s.rating || 0) + sp.level).join(', ')})</span></strong>
+                     <span style="font-size:11px;color:var(--sr-muted)"> base (with ${SkillRules.specs(s).map(sp => sp.name).join(', ')})</span>`
                   : `<strong>${s.rating || 0}</strong>`}
               </p>
               <p style="font-size:11px; color:var(--sr-muted);">

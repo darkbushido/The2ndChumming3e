@@ -68,7 +68,8 @@ in `tests/defaulting.test.mjs`: **Shotgun 5** → assault rifle rolls 5 dice + u
 **Edged Weapons 4 (Sword)** → rolls the specialization's rating, pool capped at ½ the base skill (2).
 
 - `SR3EItem.defaultTiers(actor, opts)` is the pure rule; the dialog only renders it. One option per
-  specialisation (`level` is the bonus, so rating = `base + level`).
+  specialisation (`level` is the bonus, so rating = `base + level`). ⚠ Read it only through `SkillRules.specs` / `specFor(system, name…)` /
+  `specBonus(system, /re/)`, never the old single string `specialisation` (`tests/skill-specs.test.mjs` ratchets it).
 - ½ rounds down. The dialog lists **all** active skills/specialisations plus every attribute — the GM judges relevance.
 - The TN modifier is baked into the TN at each call site (`tn + def.tnMod`).
 - **`poolCap` is the single gate on pool dice**: every flow clamps with `Math.min(available, def.poolCap)`;

@@ -12477,6 +12477,21 @@ MUTANTS.push(
   },
   // ── Surprise, TODO 440 (SR3 p.109) ──
   {
+    id: 'bought-specialisation-gives-no-dice', suite: 'skill-specs', module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules', method: 'specs',
+    was: 'a specialisation bought with Karma showed on the sheet and gave no dice to any gun, blade or vehicle',
+    impl(system) { return system?.specialisation ? [{ name: system.specialisation, level: 2 }] : []; },
+  },
+  {
+    id: 'skill-window-inline-handler', suite: 'dialog-wiring',
+    was: 'the Roll Skill window recomputed from an inline onchange, which Foundry strips: a specialisation picked there added no dice',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js', to: '<select id="sr-skill" class="skill-opts-select">', from: '<select id="sr-skill" class="skill-opts-select" onchange="recompute()">' },
+  },
+  {
+    id: 'gun-reads-the-old-specialisation', suite: 'skill-specs',
+    was: 'a gun read the old single specialisation at a flat +2',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'SkillRules.specFor(skill.system, this.name)', from: '(skill.system.specialisation ? { name: skill.system.specialisation, level: 2 } : null)' },
+  },
+  {
     id: 'ritual-failed-spell-held', suite: 'ritual-sorcery',
     was: 'a ritual whose Sorcery Test failed offered to hold the spell that never took',
     source: { file: 'scripts/SR3ERitual.js', to: '(works && clean.pool > 0 && R.holdable', from: '(clean.pool > 0 && R.holdable' },

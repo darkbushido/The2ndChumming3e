@@ -11,9 +11,10 @@
  * `DialogV2.wait({ render })` is per dialog (Foundry 14.365.0, `dialog.mjs:420-422`). All 18
  * remaining hook sites moved to it on 2026-09-13.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'dialog-wiring';
 
@@ -31,8 +32,10 @@ export async function run(t) {
   for (const p of files(ROOT)) {
     const rel = `scripts/${p.slice(ROOT.length).replace(/\\/g, '/')}`;
     // Comments stripped: several explain why a site is NOT a hook, naming it.
-    const src = readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    const src = readSource(rel).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     t.ok(`${rel}: no global renderDialogV2 hook`, !/Hooks\.(on|once)\(\s*['"]renderDialogV2['"]/.test(src));
+    // Foundry strips `onchange="…"` from a dialog's content: the Roll Skill window's controls did nothing until 2026-12-28.
+    t.ok(`${rel}: no inline handler in markup`, !/\son(change|input|click|keydown|submit|blur)=["']/.test(src));
 
     // Every `const wireX = (…) =>` is handed to a dialog's `render` option — a wiring function
     // that nothing calls would leave its dialog dead, which no other suite would notice.
@@ -42,5 +45,6 @@ export async function run(t) {
       wired++;
     }
   }
+  t.ok('the Roll Skill window listens for its own skill, specialisation and category', /dialog\.addEventListener\('render', \(\) => wireSkillRoll\(dialog\.element\)\)/.test(readSource('scripts/sheets/SR3EActorSheet.js')));
   t.ok(`the migrated dialogs are all found (${wired})`, wired >= 18);
 }

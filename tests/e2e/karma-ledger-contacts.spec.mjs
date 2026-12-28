@@ -99,8 +99,8 @@ test.describe('between runs', () => {
     const skill = () => page.evaluate(n => { const s = game.actors.getName(n).items.getName('Pistols'); return [s.id, s.system.rating, s.system.specialisations.map(x => x.level), game.actors.getName(n).system.karma]; }, ONE);
     let d = await open();
     expect(await line(d, 'attr:body')).toMatch(/16 → 17 above limit 11 — 3×/);
-    await d.getByRole('button', { name: /cancel/i }).click();
-    await gm.evaluate(n => game.actors.getName(n).update({ 'system.attributes.body.base': 17 }), ONE);
+    await d.getByRole('button', { name: /cancel/i }).click(); await d.waitFor({ state: 'detached' });      // the closing window is still found while it fades
+    await gm.evaluate(n => game.actors.getName(n).update({ 'system.attributes.body.base': 17 }), ONE); await page.waitForFunction(n => game.actors.getName(n).system.attributes.body.base === 17, ONE);
     d = await open();
     expect(await line(d, 'attr:body')).toMatch(/17 → 18 past max 17/);
     const [id] = await skill();

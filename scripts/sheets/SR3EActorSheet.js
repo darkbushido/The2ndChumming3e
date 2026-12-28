@@ -13,7 +13,7 @@ import { ContactLevels } from '../data/contacts.mjs';
 import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
 import { SkillDescriptions } from '../data/skill-descriptions.mjs';
-import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
+import { CHARGEN_SPEC_GAP, SkillRules } from '../data/skill-rules.mjs';
 import { itemRating, vcrLevel, displayName } from '../data/item-rating.mjs';
 import { CarriedLoad } from '../data/carried-load.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
@@ -6394,7 +6394,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       const catLbl = cat.dice
         ? `${cat.labels.join(' + ')} (+${cat.dice} die${cat.dice === 1 ? '' : 's'})`
         : '';
-      return `<option value="${sk.id}" data-pool="${pool}" data-spec="${s.specialisation ?? ''}" data-default="${s.rating ? '0' : '1'}" data-cat="${cat.dice}" data-cat-lbl="${catLbl}" data-cat-on="${cat.dice && catDefaultOn(sk) ? '1' : '0'}" data-qtn="${qtnFor(sk)}" data-perc="${percFor(sk)}" data-ras="${rasFor(sk)}"${sk.id === defaultId ? ' selected' : ''}>${sk.name}</option>`;
+      return `<option value="${sk.id}" data-pool="${pool}" data-specs="${foundry.utils.escapeHTML(JSON.stringify(SkillRules.specs(s)))}" data-default="${s.rating ? '0' : '1'}" data-cat="${cat.dice}" data-cat-lbl="${catLbl}" data-cat-on="${cat.dice && catDefaultOn(sk) ? '1' : '0'}" data-qtn="${qtnFor(sk)}" data-perc="${percFor(sk)}" data-ras="${rasFor(sk)}"${sk.id === defaultId ? ' selected' : ''}>${sk.name}</option>`;
     }).join('');
 
     const defSkill   = skills.find(sk => sk.id === defaultId) ?? skills[0];
@@ -6403,7 +6403,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const defPool    = defS.rating
       ? Math.max(1, (defS.rating ?? 0) + defForce)
       : Math.max(1, (defS.attributeValue ?? 3));   // defaulting: full attribute (+4 TN at roll)
-    const defSpec    = defS.specialisation ?? '';
+    const defSpecs   = SkillRules.specs(defS);
     const defCat     = catFor(defSkill);
     const defCatOn   = defCat.dice > 0 && catDefaultOn(defSkill);
     const defCatLbl  = defCat.dice
@@ -6416,76 +6416,75 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     // One recompute for all three controls. It used to be duplicated between the skill
     // dropdown and the specialisation tick, which is exactly how the category bonus would
     // have ended up in one and not the other.
-    const recompute = `
-      (function(){
-        const sel  = document.getElementById('sr-skill');
-        const opt  = sel.options[sel.selectedIndex];
-        const pool = parseInt(opt.dataset.pool);
-        const spec = opt.dataset.spec;
+    // ⚠ A listener, never an inline `onchange=`: Foundry strips those from a dialog's content, so no control here did anything (found 2026-12-28).
+    const recompute = root => {
+      const $ = id => root.querySelector(`#${id}`);
+      const sel  = $('sr-skill');
+      const opt  = sel.options[sel.selectedIndex];
+      const pool = parseInt(opt.dataset.pool);
+      const specs = JSON.parse(opt.dataset.specs);
 
-        const cb  = document.getElementById('sr-spec');
-        const lbl = document.getElementById('sr-spec-lbl');
-        cb.disabled = !spec;
-        if (!spec) { cb.checked = false; lbl.textContent = 'No specialisation'; }
-        else       { lbl.textContent = spec + ' (+2 dice)'; }
+      const ssel = $('sr-spec');
+      if (ssel.dataset.skill !== opt.value) {
+        ssel.replaceChildren(new Option(specs.length ? 'No specialisation used' : 'No specialisation', '0'));
+        specs.forEach(sp => ssel.add(new Option(sp.name + ' (+' + sp.level + ' dice)', sp.level)));
+        ssel.disabled = !specs.length;
+        ssel.dataset.skill = opt.value;
+      }
 
-        var catDice = 0;
-        const ccb = document.getElementById('sr-cat');
-        if (ccb) {
-          const avail = parseInt(opt.dataset.cat) || 0;
-          const clbl  = document.getElementById('sr-cat-lbl');
-          ccb.disabled = !avail;
-          if (!avail) { ccb.checked = false; clbl.textContent = 'No category bonus for this skill'; }
-          else {
-            clbl.textContent = opt.dataset.catLbl;
-            if (ccb.dataset.skill !== opt.value) ccb.checked = opt.dataset.catOn === '1';
-          }
-          ccb.dataset.skill = opt.value;
-          if (ccb.checked) catDice = avail;
+      let catDice = 0;
+      const ccb = $('sr-cat');
+      if (ccb) {
+        const avail = parseInt(opt.dataset.cat) || 0;
+        const clbl  = $('sr-cat-lbl');
+        ccb.disabled = !avail;
+        if (!avail) { ccb.checked = false; clbl.textContent = 'No category bonus for this skill'; }
+        else {
+          clbl.textContent = opt.dataset.catLbl;
+          if (ccb.dataset.skill !== opt.value) ccb.checked = opt.dataset.catOn === '1';
         }
+        ccb.dataset.skill = opt.value;
+        if (ccb.checked) catDice = avail;
+      }
 
-        document.getElementById('sr-pool').value = pool + (cb.checked ? 2 : 0) + catDice;
-        const note = document.getElementById('sr-default-note');
-        if (note) note.style.display = opt.dataset.default === '1' ? 'block' : 'none';
+      $('sr-pool').value = pool + (parseInt(ssel.value) || 0) + catDice;
+      const note = $('sr-default-note');
+      if (note) note.style.display = opt.dataset.default === '1' ? 'block' : 'none';
 
-        const tn = document.getElementById('sr-tn');
-        const prevQ = parseInt(tn.dataset.qtn) || 0, nextQ = parseInt(opt.dataset.qtn) || 0;
-        if (prevQ !== nextQ) { tn.value = (parseInt(tn.value) || 0) - prevQ + nextQ; tn.dataset.qtn = nextQ; }
-        const an = document.getElementById('sr-armor-note');
-        if (an) an.style.display = nextQ ? 'block' : 'none';
-        const prevP = parseInt(tn.dataset.perc) || 0, nextP = parseInt(opt.dataset.perc) || 0;
-        if (prevP !== nextP) { tn.value = (parseInt(tn.value) || 0) - prevP + nextP; tn.dataset.perc = nextP; }
-        const pn = document.getElementById('sr-perc-note');
-        if (pn) pn.style.display = nextP ? 'block' : 'none';
-        const prevR = parseInt(tn.dataset.ras) || 0, nextR = parseInt(opt.dataset.ras) || 0;
-        if (prevR !== nextR) { tn.value = (parseInt(tn.value) || 0) - prevR + nextR; tn.dataset.ras = nextR; }
-        const rn = document.getElementById('sr-ras-note');
-        if (rn) { rn.style.display = nextR ? 'block' : 'none'; rn.textContent = '🧠 Jacked in +' + nextR + ' (Matrix p.19, pre-applied)'; }
-      })()
-    `.replace(/\s+/g, ' ');
-
-    const onSkillChange = recompute;
-    const onSpecChange  = recompute;
+      const tn = $('sr-tn');
+      const prevQ = parseInt(tn.dataset.qtn) || 0, nextQ = parseInt(opt.dataset.qtn) || 0;
+      if (prevQ !== nextQ) { tn.value = (parseInt(tn.value) || 0) - prevQ + nextQ; tn.dataset.qtn = nextQ; }
+      const an = $('sr-armor-note');
+      if (an) an.style.display = nextQ ? 'block' : 'none';
+      const prevP = parseInt(tn.dataset.perc) || 0, nextP = parseInt(opt.dataset.perc) || 0;
+      if (prevP !== nextP) { tn.value = (parseInt(tn.value) || 0) - prevP + nextP; tn.dataset.perc = nextP; }
+      const pn = $('sr-perc-note');
+      if (pn) pn.style.display = nextP ? 'block' : 'none';
+      const prevR = parseInt(tn.dataset.ras) || 0, nextR = parseInt(opt.dataset.ras) || 0;
+      if (prevR !== nextR) { tn.value = (parseInt(tn.value) || 0) - prevR + nextR; tn.dataset.ras = nextR; }
+      const rn = $('sr-ras-note');
+      if (rn) { rn.style.display = nextR ? 'block' : 'none'; rn.textContent = '🧠 Jacked in +' + nextR + ' (Matrix p.19, pre-applied)'; }
+    };
+    const wireSkillRoll = root => { for (const id of ['sr-skill', 'sr-spec', 'sr-cat']) root.querySelector(`#${id}`)?.addEventListener('change', () => recompute(root)); };
 
     return new Promise(resolve => {
-      new foundry.applications.api.DialogV2({
+      const dialog = new foundry.applications.api.DialogV2({
         window: { title: 'Roll Skill' },
         content: `
           <div class="sr3e-skill-opts">
-            <select id="sr-skill" class="skill-opts-select" onchange="${onSkillChange}">
+            <select id="sr-skill" class="skill-opts-select">
               ${optionsHtml}
             </select>
             <div class="skill-opts-spec-row">
-              <input type="checkbox" id="sr-spec" ${defSpec ? '' : 'disabled'} onchange="${onSpecChange}"/>
-              <label id="sr-spec-lbl" for="sr-spec" class="${defSpec ? '' : 'skill-opts-muted'}">
-                ${defSpec ? defSpec + ' (+2 dice)' : 'No specialisation'}
-              </label>
+              <select id="sr-spec" class="skill-opts-select" data-skill="${defaultId}" title="A specialisation that covers this roll (SR3 p.82)" ${defSpecs.length ? '' : 'disabled'}>
+                <option value="0">${defSpecs.length ? 'No specialisation used' : 'No specialisation'}</option>
+                ${defSpecs.map(sp => `<option value="${sp.level}">${foundry.utils.escapeHTML(sp.name)} (+${sp.level} dice)</option>`).join('')}
+              </select>
             </div>
             ${anyCat ? `
             <div class="skill-opts-spec-row">
               <input type="checkbox" id="sr-cat" data-skill="${defaultId}"
-                     ${defCat.dice ? '' : 'disabled'} ${defCatOn ? 'checked' : ''}
-                     onchange="${recompute}"/>
+                     ${defCat.dice ? '' : 'disabled'} ${defCatOn ? 'checked' : ''}/>
               <label id="sr-cat-lbl" for="sr-cat" class="${defCat.dice ? '' : 'skill-opts-muted'}">
                 ${defCatLbl}
               </label>
@@ -6536,6 +6535,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                 })(),
                 pool:          poolEl ? Math.max(1, parseInt(poolEl.value) || 1) : defPool,
                 selectedSkillId,
+                // The specialisation picked, for the card's label; its dice are already in the pool.
+                spec:          SkillRules.specs(actor.items.get(selectedSkillId)?.system)[(html.querySelector('#sr-spec')?.selectedIndex ?? 0) - 1] ?? null,
                 physicalDice,
                 skipWoundMod:  true,
                 skipSustainMod: true,
@@ -6548,7 +6549,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             callback: () => resolve(null)
           }
         ]
-      }).render(true);
+      });
+      dialog.addEventListener('render', () => wireSkillRoll(dialog.element));
+      dialog.render(true);
     });
   }
 

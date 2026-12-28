@@ -834,7 +834,7 @@ Hooks.on('preUpdateItem', (document, changes) => {
   if (document.type !== 'skill') return;
   const rating = foundry.utils.getProperty(changes, 'system.rating');
   if (rating === undefined || foundry.utils.hasProperty(changes, 'system.specialisations')) return;
-  const next = SkillRules.specsAfterRatingChange(document.system.specialisations, document.system.rating, rating);
+  const next = SkillRules.specsAfterRatingChange(SkillRules.specs(document.system), document.system.rating, rating);
   if (next) foundry.utils.setProperty(changes, 'system.specialisations', next);
 });
 
@@ -1891,13 +1891,13 @@ async function _openEscapeArtistCalculator() {
       const actor   = actorId ? actorFrom(actorId) : null;
       const r       = RESTRAINTS[rIdx];
 
-      let pool = 0, hasSpec = false, isDefaulting = false;
+      let pool = 0, spec = 0, isDefaulting = false;
       if (actor) {
         actor.prepareDerivedData();
         const skill = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === 'athletics');
         if (skill) {
-          hasSpec = !!(skill.system.specialisation?.toLowerCase().includes('escape'));
-          pool    = skill.system.rating + (hasSpec ? 2 : 0);
+          spec = SkillRules.specBonus(skill.system, /escape/i);
+          pool = skill.system.rating + spec;
         } else {
           const body = actor.system.attributes?.body?.value ?? actor.system.attributes?.body?.base ?? 0;
           pool        = Math.max(1, body);   // defaulting: full attribute
@@ -1910,7 +1910,7 @@ async function _openEscapeArtistCalculator() {
 
       let poolLabel;
       if (isDefaulting)    poolLabel = `defaulting — choose at roll`;
-      else if (hasSpec)    poolLabel = `${pool} (Athletics +2 spec)`;
+      else if (spec)       poolLabel = `${pool} (Athletics +${spec} spec)`;
       else                 poolLabel = pool;
 
       el.querySelector('#ea-preview-pool').textContent = poolLabel;
@@ -1969,8 +1969,7 @@ async function _openEscapeArtistCalculator() {
           const skill = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === 'athletics');
           let pool, defaulting = false;
           if (skill) {
-            const hasSpec = !!(skill.system.specialisation?.toLowerCase().includes('escape'));
-            pool = skill.system.rating + (hasSpec ? 2 : 0);
+            pool = skill.system.rating + SkillRules.specBonus(skill.system, /escape/i);
           } else {
             const body = actor.system.attributes?.body?.value ?? actor.system.attributes?.body?.base ?? 0;
             pool = Math.max(1, body);   // defaulting: full attribute

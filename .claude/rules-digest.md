@@ -10,7 +10,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `chat-cards.md` f170ae64736c
 - `combat-resolution.md` 9e472d8a13af
 - `data-model.md` 7155f88aabf4
-- `dice-and-defaulting.md` 465b1261cba1
+- `dice-and-defaulting.md` 60a59042ae3d
 - `drugs-and-healing.md` 7d9e1de7f7ec
 - `electronic-warfare.md` efef37b93ca8
 - `essence-and-cyberware.md` 7aa5239234bf
@@ -60,7 +60,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 ## dice-and-defaulting
 - **Dice rolling — Rule of Six & Rule of One** — SR3 p.38-39, SR3 p.38, SR3 p.39 — tests/opposed-explosions.test.mjs, tests/interactive-explosions.test.mjs, scripts/data/open-test.mjs
 - **Typed (physical) dice · TODO 439** — *(no citation: not audited)* — scripts/data/roll-mode.mjs
-- **Defaulting (SR3 Default Table) — interactive** — SR3 p.84-85, SR3 p.85, SR3 p.84 — tests/defaulting.test.mjs
+- **Defaulting (SR3 Default Table) — interactive** — SR3 p.84-85, SR3 p.85, SR3 p.84 — tests/defaulting.test.mjs, tests/skill-specs.test.mjs
 
 ## drugs-and-healing
 - **Drugs — TODO 124** — MM p.105-110, MM p.108, MM p.109, MM p.109-110, MM p.110, MM p.119, SR3 p.169, MM p.122, MM p.107, MM p.106 — scripts/data/drug-rules.mjs, scripts/SR3EDrugs.js, tests/drug-wiring.test.mjs, tools/fix-mm-drugs.mjs, rawdata/MM-Drugs.json

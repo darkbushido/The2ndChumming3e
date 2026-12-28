@@ -1,3 +1,4 @@
+import { SkillRules } from './data/skill-rules.mjs';
 import { vcrLevel as vcrLevelOf } from './data/item-rating.mjs';
 import { CyberCapacity } from './data/cyber-capacity.mjs';
 import { Rigging } from './data/rigging.mjs';
@@ -657,11 +658,10 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
       const sName = (skill.system.skillName || skill.name || '').toLowerCase();
       if (keywords.some(kw => sName.includes(kw))) {
         const rating    = skill.system.rating ?? 1;
-        const spec      = (skill.system.specialisation || '').toLowerCase();
-        const specBonus = (spec && vehicle && vehicle.name.toLowerCase().includes(spec)) ? 2 : 0;
+        const specBonus = vehicle ? (SkillRules.specFor(skill.system, vehicle.name)?.level ?? 0) : 0;
         return {
           pool:  rating + specBonus,
-          label: `${skill.system.skillName || skill.name} ${rating}${specBonus ? ' +spec' : ''}`,
+          label: `${skill.system.skillName || skill.name} ${rating}${specBonus ? ` +${specBonus} spec` : ''}`,
         };
       }
     }

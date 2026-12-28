@@ -77,15 +77,32 @@ export function parseSpecialisations(text, base) {
 
 export class SkillRules {
   /**
-   * The bonus dice a matching specialisation adds · SR3 p.82. `specialisations` [{name, level}] is the
-   * store (level = bonus over the base); the old single string `specialisation` is worth its chargen gap.
-   * `re` matches the specialisation's name. 0 when the skill has no such specialisation.
+   * A skill's specialisations as `[{ name, level }]`, `level` the bonus over the base (SR3 p.82). `specialisations` is the store;
+   * the old single string `specialisation` counts at its chargen gap only while the list does not already name it (a contact keeps
+   * the book's text there, "Magic 6, Hardware 9", beside the parsed list).
    */
+  static specs(system) {
+    const list = (Array.isArray(system?.specialisations) ? system.specialisations : [])
+      .map(sp => ({ name: String(sp?.name ?? '').trim(), level: Math.max(0, Number(sp?.level) || 0) })).filter(sp => sp.name);
+    const old = String(system?.specialisation ?? '').trim();
+    if (old && !list.some(sp => old.toLowerCase().includes(sp.name.toLowerCase()))) list.push({ name: old, level: CHARGEN_SPEC_GAP });
+    return list;
+  }
+
+  /** The best of them `test(name)` accepts, `{ name, level }`, or null when none does or the base has caught up. */
+  static bestSpec(system, test) {
+    return SkillRules.specs(system).filter(sp => sp.level > 0 && test(sp.name)).sort((a, b) => b.level - a.level)[0] ?? null;
+  }
+
+  /** The one that covers this weapon or vehicle: its name is part of one of `texts` ("Ares Predator" in "Ares Predator III"). */
+  static specFor(system, ...texts) {
+    const hay = texts.map(t => String(t ?? '').toLowerCase());
+    return SkillRules.bestSpec(system, name => hay.some(t => t.includes(name.toLowerCase())));
+  }
+
+  /** The bonus dice of the specialisation whose name matches `re`; 0 without one. */
   static specBonus(system, re) {
-    const list = Array.isArray(system?.specialisations) ? system.specialisations : [];
-    const hit = list.filter(sp => re.test(String(sp?.name ?? '').trim()));
-    if (hit.length) return Math.max(...hit.map(sp => Math.max(0, Number(sp?.level) || 0)));
-    return re.test(String(system?.specialisation ?? '').trim()) ? CHARGEN_SPEC_GAP : 0;
+    return SkillRules.bestSpec(system, name => re.test(name))?.level ?? 0;
   }
 
   /**

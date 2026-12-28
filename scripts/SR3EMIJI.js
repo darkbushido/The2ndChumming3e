@@ -16,7 +16,7 @@
 // ⚠ The only import in this file, which otherwise reaches everything through the `game.sr3e`
 // runtime registry to avoid cycles. `ItemDataModels` depends on nothing here, so a direct
 // import is safe — and the alternative was a third copy of SR3 p.57's chargen gap.
-import { CHARGEN_SPEC_GAP } from './data/skill-rules.mjs';
+import { CHARGEN_SPEC_GAP, SkillRules } from './data/skill-rules.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { vehicleStat } from './data/vehicle-mods.mjs';
 
@@ -608,11 +608,10 @@ export class SR3EMIJI {
     const skill = actor?.items.find(i => {
       if (i.type !== 'skill') return false;
       const n = (i.system.skillName || i.name || '').toLowerCase();
-      const s = (i.system.specialisation || '').toLowerCase();
-      return n.includes('small unit tactics') || n.includes('vehicle tactics') || s.includes('vehicle tactics');
+      return n.includes('small unit tactics') || n.includes('vehicle tactics') || SkillRules.specBonus(i.system, /vehicle tactics/i) > 0;
     });
     return skill
-      ? { rating: skill.system.rating ?? 0, name: skill.system.skillName || skill.name }
+      ? { rating: (skill.system.rating ?? 0) + SkillRules.specBonus(skill.system, /vehicle tactics/i), name: skill.system.skillName || skill.name }
       : { rating: 0, name: 'Small Unit Tactics — none' };
   }
 

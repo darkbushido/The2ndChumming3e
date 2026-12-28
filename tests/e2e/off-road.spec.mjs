@@ -70,7 +70,7 @@ test.describe('off-road', () => {
       const c = titled(gm, /💥 Collision/);
       await c.waitFor({ state: 'visible', timeout: 15_000 });
       await c.locator('#cl-kmh').fill('108');       // 90 metres a Combat Turn
-      await c.locator(`input[name="cl-how"][value="${how}"]`).check();
+      await c.locator(`input[name="cl-how"][value="${how}"]`).evaluate(e => e.click());
       await c.locator('input[name="cl-kind"][value="barrier"]').check();
       await c.getByRole('button', { name: /roll the test/i }).click();
       d = titled(gm, re);
