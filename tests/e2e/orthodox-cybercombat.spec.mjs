@@ -41,7 +41,7 @@ test.describe('Orthodox cybercombat', () => {
   /** The system rolls with Math.random (`_rollWave`), so it is fixed for the length of a wave and nothing else in Foundry sees it. */
   const dice = face => Promise.all(pages.map(p => p.evaluate(f => {
     const proto = game.sr3e.SR3EActor.prototype; globalThis.__trueWave ??= proto._rollWave;
-    proto._rollWave = f ? function (...a) { const was = Math.random; Math.random = () => (f - 0.5) / 6; try { return __trueWave.apply(this, a); } finally { Math.random = was; } } : __trueWave;
+    proto._rollWave = f ? function (...a) { const was = Math.random; Math.random = () => (f - 0.5) / 6; try { return globalThis.__trueWave.apply(this, a); } finally { Math.random = was; } } : globalThis.__trueWave;
   }, face)));
   const cardLoc = (p, re) => p.locator(`${CHAT_LOG} .message`, { hasText: re }).last();
   const card = async (p, re) => { const c = cardLoc(p, re); await c.waitFor({ state: 'attached' }); return flat(await c.innerText()); };
