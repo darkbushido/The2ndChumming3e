@@ -1349,9 +1349,8 @@ ruling beside what the book prints (book, page, the difference), and the maintai
   calls `diverges` with a ruling in the note (`audit/rules-ledger-0.10.0.json`).
 - **Known in the gear:** the Firing Mode Table rows (about 17), cyber-melee weapons at 0¥ (about 17), Gas Vent I at 250¥, per-round prices
   rounded to whole nuyen, the Defragged Attack multiplier.
-- **Which skill fires a machine pistol:** the system uses Submachine Guns. The book never says (SR3 p.86, p.278; CC p.18), but its own Combat
-  Decker carries a Ceska Black Scorpion with Pistols 5 and no Submachine Guns skill (SR3 p.326), so that sample defaults here.
 - **Already changed on a second look:** imaging scopes and the Rangefinder are top mount only (SR3 p.280, CC p.33; were top or under).
+  Machine pistols are fired with Pistols, not Submachine Guns (SR3 p.86; the two sample characters who carry one have only Pistols, SR3 p.326 and LBB p.44).
 
 **Done when:** every ruling is in one table with the book's wording in our own words, the page and the difference, and the maintainer has marked
 each one keep or change. A "ruled" verdict for the ledger, so kept rulings stop counting as differences, is worth deciding then.

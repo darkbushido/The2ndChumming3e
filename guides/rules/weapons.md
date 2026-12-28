@@ -37,8 +37,8 @@ firearm has a digital ammo counter *(SR3 p.276)*.
 
 | Weapons | Skill |
 | :--- | :--- |
-| Hold-out, light and heavy pistols; tasers | Pistols |
-| Machine pistols and SMGs | Submachine Guns |
+| Hold-out, light, heavy and machine pistols; tasers | Pistols |
+| Submachine guns | Submachine Guns |
 | Sport and sniper rifles | Rifles |
 | Assault rifles | Assault Rifles |
 | Shotguns | Shotguns |

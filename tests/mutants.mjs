@@ -12801,6 +12801,12 @@ MUTANTS.push(
     impl: rating => Math.max(0, Math.trunc(Number(rating) || 0)),
   },
   {
+    id: 'machine-pistol-fired-as-smg', suite: 'roomsweeper',
+    ...ITEM, method: 'weaponSkillFor',
+    was: 'a machine pistol asked for Submachine Guns, so the book\'s own Combat Decker (Pistols 5) defaulted with his own gun (SR3 pp.86, 326)',
+    impl: function (code, type) { return code === 'MaPist' ? 'Submachine Guns' : this.WEAPON_SKILL_MAP[code]?.skill ?? (type === 'thrown' ? 'Throwing Weapons' : 'Firearms'); },
+  },
+  {
     id: 'import-specialized-base-not-lowered', suite: 'creation-check', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'baseRating',
     was: 'a specialized skill came in at the points bought, so 2 points read 2 (4) and not 1 (3) (SR3 p.57)',
     impl: (cj, bought) => bought,

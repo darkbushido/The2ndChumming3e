@@ -31,7 +31,3 @@ Only things the maintainer has to do, look at or decide. Everything else is a te
   matter of taste.*
 - [ ] **Weapon pictures** (TODO 300): run the picture batch on your graphics card. *Only you: your GPU.*
 - [ ] **A printed character sheet** (TODO 355): print one on paper and say whether it reads well. *Only you: your printer.*
-
-## Decisions
-
-- [ ] **Which skill fires a machine pistol?** Submachine Guns only, as now, or the better of that and Pistols. *Only you: the book does not say.*

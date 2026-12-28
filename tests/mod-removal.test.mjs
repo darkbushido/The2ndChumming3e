@@ -36,6 +36,7 @@ export async function run(t) {
   t.is('a player character doing it: nothing', ModRemoval.labour(0, 24), 0);
   t.eq('the B/R skill follows the gun', ['HPist', 'SMG', 'AsRf', 'Snip', 'ShtG', 'LMG', 'xyz'].map(c => ModRemoval.skillFor({ system: { category: c } })),
     ['Pistols B/R', 'Submachine Guns B/R', 'Assault Rifles B/R', 'Rifles B/R', 'Shotguns B/R', 'Heavy Weapons B/R', '']);
+  t.is('a machine pistol is worked on with Pistols B/R, as it is fired with Pistols', ModRemoval.skillFor({ system: { category: 'MaPist' } }), 'Pistols B/R');
   t.eq('a failed removal\'s record is read off the gun', ModRemoval.needsRepair({ flags: { The2ndChumming3e: { needsRepair: { reason: 'Barrel destroyed' } } } }), { reason: 'Barrel destroyed' });
   t.is('…no record: null', ModRemoval.needsRepair({ flags: {} }), null);
 

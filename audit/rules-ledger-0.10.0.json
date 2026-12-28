@@ -131378,7 +131378,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5413,
+          "line": 5391,
           "snippet": "static parseDrainFormula(drainStr, force, damageLevel = null) {"
         }
       ],
@@ -131474,7 +131474,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5958,
+          "line": 5936,
           "snippet": "if (learnedForce) force = Math.min(force, learnedForce);"
         }
       ],
@@ -131527,7 +131527,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5461,
+          "line": 5443,
           "snippet": "return { tn: Math.max(2, halfF + powerMod + abovePower), level };"
         }
       ]
@@ -137071,7 +137071,7 @@
       "code": [
         {
           "file": "scripts/data/creation-check.mjs",
-          "line": 298,
+          "line": 310,
           "snippet": "'an adept, who gets no Spell Points'"
         }
       ],
@@ -138811,7 +138811,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 3641,
+          "line": 3619,
           "snippet": "const killingHands = (html.querySelector('#sr-killinghands-cs')?.checked && khLevel)"
         }
       ]
@@ -138848,7 +138848,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 3641,
+          "line": 3619,
           "snippet": "const killingHands = (html.querySelector('#sr-killinghands-cs')?.checked && khLevel)"
         }
       ],
@@ -140415,7 +140415,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5812,
+          "line": 5790,
           "snippet": "async rollSpell(options = {}) {"
         }
       ]
@@ -140530,7 +140530,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5551,
+          "line": 5529,
           "snippet": "static _parseSpellTarget(spellTarget, targetActor, force, spellType, c"
         }
       ],
@@ -140615,7 +140615,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5959,
+          "line": 5937,
           "snippet": "gmRolls = !!dialog.element.querySelector('#spell-gmroll')?.checked;"
         }
       ],
@@ -140686,7 +140686,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5812,
+          "line": 5790,
           "snippet": "async rollSpell(options = {}) {"
         }
       ]
@@ -140750,7 +140750,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5860,
+          "line": 5838,
           "snippet": "// Step 1: Choose Force (+ Damage Level, + area radius for AoE spells)"
         }
       ]
@@ -140776,7 +140776,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5985,
+          "line": 5963,
           "snippet": "// Step 2: Select target(s)"
         }
       ]
@@ -140802,7 +140802,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6221,
+          "line": 6200,
           "snippet": "const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice + aidRoll.dice);"
         }
       ]
@@ -140918,7 +140918,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5860,
+          "line": 5838,
           "snippet": "// Step 1: Choose Force (+ Damage Level, + area radius for AoE spells)"
         }
       ]
@@ -140944,7 +140944,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5860,
+          "line": 5838,
           "snippet": "// Step 1: Choose Force (+ Damage Level, + area radius for AoE spells)"
         }
       ]
@@ -140976,7 +140976,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5958,
+          "line": 5936,
           "snippet": "if (learnedForce) force = Math.min(force, learnedForce);"
         }
       ]
@@ -141002,7 +141002,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5960,
+          "line": 5938,
           "snippet": "if (isCombat) damageLevel = dialog.element.querySelector('#spell-damage')?.value || defaultLevel;"
         }
       ]
@@ -141117,12 +141117,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6427,
+          "line": 6408,
           "snippet": "static spellAreaRadius(magic, withheld = 0, mode = 'widen') {"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6441,
+          "line": 6422,
           "snippet": "static _actorsInRadius(center, radiusM, _caster) {"
         }
       ],
@@ -141149,7 +141149,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5985,
+          "line": 5963,
           "snippet": "// Step 2: Select target(s)"
         }
       ]
@@ -141295,7 +141295,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6221,
+          "line": 6200,
           "snippet": "const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice + aidRoll.dice);"
         }
       ]
@@ -141321,7 +141321,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6221,
+          "line": 6200,
           "snippet": "const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice + aidRoll.dice);"
         }
       ]
@@ -141486,7 +141486,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5551,
+          "line": 5529,
           "snippet": "static _parseSpellTarget(spellTarget, targetActor, force, spellType, c"
         }
       ]
@@ -141763,12 +141763,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5490,
+          "line": 5468,
           "snippet": "return !/^\\s*(T|P\\b)/i.test(String(range ?? ''));"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6142,
+          "line": 6121,
           "snippet": "if (SR3EItem.spellTakesGMWindow(castRange) || isFling || isClout) {"
         }
       ],
@@ -141942,7 +141942,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6107,
+          "line": 6085,
           "snippet": "let targetTNs = SpellPerTarget.map(targetActors,"
         }
       ],
@@ -142049,7 +142049,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6076,
+          "line": 6054,
           "snippet": "if (WillingTarget.canBeWilling(this.system.category) && !isFling && !isClout && targetActors.length) {"
         }
       ],
@@ -142469,7 +142469,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1301,
+          "line": 1295,
           "snippet": "static stageDamage(base, netSuccesses, opts = {}) {"
         }
       ]
@@ -142495,7 +142495,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6086,
+          "line": 6064,
           "snippet": "//   Net successes (caster − resister) stage the base damage. No soak."
         }
       ]
@@ -142527,7 +142527,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6086,
+          "line": 6064,
           "snippet": "//   Net successes (caster − resister) stage the base damage. No soak."
         }
       ]
@@ -142602,7 +142602,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5371,
+          "line": 5353,
           "snippet": "static spellDealsStun(spell) {"
         },
         {
@@ -142671,7 +142671,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5371,
+          "line": 5353,
           "snippet": "static spellDealsStun(spell) {"
         },
         {
@@ -142703,7 +142703,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5509,
+          "line": 5491,
           "snippet": "static isElementalSpell(category) {"
         }
       ],
@@ -142730,7 +142730,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5509,
+          "line": 5491,
           "snippet": "static isElementalSpell(category) {"
         }
       ]
@@ -142761,7 +142761,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5551,
+          "line": 5529,
           "snippet": "static _parseSpellTarget(spellTarget, targetActor, force, spellType, c"
         }
       ]
@@ -142930,7 +142930,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6234,
+          "line": 6213,
           "snippet": "const damageBase = flingDamage ? flingDamage.base : { power: force, level, isStun };"
         }
       ],
@@ -143009,7 +143009,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5409,
+          "line": 5391,
           "snippet": "static parseDrainFormula(drainStr, force, damageLevel = null) {"
         }
       ]
@@ -143035,7 +143035,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5409,
+          "line": 5391,
           "snippet": "static parseDrainFormula(drainStr, force, damageLevel = null) {"
         }
       ]
@@ -143061,7 +143061,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5448,
+          "line": 5430,
           "snippet": "// --- Modifier model: Power mod is OUTSIDE brackets, Level mod is INSIDE brackets. ---"
         }
       ]
@@ -143087,7 +143087,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5448,
+          "line": 5430,
           "snippet": "// --- Modifier model: Power mod is OUTSIDE brackets, Level mod is INSIDE brackets. ---"
         }
       ]
@@ -143113,12 +143113,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5423,
+          "line": 5405,
           "snippet": "const shiftLevel = (mod) => {"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5427,
+          "line": 5409,
           "snippet": "abovePower = Math.max(0, raw - 3) * 2;"
         }
       ],
@@ -143169,7 +143169,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5461,
+          "line": 5443,
           "snippet": "return { tn: Math.max(2, halfF + powerMod + abovePower), level };"
         }
       ]
@@ -143432,7 +143432,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5980,
+          "line": 5958,
           "snippet": "const drainIsPhysical = game.sr3e.SR3EActor.drainIsPhysical(drainForce, actor.system.attributes,"
         },
         {
@@ -144270,7 +144270,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6221,
+          "line": 6200,
           "snippet": "const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice + aidRoll.dice);"
         }
       ]
@@ -144296,7 +144296,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5985,
+          "line": 5963,
           "snippet": "// Step 2: Select target(s)"
         }
       ]
@@ -144390,7 +144390,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5371,
+          "line": 5353,
           "snippet": "static spellDealsStun(spell) {"
         }
       ],
@@ -144417,7 +144417,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5461,
+          "line": 5443,
           "snippet": "return { tn: Math.max(2, halfF + powerMod + abovePower), level };"
         }
       ]
@@ -144667,7 +144667,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5551,
+          "line": 5529,
           "snippet": "static _parseSpellTarget(spellTarget, targetActor, force, spellType, c"
         },
         {
@@ -144746,7 +144746,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5413,
+          "line": 5395,
           "snippet": "const halfF  = Math.floor(F / 2);"
         }
       ]
@@ -144778,7 +144778,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6427,
+          "line": 6408,
           "snippet": "static spellAreaRadius(magic, withheld = 0, mode = 'widen') {"
         }
       ],
@@ -144811,7 +144811,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5427,
+          "line": 5409,
           "snippet": "abovePower = Math.max(0, raw - 3) * 2;"
         }
       ]
@@ -144837,12 +144837,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5413,
+          "line": 5395,
           "snippet": "const halfF  = Math.floor(F / 2);"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5427,
+          "line": 5409,
           "snippet": "abovePower = Math.max(0, raw - 3) * 2;"
         }
       ],
@@ -146161,22 +146161,22 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5960,
+          "line": 5938,
           "snippet": "if (isCombat) damageLevel = dialog.element.querySelector('#spell-damage')?.value || defaultLevel;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 6086,
+          "line": 6064,
           "snippet": "//   Net successes (caster − resister) stage the base damage. No soak."
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5375,
+          "line": 5353,
           "snippet": "static spellDealsStun(spell) {"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5375,
+          "line": 5353,
           "snippet": "static spellDealsStun(spell) {"
         }
       ]
@@ -147235,7 +147235,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5485,
+          "line": 5467,
           "snippet": "static spellTakesGMWindow(range) {"
         }
       ],
@@ -148638,7 +148638,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5509,
+          "line": 5491,
           "snippet": "static isElementalSpell(category) {"
         },
         {
@@ -149322,12 +149322,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5855,
+          "line": 5833,
           "snippet": "const learnedForce = Number(this.system.force) > 0 ? Number(this.system.force) : null;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5907,
+          "line": 5885,
           "snippet": "learned at Force ${learnedForce} — may be cast lower, never higher (p.178)"
         }
       ]
@@ -149408,7 +149408,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5979,
+          "line": 5957,
           "snippet": "const drainForce      = SpellLimits.drainForce(force, this);"
         }
       ],
@@ -149551,7 +149551,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5413,
+          "line": 5391,
           "snippet": "static parseDrainFormula(drainStr, force, damageLevel = null) {"
         },
         {
@@ -149894,7 +149894,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4855,
+          "line": 4833,
           "snippet": "static phaseFireWarning"
         }
       ]
@@ -150538,7 +150538,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1325,
+          "line": 1318,
           "snippet": "async rollWeapon(options = {}) {"
         }
       ]
@@ -150921,7 +150921,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1316,
+          "line": 1310,
           "snippet": "// Everywhere else it is discarded (p.113)."
         }
       ],
@@ -151012,7 +151012,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1301,
+          "line": 1295,
           "snippet": "static stageDamage(base, netSuccesses, opts = {}) {"
         }
       ]
@@ -151192,7 +151192,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1317,
+          "line": 1311,
           "snippet": "if (opts.meleeRules && idx === STAGES.length - 1 && remaining >= 2) {"
         }
       ]
@@ -151816,7 +151816,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 3512,
+          "line": 3490,
           "snippet": "static async _promptCalledShot(actor, weapon = null) {"
         }
       ]
@@ -152271,7 +152271,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 3512,
+          "line": 3490,
           "snippet": "static async _promptCalledShot(actor, weapon = null) {"
         }
       ]
@@ -152896,7 +152896,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5855,
+          "line": 5833,
           "snippet": "const learnedForce = Number(this.system.force) > 0 ? Number(this.system.force) : null;"
         }
       ]
@@ -152959,7 +152959,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5551,
+          "line": 5529,
           "snippet": "static _parseSpellTarget(spellTarget, targetActor, force, spellType, c"
         }
       ]
@@ -152991,7 +152991,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5461,
+          "line": 5443,
           "snippet": "return { tn: Math.max(2, halfF + powerMod + abovePower), level };"
         }
       ]
@@ -153676,12 +153676,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5384,
+          "line": 5362,
           "snippet": "static sensorGunneryDice(sensor) {"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2397,
+          "line": 2375,
           "snippet": "const sensorDice      = SR3EItem.sensorGunneryDice(sensorRating);"
         },
         {
@@ -153691,7 +153691,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2245,
+          "line": 2223,
           "snippet": "controlDice = await pilotActor.spendControlPool("
         }
       ],
@@ -153724,7 +153724,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5401,
+          "line": 5379,
           "snippet": "static vehicleTargetDamage(damage, { av = false } = {}) {"
         },
         {
@@ -163361,7 +163361,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2195,
+          "line": 2173,
           "snippet": "const pilotRating = vehicleStat(actor, 'pilot');"
         },
         {
@@ -163392,12 +163392,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2195,
+          "line": 2173,
           "snippet": "const pilotRating = vehicleStat(actor, 'pilot');"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "RCD (${pilotActor.name}, captain's chair): Pilot ${pilotRating}"
         }
       ]
@@ -163598,7 +163598,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2215,
+          "line": 2193,
           "snippet": "const combatPoolMax = Rigging.gunneryCombatPool(roller"
         },
         {
@@ -163641,7 +163641,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "RCD (${pilotActor.name}, captain's chair): Pilot ${pilotRating}"
         },
         {
@@ -163693,12 +163693,12 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "RCD (${pilotActor.name}, captain's chair): Pilot ${pilotRating}"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "captain's chair): Pilot ${pilotRating}`"
         }
       ]
@@ -163821,7 +163821,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "RCD (${pilotActor.name}, captain's chair): Pilot ${pilotRating}"
         },
         {
@@ -165101,7 +165101,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2289,
+          "line": 2267,
           "snippet": "charge(who, 'fireVehicleWeapon', this.name)"
         },
         {
@@ -165227,7 +165227,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2222,
+          "line": 2200,
           "snippet": "if (primaryWarn) ui.notifications.warn("
         }
       ],
@@ -165432,7 +165432,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "RCD (${pilotActor.name}, captain's chair): Pilot ${pilotRating}"
         },
         {
@@ -166403,7 +166403,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2195,
+          "line": 2173,
           "snippet": "const pilotRating = vehicleStat(actor, 'pilot');"
         },
         {
@@ -166488,7 +166488,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2198,
+          "line": 2176,
           "snippet": "RCD (${pilotActor.name}, captain's chair): Pilot ${pilotRating}"
         },
         {
@@ -166553,7 +166553,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2996,
+          "line": 2974,
           "snippet": "static async _placeBlastTemplate(actor, radius, hint"
         }
       ]
@@ -166630,7 +166630,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2996,
+          "line": 2974,
           "snippet": "static async _placeBlastTemplate(actor, radius, hint"
         }
       ]
@@ -166656,7 +166656,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2996,
+          "line": 2974,
           "snippet": "static async _placeBlastTemplate(actor, radius, hint"
         }
       ]
@@ -166688,12 +166688,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4677,
+          "line": 4659,
           "snippet": "'GR':     { skill: 'Throwing Weapons', attribute: 'strength' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4660,
+          "line": 4642,
           "snippet": "'GrLn':   { skill: 'Launch Weapons', attribute: 'intelligence' },"
         }
       ]
@@ -166725,7 +166725,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 3178,
+          "line": 3156,
           "snippet": "const rangeTNarr = SR3E.grenadeRangeTN ?? [0, 1, 4, 5];"
         }
       ]
@@ -167393,7 +167393,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1249,
+          "line": 1243,
           "snippet": "static flechetteAmmo(system, loaded = 'regular') {"
         }
       ]
@@ -173213,7 +173213,7 @@
         },
         {
           "file": "scripts/data/ItemDataModels.js",
-          "line": 432,
+          "line": 439,
           "snippet": "level: new NumberField({ integer: true, initial: 1, min: 0 }),"
         }
       ],
@@ -173240,13 +173240,13 @@
       "code": [
         {
           "file": "scripts/data/skill-rules.mjs",
-          "line": 112,
+          "line": 129,
           "snippet": "static specsAfterRatingChange(specs, oldRating, newRating) {"
         },
         {
           "file": "scripts/sr3e.js",
-          "line": 836,
-          "snippet": "const next = SkillRules.specsAfterRatingChange(document.system.special"
+          "line": 837,
+          "snippet": "const next = SkillRules.specsAfterRatingChange(SkillRules.specs(document.system), document.system.rating, rating);"
         }
       ],
       "note": "Fixed in 0.7.0 (21d4f264): when a skill's rating changes, preUpdateItem lowers each specialisation's stored bonus by the rise (SkillRules.specsAfterRatingChange), so the specialisation keeps its own rating until bought up. Floors at 0 when the base catches up (the book is silent)."
@@ -175031,7 +175031,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2597,
+          "line": 2575,
           "snippet": "static _parseLoadMechanism(ammoCapacityStr) {"
         }
       ]
@@ -175694,7 +175694,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2849,
+          "line": 2827,
           "snippet": "else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name)"
         }
       ]
@@ -175726,7 +175726,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2849,
+          "line": 2827,
           "snippet": "else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name)"
         }
       ],
@@ -176074,7 +176074,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2848,
+          "line": 2826,
           "snippet": "if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', weapon.name);"
         }
       ]
@@ -176106,7 +176106,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2848,
+          "line": 2826,
           "snippet": "if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', weapon.name);"
         }
       ]
@@ -176213,7 +176213,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2849,
+          "line": 2827,
           "snippet": "else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name)"
         }
       ],
@@ -176246,7 +176246,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2849,
+          "line": 2827,
           "snippet": "else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name)"
         }
       ],
@@ -177176,7 +177176,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5380,
+          "line": 5362,
           "snippet": "static sensorGunneryDice(sensor) {"
         }
       ]
@@ -179294,7 +179294,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5405,
+          "line": 5387,
           "snippet": "return { damage: { ...damage, power: Math.floor(damage.power / 2), level: levelDown[damage.level] ?? damage.level },"
         }
       ]
@@ -179332,7 +179332,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5409,
+          "line": 5387,
           "snippet": "return { damage: { ...damage, power: Math.floor(damage.power / 2), level: levelDown[damage.level] ?? damage.level },"
         },
         {
@@ -185643,7 +185643,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1895,
+          "line": 1884,
           "snippet": "const unaug = VehicleArmor.unaugmentedPower(damageBase.power, weaponOp"
         },
         {
@@ -185653,7 +185653,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1895,
+          "line": 1884,
           "snippet": "const unaug = VehicleArmor.unaugmentedPower("
         }
       ],
@@ -185680,12 +185680,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2226,
+          "line": 2204,
           "snippet": "? vehicleStat(targetActor, 'sig')"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2398,
+          "line": 2376,
           "snippet": "const defaultTN       = Math.max(2, baseSig);"
         },
         {
@@ -185695,7 +185695,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2226,
+          "line": 2204,
           "snippet": "? vehicleStat(targetActor, 'sig')"
         }
       ],
@@ -185801,7 +185801,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2391,
+          "line": 2369,
           "snippet": "const sensorRating    = vehicleStat(weapon.actor, 'sensor');"
         },
         {
@@ -185811,7 +185811,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2391,
+          "line": 2369,
           "snippet": "vehicleStat(weapon.actor, 'sensor')"
         }
       ],
@@ -187999,17 +187999,17 @@
       "code": [
         {
           "file": "system.json",
-          "line": 680,
+          "line": 692,
           "snippet": "\"name\": \"sr3e-r3-vehicles\","
         },
         {
           "file": "system.json",
-          "line": 734,
+          "line": 746,
           "snippet": "\"name\": \"sr3e-sota-vehicles\","
         },
         {
           "file": "system.json",
-          "line": 858,
+          "line": 873,
           "snippet": "\"name\": \"sr3e-sota2-vehicles\","
         },
         {
@@ -188397,7 +188397,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4995,
+          "line": 4977,
           "snippet": "const mult = ((isHeavy && !halve) || (isShotgun && mode === 'BF')) ? 2 : 1;"
         },
         {
@@ -188827,7 +188827,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2148,
+          "line": 2133,
           "snippet": "const gunnery    = pilotActor.items.find(i => i.type === 'skill' && /gunnery/i.test(i.name));"
         }
       ],
@@ -189147,12 +189147,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1199,
+          "line": 1193,
           "snippet": "const isStun = /stun/i.test(code);"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1204,
+          "line": 1198,
           "snippet": "const flagged ="
         }
       ]
@@ -189246,7 +189246,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5071,
+          "line": 5049,
           "snippet": "const weaponComp   = IntegralRC.totalComp(weapon.system, inUse0);"
         },
         {
@@ -189352,7 +189352,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4605,
+          "line": 4587,
           "snippet": "static get WEAPON_SKILL_MAP() {"
         }
       ]
@@ -189376,8 +189376,8 @@
         40,
         40
       ],
-      "hash": "4a1b033c86",
-      "text": "| Hold-out, light and heavy pistols; tasers | Pistols |",
+      "hash": "713e64336c",
+      "text": "| Hold-out, light, heavy and machine pistols; tasers | Pistols |",
       "verdict": "match",
       "pdf": [
         {
@@ -189385,30 +189385,42 @@
           "pdfPage": 88,
           "printedPage": 86,
           "quote": "including hold-out, light and heavy pistols, and tasers."
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 88,
+          "printedPage": 86,
+          "quote": "Pistols governs the use of all types of hand-held firearms"
         }
       ],
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4608,
+          "line": 4590,
           "snippet": "'HOPist': { skill: 'Pistols', attribute: 'quickness' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4609,
+          "line": 4591,
           "snippet": "'LPist':  { skill: 'Pistols', attribute: 'quickness' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4611,
+          "line": 4597,
+          "snippet": "'MaPist': { skill: 'Pistols', attribute: 'quickness' },"
+        },
+        {
+          "file": "scripts/documents/SR3EItem.js",
+          "line": 4593,
           "snippet": "'HPist':  { skill: 'Pistols', attribute: 'quickness' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4659,
+          "line": 4641,
           "snippet": "'Tasr':   { skill: 'Pistols',        attribute: 'quickness' },"
         }
-      ]
+      ],
+      "note": "The book does not name machine pistols in either skill. Read as Pistols by the maintainer, 2026-12-28: \"all types of hand-held firearms\", the table lists them under pistols (SR3 p.278), and both sample characters who carry one have Pistols and no Submachine Guns (SR3 p.326, LBB p.44)."
     },
     {
       "id": "rules/weapons.md#18",
@@ -189417,10 +189429,24 @@
         41,
         41
       ],
-      "hash": "3019b66404",
-      "text": "| Machine pistols and SMGs | Submachine Guns |",
-      "verdict": "unverifiable",
-      "reason": "The book never says which skill governs a machine pistol: SR3 p.86 gives Submachine Guns \"lightweight semi-automatic and automatic guns fired from the shoulder or hip\" and Pistols \"all types of hand-held firearms\", and p.278 lists the Ceska Black Scorpion under PISTOLS (Machine Pistols) while describing it as combining \"light pistol concealability and submachine gun rates of fire\". The code maps MaPist to Submachine Guns (SR3EItem.WEAPON_SKILL_MAP). Neither reading is the book's; the maintainer's call."
+      "hash": "2db5542dd5",
+      "text": "| Submachine guns | Submachine Guns |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 88,
+          "printedPage": 86,
+          "quote": "The Submachine Guns Skill governs the use of lightweight"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/documents/SR3EItem.js",
+          "line": 4600,
+          "snippet": "'SMG':    { skill: 'Submachine Guns', attribute: 'quickness' },"
+        }
+      ]
     },
     {
       "id": "rules/weapons.md#19",
@@ -189443,12 +189469,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4626,
+          "line": 4608,
           "snippet": "'SptR':   { skill: 'Rifles', attribute: 'quickness' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4627,
+          "line": 4609,
           "snippet": "'Snip':   { skill: 'Rifles', attribute: 'quickness' },"
         }
       ]
@@ -189474,7 +189500,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4622,
+          "line": 4604,
           "snippet": "'AsRf':   { skill: 'Assault Rifles', attribute: 'quickness' },"
         }
       ]
@@ -189500,7 +189526,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4636,
+          "line": 4618,
           "snippet": "'ShtG':   { skill: 'Shotguns', attribute: 'quickness' },"
         }
       ]
@@ -189526,12 +189552,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4630,
+          "line": 4612,
           "snippet": "'LMG':    { skill: 'Heavy Weapons', attribute: 'strength' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4662,
+          "line": 4644,
           "snippet": "'ACan':   { skill: 'Heavy Weapons',  attribute: 'strength' },       // \"larger than an assault rifle\""
         }
       ]
@@ -189563,12 +189589,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4660,
+          "line": 4642,
           "snippet": "'GrLn':   { skill: 'Launch Weapons', attribute: 'intelligence' },   // grenades: named in the rule"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4661,
+          "line": 4643,
           "snippet": "'MisLn':  { skill: 'Launch Weapons', attribute: 'intelligence' },   // \"fires a missile, rocket\""
         }
       ]
@@ -189594,7 +189620,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2148,
+          "line": 2133,
           "snippet": "const gunnery    = pilotActor.items.find(i => i.type === 'skill' && /gunnery/i.test(i.name));"
         }
       ]
@@ -189620,12 +189646,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4691,
+          "line": 4673,
           "snippet": "'Bow':    { skill: 'Projectile Weapons', attribute: 'strength' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4692,
+          "line": 4674,
           "snippet": "'LCB':    { skill: 'Projectile Weapons', attribute: 'strength' },"
         }
       ]
@@ -189657,17 +189683,17 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4678,
+          "line": 4660,
           "snippet": "'TK':     { skill: 'Throwing Weapons', attribute: 'strength' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4679,
+          "line": 4661,
           "snippet": "'SH':     { skill: 'Throwing Weapons', attribute: 'strength' },"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4677,
+          "line": 4659,
           "snippet": "'GR':     { skill: 'Throwing Weapons', attribute: 'strength' },"
         }
       ]
@@ -189693,7 +189719,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4698,
+          "line": 4680,
           "snippet": "'EDG': { skill: 'Edged Weapons',        attribute: 'strength' },"
         }
       ]
@@ -189719,7 +189745,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4699,
+          "line": 4681,
           "snippet": "'CLB': { skill: 'Clubs',               attribute: 'strength' },"
         },
         {
@@ -189756,7 +189782,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4701,
+          "line": 4682,
           "snippet": "'POL': { skill: 'Pole Arms',           attribute: 'strength' },"
         }
       ],
@@ -189783,7 +189809,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4701,
+          "line": 4683,
           "snippet": "'WHP': { skill: 'Whips',              attribute: 'quickness' },"
         }
       ]
@@ -189809,7 +189835,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4705,
+          "line": 4687,
           "snippet": "'UNA': { skill: 'Unarmed Combat',       attribute: 'strength' },"
         }
       ]
@@ -189835,7 +189861,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4704,
+          "line": 4686,
           "snippet": "'CYB': { skill: 'Cyber Implant Combat', attribute: 'strength' },"
         }
       ],
@@ -190439,7 +190465,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2636,
+          "line": 2614,
           "snippet": "const str = RangeBands.rangeStrength(cat, this.system.strMin,"
         }
       ],
@@ -190482,7 +190508,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2636,
+          "line": 2614,
           "snippet": "const str = RangeBands.rangeStrength(cat, this.system.strMin,"
         }
       ],
@@ -190525,7 +190551,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2636,
+          "line": 2614,
           "snippet": "const str = RangeBands.rangeStrength(cat, this.system.strMin,"
         }
       ],
@@ -190568,7 +190594,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2636,
+          "line": 2614,
           "snippet": "const str = RangeBands.rangeStrength(cat, this.system.strMin,"
         }
       ],
@@ -190600,7 +190626,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2638,
+          "line": 2616,
           "snippet": "return mult.map(m => m * str);"
         }
       ],
@@ -190632,7 +190658,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2638,
+          "line": 2616,
           "snippet": "return mult.map(m => m * str);"
         }
       ],
@@ -190675,7 +190701,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1731,
+          "line": 1720,
           "snippet": "minRangeWarning = RangeBands.minimumRangeWarning(this.system.category,"
         },
         {
@@ -190718,7 +190744,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 2636,
+          "line": 2614,
           "snippet": "const str = RangeBands.rangeStrength(cat, this.system.strMin,"
         },
         {
@@ -190885,7 +190911,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4859,
+          "line": 4837,
           "snippet": "return before >= 1 ? 'SS weapons cannot fire twice in a combat phase.' : null;"
         }
       ]
@@ -190922,12 +190948,12 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4862,
+          "line": 4840,
           "snippet": "'Semi-automatic weapons fire at most twice per Combat Phase (SR3 p.115).'"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5008,
+          "line": 4986,
           "snippet": "return Math.max(0, (halve ? Math.floor(uncompensated / 2) : uncompensated) - totalComp) * mult;"
         }
       ]
@@ -190965,17 +190991,17 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5035,
+          "line": 5017,
           "snippet": "pwr   += shortBurst ? 2 : 3;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5000,
+          "line": 4982,
           "snippet": "mode === 'BF' ? (shortBurst ? 2 : 3)"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4861,
+          "line": 4843,
           "snippet": "'Burst fire is limited to two bursts per Combat Phase (SR3 p.115).'"
         }
       ]
@@ -191030,17 +191056,17 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5044,
+          "line": 5022,
           "snippet": "lvlIdx = Math.min(3, lvlIdx + Math.floor(rds / 3));"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5285,
+          "line": 5263,
           "snippet": "rounds = Math.min(10, Math.max(3,"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4869,
+          "line": 4847,
           "snippet": "Full auto is limited to 10 rounds per Combat Phase"
         }
       ]
@@ -191078,12 +191104,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5004,
+          "line": 4986,
           "snippet": "return Math.max(0, (halve ? Math.floor(uncompensated / 2) : uncompensated) - totalComp) * mult;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1325,
+          "line": 1318,
           "snippet": "async rollWeapon(options = {}) {"
         }
       ],
@@ -191116,17 +191142,17 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5035,
+          "line": 5017,
           "snippet": "pwr   += shortBurst ? 2 : 3;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4825,
+          "line": 4807,
           "snippet": "if (have === 2) return { mode: 'BF', rounds: 2,"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4827,
+          "line": 4809,
           "snippet": "return { mode: 'SS', rounds: Math.min(1, have)"
         }
       ],
@@ -191164,12 +191190,12 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1613,
+          "line": 1602,
           "snippet": "const isHeavy   = RangeBands.isHeavyWeapon(this.system.category);"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4999,
+          "line": 4977,
           "snippet": "const mult = ((isHeavy && !halve) || (isShotgun && mode === 'BF')) ? 2 : 1;"
         }
       ],
@@ -191202,12 +191228,12 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4909,
+          "line": 4891,
           "snippet": "return smartgun ? 0 : Math.max(0, Math.trunc(Number(metres) || 0));"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4947,
+          "line": 4929,
           "snippet": "return n > 1 ? (n - 1) * 2 : 0;"
         }
       ]
@@ -191642,17 +191668,17 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 4947,
+          "line": 4929,
           "snippet": "return n > 1 ? (n - 1) * 2 : 0;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5004,
+          "line": 4986,
           "snippet": "return Math.max(0, (halve ? Math.floor(uncompensated / 2) : uncompensated) - totalComp) * mult;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5035,
+          "line": 5017,
           "snippet": "pwr   += shortBurst ? 2 : 3;"
         }
       ],
@@ -192015,12 +192041,12 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 5043,
+          "line": 5021,
           "snippet": "pwr   += isTracer ? (rds - Math.floor(rds / 3)) : rds;"
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1808,
+          "line": 1797,
           "snippet": "Tracer −${tracerTN} (beyond Short, non-smartgun"
         }
       ],
@@ -192417,7 +192443,7 @@
         },
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1762,
+          "line": 1752,
           "snippet": "if (p.power + shot.power <= 0) {"
         }
       ]
@@ -192449,7 +192475,7 @@
       "code": [
         {
           "file": "scripts/documents/SR3EItem.js",
-          "line": 1802,
+          "line": 1791,
           "snippet": "each gets +1 Damage Resistance die per other target in front of them"
         }
       ],

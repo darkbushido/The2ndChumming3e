@@ -42,8 +42,8 @@ export const CONTACT_RATES = { 1: 100, 2: 50, 3: 25 };
 
 /** The Build/Repair skill for a firearm category (the B/R skills of SR3ESkills). */
 const BR_BY_CATEGORY = [
-  [/^(HOPist|LPist|MPist|HPist|VHP|Tasr)$/, 'Pistols B/R'],
-  [/^(MaPist|SMG)$/,                        'Submachine Guns B/R'],
+  [/^(HOPist|LPist|MPist|HPist|VHP|MaPist|Tasr)$/, 'Pistols B/R'],   // a machine pistol is fired with Pistols (SR3 p.86)
+  [/^SMG$/,                                 'Submachine Guns B/R'],
   [/^(AsRf|Carb|LCarb)$/,                   'Assault Rifles B/R'],
   [/^(SptR|Snip)$/,                         'Rifles B/R'],
   [/^ShtG$/,                                'Shotguns B/R'],

@@ -58,8 +58,8 @@ system.recoilCompensation / .roundsFiredThisPhase / .targetsThisPhase
 
 ### Weapon category codes → skills
 ```
-HOPist/LPist/MPist/HPist/VHP → Pistols
-MaPist/SMG → SMG
+HOPist/LPist/MPist/HPist/VHP/MaPist → Pistols   (MaPist: SR3 p.86, the maintainer 2026-12-28; its mounts are still SMG-class)
+SMG → SMG
 Carb/AsRf/SptR/Snip/LCarb → Rifles
 LMG/MMG/HMG/MinG → LMG
 ShtG → Shotguns

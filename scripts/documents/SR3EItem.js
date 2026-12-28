@@ -4593,8 +4593,8 @@ static get WEAPON_SKILL_MAP() {
     'HPist':  { skill: 'Pistols', attribute: 'quickness' },
     'VHP':    { skill: 'Pistols', attribute: 'quickness' },
     
-    // Machine Pistols -> Submachine Guns skill
-    'MaPist': { skill: 'Submachine Guns', attribute: 'quickness' },
+    // Machine pistols -> Pistols: "all types of hand-held firearms" (SR3 p.86); the maintainer, 2026-12-28 (TODO 443)
+    'MaPist': { skill: 'Pistols', attribute: 'quickness' },
 
     // SMGs -> Submachine Guns skill
     'SMG':    { skill: 'Submachine Guns', attribute: 'quickness' },

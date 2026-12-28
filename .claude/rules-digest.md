@@ -9,7 +9,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `adept-powers.md` f4f3c66584ff
 - `chat-cards.md` f170ae64736c
 - `combat-resolution.md` 9e472d8a13af
-- `data-model.md` 7155f88aabf4
+- `data-model.md` 587942268e89
 - `dice-and-defaulting.md` 60a59042ae3d
 - `drugs-and-healing.md` 7d9e1de7f7ec
 - `electronic-warfare.md` efef37b93ca8
@@ -51,7 +51,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Actor data model** — *(no citation: not audited)*
 - **Key system fields (character/npc)** — *(no citation: not audited)*
 - **Item types and key fields** — SR3 p.178, SR3 p.191 — scripts/data/item-mods.mjs, scripts/SR3EItemMods.js, scripts/data/integral-mods.mjs
-- **Weapon category codes → skills** — *(no citation: not audited)*
+- **Weapon category codes → skills** — SR3 p.86
 - **Key methods reference** — *(no citation: not audited)*
 - **SR3EActor** — *(no citation: not audited)*
 - **SR3EItem** — *(no citation: not audited)*

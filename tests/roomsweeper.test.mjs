@@ -84,6 +84,8 @@ export async function run(t) {
   /* ── the skill: Shotguns, though the category keeps the heavy-pistol ranges ───────────────────── */
   t.is('a Roomsweeper rolls Shotguns (maintainer 2026-10-18)', SR3EItem.weaponSkillFor(Shotgun.skillCode(room().system), 'firearm'), 'Shotguns');
   t.is('…its category (the range bands) is still HPist', room().system.category, 'HPist');
+  t.is('a machine pistol rolls Pistols (SR3 p.86; the maintainer, 2026-12-28)', SR3EItem.weaponSkillFor('MaPist', 'firearm'), 'Pistols');
+  t.is('…an SMG rolls Submachine Guns', SR3EItem.weaponSkillFor('SMG', 'firearm'), 'Submachine Guns');
   t.is('an ordinary heavy pistol still rolls Pistols', SR3EItem.weaponSkillFor(Shotgun.skillCode({ category: 'HPist' }), 'firearm'), 'Pistols');
   t.is('a plain ShtG rolls Shotguns', SR3EItem.weaponSkillFor(Shotgun.skillCode({ category: 'ShtG' }), 'firearm'), 'Shotguns');
   t.is('a blank category falls to the name-parsed code (null here)', Shotgun.skillCode({ category: '' }), null);

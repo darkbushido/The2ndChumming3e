@@ -5893,3 +5893,9 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [x] *(live 2026-12-28, the rating raised directly, not through Spend Karma)* Raise Pistols by one with Karma: the gun's total stays 7 (SR3 p.245). A specialisation picked from the skill sheet's own dropdown does the same.
 - [x] *(live 2026-12-28: a jumped-in rigger's Gunnery card, the Escape Artist card and the Driving Test window; for a chase, a ward and the IVIS Test only the dice count)* A vehicle's Driving Test, a chase, a vehicle weapon's Gunnery, Escape Artist, a ward and the IVIS Test each add the matching specialisation at its own level.
 - [x] *(live 2026-12-28)* In the Roll Skill window, a character with Enhanced Articulation: the category tick adds and removes its die.
+
+## 266. 🔫 Machine pistols are fired with Pistols (SR3 p.86, the maintainer 2026-12-28; JS only, **reload all clients**)
+*A character with Pistols 5, no Submachine Guns, and a Ceska Black Scorpion from the compendium.*
+
+- [ ] Fire the Black Scorpion: the card reads *Pistols 5*, not a default. An SMG on the same character still defaults from Pistols.
+- [ ] Take an accessory off the Black Scorpion: the test asks for *Pistols B/R*.
