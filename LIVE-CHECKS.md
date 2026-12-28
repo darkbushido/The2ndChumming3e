@@ -5805,7 +5805,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Import the legal one: a whispered *Creation check* card says nothing is over a limit, lists what passed and the money left; a player who is not the importer and not a GM does not see it.
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`)* Import the faulty one: the card lists each fault under *Over the limit* or *Worth a look* with its page, and a pop-up gives the counts. Names with `<` in them show as text.
-- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* The actor's ratings, nuyen and items are the same as before this change (the specialised skill keeps its rating).
+- [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* The actor's ratings, nuyen and items are the same as before this change (since 2026-12-28 a specialised skill comes in 1 lower, SR3 p.57; same test, *Pistols* 6 shows 5 (7)).
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* A character with Karma spent: one "past creation" line and no budget lines.
 - [ ] One real export from each generator method in use (priority, point-based, Sum to Ten): note what its `cgmethod` says, and that no budget error is false.
 - [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.

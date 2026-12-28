@@ -77,6 +77,15 @@ export async function run(t) {
     t.eq(`${label}: nothing is skipped`, skipped, []);
   }
 
+  /* A specialized skill is lowered once, when the generator's file comes in, and never by a trip out of Foundry and back (SR3 p.57). */
+  const { NullsheenChargen } = await import('../scripts/data/nullsheen-chargen.mjs');
+  globalThis.game.sr3e.NullsheenChargen = NullsheenChargen;
+  const sorcery = r => r.embedded.find(i => i.type === 'skill' && i.name === 'Sorcery')?.system.rating;
+  const once = await runImport(full), twice = await runImport(JSON.parse(JSON.stringify(NullsheenExport.build(asActor(once)).json)));
+  const points = full.skills.find(s => s.name === 'Sorcery').rating;
+  t.eq('a specialized skill: 1 below the points bought, and the same after a round trip', [sorcery(once), sorcery(twice)], [points - 1, points - 1]);
+  delete globalThis.game.sr3e.NullsheenChargen;
+
   /* ── The export against the generator's own file ───────────────────────────────────────────── */
   const tr = NullsheenExport.build(asActor(await runImport(troll))).json;
   t.eq('attributes are the ALLOCATION (Body 10 − 5 troll bonus = 5)', tr.attributes, { Body: 5, Quickness: 5, Strength: 4, Charisma: 2, Willpower: 2, Intelligence: 3, Essence: 6, Magic: 0 });

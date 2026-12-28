@@ -35,4 +35,3 @@ Only things the maintainer has to do, look at or decide. Everything else is a te
 ## Decisions
 
 - [ ] **Which skill fires a machine pistol?** Submachine Guns only, as now, or the better of that and Pistols. *Only you: the book does not say.*
-- [ ] **A specialised skill on import** (TODO 437): should the importer lower the base skill by 1 (SR3 p.57), or only say so, as now? *Only you: a ruling.*

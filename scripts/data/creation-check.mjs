@@ -104,7 +104,8 @@ export const CreationCheck = {
    * @param {object} cj   the export
    * @param {{ items?:object[], attributes?:object, magicType?:string, tradition?:string, weaponSkills?:object }} ctx
    *   the importer's parsed form: its item data, the finished (racial) Attributes, the Magic Type and tradition it will write,
-   *   and `SR3EItem.WEAPON_SKILL_MAP`.
+   *   and `SR3EItem.WEAPON_SKILL_MAP`. `bought`: skill item → the points the file gives it; the item's own rating may already be
+   *   lowered for a specialization (`NullsheenChargen.baseRating`), and every budget and maximum counts the points.
    * @returns {{ method:string, played:string, lines:{severity:string, text:string, page:string}[], passed:string[] }}
    */
   check(cj, ctx = {}) {
@@ -116,6 +117,8 @@ export const CreationCheck = {
     c.edges = NullsheenEdges.items(cj);
     c.rows = EdgesFlaws.rows(c.edges.items);
 
+    c.bought = s => num(ctx.bought?.get?.(s) ?? s.system?.rating);
+    CreationCheck._specializations(c);
     if (out.played) {
       line('look', `This character is past creation (${out.played}): the creation budgets and limits are not checked.`);
     } else {
@@ -212,6 +215,21 @@ export const CreationCheck = {
     if (ok) passed.push('Attribute limits');
   },
 
+  /** What the import did with each specialized skill (`NullsheenChargen.baseRating`) · SR3 p.57. Told for a played character too. */
+  _specializations({ cj, line, passed, bought, of }) {
+    let any = false;
+    for (const s of of('skill')) {
+      const spec = str(s.system?.specialisation).trim();
+      if (!spec) continue;
+      any = true;
+      if (cj?.purseIsNet) continue;   // our own export: the rating came in as the sheet had it
+      const n = bought(s), r = num(s.system.rating);
+      if (r < n) line('look', `${s.name} (${spec}): bought at ${n}, imported as ${r} (${r + 2}). If the base was already lowered by hand in the generator, raise it by 1`, 'SR3 p.57');
+      else line('over', `${s.name} (${spec}): bought at ${n}, so specializing would leave a base below 1. Imported as ${r} (${r + 2})`, 'SR3 p.57');
+    }
+    if (!any) passed.push('specializations');
+  },
+
   _skills(c) {
     const { cj, ctx, line, passed } = c;
     const skills = c.of('skill');
@@ -225,23 +243,17 @@ export const CreationCheck = {
     const natural = k => num(final[k]);
     const bought = skills.filter(s => !/read\s*\/?\s*write/i.test(s.name));
     const of = type => bought.filter(s => s.system?.skillType === type);
-    const total = (xs, at) => xs.reduce((n, s) => n + CreationCheck.skillCost(s.system.rating, attrOf(s, at)), 0);
+    const total = (xs, at) => xs.reduce((n, s) => n + CreationCheck.skillCost(c.bought(s), attrOf(s, at)), 0);
 
     // Maximum ratings, and specializations.
-    let maxOk = true, specOk = true, slack = 0;
+    let maxOk = true, slack = 0;
     for (const s of bought) {
-      const r = num(s.system.rating), spec = str(s.system.specialisation).trim();
+      const r = c.bought(s), spec = str(s.system.specialisation).trim();
       if (r > 6) { maxOk = false; line('over', `${s.name} ${r}: no skill starts above 6`, s.system.skillType === 'active' ? 'SR3 p.57' : 'SR3 p.59'); }
       if (!spec) continue;
-      specOk = false;
       slack += CreationCheck.skillCost(r + 1, attrOf(s, natural)) - CreationCheck.skillCost(r, attrOf(s, natural));
-      const reads = `${s.name} (${spec}): the sheet reads ${r} (${r + 2}); buying ${r} and specializing gives ${r - 1} (${r + 1})`;
-      if (r >= 6) line('over', `${reads} — and no specialization starts above 7`, 'SR3 p.57');
-      else if (r <= 1) line('over', `${reads} — and the base skill may not drop below 1`, 'SR3 p.57');
-      else line('look', `${reads}, unless the base was already lowered by hand`, 'SR3 p.57');
     }
     if (maxOk) passed.push('skill maximums');
-    if (specOk) passed.push('specializations');
 
     const int = natural('intelligence');
     if (!(int > 0)) { line('skip', 'not checked: skill points — no finished Intelligence to reckon them from', 'SR3 p.57'); return; }
@@ -253,7 +265,7 @@ export const CreationCheck = {
         const fits = cost(aug) <= budget(aug);
         line(fits ? 'look' : 'over', `${label}: ${spent} spent, ${more} allowed${fits ? ' — it fits only if cyberware-raised Attributes count' : ''}`, page);
       } else if (spent < more) {
-        line('look', `${label}: ${more - spent} of ${more} not spent (they cannot be saved)${slack && more - spent <= slack ? ' — a specialized base already lowered by hand would explain it' : ''}`, page);
+        line('look', `${label}: ${more - spent} of ${more} not spent (they cannot be saved)${slack && more - spent <= slack ? ' — a specialized base lowered by hand in the generator would explain it, and is then 1 too low here' : ''}`, page);
       } else passed.push(`${label} ${spent}/${more}`);
     };
 

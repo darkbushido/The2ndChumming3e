@@ -80,16 +80,19 @@ test.describe('the rest of 0.10.0', () => {
     const scores = await gm.evaluate(() => game.combat.combatants.map(c => c.initiative)); expect(scores.filter(s => s === null || s === undefined)).toHaveLength(1);
   });
 
-  test('a legal export: nothing over a limit, what passed, the money left; the ratings as bought (TODO 437)', async ({ janitor, player2 }) => {
+  test('a legal export: nothing over a limit, what passed, the money left; the ratings as bought, a specialized one lowered by 1 (SR3 p.57, TODO 437)', async ({ janitor, player2 }) => {
     const gm = janitor.page, fx = f => JSON.parse(readFileSync(new URL(`../fixtures/${f}`, import.meta.url), 'utf8'));
     const json = { ...fx('nullsheen-full-export.json'), ...fx('creation-legal.json'), name: '', street_name: '__TEST Legal', raceBonuses: {} };
-    await gm.waitForFunction(() => /CreationCheck/.test(game.macros.getName('Import Nullsheen 3e Character json')?.command ?? ''), null, { timeout: 60_000 });
+    await gm.waitForFunction(() => /_boughtAt/.test(game.macros.getName('Import Nullsheen 3e Character json')?.command ?? ''), null, { timeout: 60_000 });
     const run = async j => { await clearChatAll(gm); await fireAndForget(gm, 'await game.macros.getName(\'Import Nullsheen 3e Character json\').execute();'); const area = gm.locator('#sr3json'); await area.fill(JSON.stringify(j)); await press(gm.locator('.application.dialog').filter({ has: area }).getByRole('button', { name: /^import/i }));
       const c = lastCard(gm, /Creation check/); await c.waitFor({ state: 'attached', timeout: 60_000 }); return flat(await c.innerText()); };
     const said = await run(json);
     expect(said).toMatch(/Nothing over a limit/i); expect(said).toMatch(/Attribute Points 27\/27/); expect(said).toMatch(/¥[^.]*left/);
     expect(await player2.page.locator(`${CHAT_LOG} .message:visible`, { hasText: /Creation check/ }).count()).toBe(0);
     const got = await gm.evaluate(() => { const a = game.actors.getName('__TEST Legal'); const n = x => a.items.find(i => i.type === 'skill' && i.name === x)?.system.rating; return [a.system.attributes.quickness.base, n('Pistols'), n('Submachine Guns')]; }); expect(got).toEqual([6, 6, 6]);
+    const own = { ...json, street_name: '__TEST Special', skills: json.skills.map(s => s.name === 'Pistols' ? { ...s, specialization: 'Ares Predator' } : s) };
+    const special = await run(own); expect(special).toMatch(/Pistols \(Ares Predator\): bought at 6, imported as 5 \(7\)/); expect(special).toMatch(/Active Skill Points 50\/50/);
+    const tab = await gm.evaluate(async () => { const s = game.actors.getName('__TEST Special').sheet; s._activeTab = 'skills'; await s.render({ force: true }); const t = s.element.innerText.replace(/\s+/g, ' '); await s.close(); return t; }); expect(tab).toMatch(/Pistols[^]{0,60}?5 \(7\)/);
     const played = await run({ ...json, street_name: '__TEST Played', karmaSpent: 25 }); expect(played).toMatch(/past creation/i); expect(played).not.toMatch(/Attribute Points/);
   });
 

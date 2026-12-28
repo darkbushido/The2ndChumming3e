@@ -96,6 +96,19 @@ export const NullsheenChargen = {
   },
 
   /**
+   * A skill's base rating from the points bought · SR3 p.57: specializing puts the specialization 1 above the points and takes 1
+   * off the base, so buying 2 gives 1 (3). The generator exports the POINTS and never lowers the base; the gap of 2 is the sheet's
+   * (`CHARGEN_SPEC_GAP`). Lowered on import by the maintainer's ruling, 2026-12-28.
+   *
+   * ⚠ Not for our own export (`purseIsNet`): its rating is already the sheet's, and every trip out and back would take another 1.
+   * ⚠ Bought at 1 stays 1: no base starts at 0. `CreationCheck` says so.
+   */
+  baseRating(cj, bought, specialization) {
+    const n = Math.trunc(num(bought));
+    return !str(specialization).trim() || cj?.purseIsNet || n <= 1 ? n : n - 1;
+  },
+
+  /**
    * An implant's or adept power's own effect: the export's `Mods` string ("+4RCT,+2INI") as the item's bonus fields, and the level its name
    * carries ("Imp. Reflexes Level 2") in the level field. ⚠ The importer kept only the string, which nothing reads for these — so imported
    * Wired Reflexes, Muscle Replacement or Improved Reflexes gave no Reaction, Strength or Initiative at all (found 2026-12-24).

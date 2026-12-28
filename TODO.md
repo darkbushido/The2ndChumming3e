@@ -268,7 +268,7 @@ Build the rules as a pure module with those three mistakes as made-up fixtures (
 played, with Karma spent, is past creation: the report should say so and skip the budget lines.
 
 **Built** (`scripts/data/creation-check.mjs`, card on import, TESTING §258). Seen live with made-up legal, faulty and played exports (2026-12-28). **Left:** one real export
-from each generator method and a real magician adept and aspected magician (§258), and the maintainer's call on importing a specialized skill with its base lowered.
+from each generator method and a real magician adept and aspected magician (§258). A specialized skill comes in with its base 1 below the points bought (the maintainer, 2026-12-28).
 
 ### 🧪 Live checks
 

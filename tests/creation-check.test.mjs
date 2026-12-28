@@ -2,7 +2,7 @@
  * The import report's creation rules check (TODO 437): `scripts/data/creation-check.mjs`, and the importer that shows it.
  *
  * Every character here is made up: one legal human street samurai, and copies of it each holding one mistake. The last block runs the
- * real importer macro, to show the card is posted and the import itself comes out as before.
+ * real importer macro, to show the card is posted and what a specialized skill comes in as.
  */
 import { readFileSync } from 'node:fs';
 import { readSource } from './helpers/source.mjs';
@@ -15,7 +15,7 @@ const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');
 const { AmmoStock } = await import('../scripts/data/ammo-stock.mjs');
 const { NullsheenChargen } = await import('../scripts/data/nullsheen-chargen.mjs');
 const { CreationCheck } = await import('../scripts/data/creation-check.mjs');
-globalThis.game.sr3e = { ...(globalThis.game.sr3e ?? {}), SR3E, SR3EActor, SR3EItem, AmmoStock, CreationCheck };
+globalThis.game.sr3e = { ...(globalThis.game.sr3e ?? {}), SR3E, SR3EActor, SR3EItem, AmmoStock, CreationCheck, NullsheenChargen };
 globalThis.game.user = { id: 'u1', isGM: true };
 
 export const name = 'creation-check';
@@ -27,11 +27,12 @@ const LEGAL = JSON.parse(readFileSync(new URL('./fixtures/creation-legal.json', 
 
 const ATTR = { QCK: 'quickness', STR: 'strength', CHA: 'charisma', INT: 'intelligence', BOD: 'body', REA: 'reaction', WIL: 'willpower' };
 /** The importer's parsed form of an export, as far as the check reads it. */
-function parse(cj) {
+function parse(cj, bought = new Map()) {
   const items = [];
   for (const s of cj.skills) {
     const skillType = s.type === 'Language' ? 'language' : s.type === 'Knowledge' ? 'knowledge' : 'active';
-    items.push({ name: s.name, type: 'skill', system: { rating: s.rating, specialisation: s.specialization, skillType, linkedAttribute: skillType === 'language' ? 'lan' : ATTR[s.attribute] } });
+    items.push({ name: s.name, type: 'skill', system: { rating: NullsheenChargen.baseRating(cj, s.rating, s.specialization), specialisation: s.specialization, skillType, linkedAttribute: skillType === 'language' ? 'lan' : ATTR[s.attribute] } });
+    bought.set(items.at(-1), s.rating);
   }
   for (const g of cj.gear) {
     if (g.Type === 'Firearms') items.push({ name: g.Name, type: 'firearm', system: { category: /\((\w+)\)$/.exec(g.Name)?.[1] ?? '', ammunition: g.Ammunition } });
@@ -46,8 +47,9 @@ function parse(cj) {
 }
 const chk = (patch = {}, more = {}) => {
   const cj = { ...structuredClone(LEGAL), ...structuredClone(patch) };
+  const bought = new Map();
   const racial = SR3EActor.racialAttributes({ allocation: cj.attributes, race: cj.race, raceBonuses: cj.raceBonuses });
-  return CreationCheck.check(cj, { items: parse(cj), attributes: racial.attributes, magicType: '', tradition: '', weaponSkills: SR3EItem.WEAPON_SKILL_MAP, ...more });
+  return CreationCheck.check(cj, { items: parse(cj, bought), bought, attributes: racial.attributes, magicType: '', tradition: '', weaponSkills: SR3EItem.WEAPON_SKILL_MAP, ...more });
 };
 const found = (r, severity, re) => r.lines.some(l => l.severity === severity && re.test(l.text));
 const cites = (r, re) => r.lines.find(l => re.test(l.text))?.page ?? '';
@@ -85,10 +87,19 @@ export async function run(t) {
 
   // Specializations
   const spec = chk({ skills: withSkill('Pistols', { specialization: 'Ares Predator' }) });
-  t.ok('a specialization whose base was not lowered', found(spec, 'over', /reads 6 \(8\); buying 6 and specializing gives 5 \(7\)/));
+  t.ok('a specialized skill: bought 6, imported 5 (7), worth a look', found(spec, 'look', /Pistols \(Ares Predator\): bought at 6, imported as 5 \(7\)/));
+  t.ok('…nothing over a limit', !spec.lines.some(l => l.severity === 'over'));
+  t.ok('…and the points bought are what the budget counts', spec.passed.includes('Active Skill Points 50/50'));
   const spec4 = chk({ skills: withSkill('Edged Weapons', { specialization: 'Sword' }) });
-  t.ok('a lower one is worth a look', found(spec4, 'look', /reads 4 \(6\); buying 4 and specializing gives 3 \(5\)/));
+  t.ok('a lower one is worth a look', found(spec4, 'look', /bought at 4, imported as 3 \(5\)/));
   t.is('…with the page', cites(spec4, /Sword/), 'SR3 p.57');
+  const spec1 = chk({ skills: withSkill('Japanese', { rating: 1, specialization: 'Street' }) });
+  t.ok('bought at 1: the base stays 1 and is over the limit', found(spec1, 'over', /Japanese \(Street\): bought at 1, .*Imported as 1 \(3\)/));
+  t.ok('a played character is told too', found(chk({ karmaSpent: 25, skills: withSkill('Pistols', { specialization: 'Ares Predator' }) }), 'look', /imported as 5 \(7\)/));
+  t.ok('our own export has no such line', !chk({ purseIsNet: true, skills: withSkill('Pistols', { specialization: 'Ares Predator' }) }).lines.some(l => /Ares Predator/.test(l.text)));
+  const base = (n, sp, cj = {}) => NullsheenChargen.baseRating(cj, n, sp);
+  t.eq('the base: 2 → 1, 6 → 5, 1 stays 1, none stays, our own export stays',
+    [base(2, 'Magical'), base(6, 'X'), base(1, 'X'), base(4, ''), base(3, 'X', { purseIsNet: true })], [1, 5, 1, 4, 3]);
 
   // Power Points and Spell Points
   const powers = chk({ adept: true, magicalChoice: 'Physical Adept', attributes: { ...LEGAL.attributes, Magic: 6 }, cyberware: [], priorities: { Race: 'E', Magic: 'B', Attributes: 'C', Skills: 'A', Resources: 'D' },
@@ -168,7 +179,7 @@ export async function run(t) {
   // The importer
   const src = readSource('scripts/macros/import-sr3-character.js');
   t.ok('the report is whispered, not public', /content: Check\.html\(result, actor\.name\),\s*whisper:/.test(src));
-  t.ok('the check is given the parsed items and finished Attributes', /Check\.check\(cj, \{\s*items, attributes: ra/.test(src));
+  t.ok('the check is given the parsed items and finished Attributes', /Check\.check\(cj, \{\s*items, bought: _boughtAt, attributes: ra/.test(src));
   t.ok('sr3e.js registers it', /game\.sr3e = \{[^}]*CreationCheck/.test(readSource('scripts/sr3e.js')));
 
   const posted = [];
@@ -187,9 +198,10 @@ export async function run(t) {
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   await new AsyncFunction(src)();
   t.is('the importer posts one card', posted.length, 1);
-  t.ok('…with the specialization line', /reads 6 \(8\)/.test(posted[0]?.content ?? ''));
+  t.ok('…with the specialization line', /bought at 6, imported as 5 \(7\)/.test(posted[0]?.content ?? ''));
   t.is('…to the importer and the GM', posted[0]?.whisper?.join(), 'u1,gm');
-  t.is('the imported rating is left as it was', embedded.find(i => i.name === 'Pistols')?.system.rating, 6);
-  t.is('…and so is the specialization', embedded.find(i => i.name === 'Pistols')?.system.specialisation, 'Ares Predator');
+  t.is('the base comes in 1 below the points bought (SR3 p.57)', embedded.find(i => i.name === 'Pistols')?.system.rating, 5);
+  t.is('…a skill with no specialization is untouched', embedded.find(i => i.name === 'Submachine Guns')?.system.rating, 6);
+  t.is('…the specialization is kept', embedded.find(i => i.name === 'Pistols')?.system.specialisation, 'Ares Predator');
   t.ok('the actor was made', !!created);
 }

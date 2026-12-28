@@ -127,6 +127,9 @@ function _parseWeaponMods(mods) {
 
 // ── Item builders ─────────────────────────────────────────────────────────────
 
+/** Skill item → the points the file says were bought, before a specialization lowered the base. For the creation check. */
+const _boughtAt = new Map();
+
 function _skillItem(s) {
   s = { ...s, name: game.sr3e.NullsheenChargen?.skillName(s.name) ?? s.name };   // "Unarmed Combat-SR3" is our Unarmed Combat
   const nsType  = _str(s.type);  // 'Active' | 'Knowledge' | 'Language'
@@ -170,18 +173,22 @@ function _skillItem(s) {
    * the legacy-string migration then rated at +2. Anything ending in `->` is a picker prompt. */
   const spec = /->\s*$/.test(_str(s.specialization)) ? '' : _str(s.specialization);
 
-  return {
+  const bought = _int(s.rating);
+  const doc = {
     name: s.name,
     type: 'skill',
     system: {
       skillName:       s.name,
-      rating:          _int(s.rating),
+      // Buying 2 and specializing gives 1 (3) · SR3 p.57. The file holds the 2.
+      rating:          game.sr3e.NullsheenChargen?.baseRating?.(cj, bought, spec) ?? bought,
       linkedAttribute: attr,
       specialisation:  spec,
       category,
       skillType,
     },
   };
+  _boughtAt.set(doc, bought);
+  return doc;
 }
 
 /**
@@ -845,7 +852,7 @@ try {
   const Check = game.sr3e.CreationCheck;
   if (Check) {
     const result = Check.check(cj, {
-      items, attributes: ra, magicType: actorData.system.magicType ?? '',
+      items, bought: _boughtAt, attributes: ra, magicType: actorData.system.magicType ?? '',
       tradition: actorData.system.magicTradition || actorData.system.magicTraditionName || '',
       weaponSkills: game.sr3e.SR3EItem?.WEAPON_SKILL_MAP,
     });

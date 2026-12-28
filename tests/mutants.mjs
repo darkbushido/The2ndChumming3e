@@ -12801,6 +12801,16 @@ MUTANTS.push(
     impl: rating => Math.max(0, Math.trunc(Number(rating) || 0)),
   },
   {
+    id: 'import-specialized-base-not-lowered', suite: 'creation-check', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'baseRating',
+    was: 'a specialized skill came in at the points bought, so 2 points read 2 (4) and not 1 (3) (SR3 p.57)',
+    impl: (cj, bought) => bought,
+  },
+  {
+    id: 'import-own-export-lowered-again', suite: 'nullsheen-export', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'baseRating',
+    was: 'a character exported from Foundry and brought back lost a point of every specialized skill',
+    impl: (cj, bought, spec) => (spec && bought > 1 ? bought - 1 : bought),
+  },
+  {
     id: 'creation-played-is-budgeted', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'played',
     was: 'a character already played was held to the starting budgets',
     impl: () => '',
