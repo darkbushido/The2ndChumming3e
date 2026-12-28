@@ -12983,6 +12983,16 @@ module: '../scripts/data/armor-outfits.mjs', klass: 'ArmorOutfits', method: 'com
     was: 'The Sunrise / Sunset card said a spirit vanished when its dismissal had failed and it was still there (2026-12-28)',
     source: { file: 'scripts/SR3EAstralDomains.js', to: 'if (await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit)) names.push(spirit.name);', from: 'await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit); names.push(spirit.name);' },
   },
+  {
+    id: 'secret-cast-drops-several-spells-drain', suite: 'detection-spells',
+    was: "A detection spell the GM rolled in secret, cast with others, left the +2 Drain a spell off its button (SR3 p.181; 2026-12-28)",
+    source: { file: 'scripts/SR3EDetection.js', to: 'game.sr3e.SR3EActor._spellDrainPayload(sc, { castGlitch: !!glitch })', from: 'JSON.stringify({ drainStr: sc.drainStr, castGlitch: !!glitch })' },
+  },
+  {
+    id: 'secret-cast-abandons-the-other-spells', suite: 'detection-spells',
+    was: 'After a secret detection spell the other spells of the same action were never cast (SR3 p.181; 2026-12-28)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: "if (!multi?.group.charged) game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);\n      if (multi) { multi.group.charged = true; multi.cast = true; }\n      await SR3EDetection", from: "game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);\n      await SR3EDetection" },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

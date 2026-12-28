@@ -199,11 +199,8 @@ export class SR3EDetection {
 
   /** The caster's public card for a secret cast: no dice, no targets — only what the caster still has to do. */
   static async postCasterCard(caster, sc, { glitch }) {
-    const drain = JSON.stringify({
-      actorId: actorRef(caster), drainStr: sc.drainStr, force: sc.drainForce ?? sc.force,
-      sorceryRating: sc.sorceryRating, drainIsPhysical: sc.drainIsPhysical, spellName: sc.spellName,
-      spellPoolForDrain: sc.spellPoolForDrain ?? 0, sustainTN: sc.sustainTN ?? 0, castGlitch: !!glitch,
-    }).replace(/'/g, '&#39;');
+    // The same payload as an open cast, so nothing the Drain reads (several spells, p.181) is left out here.
+    const drain = game.sr3e.SR3EActor._spellDrainPayload(sc, { castGlitch: !!glitch });
     const sustain = game.sr3e.SR3EActor.sustainOffer(sc);
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: caster }),

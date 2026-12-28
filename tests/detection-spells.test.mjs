@@ -89,6 +89,11 @@ export async function run(t) {
   t.ok('the query is GM-only', /'sr3e\.spell\.detect'[\s\S]{0,120}assertActiveGM/.test(query));
   t.ok('the GM card is whispered', /whisper: game\.users\.filter\(u => u\.isGM\)/.test(det));
   t.ok('the caster card carries no dice', !/dice/.test(det.slice(det.indexOf('static async postCasterCard'), det.indexOf('static async promptReveal')).replace(/Sorcery Test/g, '')));
+  // One of several spells (p.181), cast in secret: found on the live pass of TODO 385, 2026-12-28.
+  t.ok('a secret cast builds its Drain as an open one does', /postCasterCard[\s\S]{0,400}_spellDrainPayload\(sc, \{ castGlitch: !!glitch \}\)/.test(det));
+  const secret = item.slice(item.indexOf("asGM('sr3e.spell.detect'"), item.indexOf("asGM('sr3e.spell.detect'") + 1200);
+  t.ok('a secret cast counts as cast, so the other spells go on', /multi\.group\.charged = true; multi\.cast = true;/.test(secret));
+  t.ok('several spells charge one action, a secret one among them', /if \(!multi\?\.group\.charged\) game\.sr3e\.SR3EActionLedger/.test(secret));
   t.ok('Reveal is GM-gated', /sr-detect-reveal-btn[\s\S]{0,200}isGM/.test(main));
   t.ok('a resisted detection spell reads the table, not damage', /if \(rc\.detection\) \{[\s\S]{0,200}_detectionLine/.test(actor));
   t.ok('the cast sends the extended range to the GM', /extended: senseExtended/.test(item));

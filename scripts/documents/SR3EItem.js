@@ -6324,7 +6324,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         force, sorceryDice, magicDice,
       }, { timeout: 600_000 });
       if (!res || res.cancelled) { ui.notifications.info(`${this.name}: the GM did not roll — nothing was spent.`); return null; }
-      game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);
+      // One of several spells: one Complex Action for them all, and the rest go on (p.181).
+      if (!multi?.group.charged) game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);
+      if (multi) { multi.group.charged = true; multi.cast = true; }
       await SR3EDetection.postCasterCard(actor,
         { ...spellContext, spellPoolForDrain: Math.max(0, spellPoolForDrain - (res.spent ?? 0)) }, { glitch: res.glitch });
       return res;
