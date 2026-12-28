@@ -453,7 +453,7 @@ World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, 
    same numbers; 🔗 Copy link → Items sidebar 📥 Import design → paste → Import opens the Foundry window with those choices.
 
 ## Blood spirits — TODO 315 (branch `claude/blood-spirits-247240`) — needs a live pass
-- [ ] Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon, Confirm → NPC **Blood Spirit F4**: Body 5, Quickness 6, Strength 2, Cha/Int/Wil/Ess/Mag 4, **Reaction 5** (not (Q+I)/2); powers Essence Drain, Fear, Guard, Materialization, Noxious Breath + Weakness: Essence Loss; image the red neon blood-drop icon. The ✅ card repeats the cost and the leash (400 m) and upkeep. Nothing is done to any other actor.
 - [ ] In a started combat, the summoned spirit enters at astral Initiative 25 + 1D6.
 
@@ -475,7 +475,7 @@ Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait 
 - [x] Contacts tab → Link Archetype: the list shows ~16 rows (360px tall), not one collapsed row. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (16 rows, 360px)
 - [x] Drag a Mr. Johnson's contact onto a scene: the token has vision on and wears the dynamic ring. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (token from the met NPC's prototype: sight on, ring on)
 - [x] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (vehicle)
-- [ ] 0.9.0 migration (after the bump; or `game.sr3e.SR3EMigrations.force()`): a world character/NPC whose prototype token was blind now sees; a token already placed on a scene with vision off stays off; vehicles unchanged.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* 0.9.0 migration (after the bump; or `game.sr3e.SR3EMigrations.force()`): a world character/NPC whose prototype token was blind now sees; a token already placed on a scene with vision off stays off; vehicles unchanged.
 
 ## 108. 🔎 Legwork — TODO 268 (SR3 p.253-256) — ✅ walked live 2026-12-02 on main f94d4d90 (coordinator)
 
@@ -4178,7 +4178,7 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 ## 97. 👻 Spirit icons (0.9.1 fix — summoned spirits pointed at `systems/sr3e/assets/spirits/…`, a broken image)
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon an elemental and a nature spirit: the new actor's sheet and its token both show the spirit icon (orange flame / green leaf), no broken image.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* A spirit summoned before the fix (broken picture) is repointed on the next world load; a spirit whose art a GM changed keeps it.
-- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: each spirit and its picture; left: the dialog list)* Summon dialog lists Sea Spirit (and Hearth, Prairie, Mist, Storm, Lake); summoning a Sea Spirit creates it with the leaf icon.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Summon dialog lists Sea Spirit (and Hearth, Prairie, Mist, Storm, Lake); summoning a Sea Spirit creates it with the leaf icon.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon a Sea Spirit at Force 4: its sheet shows B 6, Q 4, S 4, C/I/W/Magic 4, R 3 (Waters class, SR3 p.267); the card lists Accident, Concealment, Confusion, Engulf, Fear, Guard, Materialization, Movement, Search.
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon a Prairie Spirit (B 8, Q 2, S 8, R 2) and a Storm Spirit (B 2, Q 7, S 1, R 6; Innate Spell (Lightning Bolt)); with a combat running, the notice names the astral Initiative base (F + 20) and the physical one.
 - [ ] A spirit summoned before this fix keeps its old stats (no migration — editable).
@@ -4207,7 +4207,7 @@ The facing half of step 3 is walked (rotation 45° kept); **About Face** and the
 
 ## 98. 👻 Spirit portraits (0.9.1 — a drawn picture per spirit type, `styles/spirits/<type>.webp`)
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
-- [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
 
 ## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
@@ -4397,7 +4397,7 @@ Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant test
       Filter the **lungs**; Toxin Extractor the **liver**; Nephritic Screen the **kidney**; Adrenal Pump the **gland**;
       Cat's Eyes the **bio eye**; Orthoskin the **skin**; Cerebral Booster the **brain**; a Genetech treatment the **DNA** helix. · maintainer, 2026-12-04
 - [x] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists. · maintainer, 2026-12-04
-- [ ] An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
       chose yourself does **not** change. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
   - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
@@ -4415,7 +4415,7 @@ Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant test
     magazine, vented handguard, flash hider; the very heavy pistol is a big-bore **revolver** (fluted cylinder, ribbed barrel,
     wide muzzle). Re-walk this box. The light MG, laser rifle and sniper stock were redrawn too (TODO 354).
   - ✓ Accepted after the redraw (maintainer, 2026-12-04): good enough for 0.10.0; some art still looks odd, no concrete fix in mind. No pack weapon uses Carb or VHP — the four "Carbine"-named weapons are SptR/SMG by the book and keep their own icons.
-- [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
   - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 119. 💊 Drug icons by kind (TODO 180)
@@ -4426,7 +4426,7 @@ from before this release. Automated: `npx playwright test tests/e2e/item-icons.s
 - [x] **Drugs** packs (acid green): Jazz and Kamikaze the **inhaler**; Long Haul the **syringe**; Cram the **pills**;
       Altyerre the **patch**; CS/Tear Gas and Neuro-stun the **gas canister**; Ebola Plus the **pathogen** vial; Arsenic,
       Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names. · maintainer, 2026-12-04
-- [ ] An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.
   - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 120. 🔮 Spell circles (TODO 186)
@@ -4438,7 +4438,7 @@ this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
       Health **green** (a cross), Illusion **purple** (a spiral), Manipulation **amber** with its sub-kind's glyph: Control
       (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor). · maintainer, 2026-12-04
 - [x] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring. · maintainer, 2026-12-04
-- [ ] An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.
   - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 121. 🚁 Drone icons by movement, and the vehicle class-and-seats badge (TODO 183)
@@ -4452,7 +4452,7 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
       **anthroform**, the Sentry II **sentry**. Drag one to a scene: the **token** is still the top-down chassis art. · maintainer, 2026-12-04
 - [x] Open a **vehicle** sheet (a car, a helicopter): the portrait is still the model art; under it a small orange class icon
       with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows. · maintainer, 2026-12-04
-- [ ] An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.
   - Not walked (agent, 2026-12-04): drone actors were not scanned.
 
 ## 122. 🔫 Weapon icons by mount (TODO 332 — 0.10.0; R3R pp.136-140)
@@ -4726,7 +4726,7 @@ Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
 Needs `npm run packs:install` (Foundry closed) and a world that already holds one of the four contacts.
 - [x] Drag **Mercenary**, **Corp Bodyguard** and **SWAT Team Member** from Mr. Johnson's contacts: every cyberware row reads grade **Alpha**; **Wired Reflexes [2]** shows Essence 2.4 and 330,000¥. Their Essence totals are the book's (0.42, 1.76, 4.96).
 - [x] Drag the **Elite Black Clinic Cybersurgeon**: cybereyes, Datajack and Memory read **Beta** (Datajack 0.12, 4,000¥); the bioware is unchanged. Essence 5.16.
-- [ ] A copy already in the world is regraded on the first GM load of 0.10.0 (before the release: `await game.sr3e.SR3EMigrations.force()`), including an unlinked token's. An implant you re-priced or re-graded by hand keeps your value.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* A copy already in the world is regraded on the first GM load of 0.10.0 (before the release: `await game.sr3e.SR3EMigrations.force()`), including an unlinked token's. An implant you re-priced or re-graded by hand keeps your value.
 - [x] Change one implant's grade to Standard on its sheet and back to Alpha: Essence and cost return to the figures above (not discounted twice).
 
 ## 150. 🍀 Karma Pool correction, award undo, gear notes (TODO 217, 353 — SR3 pp.244, 246; reload all clients; GM + player)
@@ -4749,7 +4749,7 @@ Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a 
 Setup: a character with Projectile Weapons and Throwing Weapons at different ratings, a Sling Shot added before this change and one dragged fresh from CC projectiles; a scene with a wall, a car and a PC or NPC behind it, and a thrower with grenades.
 - [ ] *(partly live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: a fresh one from the pack and a shuriken; still to see: a sling added before the change, the range bands)* Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* A character with no Projectile Weapons defaults on Strength.
-- [ ] Migration (GM): a sling already on a sheet reads "Roll it from the sheet (Projectile Weapons)" in its description after the reload; any text you added to it is kept.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Migration (GM): a sling already on a sheet reads "Roll it from the sheet (Projectile Weapons)" in its description after the reload; any text you added to it is kept.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the blast entered at the roll)* Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: Power 12 at the centre)* Press 🧱 the wall fell with a Barrier Rating of 4: the car's line reads "(P − 4) ÷ 2" (Power 10 → 3, a Level down); the character's reads "P − 4". Each resist button shows the same code.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the warheads entered at the roll)* Repeat with an HE rocket (rating as is, then halved) and an anti-vehicle one (half the rating, no halving).
@@ -5209,12 +5209,12 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 
 ## 195. 📇 Contacts have a Level 1-3 (TODO 269 — SR3 p.254-256; **full Foundry restart**: the contact data model changed; reload all clients; migration 0.10.0 needs a world stamped below it)
 Setup: a character with three contacts saved before this build, with Loyalty 1, 2 and 5 (Connection anything), and one bare contact with no stats.
-- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the dots, the hover and no old columns; not a migrated contact)* After the migration, the Contacts tab shows a **Level** column of 1, 2 and 3 dots (Loyalty 5 held to 3) — no Loyalty or Connection column. Hovering the dots reads the level's bonus dice and opposed test.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* After the migration, the Contacts tab shows a **Level** column of 1, 2 and 3 dots (Loyalty 5 held to 3) — no Loyalty or Connection column. Hovering the dots reads the level's bonus dice and opposed test.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Open a contact: **Level (1-3)** plus Charisma / Intelligence / Etiquette fields. Level 3 shows an amber "never start at Level 3" note; 1 and 2 show none. Setting Level 4 is refused by the field (max 3).
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
 - [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the 🛒 list; left: the print and record sheets)* 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
-- [ ] Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).
 
 ## 196. 🧱 Barrier Ratings on map walls and holes a blast opens (TODO 209 — SR3 p.116, p.119, p.124-125; reload all clients, no restart; GM and one player; a scene with a few walls)
 - [x] *(live 2026-12-25, `tests/e2e/wall-barriers.spec.mjs`)* Double-click a wall: the config has a **🧱 Barrier Rating** box (material, rating, door kind). Pick *Average Material* → rating 4; type 3 over it; save. Reopen: both stuck. A security door fills twice the material.
@@ -5257,7 +5257,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-24, `tests/e2e/shock-glove.spec.mjs`, `tests/e2e/shock-stun.spec.mjs`)* **Refill now** makes a recharging glove full at once. Blank *Charges left* means full.
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* The Shock Hand: win a hit — *12 of 12 uses left*, Spend works; empty it: the hit still posts its 8S Stun (the weapon's own code) with the amber warning and no spend button; ⚡ **Recharge** fills it at once (the book prints no time).
 - [x] *(live 2026-12-24, `tests/e2e/shock-stun.spec.mjs`)* A **Stun Baton** has no charge fields filled and no charge line. Typing a *Charges (capacity)* of 3 on it starts counting.
-- [ ] After the 0.10.0 migration an **owned** glove's description no longer says *By hand: counting discharges*; a description a GM rewrote is untouched.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* After the 0.10.0 migration an **owned** glove's description no longer says *By hand: counting discharges*; a description a GM rewrote is untouched.
 
 ## 199. 🛠 Gunsmithing in play — design from a frame, the gun's FCU, unlisted mods (TODO 360 — CC pp.74-84; **full Foundry restart**: firearms gained `system.fcu`; reload all clients)
 - [ ] **Web designer → Weapon → 🛠 Design from a frame.** Pick Shotgun; tick Ammo Loading (Clip), Firing Mode (SA/BF), Heavy Barrel, Increased Power level 2, Selectable Clip, Metahuman Design: the chips read Design Points **475**, FCU left **0.25 of 2.5**. Tick Improved Ammo Capacity 10, Foregrip, Shock/Hip Pads: **585 DP, 2,925¥, RC 3** (CC p.78's Thunderer). Tick Full-Auto: a warning that it cannot be built into a design.
@@ -5572,7 +5572,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 232. ⚔ A melee weapon keeps its Reach (found 2026-12-23; **full Foundry restart** — the item model and a 0.10.0 migration)
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`)* Drag a Katana from the compendium onto a character: Reach **1**. Draw it and put it away: still 1. Before the fix it read 0 from the moment it landed, in every release up to 0.9.1.
-- [ ] A 0.9.1 world after the update: weapons characters already carry have their printed Reach back (a Staff 2, a Sword 1); a Reach typed by hand other than 0 is untouched.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* A 0.9.1 world after the update: weapons characters already carry have their printed Reach back (a Staff 2, a Sword 1); a Reach typed by hand other than 0 is untouched.
 
 ## 233. 🤝 Magic that writes on someone else's character (found 2026-12-23; reload every client, the GM's too)
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* A player leads a ritual with another player's mage and an NPC spotter: **The team goes dual-natured** sets all three, and **Everyone back to their own state** returns all three. Before the fix the button died at the first teammate.
@@ -5773,7 +5773,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
 
 - [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
-- [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
+- [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
 
 ## 252. 🖧 Matrix contacts (Matrix pp.126-129, TODO 441; JS and the compendium pack; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed)

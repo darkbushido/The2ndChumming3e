@@ -3,7 +3,7 @@
  * 2026-11-24: descriptions on all gear, 0.9.2).
  */
 import { readFileSync, readdirSync } from 'node:fs';
-import { WareDescriptions } from '../scripts/data/ware-descriptions.mjs';
+import { WareDescriptions, WARE_TYPES } from '../scripts/data/ware-descriptions.mjs';
 
 export const name = 'ware-descriptions';
 
@@ -29,12 +29,17 @@ export async function run(t) {
   t.eq('every note cites a book page', all.filter(({ d }) => !/<em>\(/.test(WareDescriptions.textOf(d))).map(({ d }) => d.name), []);
   t.eq('every note says what the system automates', all.filter(({ d }) => !/Automated:/.test(WareDescriptions.textOf(d))).map(({ d }) => d.name), []);
 
-  // Medical items have no `description` in their data model, only `notes`. A note written to `description` is dropped, so
+  // Medical items and drugs have no `description` in their data model, only `notes`. A note written to `description` is dropped, so
   // the 0.10.0 migration rewrote it on every run (the migrations e2e spec, 2026-12-14) and nobody ever saw it.
   t.eq('a medical item keeps its note in notes', WareDescriptions.fieldOf({ type: 'medical' }), 'notes');
+  t.eq('…so does a drug', WareDescriptions.fieldOf({ type: 'drug' }), 'notes');
   t.eq('…ware keeps description', WareDescriptions.fieldOf({ type: 'cyberware' }), 'description');
-  t.eq('no shipped medical item carries a dead description key',
-    all.filter(({ d }) => d.type === 'medical' && 'description' in d.system).map(({ d }) => d.name), []);
+  t.eq('no shipped medical item or drug carries a dead description key',
+    all.filter(({ d }) => ['medical', 'drug'].includes(d.type) && 'description' in d.system).map(({ d }) => d.name), []);
+  // …and in general: the field each type's note is written to is one its data model declares.
+  const models = readFileSync(new URL('../scripts/data/ItemDataModels.js', import.meta.url), 'utf8').split(/\nexport class /);
+  const declares = (type, field) => new RegExp(`^\\s{6}${field}:`, 'm').test(models.find(m => m.toLowerCase().startsWith(`${type}data `)) ?? '');
+  t.eq('the note goes to a field the data model has', WARE_TYPES.filter(type => !declares(type, WareDescriptions.fieldOf({ type }))), []);
   const patch = { type: 'medical', name: 'Trauma Patch', system: { category: 'Biotech', bookPage: 'sr3.304', notes: '' } };
   const delta = WareDescriptions.fillDelta(patch);
   t.eq('the migration writes a medical note to notes', Object.keys(delta ?? {}), ['system.notes']);
@@ -49,15 +54,15 @@ export async function run(t) {
   t.ok('withNote is idempotent', WareDescriptions.withNote({ ...bone, system: { ...bone.system, description: out } }) === out);
 
   // A drug's record: Jazz shows its DRUG_EFFECTS numbers.
-  const jazz = { type: 'drug', name: 'Jazz', system: { category: 'Stimulants', addiction: '4M/5P', tolerance: '2', bookPage: 'mm.119', description: '' } };
+  const jazz = { type: 'drug', name: 'Jazz', system: { category: 'Stimulants', addiction: '4M/5P', tolerance: '2', bookPage: 'mm.119', notes: '' } };
   t.ok('Jazz states +2 Quickness and an extra Initiative die', /\+2 Quickness, \+1 Initiative dice/.test(WareDescriptions.withNote(jazz)));
   t.ok('a pump is a triggered augmentation', /triggered augmentation/.test(WareDescriptions.withNote({ type: 'bioware', name: 'Adrenal Pump [1](trig)', system: { biowareCategory: 'Standard', bioIndex: 1.25, bookPage: 'mm.064', description: '' } })));
 
   // Migration: fills once, never over a note, ignores other types.
   t.ok('fillDelta fills a blank owned copy', !!WareDescriptions.fillDelta(jazz));
-  const noted = { ...jazz, system: { ...jazz.system, description: WareDescriptions.withNote(jazz) } };
+  const noted = { ...jazz, system: { ...jazz.system, notes: WareDescriptions.withNote(jazz) } };
   t.is('fillDelta leaves a noted copy alone', WareDescriptions.fillDelta(noted), null);
   t.is('fillDelta ignores a gear item', WareDescriptions.fillDelta({ type: 'gear', name: 'Medkit', system: { description: '' } }), null);
-  const gm = { ...jazz, system: { ...jazz.system, description: 'GM: my house rule' } };
-  t.ok('fillDelta appends after a GM\'s text', WareDescriptions.fillDelta(gm)['system.description'].startsWith('GM: my house rule\n'));
+  const gm = { ...jazz, system: { ...jazz.system, notes: 'GM: my house rule' } };
+  t.ok('fillDelta appends after a GM\'s text', !!WareDescriptions.fillDelta(gm)?.['system.notes']?.startsWith('GM: my house rule\n'));
 }

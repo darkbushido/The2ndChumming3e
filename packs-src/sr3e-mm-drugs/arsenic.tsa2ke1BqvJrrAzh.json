@@ -14,11 +14,10 @@
       "cost": 40,
       "streetIndex": "1",
       "bookPage": "mm.118",
-      "notes": "",
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slow poison that has to be swallowed: a heavy damage code, but it works over hours. <em>(M&amp;M p.118)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 10D by Ingestion, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>",
       "damage": "10D",
       "edge": "20/--",
-      "legality": "Legal",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slow poison that has to be swallowed: a heavy damage code, but it works over hours. <em>(M&amp;M p.118)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 10D by Ingestion, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
+      "legality": "Legal"
     },
     "_id": "tsa2ke1BqvJrrAzh",
     "img": "systems/The2ndChumming3e/styles/icons/drug-poison.svg",

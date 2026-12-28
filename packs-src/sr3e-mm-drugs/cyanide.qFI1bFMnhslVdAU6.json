@@ -14,10 +14,9 @@
       "cost": 360,
       "streetIndex": "1",
       "bookPage": "mm.119",
-      "notes": "",
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A fast, lethal poison. <em>(M&amp;M p.119)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 7D by Ingestion, inhalation, injection, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>",
       "damage": "7D",
-      "legality": "4P-X",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A fast, lethal poison. <em>(M&amp;M p.119)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 7D by Ingestion, inhalation, injection, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
+      "legality": "4P-X"
     },
     "_id": "qFI1bFMnhslVdAU6",
     "img": "systems/The2ndChumming3e/styles/icons/drug-poison.svg",

@@ -14,11 +14,10 @@
       "cost": 500,
       "streetIndex": "2",
       "bookPage": "mm.120",
-      "notes": "",
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A drug to stay awake for days — and sleep like the dead afterwards. <em>(M&amp;M p.120)</em></p><p><strong>In this system:</strong> Automated: Addiction 2M, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; its other effects are noted on the dose card: Awake for four days with no fatigue modifiers, then asleep for 8D6 hours (+6 to all TNs if kept awake). A second dose after the first wears off adds 1D6 ÷ 2 days, then 10D Stun and the crash.; a dose is rolled as damage — by Injection, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>",
       "edge": "10/10",
       "fixFactor": "2 wks",
-      "legality": "Legal",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A drug to stay awake for days — and sleep like the dead afterwards. <em>(M&amp;M p.120)</em></p><p><strong>In this system:</strong> Automated: Addiction 2M, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; its other effects are noted on the dose card: Awake for four days with no fatigue modifiers, then asleep for 8D6 hours (+6 to all TNs if kept awake). A second dose after the first wears off adds 1D6 ÷ 2 days, then 10D Stun and the crash.; a dose is rolled as damage — by Injection, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
+      "legality": "Legal"
     },
     "_id": "n4k6jN32hFSoDika",
     "img": "systems/The2ndChumming3e/styles/icons/drug-syringe.svg",

@@ -213,11 +213,11 @@ export const WareDescriptions = {
   hasNote: text => NOTE_RE.test(String(text ?? '')),
 
   /**
-   * The field the note lives in. `MedicalData` has no `description`, only `notes`, the field its sheet shows. A note
-   * written to `description` is dropped by the data model, so the migration rewrote it on every run and nobody saw it
-   * (found by the migrations e2e spec, 2026-12-14). Everything else keeps `description`.
+   * The field the note lives in. `MedicalData` and `DrugData` have no `description`, only `notes`, the field their sheets
+   * show. A note written to `description` is dropped by the data model, so the migration rewrote it on every run and nobody
+   * saw it (medical: the migrations e2e spec, 2026-12-14; drugs: old-copies-refreshed, 2026-12-28). Ware keeps `description`.
    */
-  fieldOf: item => (item?.type === 'medical' ? 'notes' : 'description'),
+  fieldOf: item => (['medical', 'drug'].includes(item?.type) ? 'notes' : 'description'),
 
   /** The item's text in its note field. */
   textOf: item => item?.system?.[WareDescriptions.fieldOf(item)],

@@ -6951,6 +6951,14 @@ export const MUTANTS = [
   },
 
   {
+    id:     'ware-note-drug-into-description',
+    suite:  'ware-descriptions',
+    module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'fieldOf',
+    was:    "drug notes written to `description`, which DrugData does not have: nobody ever saw one and the 0.10.0 migration rewrote them on every run (e2e, 2026-12-28)",
+    impl:   item => (item?.type === 'medical' ? 'notes' : 'description'),
+  },
+
+  {
     id:     'ware-note-overwrites-text',
     suite:  'ware-descriptions',
     module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',

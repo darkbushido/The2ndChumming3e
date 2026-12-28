@@ -14,11 +14,10 @@
       "cost": 50,
       "streetIndex": "5",
       "bookPage": "mm.120",
-      "notes": "",
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A heavy combat drug: big Strength and pain resistance and an extra Initiative die for minutes, then a hard crash. Dangerous to cyberware. <em>(M&amp;M p.120)</em></p><p><strong>In this system:</strong> Automated: Addiction 5P, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies +1 Body, +1 Quickness, +2 Strength, +1 Willpower, +1 Initiative dice, +4 pain resistance to the character automatically while the dose lasts (M&M pp.119-120); and the crash is offered on the dose card when it wears off; its other effects are noted on the dose card: Every four applications inflict an automatic wound effect on cyberware or bioware (p.126).. By hand: any effect the book states in words that no field carries.</p></div>",
       "edge": "2/10",
       "fixFactor": "2 days",
-      "legality": "3P-X",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A heavy combat drug: big Strength and pain resistance and an extra Initiative die for minutes, then a hard crash. Dangerous to cyberware. <em>(M&amp;M p.120)</em></p><p><strong>In this system:</strong> Automated: Addiction 5P, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies +1 Body, +1 Quickness, +2 Strength, +1 Willpower, +1 Initiative dice, +4 pain resistance to the character automatically while the dose lasts (M&M pp.119-120); and the crash is offered on the dose card when it wears off; its other effects are noted on the dose card: Every four applications inflict an automatic wound effect on cyberware or bioware (p.126).. By hand: any effect the book states in words that no field carries.</p></div>"
+      "legality": "3P-X"
     },
     "_id": "MWF8RVro9g0TJhoH",
     "img": "systems/The2ndChumming3e/styles/icons/drug-inhaler.svg",

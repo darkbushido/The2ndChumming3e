@@ -27,7 +27,7 @@ for (const pack of readdirSync(join(ROOT, 'packs-src'))) {
   let changed = 0;
   for (const [key, doc] of entries) {
     if (!(key.startsWith('!items!') && WARE_PACKS.includes(pack))) continue;
-    // A medical item keeps its note in `notes` (its model has no `description`, so text there is dropped in Foundry):
+    // A medical item or a drug keeps its note in `notes` (its model has no `description`, so text there is dropped in Foundry):
     // any text an older run left in `description` moves across, and the dead key goes.
     const field = WareDescriptions.fieldOf(doc);
     const stray = field !== 'description' && 'description' in (doc.system ?? {});

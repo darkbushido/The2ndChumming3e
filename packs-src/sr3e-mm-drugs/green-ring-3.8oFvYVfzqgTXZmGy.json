@@ -14,10 +14,9 @@
       "cost": 500,
       "streetIndex": "5",
       "bookPage": "mm.119",
-      "notes": "",
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A drug, poison or gas out of a medical or military kit. Its Vector says how it reaches the body; its Speed how soon it acts. <em>(M&amp;M p.119)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 8S by Contact or Inhalation, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>",
       "damage": "8S",
-      "legality": "2-K",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A drug, poison or gas out of a medical or military kit. Its Vector says how it reaches the body; its Speed how soon it acts. <em>(M&amp;M p.119)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 8S by Contact or Inhalation, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
+      "legality": "2-K"
     },
     "_id": "8oFvYVfzqgTXZmGy",
     "img": "systems/The2ndChumming3e/styles/icons/drug-gas.svg",
