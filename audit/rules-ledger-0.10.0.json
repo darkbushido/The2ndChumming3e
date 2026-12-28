@@ -595,7 +595,8 @@
       ],
       "hash": "20181f7aea",
       "text": "Ammunition in the system's compendium packs. 426 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Intro prose describing the generated catalogue; states no game rule."
     },
     {
       "id": "gear/ammunition.md#4",
@@ -20479,7 +20480,69 @@
       ],
       "hash": "7ad22b4315",
       "text": "| Anti-Personnel Missile | 16D |  | rounds | 2.25 | 12/14 days | 2,500¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |",
-      "verdict": null
+      "verdict": "guide-differs",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 283,
+          "printedPage": 281,
+          "quote": "Anti-Personnel 3 16D -1/.5m 2.25 12/14 days"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 122,
+          "printedPage": 120,
+          "quote": "AP weapons use the flechette rules (p. 116)"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 5,
+          "snippet": "\"name\": \"Anti-Personnel Missile\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 8,
+          "snippet": "\"damage\": \"16D\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 16,
+          "snippet": "\"weight\": 2.25,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 17,
+          "snippet": "\"availability\": \"12/14 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 18,
+          "snippet": "\"cost\": 2500,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"sr3.281\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 23,
+          "snippet": "\"blast\": \"-1/.5m\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"regular\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-missile.addb9e6c4f3431aa.json",
+          "line": 24,
+          "snippet": "\"flechette\": true,"
+        }
+      ],
+      "note": "Every figure agrees. The Summary says \"Standard rounds\"; the book says anti-personnel warheads follow the flechette rules. The pack entry has flechette: true and the code applies it, so only the summary line is wrong (it is written from ammoType \"regular\")."
     },
     {
       "id": "gear/ammunition.md#342",
@@ -20490,7 +20553,69 @@
       ],
       "hash": "6d741d692c",
       "text": "| Anti-Personnel Rocket | 16D |  | rounds | 2 | 8/14 days | 1,000¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |",
-      "verdict": null
+      "verdict": "guide-differs",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 283,
+          "printedPage": 281,
+          "quote": "Anti-Personnel NA 16D -1/.5m 2 8/14 days"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 122,
+          "printedPage": 120,
+          "quote": "AP weapons use the flechette rules (p. 116)"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 5,
+          "snippet": "\"name\": \"Anti-Personnel Rocket\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 8,
+          "snippet": "\"damage\": \"16D\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 16,
+          "snippet": "\"weight\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 17,
+          "snippet": "\"availability\": \"8/14 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 18,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"sr3.281\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 23,
+          "snippet": "\"blast\": \"-1/.5m\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"regular\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-personnel-rocket.717f1ebc21f0aeac.json",
+          "line": 24,
+          "snippet": "\"flechette\": true,"
+        }
+      ],
+      "note": "Every figure agrees. The Summary says \"Standard rounds\"; the book says anti-personnel warheads follow the flechette rules. The pack entry has flechette: true and the code applies it, so only the summary line is wrong (it is written from ammoType \"regular\")."
     },
     {
       "id": "gear/ammunition.md#343",
@@ -20549,7 +20674,58 @@
       ],
       "hash": "9ecd70b123",
       "text": "| Anti-Vehicle Missile | 16D |  | rounds | 3.25 | 12/14 days | 5,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 283,
+          "printedPage": 281,
+          "quote": "Anti-Vehicle 4 16D -8/m 3.25 12/14 days"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 5,
+          "snippet": "\"name\": \"Anti-Vehicle Missile\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 8,
+          "snippet": "\"damage\": \"16D\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 16,
+          "snippet": "\"weight\": 3.25,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 17,
+          "snippet": "\"availability\": \"12/14 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 18,
+          "snippet": "\"cost\": 5000,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"sr3.281\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 23,
+          "snippet": "\"blast\": \"-8/m\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-missile.a41213dcce0d4e26.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree with the printed table."
     },
     {
       "id": "gear/ammunition.md#345",
@@ -20560,7 +20736,58 @@
       ],
       "hash": "acde3f3dbb",
       "text": "| Anti-Vehicle Rocket | 16D |  | rounds | 3 | 8/14 days | 2,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 283,
+          "printedPage": 281,
+          "quote": "Anti-Vehicle NA 16D -8/m 3 8/14 days"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 5,
+          "snippet": "\"name\": \"Anti-Vehicle Rocket\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 8,
+          "snippet": "\"damage\": \"16D\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 16,
+          "snippet": "\"weight\": 3,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 17,
+          "snippet": "\"availability\": \"8/14 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 18,
+          "snippet": "\"cost\": 2000,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"sr3.281\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 23,
+          "snippet": "\"blast\": \"-8/m\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/anti-vehicle-rocket.c7761e8cb1be5910.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree with the printed table."
     },
     {
       "id": "gear/ammunition.md#346",
@@ -20571,7 +20798,58 @@
       ],
       "hash": "d626f8c255",
       "text": "| Arbelast II MAW Rocket | 15D |  | rounds | 2.5 | 8/48 hrs | 900¥ | CC p.28 | Standard rounds — the Damage Code printed for the gun already assumes them. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Arbelast II MAW NA 15D (HE) 2.5 8/48 hrs"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 5,
+          "snippet": "\"name\": \"Arbelast II MAW Rocket\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 8,
+          "snippet": "\"damage\": \"15D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 18,
+          "snippet": "\"weight\": 2.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 19,
+          "snippet": "\"availability\": \"8/48 hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 20,
+          "snippet": "\"cost\": 900,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-1/.5m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/arbelast-ii-maw-rocket.b60c79e2074636dc.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"regular\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#347",
@@ -20735,7 +21013,58 @@
       ],
       "hash": "3d03bf7041",
       "text": "| Ballista Mk I Rocket | 14D |  | rounds | 2.75 | 12/21 days | 1,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Ballista MK I NA 14D (AV) 2D6 2.75 12/21 days"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 5,
+          "snippet": "\"name\": \"Ballista Mk I Rocket\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 8,
+          "snippet": "\"damage\": \"14D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 18,
+          "snippet": "\"weight\": 2.75,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 19,
+          "snippet": "\"availability\": \"12/21 days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 20,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-7/m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-i-rocket.811601d09d4e3df4.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#351",
@@ -20746,7 +21075,58 @@
       ],
       "hash": "79ffe49147",
       "text": "| Ballista Mk II Missile | 14D |  | rounds | 2.75 | 14/28 days | 2,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Ballista MK ii 6 14D (AV) 2D6 2.75 14/28 days 2,000"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 5,
+          "snippet": "\"name\": \"Ballista Mk II Missile\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 8,
+          "snippet": "\"damage\": \"14D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 18,
+          "snippet": "\"weight\": 2.75,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 19,
+          "snippet": "\"availability\": \"14/28 days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 20,
+          "snippet": "\"cost\": 2000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-7/m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-ii-missile.a9d3103f49caef81.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#352",
@@ -20757,7 +21137,58 @@
       ],
       "hash": "a07ccaf8a7",
       "text": "| Ballista Mk III Missile | 14D |  | rounds | 2.75 | 18/28 days | 2,500¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Ballista MK 111 5 14D (AV) 2.75 2,500"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 5,
+          "snippet": "\"name\": \"Ballista Mk III Missile\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 8,
+          "snippet": "\"damage\": \"14D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 18,
+          "snippet": "\"weight\": 2.75,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 19,
+          "snippet": "\"availability\": \"18/28 days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 20,
+          "snippet": "\"cost\": 2500,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-7/m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/ballista-mk-iii-missile.d0f65e7e7c6da6aa.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#353",
@@ -22334,7 +22765,58 @@
       ],
       "hash": "298a0672d8",
       "text": "| Great Dragon ATGM Missile | 20D |  | rounds | 3 | 8/48 hrs | 1,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Great Dragon ATGM 4 20D (AV) 2D6 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 5,
+          "snippet": "\"name\": \"Great Dragon ATGM Missile\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 8,
+          "snippet": "\"damage\": \"20D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 18,
+          "snippet": "\"weight\": 3,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 19,
+          "snippet": "\"availability\": \"8/48 hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 20,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-5/m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/great-dragon-atgm-missile.3bc7f4b47afec6f0.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#388",
@@ -22647,7 +23129,58 @@
       ],
       "hash": "4bddf20012",
       "text": "| High-Explosive Missile | 16D |  | rounds | 2.25 | 12/14 days | 3,750¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 283,
+          "printedPage": 281,
+          "quote": "High-Explosive 3 16D -1/m 2.25 12/14 days"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 5,
+          "snippet": "\"name\": \"High-Explosive Missile\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 8,
+          "snippet": "\"damage\": \"16D\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 16,
+          "snippet": "\"weight\": 2.25,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 17,
+          "snippet": "\"availability\": \"12/14 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 18,
+          "snippet": "\"cost\": 3750,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"sr3.281\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 23,
+          "snippet": "\"blast\": \"-1/m\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-missile.b134ae87d13a88cd.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"regular\","
+        }
+      ],
+      "note": "All figures agree with the printed table."
     },
     {
       "id": "gear/ammunition.md#395",
@@ -22658,7 +23191,58 @@
       ],
       "hash": "e7348332e9",
       "text": "| High-Explosive Rocket | 16D |  | rounds | 2 | 8/14 days | 1,500¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 283,
+          "printedPage": 281,
+          "quote": "High-Explosive NA 16D -1/m 2 8/14 days"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 5,
+          "snippet": "\"name\": \"High-Explosive Rocket\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 8,
+          "snippet": "\"damage\": \"16D\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 16,
+          "snippet": "\"weight\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 17,
+          "snippet": "\"availability\": \"8/14 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 18,
+          "snippet": "\"cost\": 1500,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"sr3.281\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 23,
+          "snippet": "\"blast\": \"-1/m\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-ammunition/high-explosive-rocket.cb055c41a82d4661.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"regular\","
+        }
+      ],
+      "note": "All figures agree with the printed table."
     },
     {
       "id": "gear/ammunition.md#396",
@@ -22813,7 +23397,58 @@
       ],
       "hash": "b3e6d9e171",
       "text": "| M79B1 LAW Rocket | 12D |  | rounds | 2.5 | 6/36 hrs | 750¥ | CC p.28 | Standard rounds — the Damage Code printed for the gun already assumes them. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "M79B 1 LAW NA 12D (HE) 2D6 2.5 750"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 5,
+          "snippet": "\"name\": \"M79B1 LAW Rocket\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 8,
+          "snippet": "\"damage\": \"12D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 18,
+          "snippet": "\"weight\": 2.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 19,
+          "snippet": "\"availability\": \"6/36 hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 20,
+          "snippet": "\"cost\": 750,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-1/.5m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/m79b1-law-rocket.e939186d10f3fc83.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"regular\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#400",
@@ -24214,7 +24849,58 @@
       ],
       "hash": "1df84d49ef",
       "text": "| Vogeljager Missile (anti-air) | 14D |  | rounds | 17 | 18/28 days | 5,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Vogeljager Missile 5 14D (AV) 2D6 17 18/28 days"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 5,
+          "snippet": "\"name\": \"Vogeljager Missile (anti-air)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 8,
+          "snippet": "\"damage\": \"14D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 18,
+          "snippet": "\"weight\": 17,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 19,
+          "snippet": "\"availability\": \"18/28 days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 20,
+          "snippet": "\"cost\": 5000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-2/m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-anti-air.e6533df3976451b5.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#429",
@@ -24225,7 +24911,64 @@
       ],
       "hash": "77d4f1b778",
       "text": "| Vogeljager Missile (ground target) | 8D |  | rounds | 17 | 18/28 days | 5,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Vogeljager Missile 5 14D (AV) 2D6 17 18/28 days"
+        },
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "receiving a +4 target number modifier and inflicting only 8D"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 5,
+          "snippet": "\"name\": \"Vogeljager Missile (ground target)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 8,
+          "snippet": "\"damage\": \"8D\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 18,
+          "snippet": "\"weight\": 17,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 19,
+          "snippet": "\"availability\": \"18/28 days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 20,
+          "snippet": "\"cost\": 5000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 23,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 25,
+          "snippet": "\"blast\": \"-2/.5m\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-ammunition/vogeljager-missile-ground-target.ca00847aada2eed2.json",
+          "line": 9,
+          "snippet": "\"ammoType\": \"antiVehicle\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/ammunition.md#430",
@@ -24308,7 +25051,8 @@
       ],
       "hash": "ad01676757",
       "text": "Armour in the system's compendium packs. 123 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Intro prose describing the generated catalogue; states no game rule."
     },
     {
       "id": "gear/armor.md#4",
@@ -24389,7 +25133,59 @@
       ],
       "hash": "a0120d383c",
       "text": "| Armante \"Dallas\" Jacket | 2 | 2 | 12 | 1.5 | 2/48hrs | 1,000¥ | CC p.46 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 47,
+          "printedPage": 46,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Double Breasted jacket 12 2 2 1.5 2/48 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 6,
+          "snippet": "\"name\": \"Armante \\\"Dallas\\\" Jacket\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"12\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 11,
+          "snippet": "\"impact\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 12,
+          "snippet": "\"weight\": 1.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 13,
+          "snippet": "\"availability\": \"2/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 14,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-dallas-jacket.sr3e-armor-0034.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.46\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#7",
@@ -24690,7 +25486,59 @@
       ],
       "hash": "19edeff11e",
       "text": "| Armante \"London Fog\" Chairman | 2 | 2 | 11 | 2 | 4/48hrs | 5,000¥ | CC p.46 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 47,
+          "printedPage": 46,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost The Chairman 11 2 2 2 4/48 hrs 5,000",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 6,
+          "snippet": "\"name\": \"Armante \\\"London Fog\\\" Chairman\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"11\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 11,
+          "snippet": "\"impact\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 12,
+          "snippet": "\"weight\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 13,
+          "snippet": "\"availability\": \"4/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 14,
+          "snippet": "\"cost\": 5000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-chairman.sr3e-armor-0040.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.46\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#13",
@@ -24817,7 +25665,59 @@
       ],
       "hash": "1e97c87e9f",
       "text": "| Armante \"London Fog\" Merlin | 2 | 2 | 12 | 1 | 4/48hrs | 1,500¥ | CC p.46 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 47,
+          "printedPage": 46,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost The Merlin 12 2 2 1 4/48 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 6,
+          "snippet": "\"name\": \"Armante \\\"London Fog\\\" Merlin\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"12\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 11,
+          "snippet": "\"impact\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 12,
+          "snippet": "\"weight\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 13,
+          "snippet": "\"availability\": \"4/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 14,
+          "snippet": "\"cost\": 1500,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/armante-london-fog-merlin.sr3e-armor-0042.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.46\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#16",
@@ -26784,7 +27684,59 @@
       ],
       "hash": "7c06c39dfb",
       "text": "| Heavy Military Armor | 9 | 8 | - | 0 | 28/2mth | 70,000¥ | CC p.51 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 52,
+          "printedPage": 51,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Heavy 9 8 16 + Body 28/2 mo 70,000",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 6,
+          "snippet": "\"name\": \"Heavy Military Armor\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 9,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 11,
+          "snippet": "\"impact\": 8,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 12,
+          "snippet": "\"weight\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 13,
+          "snippet": "\"availability\": \"28/2mth\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 14,
+          "snippet": "\"cost\": 70000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/heavy-military-armor.sr3e-armor-0170.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.51\","
+        }
+      ],
+      "note": "Weight: the book gives 16 + Body; the pack says 0. Everything else agrees. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#49",
@@ -27143,7 +28095,59 @@
       ],
       "hash": "8375236f19",
       "text": "| Massaging Liners - Accessory | 0 | 0 | - | 0.5 | +2/+1wk | 1,000¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 51,
+          "printedPage": 50,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Massaging Liners 0 0 .5 wk",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 6,
+          "snippet": "\"name\": \"Massaging Liners - Accessory\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 11,
+          "snippet": "\"impact\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 12,
+          "snippet": "\"weight\": 0.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 13,
+          "snippet": "\"availability\": \"+2/+1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 14,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/massaging-liners-accessory.sr3e-armor-0130.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "Page number only: the row is on CC p.50, the pack says p.49. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#56",
@@ -30308,7 +31312,59 @@
       ],
       "hash": "8ede766b05",
       "text": "| Victory \"Industrious\" Hardhat | 0 | 1 | - | 0.5 | 2/24hrs | 25¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 51,
+          "printedPage": 50,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Hard Hat 0 1 .5 2/24 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 6,
+          "snippet": "\"name\": \"Victory \\\"Industrious\\\" Hardhat\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 11,
+          "snippet": "\"impact\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 12,
+          "snippet": "\"weight\": 0.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 13,
+          "snippet": "\"availability\": \"2/24hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 14,
+          "snippet": "\"cost\": 25,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-hardhat.sr3e-armor-0119.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "Page number only: the row is on CC p.50, the pack says p.49. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#112",
@@ -30319,7 +31375,59 @@
       ],
       "hash": "cba7ac08ed",
       "text": "| Victory \"Industrious\" Jumpsuit | 2 | 0 | 11 | 1 | 2/24hrs | 400¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 51,
+          "printedPage": 50,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Jumpsuit 11 2 0 1 2/24 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 6,
+          "snippet": "\"name\": \"Victory \\\"Industrious\\\" Jumpsuit\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"11\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 11,
+          "snippet": "\"impact\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 12,
+          "snippet": "\"weight\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 13,
+          "snippet": "\"availability\": \"2/24hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 14,
+          "snippet": "\"cost\": 400,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-industrious-jumpsuit.sr3e-armor-0117.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "Page number only: the row is on CC p.50, the pack says p.49. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#113",
@@ -30736,7 +31844,59 @@
       ],
       "hash": "9461794cea",
       "text": "| Victory \"Wild Hunt\" Fatigues | 2 | 0 | 10 | 2 | 4/24hrs | 500¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 51,
+          "printedPage": 50,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Fatigues 10 2 0 2 4/24 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 6,
+          "snippet": "\"name\": \"Victory \\\"Wild Hunt\\\" Fatigues\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"10\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 11,
+          "snippet": "\"impact\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 12,
+          "snippet": "\"weight\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 13,
+          "snippet": "\"availability\": \"4/24hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 14,
+          "snippet": "\"cost\": 500,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/victory-wild-hunt-fatigues.sr3e-armor-0126.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "Page number only: the row is on CC p.50, the pack says p.49. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#121",
@@ -30863,7 +32023,59 @@
       ],
       "hash": "5dac16f604",
       "text": "| Zoé \"Futura\" Blazer | 2 | 1 | 13 | 1.5 | 4/48hrs | 2,500¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 50,
+          "printedPage": 49,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Blazer 13 2 1 1.5 4/48 hrs 2,500",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 6,
+          "snippet": "\"name\": \"Zoé \\\"Futura\\\" Blazer\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"13\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 11,
+          "snippet": "\"impact\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 12,
+          "snippet": "\"weight\": 1.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 13,
+          "snippet": "\"availability\": \"4/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 14,
+          "snippet": "\"cost\": 2500,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-blazer.sr3e-armor-0133.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#124",
@@ -30874,7 +32086,59 @@
       ],
       "hash": "8b4a0556ff",
       "text": "| Zoé \"Futura\" Slacks | 1 | 1 | 13 | 1 | 4/48hrs | 1,500¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 50,
+          "printedPage": 49,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Skirt/Slacks 13 1 1 1 4/48 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 6,
+          "snippet": "\"name\": \"Zoé \\\"Futura\\\" Slacks\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"13\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 11,
+          "snippet": "\"impact\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 12,
+          "snippet": "\"weight\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 13,
+          "snippet": "\"availability\": \"4/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 14,
+          "snippet": "\"cost\": 1500,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-slacks.sr3e-armor-0134.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#125",
@@ -30885,7 +32149,59 @@
       ],
       "hash": "b5cdfd2ec8",
       "text": "| Zoé \"Futura\" Sweater | 2 | 1 | 13 | 1.5 | 4/48hrs | 1,000¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 50,
+          "printedPage": 49,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Sweater 13 2 1 1.5 4/48 hrs",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 6,
+          "snippet": "\"name\": \"Zoé \\\"Futura\\\" Sweater\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"13\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 11,
+          "snippet": "\"impact\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 12,
+          "snippet": "\"weight\": 1.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 13,
+          "snippet": "\"availability\": \"4/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 14,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-futura-sweater.sr3e-armor-0135.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#126",
@@ -30896,7 +32212,59 @@
       ],
       "hash": "c9ad51de5c",
       "text": "| Zoé \"Heritage\" Cultural | 4 | 2 | 12 | 1.5 | 10/2months | 10,000¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 50,
+          "printedPage": 49,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Heritage Line 12 4 2 1.5 10/2 months 10,000",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 6,
+          "snippet": "\"name\": \"Zoé \\\"Heritage\\\" Cultural\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"12\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 4,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 11,
+          "snippet": "\"impact\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 12,
+          "snippet": "\"weight\": 1.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 13,
+          "snippet": "\"availability\": \"10/2months\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 14,
+          "snippet": "\"cost\": 10000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-heritage-cultural.sr3e-armor-0136.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/armor.md#127",
@@ -30907,7 +32275,59 @@
       ],
       "hash": "5bb003d14f",
       "text": "| Zoé \"Second Skin\" Bodysuit | 2 | 2 | 15 | 0.25 | 10/1month | 5,000¥ | CC p.49 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 50,
+          "printedPage": 49,
+          "quote": "Conceal Ballistic Impact Weight Avail. Cost Second Skin Line 15 2 2 .25 month 5,000",
+          "ocrPrinted": "Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 6,
+          "snippet": "\"name\": \"Zoé \\\"Second Skin\\\" Bodysuit\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 9,
+          "snippet": "\"concealability\": \"15\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 10,
+          "snippet": "\"ballistic\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 11,
+          "snippet": "\"impact\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 12,
+          "snippet": "\"weight\": 0.25,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 13,
+          "snippet": "\"availability\": \"10/1month\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 14,
+          "snippet": "\"cost\": 5000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-armor/zoe-second-skin-bodysuit.sr3e-armor-0139.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"cc.49\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/bioware.md#1",
@@ -51916,7 +53336,43 @@
       ],
       "hash": "6f0c8caa33",
       "text": "| Aeroquip Redback Express | drone | 4 | 300 | 35 | 3 | 0 | 5 | 0 | 2 | 3 | 0 | 4/4days | 85,000¥ | R3 p.177 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 179,
+          "printedPage": 177,
+          "quote": "A . Redb..:lll Express 4 300 35 3 0 5 0 Z 3 16 155"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-drones/aeroquip-redback-express.sr3e-drone-0041.json",
+          "line": 5,
+          "snippet": "\"name\": \"Aeroquip Redback Express\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/aeroquip-redback-express.sr3e-drone-0041.json",
+          "line": 10,
+          "snippet": "\"cost\": 85000,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/aeroquip-redback-express.sr3e-drone-0041.json",
+          "line": 12,
+          "snippet": "\"availability\": \"4/4days\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/aeroquip-redback-express.sr3e-drone-0041.json",
+          "line": 14,
+          "snippet": "\"bookPage\": \"r3.177\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/aeroquip-redback-express.sr3e-drone-0041.json",
+          "line": 15,
+          "snippet": "\"notes\": \"Remote-Control Interface, Rigger Adaptation\\n<div class=\\\"sr3e-vm-note\\\"><p><strong>At the table</strong> (R3 "
+        }
+      ],
+      "note": "Name: the book has Aeroquip \"Redball Express\"; the pack says \"Redback Express\". All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/drones.md#8",
@@ -52098,7 +53554,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 180,
           "printedPage": 178,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Ares Guardian Drone",
           "quote": "Ares Guardian 4 60 6 2 12 7 o 3 4 I 25"
         }
       ],
@@ -52689,7 +54145,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 180,
           "printedPage": 178,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Ares Guardian Drone",
           "quote": "C. O. Dalmatian 3 105 8 2 0 6 o 2 3"
         }
       ],
@@ -52950,7 +54406,44 @@
       ],
       "hash": "efdd2623b2",
       "text": "| FMC TADS Salamander | drone | 4 | 60 | 6 | 2 | 0 | 4 | 0 | 2 | 3 | 0 | 8/8 days | 24,500¥ | R3 p.172 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 175,
+          "printedPage": 173,
+          "ocrPrinted": "Rigger 3",
+          "quote": "FMC-S. TAOS 4/ 4 60 6 2 0 4 0 2 3 4 125"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-drones/fmc-tads-salamander.sr3e-drone-0017.json",
+          "line": 5,
+          "snippet": "\"name\": \"FMC TADS Salamander\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/fmc-tads-salamander.sr3e-drone-0017.json",
+          "line": 10,
+          "snippet": "\"cost\": 24500,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/fmc-tads-salamander.sr3e-drone-0017.json",
+          "line": 12,
+          "snippet": "\"availability\": \"8/8 days\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/fmc-tads-salamander.sr3e-drone-0017.json",
+          "line": 14,
+          "snippet": "\"bookPage\": \"r3.172\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/fmc-tads-salamander.sr3e-drone-0017.json",
+          "line": 15,
+          "snippet": "\"notes\": \"Remote-Control Interface, Rigger Adaptation, BattleTac FDDM Receiver\\n<div class=\\\"sr3e-vm-note\\\"><p><strong>A"
+        }
+      ],
+      "note": "Page number only: the row is on R3 p.173, the pack says p.172. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/drones.md#21",
@@ -53043,7 +54536,44 @@
       ],
       "hash": "e61aa6a027",
       "text": "| Ferret RPD-VI Perimeter Drone | drone | 3 | 30 | 2 | 1 | 0 | 8 | 0 | 3 | 4 | 0 | 2/24 hrs | 18,500¥ | R3 p.172 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 175,
+          "printedPage": 173,
+          "ocrPrinted": "Rigger 3",
+          "quote": "Ferret RPO -VI 3/4 30 2 I 0 8 0 3 4 4 50"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-drones/ferret-rpd-vi-perimeter-drone.sr3e-drone-0016.json",
+          "line": 5,
+          "snippet": "\"name\": \"Ferret RPD-VI Perimeter Drone\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/ferret-rpd-vi-perimeter-drone.sr3e-drone-0016.json",
+          "line": 10,
+          "snippet": "\"cost\": 18500,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/ferret-rpd-vi-perimeter-drone.sr3e-drone-0016.json",
+          "line": 12,
+          "snippet": "\"availability\": \"2/24 hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/ferret-rpd-vi-perimeter-drone.sr3e-drone-0016.json",
+          "line": 14,
+          "snippet": "\"bookPage\": \"r3.172\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/ferret-rpd-vi-perimeter-drone.sr3e-drone-0016.json",
+          "line": 15,
+          "snippet": "\"notes\": \"Remote-Control Interface, Rigger Adaptation, Spotlight(white light)\\n<div class=\\\"sr3e-vm-note\\\"><p><strong>At"
+        }
+      ],
+      "note": "Page number only: the row is on R3 p.173, the pack says p.172. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/drones.md#23",
@@ -53253,7 +54783,43 @@
       ],
       "hash": "80796a42f3",
       "text": "| GM-Nissan Spotter | drone | 4 | 200 | 35 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 3/72hrs | 45,250¥ | R3 p.175 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 178,
+          "printedPage": 176,
+          "quote": "has been the standard among lookout drones for many years"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-drones/gm-nissan-spotter.sr3e-drone-0033.json",
+          "line": 5,
+          "snippet": "\"name\": \"GM-Nissan Spotter\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/gm-nissan-spotter.sr3e-drone-0033.json",
+          "line": 10,
+          "snippet": "\"cost\": 45250,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/gm-nissan-spotter.sr3e-drone-0033.json",
+          "line": 12,
+          "snippet": "\"availability\": \"3/72hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/gm-nissan-spotter.sr3e-drone-0033.json",
+          "line": 15,
+          "snippet": "\"bookPage\": \"r3.175\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/gm-nissan-spotter.sr3e-drone-0033.json",
+          "line": 16,
+          "snippet": "\"notes\": \"Remote-Control Interface, Rigger Adaptation | Alt-mode Speed/Accel: 40(200)/35\\n<div class=\\\"sr3e-vm-note\\\"><p"
+        }
+      ],
+      "note": "Page number only: the row is on R3 p.176, the pack says p.175. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/drones.md#26",
@@ -54848,7 +56414,43 @@
       ],
       "hash": "0aa4ccb9c0",
       "text": "| Pratt & Whitney Sundowner | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/48hrs | 34,250¥ | R3 p.176 |  |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 179,
+          "printedPage": 177,
+          "quote": "The Sundowner allows chemical dlspersement over a wide area. Just like Its larger -crop duslln�� cousins. thi s unmanned air-"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-drones/pratt-whitney-sundowner.sr3e-drone-0036.json",
+          "line": 5,
+          "snippet": "\"name\": \"Pratt & Whitney Sundowner\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/pratt-whitney-sundowner.sr3e-drone-0036.json",
+          "line": 10,
+          "snippet": "\"cost\": 34250,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/pratt-whitney-sundowner.sr3e-drone-0036.json",
+          "line": 12,
+          "snippet": "\"availability\": \"2/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/pratt-whitney-sundowner.sr3e-drone-0036.json",
+          "line": 15,
+          "snippet": "\"bookPage\": \"r3.176\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-drones/pratt-whitney-sundowner.sr3e-drone-0036.json",
+          "line": 16,
+          "snippet": "\"notes\": \"Remote-Control Interface, Rigger Adaptation, Special Machinery(Sprayer) | Alt-mode Speed/Accel: 40(105)/30\\n<d"
+        }
+      ],
+      "note": "Page number only: the row is on R3 p.177, the pack says p.176. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/drones.md#46",
@@ -55215,7 +56817,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 180,
           "printedPage": 178,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Ares Guardian Drone",
           "quote": "Shl;twue K;tnmushl Mechanlal Crawler"
         }
       ],
@@ -55546,7 +57148,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 180,
           "printedPage": 178,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Ares Guardian Drone",
           "quote": "allon speed. but the affordable price encourages many to Ignore any shortcomings. - - - _- _;:::= ',\\',\\"
         }
       ],
@@ -61827,7 +63429,68 @@
       ],
       "hash": "fd9237bd14",
       "text": "| Great Dragon ATGM | MisLn | - | 1 | SS | (As Great Dragon AGTM Missile) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Great Dragon ATGM 5 14D (AV) 2D6 2.75 12/21 days 2,500� 4 H"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 5,
+          "snippet": "\"name\": \"Great Dragon ATGM\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"1\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 14,
+          "snippet": "\"mode\": \"SS\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 15,
+          "snippet": "\"damage\": \"(As Great Dragon AGTM Missile)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 16,
+          "snippet": "\"weight\": \"2.75\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 17,
+          "snippet": "\"availability\": \"8/48hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 18,
+          "snippet": "\"cost\": 1200,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.28\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/great-dragon-atgm.sr3e-firearm-1203.json",
+          "line": 9,
+          "snippet": "\"category\": \"MisLn\","
+        }
+      ],
+      "note": "All figures agree; the book prints \"See above\" for damage and the pack points at its missile. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#78",
@@ -61952,7 +63615,68 @@
       ],
       "hash": "239840ee61",
       "text": "| HK G38 Carbine | SptR | 3 | 30(c) | SA/BF | 7S | 3 | 12/1wk | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 23,
+          "printedPage": 22,
+          "quote": "Carbine Rifle 3 30 (c) SA/BF 7S 3 12/1 wk 3 3--H 2"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 5,
+          "snippet": "\"name\": \"HK G38 Carbine\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"3\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"30(c)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 14,
+          "snippet": "\"mode\": \"SA/BF\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 15,
+          "snippet": "\"damage\": \"7S\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 16,
+          "snippet": "\"weight\": \"3\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 17,
+          "snippet": "\"availability\": \"12/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 18,
+          "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.22\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-carbine.sr3e-firearm-1268.json",
+          "line": 9,
+          "snippet": "\"category\": \"SptR\","
+        }
+      ],
+      "note": "All figures agree; the book prints a dash for the cost of a conversion part, the pack 0. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#81",
@@ -61963,7 +63687,68 @@
       ],
       "hash": "82cf2cca5e",
       "text": "| HK G38 LMG | LMG | - | 30(c) | BF/FA | 8M | 4 | 12/1wk | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 23,
+          "printedPage": 22,
+          "quote": "LMG 30 (c) BF/FA 8M 4 12/1 wk 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 5,
+          "snippet": "\"name\": \"HK G38 LMG\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"30(c)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 14,
+          "snippet": "\"mode\": \"BF/FA\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 15,
+          "snippet": "\"damage\": \"8M\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 16,
+          "snippet": "\"weight\": \"4\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 17,
+          "snippet": "\"availability\": \"12/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 18,
+          "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.22\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/hk-g38-lmg.sr3e-firearm-1269.json",
+          "line": 9,
+          "snippet": "\"category\": \"LMG\","
+        }
+      ],
+      "note": "All figures agree; the book prints a dash for the cost of a conversion part, the pack 0. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#82",
@@ -64961,7 +66746,68 @@
       ],
       "hash": "fa2b69cf1e",
       "text": "| Steyr AUG-CSL Carbine | SptR | 3 | 40(c) | SA/BF | 7S | 3.75 | 10/4days | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 23,
+          "printedPage": 22,
+          "quote": "Carbine 3 40 (c) SA/BF 7S 3.75 10/4 days 3 3-F 1"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 5,
+          "snippet": "\"name\": \"Steyr AUG-CSL Carbine\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"3\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"40(c)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 14,
+          "snippet": "\"mode\": \"SA/BF\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 15,
+          "snippet": "\"damage\": \"7S\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 16,
+          "snippet": "\"weight\": \"3.75\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 17,
+          "snippet": "\"availability\": \"10/4days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 18,
+          "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.22\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-carbine.sr3e-firearm-1272.json",
+          "line": 9,
+          "snippet": "\"category\": \"SptR\","
+        }
+      ],
+      "note": "All figures agree; the book prints a dash for the cost of a conversion part, the pack 0. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#145",
@@ -64972,7 +66818,68 @@
       ],
       "hash": "9c5d0192a0",
       "text": "| Steyr AUG-CSL LMG | LMG | - | 40(c) | SA/BF/FA | 8M | 5.5 | 10/4days | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 23,
+          "printedPage": 22,
+          "quote": "an internal smartlink-2system, the engineering also provides 3 modular rifle system. Similar to the Steyr AUG-CSL, the G38"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 5,
+          "snippet": "\"name\": \"Steyr AUG-CSL LMG\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"40(c)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 14,
+          "snippet": "\"mode\": \"SA/BF/FA\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 15,
+          "snippet": "\"damage\": \"8M\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 16,
+          "snippet": "\"weight\": \"5.5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 17,
+          "snippet": "\"availability\": \"10/4days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 18,
+          "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.22\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-lmg.sr3e-firearm-1274.json",
+          "line": 9,
+          "snippet": "\"category\": \"LMG\","
+        }
+      ],
+      "note": "All figures agree; the book prints a dash for the cost of a conversion part, the pack 0. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#146",
@@ -64983,7 +66890,68 @@
       ],
       "hash": "0107746be2",
       "text": "| Steyr AUG-CSL SMG | SMG | 5 | 40(c) | SA/BF | 6M | 3.5 | 10/4days | 0¥ | CC p.22 | A submachine gun: a burst-fire weapon for close quarters. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 23,
+          "printedPage": 22,
+          "quote": "SMG 5 40 (c) SA/BF 6M 3.5 10/4 days 3 3-G 1"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 5,
+          "snippet": "\"name\": \"Steyr AUG-CSL SMG\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"40(c)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 14,
+          "snippet": "\"mode\": \"SA/BF\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 15,
+          "snippet": "\"damage\": \"6M\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 16,
+          "snippet": "\"weight\": \"3.5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 17,
+          "snippet": "\"availability\": \"10/4days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 18,
+          "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.22\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/steyr-aug-csl-smg.sr3e-firearm-1273.json",
+          "line": 9,
+          "snippet": "\"category\": \"SMG\","
+        }
+      ],
+      "note": "All figures agree; the book prints a dash for the cost of a conversion part, the pack 0. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#147",
@@ -65575,7 +67543,68 @@
       ],
       "hash": "4214a200b8",
       "text": "| Vogeljager Man Portable | MisLn | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.27 | A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets. |",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 29,
+          "printedPage": 28,
+          "quote": "Vogel jager 1 SS See below 2.5 6/36 hrs 700Y 2 1-K"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 5,
+          "snippet": "\"name\": \"Vogeljager Man Portable\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 12,
+          "snippet": "\"concealability\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 13,
+          "snippet": "\"ammunition\": \"1\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 14,
+          "snippet": "\"mode\": \"SS\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 15,
+          "snippet": "\"damage\": \"(As Vogeljager Missle)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 16,
+          "snippet": "\"weight\": \"8\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 17,
+          "snippet": "\"availability\": \"18/28days\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 18,
+          "snippet": "\"cost\": 12500,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 21,
+          "snippet": "\"bookPage\": \"cc.27\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-firearms/vogeljager-man-portable.sr3e-firearm-1210.json",
+          "line": 9,
+          "snippet": "\"category\": \"MisLn\","
+        }
+      ],
+      "note": "Page number only: CC p.28, the pack says p.27. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/firearms.md#162",
@@ -65904,7 +67933,8 @@
       ],
       "hash": "12b9e2c21f",
       "text": "General Gear in the system's compendium packs. 293 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Intro prose describing the generated catalogue; states no game rule."
     },
     {
       "id": "gear/general-gear.md#4",
@@ -66059,7 +68089,53 @@
       ],
       "hash": "e2d0db952e",
       "text": "| Audio Speakers | Miscellaneous Components |  |  | 0 | 2/12 hrs | 25¥ | Matrix p.169 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Matrix.pdf",
+          "pdfPage": 170,
+          "printedPage": 169,
+          "quote": "Audio Speakers 252,500Y 2/12 hrs 1"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 5,
+          "snippet": "\"name\": \"Audio Speakers\","
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 20,
+          "snippet": "\"rating\": null,"
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 19,
+          "snippet": "\"concealability\": \"\","
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 22,
+          "snippet": "\"weight\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 23,
+          "snippet": "\"availability\": \"2/12 hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 21,
+          "snippet": "\"cost\": 25,"
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/audio-speakers.15ade0c6c3d6f516.json",
+          "line": 25,
+          "snippet": "\"bookPage\": \"mat.169\","
+        }
+      ],
+      "note": "The book cost is a range, 25 to 2,500; the pack has the low end. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/general-gear.md#10",
@@ -70408,7 +72484,54 @@
       ],
       "hash": "9b43dc254b",
       "text": "| Master Component | Surveillance and Security |  | 3 | 2.5 | 12/1mth | 30,000¥ | CC p.54 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 55,
+          "printedPage": 54,
+          "quote": "Master Component 3 2.5 30,000�",
+          "ocrPrinted": "i"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 5,
+          "snippet": "\"name\": \"Master Component\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 20,
+          "snippet": "\"rating\": null,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 19,
+          "snippet": "\"concealability\": \"3\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 22,
+          "snippet": "\"weight\": 2.5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 23,
+          "snippet": "\"availability\": \"12/1mth\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 21,
+          "snippet": "\"cost\": 30000,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-gear/master-component.fd3ff4a19c13a483.json",
+          "line": 25,
+          "snippet": "\"bookPage\": \"cc.54\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/general-gear.md#162",
@@ -71392,7 +73515,53 @@
       ],
       "hash": "fb747fbd40",
       "text": "| Power Cord | Miscellaneous Components |  |  | 0 | 4/48 hrs | 150¥ | Matrix p.169 |  |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Matrix.pdf",
+          "pdfPage": 170,
+          "printedPage": 169,
+          "quote": "Power Cord 150Y 4/48 hrs Printer lOOY Always"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 5,
+          "snippet": "\"name\": \"Power Cord\","
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 20,
+          "snippet": "\"rating\": null,"
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 19,
+          "snippet": "\"concealability\": \"\","
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 22,
+          "snippet": "\"weight\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 23,
+          "snippet": "\"availability\": \"4/48 hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 21,
+          "snippet": "\"cost\": 150,"
+        },
+        {
+          "file": "packs-src/sr3e-mat-gear/power-cord.a1641109c79e314b.json",
+          "line": 25,
+          "snippet": "\"bookPage\": \"mat.169\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/general-gear.md#193",
@@ -71622,7 +73791,53 @@
       ],
       "hash": "bd9aa0b09f",
       "text": "| Remote Control ECCM | Stuff With Ratings | 1 |  | 1.5 | 4/7 days | 7,500¥ | SR3 p.306 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 308,
+          "printedPage": 306,
+          "quote": "Ratings 1-3 1.5 Rating x 7,500� 4/7 days 2 Legal"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 5,
+          "snippet": "\"name\": \"Remote Control ECCM\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 15,
+          "snippet": "\"rating\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 14,
+          "snippet": "\"concealability\": \"\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 17,
+          "snippet": "\"weight\": 1.5,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 18,
+          "snippet": "\"availability\": \"4/7 days\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 16,
+          "snippet": "\"cost\": 7500,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/remote-control-eccm.a231eccm0f5e3060.json",
+          "line": 20,
+          "snippet": "\"bookPage\": \"sr3.306\","
+        }
+      ],
+      "note": "Rating 1 of the printed Ratings 1-3 band."
     },
     {
       "id": "gear/general-gear.md#201",
@@ -74284,7 +76499,59 @@
       ],
       "hash": "9217e57641",
       "text": "| Virt Instr Gen. | Chips | 1 |  | 0 | 2/72hrs | 1,200¥ | SR3 p.296 | A virtual instructor program on a chip: it teaches a skill (its Rating) with its own Instruction rating, adding dice to the Learning Test (SR3 p.95, p.245). |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 298,
+          "printedPage": 296,
+          "quote": "Virtual Instructor Chip 12 Ratings Total/72 hrs 1"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 97,
+          "printedPage": 95,
+          "quote": "Consider virtual instructors to have a multiplier of 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 5,
+          "snippet": "\"name\": \"Virt Instr Gen.\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 20,
+          "snippet": "\"rating\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 19,
+          "snippet": "\"concealability\": \"\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 22,
+          "snippet": "\"weight\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 23,
+          "snippet": "\"availability\": \"2/72hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 21,
+          "snippet": "\"cost\": 1200,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json",
+          "line": 25,
+          "snippet": "\"bookPage\": \"sr3.296\","
+        }
+      ],
+      "note": "Skill 1 + Instruction 1 = total 2: size 2 x 2 x 3 = 12 Mp, at 100 per Mp = 1,200; availability 2/72 hrs (the ratings total)."
     },
     {
       "id": "gear/general-gear.md#289",
@@ -74295,7 +76562,59 @@
       ],
       "hash": "4970d397b6",
       "text": "| Virt Instr Spec | Chips | 1 |  | 0 | 2/72hrs | 1,200¥ | SR3 p.296 | A virtual instructor program on a chip: it teaches a skill (its Rating) with its own Instruction rating, adding dice to the Learning Test (SR3 p.95, p.245). |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 298,
+          "printedPage": 296,
+          "quote": "Virtual Instructor Chip 12 Ratings Total/72 hrs 1"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 97,
+          "printedPage": 95,
+          "quote": "Consider virtual instructors to have a multiplier of 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 5,
+          "snippet": "\"name\": \"Virt Instr Spec\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 20,
+          "snippet": "\"rating\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 19,
+          "snippet": "\"concealability\": \"\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 22,
+          "snippet": "\"weight\": 0,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 23,
+          "snippet": "\"availability\": \"2/72hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 21,
+          "snippet": "\"cost\": 1200,"
+        },
+        {
+          "file": "packs-src/sr3e-sr3-gear/virt-instr-spec.5f5a3b1fe50cf0a7.json",
+          "line": 25,
+          "snippet": "\"bookPage\": \"sr3.296\","
+        }
+      ],
+      "note": "Skill 1 + Instruction 1 = total 2: size 2 x 2 x 3 = 12 Mp, at 100 per Mp = 1,200; availability 2/72 hrs (the ratings total)."
     },
     {
       "id": "gear/general-gear.md#290",
@@ -74607,7 +76926,8 @@
       ],
       "hash": "6e6e452a83",
       "text": "| [Ammunition](ammunition/) | 426 |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Navigation row with a count of the system's own pack entries; states no rule."
     },
     {
       "id": "gear/index.md#9",
@@ -74630,7 +76950,8 @@
       ],
       "hash": "72a5d05276",
       "text": "| [Armour](armor/) | 123 |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Navigation row with a count of the system's own pack entries; states no rule."
     },
     {
       "id": "gear/index.md#11",
@@ -74689,7 +77010,8 @@
       ],
       "hash": "1815015e22",
       "text": "| [General Gear](general-gear/) | 293 |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Navigation row with a count of the system's own pack entries; states no rule."
     },
     {
       "id": "gear/index.md#16",
@@ -74736,7 +77058,8 @@
       ],
       "hash": "27b4f1eabc",
       "text": "| [Vehicle Modifications](vehicle-mods/) | 123 |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Navigation row with a count of the system's own pack entries; states no rule."
     },
     {
       "id": "gear/index.md#20",
@@ -81840,7 +84163,59 @@
       ],
       "hash": "c8a79c79b8",
       "text": "| IPE Concussion Grenade | GR | 5 | 0 | 16M Stun | .5 | 8/1wk | 70¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 42,
+          "printedPage": 41,
+          "quote": "Concussion 5 15S 8/ 1 wk 60� 2",
+          "ocrPrinted": ".......................,.,..,..,........... Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 5,
+          "snippet": "\"name\": \"IPE Concussion Grenade\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 11,
+          "snippet": "\"concealability\": \"5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 13,
+          "snippet": "\"damage\": \"16M Stun\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 14,
+          "snippet": "\"weight\": \".5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 15,
+          "snippet": "\"availability\": \"8/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 16,
+          "snippet": "\"cost\": 70,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"cc.41\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-concussion-grenade.sr3e-projectile-0052.json",
+          "line": 8,
+          "snippet": "\"category\": \"GR\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/projectiles.md#14",
@@ -81851,7 +84226,59 @@
       ],
       "hash": "3b97cb6de2",
       "text": "| IPE Defensive AP Grenade | GR | 5 | 0 | 15D(f) | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 42,
+          "printedPage": 41,
+          "quote": "Defensive 5 15S .25 8/ 1 wk 60� 2 Legal",
+          "ocrPrinted": ".......................,.,..,..,........... Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 5,
+          "snippet": "\"name\": \"IPE Defensive AP Grenade\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 11,
+          "snippet": "\"concealability\": \"5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 13,
+          "snippet": "\"damage\": \"15D(f)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 15,
+          "snippet": "\"weight\": \".5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 16,
+          "snippet": "\"availability\": \"8/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 17,
+          "snippet": "\"cost\": 60,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 20,
+          "snippet": "\"bookPage\": \"cc.41\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-ap-grenade.sr3e-projectile-0053.json",
+          "line": 8,
+          "snippet": "\"category\": \"GR\","
+        }
+      ],
+      "note": "The book prints 15S and says AP models use the flechette rules; 15D(f) is that. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/projectiles.md#15",
@@ -81862,7 +84289,59 @@
       ],
       "hash": "4e444bd384",
       "text": "| IPE Defensive HE Grenade | GR | 5 | 0 | 15S | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 42,
+          "printedPage": 41,
+          "quote": "Defensive 5 15S .25 8/ 1 wk 60� 2 Legal",
+          "ocrPrinted": ".......................,.,..,..,........... Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 5,
+          "snippet": "\"name\": \"IPE Defensive HE Grenade\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 11,
+          "snippet": "\"concealability\": \"5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 13,
+          "snippet": "\"damage\": \"15S\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 14,
+          "snippet": "\"weight\": \".5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 15,
+          "snippet": "\"availability\": \"8/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 16,
+          "snippet": "\"cost\": 60,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"cc.41\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-defensive-he-grenade.sr3e-projectile-0054.json",
+          "line": 8,
+          "snippet": "\"category\": \"GR\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/projectiles.md#16",
@@ -81873,7 +84352,59 @@
       ],
       "hash": "71fed23b44",
       "text": "| IPE Offensive AP Grenade | GR | 5 | 0 | 15D(f) | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 42,
+          "printedPage": 41,
+          "quote": "Offensive 5 10/2 wks 80� 3",
+          "ocrPrinted": ".......................,.,..,..,........... Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 5,
+          "snippet": "\"name\": \"IPE Offensive AP Grenade\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 11,
+          "snippet": "\"concealability\": \"5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 13,
+          "snippet": "\"damage\": \"15D(f)\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 15,
+          "snippet": "\"weight\": \".5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 16,
+          "snippet": "\"availability\": \"8/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 17,
+          "snippet": "\"cost\": 60,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 20,
+          "snippet": "\"bookPage\": \"cc.41\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-ap-grenade.sr3e-projectile-0055.json",
+          "line": 8,
+          "snippet": "\"category\": \"GR\","
+        }
+      ],
+      "note": "The book prints 15S and says AP models use the flechette rules; 15D(f) is that. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/projectiles.md#17",
@@ -81884,7 +84415,59 @@
       ],
       "hash": "4376544e98",
       "text": "| IPE Offensive HE Grenade | GR | 5 | 0 | 15S | .5 | 8/1wk | 60¥ | CC p.41 | An Ares version of the core grenade with a bigger blast. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 42,
+          "printedPage": 41,
+          "quote": "Offensive 5 10/2 wks 80� 3",
+          "ocrPrinted": ".......................,.,..,..,........... Cannon Companion"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 5,
+          "snippet": "\"name\": \"IPE Offensive HE Grenade\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 11,
+          "snippet": "\"concealability\": \"5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 13,
+          "snippet": "\"damage\": \"15S\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 14,
+          "snippet": "\"weight\": \".5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 15,
+          "snippet": "\"availability\": \"8/1wk\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 16,
+          "snippet": "\"cost\": 60,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"cc.41\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/ipe-offensive-he-grenade.sr3e-projectile-0056.json",
+          "line": 8,
+          "snippet": "\"category\": \"GR\","
+        }
+      ],
+      "note": "All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/projectiles.md#18",
@@ -83014,7 +85597,58 @@
       ],
       "hash": "8d27d6fd38",
       "text": "| Sling Shot | SH | 8 | 1 | 3L Stun | .5 | 2/12hrs | 5¥ | CC p.13 | A sling or shuriken-style thrown or slung weapon. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Cannon Companion.pdf",
+          "pdfPage": 14,
+          "printedPage": 13,
+          "quote": "Slingshot 8 1 + (STRMin + 2)LStun .5 2/12 hrs 5� x STR Min 1"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 5,
+          "snippet": "\"name\": \"Sling Shot\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 11,
+          "snippet": "\"concealability\": \"8\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 13,
+          "snippet": "\"damage\": \"3L Stun\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 14,
+          "snippet": "\"weight\": \".5\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 15,
+          "snippet": "\"availability\": \"2/12hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 16,
+          "snippet": "\"cost\": 5,"
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"cc.13\","
+        },
+        {
+          "file": "packs-src/sr3e-cc-projectiles/sling-shot.sr3e-projectile-0031.json",
+          "line": 8,
+          "snippet": "\"category\": \"SH\","
+        }
+      ],
+      "note": "The row is the STR Min 1 sling of the book formula. All figures agree. Read from the page image of the printed table."
     },
     {
       "id": "gear/projectiles.md#39",
@@ -84589,7 +87223,8 @@
       ],
       "hash": "b225c8063d",
       "text": "Vehicle Modifications in the system's compendium packs. 123 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Intro prose describing the generated catalogue; states no game rule."
     },
     {
       "id": "gear/vehicle-mods.md#4",
@@ -84744,7 +87379,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 136,
           "printedPage": 134,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "that temporarily absofbs heat generated",
           "quote": "Active thermal masking 15 a high-powered coolant system"
         }
       ],
@@ -85363,7 +87998,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 144,
           "printedPage": 142,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Vehlde Gyroscopic ScAblllzers",
           "quote": "Oeslsn Cost: Pilot rating x 50 points cr Co nsume:d : I Customl~tlon Spe dnu.tlons"
         }
       ],
@@ -85426,7 +88061,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 144,
           "printedPage": 142,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Vehlde Gyroscopic ScAblllzers",
           "quote": "Deslsn Cost: 350 points Customlutlon Spednc.ulon'li rArts Cost: 35.000�"
         }
       ],
@@ -85489,7 +88124,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 144,
           "printedPage": 142,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Vehlde Gyroscopic ScAblllzers",
           "quote": "Deslsn Cost: 350 points Customlutlon Spednc.ulon'li rArts Cost: 35.000�"
         }
       ],
@@ -85802,7 +88437,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 136,
           "printedPage": 134,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "that temporarily absofbs heat generated",
           "quote": "DeSign Cost: 250 points CF Consumed: 2 LOAd Reduction: Body II SO kg"
         }
       ],
@@ -87078,7 +89713,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "Design Cost: Mkro -turret: 100 points Mini-turret: 175 points"
         }
       ],
@@ -87136,7 +89771,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "Design Cost: Mkro -turret: 100 points Mini-turret: 175 points"
         }
       ],
@@ -87876,7 +90511,61 @@
       ],
       "hash": "e5cbaee188",
       "text": "| Large Sidecar (Vehicle) |  | 0 |  | - | - | Always | 3,500¥ | R3 p.154 | Motorcycle sidecar: Handling +2, 12 CF, Speed −15, Economy −10%. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 156,
+          "printedPage": 154,
+          "ocrPrinted": "Rigger 3",
+          "quote": "et seals In the vehide, Multiply the number of seats by 1,200� and large. The Sidec.lr Table shows the COStS of adding a side�"
+        },
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 156,
+          "printedPage": 154,
+          "quote": "Economy by 10 percent. (To calculate the new Economy",
+          "ocrPrinted": "Rigger 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 5,
+          "snippet": "\"name\": \"Large Sidecar (Vehicle)\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 18,
+          "snippet": "\"rating\": null,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 14,
+          "snippet": "\"cfCost\": \"0\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 13,
+          "snippet": "\"installTime\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 10,
+          "snippet": "\"availability\": \"Always\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 9,
+          "snippet": "\"cost\": 3500,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/large-sidecar-vehicle.sr3e-vehiclemod-0244.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"r3.154\","
+        }
+      ],
+      "note": "All figures agree, with the 10% Economy loss. Read from the page image of the printed table."
     },
     {
       "id": "gear/vehicle-mods.md#58",
@@ -87893,7 +90582,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "Desl!\" Cost: Mini -lund: 125 points"
         }
       ],
@@ -87951,7 +90640,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "Desl!\" Cost: Mini -lund: 125 points"
         }
       ],
@@ -88135,7 +90824,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 103,
           "printedPage": 101,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Ing visibility modlAers to relevant",
           "quote": "TriUlsponder Library Chip 5 10/ 2S days 5OO� 3 6-5"
         }
       ],
@@ -88262,7 +90951,61 @@
       ],
       "hash": "cf25420623",
       "text": "| Medium Sidecar (Vehicle) |  | 0 |  | - | - | Always | 2,000¥ | R3 p.154 | Motorcycle sidecar: Handling +1, 8 CF, Speed −15, Economy −10%. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 156,
+          "printedPage": 154,
+          "ocrPrinted": "Rigger 3",
+          "quote": "a reinforced -seal model, count the number of bench and buck- Motorcycle sidecars come In three sizes: STT1<\\II. medium"
+        },
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 156,
+          "printedPage": 154,
+          "quote": "Economy by 10 percent. (To calculate the new Economy",
+          "ocrPrinted": "Rigger 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 5,
+          "snippet": "\"name\": \"Medium Sidecar (Vehicle)\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 18,
+          "snippet": "\"rating\": null,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 14,
+          "snippet": "\"cfCost\": \"0\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 13,
+          "snippet": "\"installTime\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 10,
+          "snippet": "\"availability\": \"Always\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 9,
+          "snippet": "\"cost\": 2000,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/medium-sidecar-vehicle.sr3e-vehiclemod-0243.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"r3.154\","
+        }
+      ],
+      "note": "All figures agree, with the 10% Economy loss. Read from the page image of the printed table."
     },
     {
       "id": "gear/vehicle-mods.md#66",
@@ -88279,7 +91022,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -88342,7 +91085,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -88405,7 +91148,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -88531,7 +91274,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         },
         {
@@ -88600,7 +91343,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -88663,7 +91406,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -88726,7 +91469,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 103,
           "printedPage": 101,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Ing visibility modlAers to relevant",
           "quote": "Morphlng License Nare I S/ 14 days 2 4-U"
         }
       ],
@@ -88852,7 +91595,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 136,
           "printedPage": 134,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "that temporarily absofbs heat generated",
           "quote": "Design Cost: 350 points CF Consumed : 16 CF + 8 Cf/ nolsemaker LNd Reductio n: ISO kg .. 2S kglnolsemaker"
         }
       ],
@@ -89229,7 +91972,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 149,
           "printedPage": 147,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "any M ill results apply only to those drones In range of the",
           "quote": "Deslsn Cost: 250 points Cf Consumed : I CF LOAd Red ucdon: 5 kg"
         }
       ],
@@ -89487,7 +92230,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -89545,7 +92288,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "Extra-large Turret: 3.000 points"
         }
       ],
@@ -89603,7 +92346,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "Extra-large Turret: 3.000 points"
         }
       ],
@@ -89661,7 +92404,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -89724,7 +92467,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -89787,7 +92530,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -89850,7 +92593,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -89913,7 +92656,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -89976,7 +92719,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90039,7 +92782,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90102,7 +92845,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90165,7 +92908,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90228,7 +92971,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90291,7 +93034,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90354,7 +93097,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "rap-up turrets have ~apon values I point lower than remote turret (military vehldes often use two riggers, one con-"
         }
       ],
@@ -90417,7 +93160,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 149,
           "printedPage": 147,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "any M ill results apply only to those drones In range of the",
           "quote": "Deslsn Cost: Rating l( 50 points Customludon s~nadons"
         }
       ],
@@ -90480,7 +93223,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 149,
           "printedPage": 147,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "any M ill results apply only to those drones In range of the",
           "quote": "Deslsn Cost: 250 points Cf Consumed : I CF LOAd Red ucdon: 5 kg"
         }
       ],
@@ -90920,7 +93663,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 149,
           "printedPage": 147,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "any M ill results apply only to those drones In range of the",
           "quote": "SenKtr U ...,... SENSOR SYSTEMS -TABLE AvAlLablltry ..........,."
         }
       ],
@@ -91097,7 +93840,61 @@
       ],
       "hash": "62833692cd",
       "text": "| Small Sidecar (Vehicle) |  | 0 |  | - | - | Always | 1,000¥ | R3 p.154 | Motorcycle sidecar: Handling +1, 6 CF, Speed −15, Economy −10%. |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 156,
+          "printedPage": 154,
+          "ocrPrinted": "Rigger 3",
+          "quote": "adjusting the perlOrm.lnce of the vehicle to compensate lOr the example, a small sidecar can accommodate one bucket seat ."
+        },
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 156,
+          "printedPage": 154,
+          "quote": "Economy by 10 percent. (To calculate the new Economy",
+          "ocrPrinted": "Rigger 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 5,
+          "snippet": "\"name\": \"Small Sidecar (Vehicle)\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 18,
+          "snippet": "\"rating\": null,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 14,
+          "snippet": "\"cfCost\": \"0\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 13,
+          "snippet": "\"installTime\": \"-\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 10,
+          "snippet": "\"availability\": \"Always\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 9,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/small-sidecar-vehicle.sr3e-vehiclemod-0242.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"r3.154\","
+        }
+      ],
+      "note": "All figures agree, with the 10% Economy loss. Read from the page image of the printed table."
     },
     {
       "id": "gear/vehicle-mods.md#112",
@@ -91114,7 +93911,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         },
         {
@@ -91183,7 +93980,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -91246,7 +94043,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 143,
           "printedPage": 141,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "their gunner-operated counterpans,",
           "quote": "turrets with the following formula: Turret Cost ... 400 _ Availability Target Number. Turret COSt + 180 ... days required"
         }
       ],
@@ -91309,7 +94106,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 136,
           "printedPage": 134,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "that temporarily absofbs heat generated",
           "quote": "DeSign Cost: 250 points CF Consumed: 2 LOAd Reduction: Body II SO kg"
         }
       ],
@@ -91886,7 +94683,54 @@
       ],
       "hash": "ee0fb51c67",
       "text": "| Vehicle Gyro-Stabilization (Vehicle) | 1 | 1 | 25kg | Vehicle Kit | 24 hrs/Vehicle B/R(4) | 8/72hrs | 1,000¥ | R3 p.142 | Gyros for weapons on fixed mounts and turrets: each level takes 1 off the combined recoil and movement modifiers (movement only on a vehicle with mechanical legs). |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
+          "pdfPage": 144,
+          "printedPage": 142,
+          "quote": "Vehicle gyro-stabilization is not compatible: with",
+          "ocrPrinted": "Vehlde Gyroscopic ScAblllzers"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 5,
+          "snippet": "\"name\": \"Vehicle Gyro-Stabilization (Vehicle)\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 18,
+          "snippet": "\"rating\": 1,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 14,
+          "snippet": "\"cfCost\": \"1\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 13,
+          "snippet": "\"installTime\": \"24 hrs/Vehicle B/R(4)\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 10,
+          "snippet": "\"availability\": \"8/72hrs\","
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 9,
+          "snippet": "\"cost\": 1000,"
+        },
+        {
+          "file": "packs-src/sr3e-r3-vehicle-mods/vehicle-gyro-stabilization-vehicle.sr3e-vehiclemod-0309.json",
+          "line": 16,
+          "snippet": "\"bookPage\": \"r3.142\","
+        }
+      ],
+      "note": "All figures agree (Load is Rating + 24 kg, so 25 at Rating 1). Read from the page image of the printed table."
     },
     {
       "id": "gear/vehicle-mods.md#127",
@@ -92451,7 +95295,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 93,
           "printedPage": 91,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Giune Effeds",
           "quote": "ARES VIGILANT & VICTORY AUTOCANNONS Th~ Saab-$aaker A IM � I I R may be mounted only on air�"
         },
         {
@@ -92525,7 +95369,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 93,
           "printedPage": 91,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Giune Effeds",
           "quote": "ARES VIGILANT & VICTORY AUTOCANNONS Th~ Saab-$aaker A IM � I I R may be mounted only on air�"
         },
         {
@@ -92673,7 +95517,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 93,
           "printedPage": 91,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Giune Effeds",
           "quote": "AZTECHNOl<XiY XICOHTINCAn LIGHT RAllGUN restructuring of the origInal (now discontinued) Bandit AGNI"
         },
         {
@@ -93631,7 +96475,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "...... ................................................................................................................................. ................. ............................................................................................................."
         }
       ],
@@ -93714,7 +96558,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "...... ................................................................................................................................. ................. ............................................................................................................."
         }
       ],
@@ -94076,7 +96920,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "Ares Dr~on 5 260 10 1 0 3 3 95 3.250"
         }
       ],
@@ -94330,7 +97174,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "...... ................................................................................................................................. ................. ............................................................................................................."
         }
       ],
@@ -94586,7 +97430,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 183,
           "printedPage": 181,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Embraer - Dusault Mistral",
           "quote": "� � Artemis Nlghtglider 3"
         }
       ],
@@ -95190,7 +98034,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "This Is the premiere vrOL weapons platform featured by Aztedlnology. The Aguilar�"
         }
       ],
@@ -95387,14 +98231,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 160,
           "printedPage": 158,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Thundercloud rlnto",
           "quote": "BMW 8litten 3/ 4 220 13 2 2 0 2"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 160,
           "printedPage": 158,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Thundercloud rlnto",
           "quote": "BMW Blltzen 2m G (30I) 10 km/1 Chopper 2/ 48 hrs 26.300�"
         }
       ],
@@ -96910,7 +99754,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "Hughes Alrstar 4 200 10 1 0 3 4"
         }
       ],
@@ -96999,7 +99843,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "...... ................................................................................................................................. ................. ............................................................................................................."
         }
       ],
@@ -97082,7 +99926,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "...... ................................................................................................................................. ................. ............................................................................................................."
         }
       ],
@@ -97728,7 +100572,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "E. W -wlnd 2000 3/8 210 10 3 0 2 3 5 45"
         }
       ],
@@ -97817,14 +100661,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "E. W -wlnd Turbo 3/8 240 14 3 0 I 3 5 45"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "E. W-w\\nd Turbo 2 + Ib 2d + It G {BO I) 5.4 km/ I Sports Car 2 4/96 hrs 77 ,000�"
         }
       ],
@@ -98321,14 +101165,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "Ferrari Racer 2/7 311 21 3 0 2 0 2 6 95"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "Ferrari ker G (OO 1) 6kmA Sports Car 3 II / I I dclys 210.300V"
         }
       ],
@@ -99956,7 +102800,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "l. R. 1046 Pickup 3/3 100 7 4 0 2 I 0 18 700"
         }
       ],
@@ -100216,7 +103060,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 160,
           "printedPage": 158,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Thundercloud rlnto",
           "quote": "H-D Elecuoglide: 3/4 225 13 2 2 I"
         }
       ],
@@ -100299,7 +103143,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 160,
           "printedPage": 158,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Thundercloud rlnto",
           "quote": "H.\\rley� D.lvldson Scorpion"
         }
       ],
@@ -100464,7 +103308,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 160,
           "printedPage": 158,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Thundercloud rlnto",
           "quote": "Similar Models: Yamaha Sprint. Honda Banshee, Harley-Davidson DIablo"
         }
       ],
@@ -100727,7 +103571,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "Hughes Alrstar 4 200 10 1 0 3 4"
         }
       ],
@@ -100810,7 +103654,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "Hughes Alrstar 4 200 10 1 0 3 4"
         }
       ],
@@ -101358,14 +104202,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "l. R. 1046 Pickup 3/3 100 7 4 0 2 I 0 18 700"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "L. R. 1046 Pickup 2 + 1b 1d + Ih +- Ix D (OO1) 6 km/ I 5UV 2/48 hrs 29.000�"
         }
       ],
@@ -101448,7 +104292,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "l. R. 1046 Van 3/5 100 7 4 0 2 2 0 II 750"
         }
       ],
@@ -101614,7 +104458,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 183,
           "printedPage": 181,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Embraer - Dusault Mistral",
           "quote": "135/ 800 40 6 0 3 2 427 .000'11"
         }
       ],
@@ -102655,7 +105499,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "SimilAr Models: Land Rover Model 1067. BMW Off�Roader. Honda Safari"
         }
       ],
@@ -102738,14 +105582,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "L. S. SWAT 4 120 8 4 6 2 3 0 28 810"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "M . KVP, 14T (P) 2 3d D (4SO I) 0 .75 km/ I Med . Hover 2 17/17 days 214.ooo�"
         }
       ],
@@ -103674,7 +106518,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 183,
           "printedPage": 181,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Embraer - Dusault Mistral",
           "quote": "Moonlight A erosp.lc:e Avenger r"
         }
       ],
@@ -103757,14 +106601,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "Mostrans KVp� 14T 4 180 9 4 0 2 0 12 800"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "Med. Hover I B!8 days I 43,ooo�"
         }
       ],
@@ -103847,14 +106691,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "Mostrans KVp� 14T 4 180 9 4 0 2 0 12 800"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 185,
           "printedPage": 183,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Lone Star SWAT Hovertl'Uck",
           "quote": "2 2d Med. Hover I 7/ 7 days I 24.000�"
         }
       ],
@@ -104139,14 +106983,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "N-H Brumby 4/3 100 7 4 0 2 2 0 12 850"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "N-H Brumby 2 + Ib 2d D (SO l) 6 km/ I 5UV 2/ 48 hrs 19.000�"
         }
       ],
@@ -104330,7 +107174,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "N. Y-l . I'1!C-44B 4 130 15 3 0 3 0 2 52"
         }
       ],
@@ -104433,7 +107277,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "N. Wasp PRC�42F 3 130 15 3 2 4 0 2 2 32"
         }
       ],
@@ -104516,7 +107360,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "N. Y-l . I'1!C-44B 4 130 15 3 0 3 0 2 52"
         }
       ],
@@ -104599,14 +107443,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "N. Y�I. PRC-44F 4 130 15 3 2 4 0 2 I 17"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 186,
           "printedPage": 184,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "expense for their upper management",
           "quote": "N. Yo). rRC-44F I Id let (300 I) 0 .4 km/1 VSTOl AUlogyro 2 10/ 10 days 76.000�"
         }
       ],
@@ -105830,7 +108674,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": ".....................................................,................................................................................-........................................................................................................................"
         }
       ],
@@ -106603,7 +109447,7 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 160,
           "printedPage": 158,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "Thundercloud rlnto",
           "quote": "Thunde:rcloud !'inlo 4/Z 85 4 2 0 2 0 0 8 40"
         }
       ],
@@ -106769,14 +109613,14 @@
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "Toyota Gopher 4/4 105 7 4 0 2 2 0 38 500"
         },
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
           "pdfPage": 169,
           "printedPage": 167,
-          "ocrPrinted": "Lance Sanchez",
+          "ocrPrinted": "NlsSAn -Holden Brumby",
           "quote": "Toyota Gopher 2 2d G (SO I) 6 km/ I 5UV I 2/ 48 hrs 29,5OO�"
         }
       ],
@@ -158794,7 +161638,7 @@
           "pdfPage": 186,
           "printedPage": 184,
           "quote": "N. Wasp PRC�42B I let (300 I) VSTOL Autogyro S4.000�",
-          "ocrPrinted": "Lance Sanchez (Order #52743145)"
+          "ocrPrinted": "expense for their upper management"
         }
       ],
       "code": [
@@ -166843,7 +169687,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 66,
           "printedPage": 64,
-          "ocrPrinted": "Gavin Lowry (order #24266)",
+          "ocrPrinted": "ability and where he received his",
           "quote": "teen pre-generated Sample Characters"
         },
         {
@@ -166890,7 +169734,7 @@
           "pdfPage": 67,
           "printedPage": 65,
           "quote": "THE ADEPT RACE (E): Human ATTRIBUTES (A)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -166929,7 +169773,7 @@
           "pdfPage": 67,
           "printedPage": 65,
           "quote": "BQ S C I W E M R 5 6 6 (7) 3 6 4 6 6 6 (8)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -166968,7 +169812,7 @@
           "pdfPage": 67,
           "printedPage": 65,
           "quote": "Clubs (Rattan Sticks) 5 (7) Etiquette 3 Stealth 6 Throwing Weapons 6 Unarmed Combat 6 (7)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -167001,7 +169845,7 @@
           "pdfPage": 67,
           "printedPage": 65,
           "quote": "Legendary Martial Artists 3 Magic Background 4 Medicine 4 Meditation 4 Philosophy 4 Professional Bodyguarding 4 Sculpture 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -167033,7 +169877,7 @@
           "pdfPage": 67,
           "printedPage": 65,
           "quote": "Improved Strength (1) Improved Unarmed Combat (1) Increased Reflexes (1) Killing Hands (M) Pain Resistance (3)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -167065,7 +169909,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Physical Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -167219,7 +170063,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 68,
           "printedPage": 66,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "COMBAT DECKER",
           "quote": "COMBAT DECKER RACE (D): Ork"
         }
       ],
@@ -167258,7 +170102,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 68,
           "printedPage": 66,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "COMBAT DECKER",
           "quote": "ATTRIBUTES (C) WE M R BQ S C I 5 1.54 0 4 (6)"
         },
         {
@@ -167303,7 +170147,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 68,
           "printedPage": 66,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "COMBAT DECKER",
           "quote": "Cyber-Implant Combat (Spur) 4 (6) Electronics B/R 4 Etiquette (Matrix) 1 (3) Pistols 5 Stealth 4 Unarmed Combat 4"
         }
       ],
@@ -167335,7 +170179,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 68,
           "printedPage": 66,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "COMBAT DECKER",
           "quote": "Seattle Corporate Hosts 4 Seedy Ork Bars 20th Century Comic Books"
         }
       ],
@@ -167368,7 +170212,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 68,
           "printedPage": 66,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "COMBAT DECKER",
           "quote": "Obvious Cyberlimb [with built-in Smartgun Link, Strength Enhancement (Rating 2) and Retractable Spur]"
         }
       ],
@@ -167554,7 +170398,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 69,
           "printedPage": 67,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "B QS C I W E M R",
           "quote": "COMBAT MAGE RACE (C): Troll"
         }
       ],
@@ -167593,7 +170437,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 69,
           "printedPage": 67,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "B QS C I W E M R",
           "quote": "B QS C I W E M R 6 (7) 5 6 4 4 6 6 6 4"
         },
         {
@@ -167632,7 +170476,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 69,
           "printedPage": 67,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "B QS C I W E M R",
           "quote": "Edged Weapons (Sword) 4 (6) Sorcery (Spellcasting) 5 (7) Submachine Gun 3"
         }
       ],
@@ -167664,7 +170508,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 69,
           "printedPage": 67,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "B QS C I W E M R",
           "quote": "Paranormal Animals (Urban) 4 Redmond Barrens 4 Seattle Ork Underground 2 Triad Politics"
         }
       ],
@@ -167697,7 +170541,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 69,
           "printedPage": 67,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "B QS C I W E M R",
           "quote": "Manaball (E) 5 Mana Bolt 4 Powerball (E) 5 Stunbolt 4"
         }
       ],
@@ -167730,7 +170574,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Physical Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -167901,7 +170745,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 70,
           "printedPage": 68,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "BQ S C I W E M R",
           "quote": "COVERT OPS SPECIALIST RACE (C): Elf"
         }
       ],
@@ -167940,7 +170784,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 70,
           "printedPage": 68,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "BQ S C I W E M R",
           "quote": "BQ S C I W E M R 3 5 3 6 4 3 3.22 0 4"
         },
         {
@@ -167979,7 +170823,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 70,
           "printedPage": 68,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "BQ S C I W E M R",
           "quote": "Negotiations (Fast Talking) 5 (7) Pistols 4 Stealth 6 Unarmed Combat (Kick Attacks) 3 (5)"
         }
       ],
@@ -168012,7 +170856,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 70,
           "printedPage": 68,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "BQ S C I W E M R",
           "quote": "Japanese Culture 4 Japanese 4 Read/Write 2 Modern Jazz 1 Psychology 4"
         }
       ],
@@ -168044,7 +170888,7 @@
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 70,
           "printedPage": 68,
-          "ocrPrinted": "(order #24266) 6",
+          "ocrPrinted": "BQ S C I W E M R",
           "quote": "Headware Radio (Alphaware, Rating 6) Smartgun Link (Alphaware)"
         }
       ],
@@ -168191,7 +171035,7 @@
           "pdfPage": 71,
           "printedPage": 69,
           "quote": "DRONE RIGGER RACE (D): Dwarf ATTRIBUTES (C)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "DRONE RIGGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -168237,14 +171081,14 @@
           "pdfPage": 71,
           "printedPage": 69,
           "quote": "ATTRIBUTES (C) WE M R BQ S C I 5 1.43 0 5 (9) 55 5 3 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "DRONE RIGGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 71,
           "printedPage": 69,
           "quote": "2) RESOURCES (B): 400,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "DRONE RIGGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -168288,7 +171132,7 @@
           "pdfPage": 71,
           "printedPage": 69,
           "quote": "ACTIVE SKILLS (A) Car 5 Car B/R 3 Computer 3 Electronics 5 Electronics B/R 4 Etiquette 3 Gunnery 6 Pistols 4 Rotor Aircraft 5 Rotor Aircraft B/R 3 Vector Thrust Aircraft 5 Vector Thrust Aircraft B/R 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "DRONE RIGGER"
         }
       ],
       "code": [
@@ -168320,7 +171164,7 @@
           "pdfPage": 71,
           "printedPage": 69,
           "quote": "KNOWLEDGE SKILLS Computer Background 4 English 6 Read/Write 3 Mafia Finances 4 Opera 3 Pirate Trid Broadcasters 5 Safehouse Locations 4 Seattle Junkyards 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "DRONE RIGGER"
         }
       ],
       "code": [
@@ -168357,7 +171201,7 @@
           "pdfPage": 71,
           "printedPage": 69,
           "quote": "CYBERWARE Cybereyes (Alphaware) [with Image Link, Thermographic Vision, and Flare Compensation] Commlink 5 2 Datajacks (Alphaware) Headware Memory (Alphaware)[100 MP] Headware Radio (Alphaware, Rating 5) Knowsoft Link (Alphaware) Smartlink (Alphaware) Vehicle Control Rig (Alphaware, Rating 2)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "DRONE RIGGER"
         }
       ],
       "code": [
@@ -168574,7 +171418,7 @@
           "pdfPage": 72,
           "printedPage": 70,
           "quote": "THE FACE RACE (C): Elf ATTRIBUTES (B)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -168620,14 +171464,14 @@
           "pdfPage": 72,
           "printedPage": 70,
           "quote": "ATTRIBUTES (B) BQ S C I W E M R 3 6 3 8 6 4 4.26 0 6",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 72,
           "printedPage": 70,
           "quote": "6) RESOURCES (A): 1,000,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -168671,7 +171515,7 @@
           "pdfPage": 72,
           "printedPage": 70,
           "quote": "ACTIVE SKILLS (D) Car 2 Etiquette 6 Interrogation 6 Negotiation 6 Pistols (Fichetti Security) 2 (4) Stealth 4 Unarmed Combat (Carromeleg) 2 (4)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -168708,7 +171552,7 @@
           "pdfPage": 72,
           "printedPage": 70,
           "quote": "KNOWLEDGE SKILLS Elven Society 4 English 5 Read/Write 2 Esoteric Trivia 4 Literature 3 Megacorporate Politics 5 Modern Art 4 Sperethiel 4 Read/Write 2 Seattle High Society 5 Underworld Politics 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -168745,7 +171589,7 @@
           "pdfPage": 72,
           "printedPage": 70,
           "quote": "CYBERWARE Datajack (Alphaware) Display Link (Alphaware Retinal Mod) Ear Recorder (Alphaware) Headware Memory (Alphaware)[150 MP] Knowsoft Link (Alphaware) Retinal Clock (Alphaware Retinal Mod) Retinal Duplication (Rating 5) Select Sound Filter (Rating 5) Voice Modulator with Playback and Secondary Pattern (Rating 6)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -168973,7 +171817,7 @@
           "pdfPage": 73,
           "printedPage": 71,
           "quote": "THE INVESTIGATOR RACE (D): Ork ATTRIBUTES (B)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE INVESTIGATOR"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -169019,14 +171863,14 @@
           "pdfPage": 73,
           "printedPage": 71,
           "quote": "ATTRIBUTES (B) BQ S C I W E M R 55 5 5 5 5 6 0 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE INVESTIGATOR"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 73,
           "printedPage": 71,
           "quote": "Politics RESOURCES (C): 90,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE INVESTIGATOR"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -169070,7 +171914,7 @@
           "pdfPage": 73,
           "printedPage": 71,
           "quote": "ACTIVE SKILLS (A) Athletics 3 Biotech 3 Car 3 Computer 5 Electronics 4 Etiquette 5 Interrogation 5 Intimidation 4 Negotiation 5 Pistols 4 Stealth 5 Unarmed Combat 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE INVESTIGATOR"
         }
       ],
       "code": [
@@ -169102,7 +171946,7 @@
           "pdfPage": 73,
           "printedPage": 71,
           "quote": "KNOWLEDGE SKILLS 2 (4) Chemistry (Pharmaceuticals) 4 (6) English (Cityspeak) 2 (NA) Read/Write 4 Forensics 4 Gang Identification 2 Magic Background 4 Medicine 4 Police Procedures 3 Spanish 1 4 Read/Write Underworld Politics",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE INVESTIGATOR"
         }
       ],
       "code": [
@@ -169140,7 +171984,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Physical Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -169349,7 +172193,7 @@
           "pdfPage": 74,
           "printedPage": 72,
           "quote": "THE MERCENARY RACE (C): Troll ATTRIBUTES (A)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE MERCENARY"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -169395,14 +172239,14 @@
           "pdfPage": 74,
           "printedPage": 72,
           "quote": "ATTRIBUTES (A) B Q S C IW E MR 10 (13) 5 (7) 9 (11) 2 4 4 1.02 0 4 (5)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE MERCENARY"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 74,
           "printedPage": 72,
           "quote": "(Alphaware) RESOURCES (B): 400,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE MERCENARY"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -169446,7 +172290,7 @@
           "pdfPage": 74,
           "printedPage": 72,
           "quote": "ACTIVE SKILLS (D) Assault Rifles 5 Etiquette (Mercenary) 1 (3) Heavy Weapons 6 Launch Weapons 4 Pistols 4 Stealth (Sneaking) 2 (4) Unarmed Combat 6",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE MERCENARY"
         }
       ],
       "code": [
@@ -169478,7 +172322,7 @@
           "pdfPage": 74,
           "printedPage": 72,
           "quote": "KNOWLEDGE SKILLS Desert Wars 4 Electronics Background 4 English 5 Read/Write 2 Mercenary Groups 4 Mercenary Hot Spots 4 Weightlifting 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE MERCENARY"
         }
       ],
       "code": [
@@ -169515,7 +172359,7 @@
           "pdfPage": 74,
           "printedPage": 72,
           "quote": "CYBERWARE Boosted Reflexes (Alphaware, Rating 2) Electronic Vision Magnification (Retinal Mod, Rating 3) Flare Compensation (Alphaware Retinal Mod) Muscle Replacement (Alphaware, Rating 2) Smartlink (Alphaware) Titanium Bone Lacing (Alphaware)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE MERCENARY"
         }
       ],
       "code": [
@@ -169747,7 +172591,7 @@
           "pdfPage": 75,
           "printedPage": 73,
           "quote": "SPRAWL GANGER RACE (C): Troll ATTRIBUTES (A)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "SPRAWL GANGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -169793,14 +172637,14 @@
           "pdfPage": 75,
           "printedPage": 73,
           "quote": "ATTRIBUTES (A) B QS C I W E MR 11 (13) 5 10 2 3 3 5.25 0 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "SPRAWL GANGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 75,
           "printedPage": 73,
           "quote": "Handblade RESOURCES (D): 20,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "SPRAWL GANGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -169844,7 +172688,7 @@
           "pdfPage": 75,
           "printedPage": 73,
           "quote": "ACTIVE SKILLS (B) Athletics 4 Bike 3 Clubs 6 Cyber-Implant Combat (Handblade) 3 (5) Etiquette (Street) 1 (3) Intimidation (Physical) 3 (5) Pistols 4 Unarmed Combat 6 Whips (Heavy Chains) 4 (6)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "SPRAWL GANGER"
         }
       ],
       "code": [
@@ -169882,7 +172726,7 @@
           "pdfPage": 75,
           "printedPage": 73,
           "quote": "KNOWLEDGE SKILLS 3 BTL Dealers 3 Cheap Synthahol Guzzling 3 (5) English (Cityspeak) 1 (NA) 3 Read/Write 3 Gang Identification 3 Gang Turf Prostitution Rings",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "SPRAWL GANGER"
         }
       ],
       "code": [
@@ -169920,7 +172764,7 @@
           "pdfPage": 75,
           "printedPage": 73,
           "quote": "CYBERWARE Dermal Plating (Rating 1) Retractable Handblade",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "SPRAWL GANGER"
         }
       ],
       "code": [
@@ -170096,7 +172940,7 @@
           "pdfPage": 76,
           "printedPage": 74,
           "quote": "STREET MAGE RACE (C): Elf ATTRIBUTES (D)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -170142,14 +172986,14 @@
           "pdfPage": 76,
           "printedPage": 74,
           "quote": "ATTRIBUTES (D) BQ S C I W E M R 24 1 6 5 6 6 6 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 76,
           "printedPage": 74,
           "quote": "Mask 4 RESOURCES (B): 400,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -170193,7 +173037,7 @@
           "pdfPage": 76,
           "printedPage": 74,
           "quote": "ACTIVE SKILLS (E) Aura Reading 5 Conjuring 6 Etiquette 4 Pistols 3 Sorcery 6 Stealth 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -170225,7 +173069,7 @@
           "pdfPage": 76,
           "printedPage": 74,
           "quote": "KNOWLEDGE SKILLS English 4 Read/Write 2 Magic Background 5 Magical Groups 3 Magical Threats 4 Named Spirits 5 Parapsychology 5 Sperethiel 3 Read/Write 1 Tir Tairngire Politics 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -170262,7 +173106,7 @@
           "pdfPage": 76,
           "printedPage": 74,
           "quote": "SPELLS Armor 5 Detect Enemies 4 Influence 5 Heal 5 Levitate 5 Mana Bolt 6 Physical Mask 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "BQ S C I W E M R"
         }
       ],
       "code": [
@@ -170300,7 +173144,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Physical Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -170476,7 +173320,7 @@
           "pdfPage": 77,
           "printedPage": 75,
           "quote": "STREET SAMURAI RACE (E): Human ATTRIBUTES (B)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SAMURAI"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -170522,14 +173366,14 @@
           "pdfPage": 77,
           "printedPage": 75,
           "quote": "ATTRIBUTES (B) I WEM R B Q SC 6 3 .01 0 6 (11) 4 (6) 6 5 (7) 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SAMURAI"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 77,
           "printedPage": 75,
           "quote": "2) RESOURCES (A): 1,000,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SAMURAI"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -170573,7 +173417,7 @@
           "pdfPage": 77,
           "printedPage": 75,
           "quote": "ACTIVE SKILLS (C) Athletics 4 Cyber-Implant Weaponry (Spurs) 4(6) Edged Weapons 3 Etiquette (Street) 2 (4) Leadership 3 Pistols 6 Stealth 4 Submachine Guns 6",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SAMURAI"
         }
       ],
       "code": [
@@ -170611,7 +173455,7 @@
           "pdfPage": 77,
           "printedPage": 75,
           "quote": "KNOWLEDGE SKILLS Bushido Philosophy 5 English 5 Read/Write 2 Gang Identification 4 Japanese 4 Read/Write 2 Japanese Society 3 Megacorporate Security 4 Security Procedures 4 Shadowrunner Haunts 4 Small-Unit Tactics 6",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SAMURAI"
         }
       ],
       "code": [
@@ -170648,7 +173492,7 @@
           "pdfPage": 77,
           "printedPage": 75,
           "quote": "CYBERWARE Cybereyes (Alphaware) [with Flare Compensation, Display Link, Low-light, Protective Covers, and Thermographic Vision] Dampener (Alphaware) Datajack (Alphaware) Dermal Plating (Alphaware, Rating 1) Hearing Amplification (Alphaware) Two Obvious Cyberarms [with built-in Smartlink, two Retractable Spurs, and Strength Enhancement (Rating 3)] Reaction Enhancer (1) Wired Reflexes (Alphaware, Rating 2)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SAMURAI"
         }
       ],
       "code": [
@@ -170879,7 +173723,7 @@
           "pdfPage": 78,
           "printedPage": 76,
           "quote": "STREET SHAMAN RACE (D): Ork ATTRIBUTES (B)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SHAMAN"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -170925,14 +173769,14 @@
           "pdfPage": 78,
           "printedPage": 76,
           "quote": "ATTRIBUTES (B) BQ S C I W E M R 55 4 5 5 6 6 6 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SHAMAN"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 78,
           "printedPage": 76,
           "quote": "Silence 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SHAMAN"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -170976,7 +173820,7 @@
           "pdfPage": 78,
           "printedPage": 76,
           "quote": "ACTIVE SKILLS (C) Conjuring 6 Electronics B/R 4 Etiquette (Street) 4 (6) Pistols 3 Sorcery 6 Stealth 6 Unarmed Combat (Bite) 2 (4)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SHAMAN"
         }
       ],
       "code": [
@@ -171013,7 +173857,7 @@
           "pdfPage": 78,
           "printedPage": 76,
           "quote": "KNOWLEDGE SKILLS 3 (5) Ecology (Sewers) 5 (7) English (Cityspeak) 2 (NA) Read/Write 5 Magic Background 4 Mechanical Traps 5 Scrounging 3 Seattle Ork Underground 4 Toxic Hazards",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SHAMAN"
         }
       ],
       "code": [
@@ -171051,7 +173895,7 @@
           "pdfPage": 78,
           "printedPage": 76,
           "quote": "SPELLS Analyze Device (F) 4 Chaotic World 5 Detect Life 4 Improved Invisibility 5 Magic Fingers 4 Silence 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "STREET SHAMAN"
         }
       ],
       "code": [
@@ -171083,7 +173927,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Physical Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -171266,7 +174110,7 @@
           "pdfPage": 79,
           "printedPage": 77,
           "quote": "THE TECH-WIZ RACE (D): Dwarf ATTRIBUTES (C)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE TECH-WIZ"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -171312,14 +174156,14 @@
           "pdfPage": 79,
           "printedPage": 77,
           "quote": "ATTRIBUTES (C) BQ S C I W E M R 4 5 5 3 6 5 4.72 0 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE TECH-WIZ"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 79,
           "printedPage": 77,
           "quote": "Mod) RESOURCES (B): 400,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE TECH-WIZ"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -171363,7 +174207,7 @@
           "pdfPage": 79,
           "printedPage": 77,
           "quote": "ACTIVE SKILLS (A) Bike B/R 4 Biotech 3 Car B/R 4 Computer 6 Computer B/R 6 Demolitions 4 Electronics 5 Electronics B/R 6 Etiquette (Matrix) 2 (4) Heavy Weapons B/R 3 Pistols 3 Stealth 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE TECH-WIZ"
         }
       ],
       "code": [
@@ -171400,7 +174244,7 @@
           "pdfPage": 79,
           "printedPage": 77,
           "quote": "KNOWLEDGE SKILLS Conspiracy Theories 4 Cybertechnology 5 Engineering 4 English 6 Read/Write 3 Japanese 3 Read/Write 1 Matrix Topography 4 Megacorporate Research 4 Metallurgy 4 Physics 5",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE TECH-WIZ"
         }
       ],
       "code": [
@@ -171437,7 +174281,7 @@
           "pdfPage": 79,
           "printedPage": 77,
           "quote": "CYBERWARE Chipjack (Alphaware) Datajack (Alphaware) Headware Memory (Alphaware)[300 MP] Image Link (Alphaware Retinal Mod)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "THE TECH-WIZ"
         }
       ],
       "code": [
@@ -171655,7 +174499,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "TRIBAL SHAMAN RACE (D): Dwarf ATTRIBUTES (C)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -171701,14 +174545,14 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "ATTRIBUTES (C) BQ S C I W E M R 44 4 5 4 7 6 6 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -171752,7 +174596,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "ACTIVE SKILLS (B) Athletics 3 Aura Reading 4 Biotech (First Aid) 2 (4) Conjuring 6 Etiquette (Tribal) 2 (4) Negotiation (Con) 3 (5) Projectile Weapons (Bow) 3 (5) Sorcery 6 Stealth 4 Unarmed Combat 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -171789,7 +174633,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "KNOWLEDGE SKILLS Anthropology 4 Cooking 4 English 5 Read/Write 2 Magic Background 4 Tribal Politics 4 Zoology (Wilderness) 3 (5)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -171826,7 +174670,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "SPELLS Confusion 5 Heal (F) 5 Ignite 4 Influence 4 Lightning Bolt 4 Physical Barrier 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -171863,7 +174707,7 @@
           "pdfPage": 80,
           "printedPage": 78,
           "quote": "Physical Barrier 4 RESOURCES (E): 5,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "TRIBAL SHAMAN"
         }
       ],
       "code": [
@@ -172036,7 +174880,7 @@
           "pdfPage": 81,
           "printedPage": 79,
           "quote": "VEHICLE RIGGER RACE (D): Dwarf ATTRIBUTES (C)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "VEHICLE RIGGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -172082,14 +174926,14 @@
           "pdfPage": 81,
           "printedPage": 79,
           "quote": "ATTRIBUTES (C) WE M R BQ S C I 5 0.44 0 5 (11) 45 5 3 6",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "VEHICLE RIGGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 81,
           "printedPage": 79,
           "quote": "3) RESOURCES (A): 1,000,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "VEHICLE RIGGER"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -172133,7 +174977,7 @@
           "pdfPage": 81,
           "printedPage": 79,
           "quote": "ACTIVE SKILLS (B) Car 5 Car B/R 3 Electronics B/R 4 Etiquette 3 Hovercraft 3 Gunnery 5 Rotor Aircraft 5 Rotor Aircraft B/R 5 Shotguns (Enfield) 3 (5) Vector Thrust Aircraft 3",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "VEHICLE RIGGER"
         }
       ],
       "code": [
@@ -172170,7 +175014,7 @@
           "pdfPage": 81,
           "printedPage": 79,
           "quote": "KNOWLEDGE SKILLS 4 Engineering 4 (6) English (Cityspeak) 2 (NA) 4 (6) Read/Write Gang Identification (Go-gangs) 3 Hardcore Punk Bands 3 Military Winged Aircraft 4 NAN Border Patrol Tactics 4 Sioux 2 5 Read/Write 5 Smuggler Havens Smuggler Routes",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "VEHICLE RIGGER"
         }
       ],
       "code": [
@@ -172213,7 +175057,7 @@
           "pdfPage": 81,
           "printedPage": 79,
           "quote": "CYBERWARE Datajack (Alphaware) Smartlink (Alphaware) Vehicle Control Rig (Rating 3)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "VEHICLE RIGGER"
         }
       ],
       "code": [
@@ -172433,7 +175277,7 @@
           "pdfPage": 82,
           "printedPage": 80,
           "quote": "WEAPONS SPECIALIST RACE (E): Human ATTRIBUTES (B)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "KNOWLEDGE SKILLS"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -172479,14 +175323,14 @@
           "pdfPage": 82,
           "printedPage": 80,
           "quote": "ATTRIBUTES (B) WE M R BQ S C I 3 4.15 0 6 (7) 46 5 3 6",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "KNOWLEDGE SKILLS"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
           "pdfPage": 82,
           "printedPage": 80,
           "quote": "(Alphaware) RESOURCES (C): 90,000",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "KNOWLEDGE SKILLS"
         },
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -172530,7 +175374,7 @@
           "pdfPage": 82,
           "printedPage": 80,
           "quote": "ACTIVE SKILLS (A) Biotech (First Aid) 1 (3) Edged Weapons 5 Etiquette 3 Gunnery 6 Heavy Weapons 5 Heavy Weapons B/R 3 Pistols 6 Pistols B/R 4 Projectile Weapons 4 Submachine Guns 6 Stealth (Sneaking) 1 (3) Throwing Weapons 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "KNOWLEDGE SKILLS"
         }
       ],
       "code": [
@@ -172567,7 +175411,7 @@
           "pdfPage": 82,
           "printedPage": 80,
           "quote": "KNOWLEDGE SKILLS Arms Dealers 4 Body Armor Fabrication 3 Demolitions Background 4 English 5 Read/Write 2 Gambling Card Games 4 German 4 Read/Write 2 Gunsmithing 5 Miltech Manufacturers 3 Physics (Ballistics) 2 (4) SWAT Team Tactics 4",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "KNOWLEDGE SKILLS"
         }
       ],
       "code": [
@@ -172605,7 +175449,7 @@
           "pdfPage": 82,
           "printedPage": 80,
           "quote": "CYBERWARE Boosted Reflexes (Rating 2) Cybereyes [with Display Link, Flare Compensation, Low Light, Electronic Vision Magnification (Rating 3)] Smartlink (Alphaware)",
-          "ocrPrinted": "(order #24266) 6"
+          "ocrPrinted": "KNOWLEDGE SKILLS"
         }
       ],
       "code": [
