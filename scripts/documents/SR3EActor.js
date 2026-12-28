@@ -11114,8 +11114,8 @@ _prepareCharacter(sys, attr) {
             <label class="sr-soak-label">
               Armour type:
               <select class="sr-soak-armor-type">
-                <option value="ballistic" ${!usesImpact ? 'selected' : ''}>Ballistic (${ballistic})</option>
-                <option value="impact"    ${usesImpact  ? 'selected' : ''}>Impact (${impact})</option>
+                <option value="ballistic" data-tn="${ShockStun.soakTN(stagedPower, ballistic, stunnedNow)}" ${!usesImpact ? 'selected' : ''}>Ballistic (${ballistic})</option>
+                <option value="impact" data-tn="${ShockStun.soakTN(stagedPower, impact, stunnedNow)}" ${usesImpact  ? 'selected' : ''}>Impact (${impact})</option>
               </select>
             </label>
           </div>

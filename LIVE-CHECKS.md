@@ -5368,7 +5368,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Ambidexterity migration**: on an old world, a character with the old field at 4 and no Edge gets an **Ambidexterity 4** Edge after the restart, the two-weapon TN uses it, and the Attributes box now just shows the value (read-only). A second restart makes no second Edge. An NPC the same.
 - [ ] **Quality items**: a hand-made `quality` item (invalid after the restart) becomes an Edge or Flaw of the same name; an empty one is deleted; the world loads either way.
 - [x] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`)* **Importer**: import a Nullsheen export: the ⚖ tab shows one row per edge and flaw at Nullsheen's cost (a Flaw exported as +5 is -5); an unknown one is a custom row and the summary warns. A character with Bad Karma shows -5.
-- [ ] **Bad Karma** in the compendium is -5 only; **Police Record** mentions the parole officer; **Vehicle Empathy** quotes SRComp p.32.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* **Bad Karma** in the compendium is -5 only; **Police Record** mentions the parole officer; **Vehicle Empathy** quotes SRComp p.32.
 
 ## 207. 🧠 The neurological tag on implants — cerebropathic IC picks among wired implants (TODO 430's follow-up — Matrix p.107, M&M pp.8, 38, 71; **full Foundry restart** (item data models changed; rebuilt packs), reload all clients; an Orthodox host with a Cerebropathic Black IC, a decker with a Datajack, Dermal Plating and Cerebral Booster)
 *Live 2026-12-23 (mcp-api): read from the compendium data, not each sheet; the one ticked cyberlimb mod is the Direct Neural Interface. An owned Datajack is ticked by the update and a hand-ticked Dermal Plating stays.*
@@ -5431,9 +5431,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 215. 🧱 A push stopped at a wall offers +2 TN, can't step back (TODO 313 ruling — SR3 p.124; JS only, **reload all clients**; as §210 plus Player2 owning the target)
 
-- [ ] After a ↩ push stops at a wall (or is against one), a chat card appears with **+2 TN, can't step back**; nothing is changed yet and a skill roll by the target has no cornered note.
-- [ ] Player2 (owner) and the GM can press it; the other player sees it greyed with the reason. It cannot be pressed twice. A card pressed after the token has moved warns "has moved since" and does nothing.
-- [ ] Pressed: a card says +2, and the target's next skill/attack rolls show "(cornered +2, SR3 p.124)" and a TN two higher; a Damage Resistance roll is unchanged. Move the token (drag or ↩ Step): the next roll has no +2 and the actor's `cornered` flag is gone.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* After a ↩ push stops at a wall (or is against one), a chat card appears with **+2 TN, can't step back**; nothing is changed yet and a skill roll by the target has no cornered note.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Player2 (owner) and the GM can press it; the other player sees it greyed with the reason. It cannot be pressed twice. A card pressed after the token has moved warns "has moved since" and does nothing.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Pressed: a card says +2, and the target's next skill/attack rolls show "(cornered +2, SR3 p.124)" and a TN two higher; a Damage Resistance roll is unchanged. Move the token (drag or ↩ Step): the next roll has no +2 and the actor's `cornered` flag is gone.
 
 ## 216. 💥 Chunky Salsa reads the map (TODO 204 — SR3 p.119; JS only, **reload all clients**, no restart; GM and one player, a gridded scene (1 m a square) with a closed room of four walls about 6 m across, two target tokens inside and a grenade thrower; walls rated through the 🧱 Wall Barriers tool)
 
@@ -5558,7 +5558,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 230. 👻 A player summons, dismisses and wards (found by simulated play 2026-12-23; JS only, **reload all clients, the GM's first**; a player with a Conjuring mage)
 - [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`)* As the **player**: Magic tab → summon a spirit, then **Confirm Summoning**. The spirit appears in the directory, the player can open and run it, and in a running fight it joins the tracker. Before the fix nothing appeared.
-- [ ] Spend its last service, or dismiss it, as the player: the actor, its tokens and its tracker row go.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Spend its last service, or dismiss it, as the player: the actor, its tokens and its tracker row go.
 - [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`, a real click)* As the player, cast a ward and click a place for it: the ward and its token appear and the player owns it. The prompt says to click where its centre goes, not to detonate a blast.
 - [ ] With no GM connected, Confirm Summoning says so (*is a GM connected?*).
 
@@ -5650,7 +5650,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 *Vehicles had Body × 2 boxes behind a sheet of ten, forgot the rounds they fired, and Drone Comprehension offered one die.*
 
 - [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* A Body 2 vehicle with 3 boxes takes a Serious hit: 9 boxes, not 4. In a chase 6 boxes read Serious, 9 still Serious, 10 DESTROYED; nothing reads DISABLED.
-- [ ] A Body 8 truck at 6 boxes: its Driving Test shows *Serious (+3)* (it showed Light).
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* A Body 8 truck at 6 boxes: its Driving Test shows *Serious (+3)* (it showed Light).
 - [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; the combat's own reset called, not a whole round played)* A vehicle's gun fired twice in one phase: the second window starts at 10 rounds already fired, and the box can be changed. The driver's next phase clears it, with only the driver in the tracker.
 - [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* 📡 Drone Comprehension on a Pilot 4 drone offers 4 dice; +2 for a secondary drone.
 
@@ -5675,11 +5675,11 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 ## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): a cancelled shot hands its Combat Pool back once and posts nothing; a cancelled soak leaves its button working.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): one player's setting leaves the others rolling; a typed roll; Cancel posts nothing; Shift-click rolls digitally. Not covered: pools handed back on Cancel, soak, Drain, opposed cards, initiative.*
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`; left: Shift-click still asking with the setting off)* With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100.spec.mjs`, `tests/e2e/new-in-0100-rest.spec.mjs`; left: Drain)* Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`)* With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: the Spell Pool)* Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: Drain, Knockdown, dodge, and the Waiting-on step)* Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
+- [x] *(live 2026-12-28, `tests/e2e/cancel-cards.spec.mjs`)* Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
 - [ ] Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
 - [ ] A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
@@ -5761,9 +5761,9 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the installed pack's Freedom Fighter, Mercenary, Triad Member (Quickness 7, Reaction 9) and Street Vendor (Pistols 2). Not covered: firing with them, and contacts already in a world.*
 
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`)* A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
-- [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; left: the Triad Member's staff)* Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: 3D6 Initiative and Killing Hands)* The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
-- [ ] The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
 - [ ] *(partly live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; left: unlinked tokens, and the Triad Member)* After the update, the same contacts already in a world (sidebar and unlinked tokens) read the same, the Triad Member has no "Mystic Armor" skill, and a skill the GM had raised is left as it was.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`; the update run a second time writes nothing)* A second reload changes nothing (no new "0.10.0" lines in the console).
 
@@ -5772,7 +5772,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the pack figures for the Sony CTY-360, Nightvision and the Power Cord. The migration is not covered.*
 *Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
 
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: the USS New Hampshire)* Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
 - [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
 
@@ -5780,11 +5780,11 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the Matrix Contacts folder and its eight entries. The rest is not covered.*
 *A runner with Etiquette 4 (Matrix 6) and two contacts, one linked to the pack's Info Broker.*
 
-- [ ] *(partly live 2026-12-27, `tests/e2e/new-in-0100-more.spec.mjs`; left: the Decker's own figures)* *Mr. Johnson's Contacts* has a **Matrix Contacts** folder with eight entries; the Decker opens with Computer (Decking 7), a Kraftwerk-8 equipped and Essence 3.9.
-- [ ] 🔎 Legwork, Ask the contact: picking the Info Broker contact ticks *A Matrix contact* and picks Etiquette (Matrix); another contact unticks it.
-- [ ] Tick the data haven: the TN drops by 2, a Wrong Party dice box shows 3 (with the Companion closed), and the card has one 👂 button with that many dice, GM only.
-- [ ] A social modifier of +3 raises the TN by 3 in the window and on the card.
-- [ ] Search the Matrix with Shadowland and the data haven both ticked: −2 once, not −4.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* *Mr. Johnson's Contacts* has a **Matrix Contacts** folder with eight entries; the Decker opens with Computer (Decking 7), a Kraftwerk-8 equipped and Essence 3.9.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* 🔎 Legwork, Ask the contact: picking the Info Broker contact ticks *A Matrix contact* and picks Etiquette (Matrix); another contact unticks it.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Tick the data haven: the TN drops by 2, a Wrong Party dice box shows 3 (with the Companion closed), and the card has one 👂 button with that many dice, GM only.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* A social modifier of +3 raises the TN by 3 in the window and on the card.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Search the Matrix with Shadowland and the data haven both ticked: −2 once, not −4.
 
 ### Worms (Matrix pp.92-94, Orthodox world; JS and CSS)
 *Seen live 2026-12-27 (`tests/e2e/orthodox-extras.spec.mjs`): a player's three entries and the GM's six, planting in a program, the worm's try at a deck, a deathworm's +2 on cybercombat, removal. Not covered: subsystems, crashworm, spawnworm.*
@@ -5815,11 +5815,11 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): the Damage Resistance card of a blast opens on Impact at Power − 3, a shot on Ballistic. A thrown frag grenade's card opens on Impact too (`grenades-prone.spec.mjs`). Not covered: a thrown (f) grenade, Chunky Salsa, Stress, electrical damage.*
 *A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
 
-- [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
 - [x] *(live 2026-12-28, `tests/e2e/grenades-prone.spec.mjs`)* The (f) grenade: the card uses the flechette armour (the higher of Ballistic and twice Impact), whichever row is chosen.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
-- [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
+- [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
 
 ## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
 *Seen live 2026-12-28 (`tests/e2e/ritual-sorcery.spec.mjs`): a ritual whose Sorcery Test failed says the spell fails, and offers neither a resistance test nor holding it (until this date it did).*

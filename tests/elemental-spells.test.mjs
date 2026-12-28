@@ -129,6 +129,11 @@ export async function run(t) {
     actor.indexOf('static _soakButtonHtml(') + 1500);
   t.ok('the failed-dodge soak button carries the elemental flag', /elemental:\s+payload\.elemental === true/.test(soakBtn));
 
+  // Picking the other Armour type on the soak card moves its TN: it used to change nothing at all (found live 2026-12-28).
+  t.ok('each Armour type carries its own TN', /value="ballistic" data-tn="\$\{ShockStun\.soakTN\(stagedPower, ballistic, stunnedNow\)\}"/.test(readSource('scripts/documents/SR3EActor.js'))
+    && /value="impact" data-tn="\$\{ShockStun\.soakTN\(stagedPower, impact, stunnedNow\)\}"/.test(readSource('scripts/documents/SR3EActor.js')));
+  t.ok('…and picking one writes it in the box', /tn\.value = sel\.selectedOptions\[0\]\.dataset\.tn/.test(readSource('scripts/sr3e.js')));
+
   // The soak card's armour is worked out by `_soakSetup` (shared with the grenade NPC batch, TODO 249).
   const soak = actor.slice(actor.indexOf('  _soakSetup(payload) {'), actor.indexOf('  _soakRollPayload(payload, s) {'));
   t.ok('the soak card halves Impact for an elemental spell',

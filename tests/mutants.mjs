@@ -13228,4 +13228,8 @@ MUTANTS.push(
     ...GUNSMITHING, method: 'modOf', needsOriginal: '_modOfOriginal',
     impl(mod) { return this.modOfName(mod?.name); },
   },
+  {
+    id: 'soak-armour-type-changes-nothing', suite: 'elemental-spells', was: 'picking Ballistic or Impact on the Damage Resistance card left its TN as it was',
+    source: { file: 'scripts/sr3e.js', to: 'tn.value = sel.selectedOptions[0].dataset.tn', from: 'void sel.selectedOptions[0].dataset.tn' },
+  },
 );

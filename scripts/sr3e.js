@@ -4494,6 +4494,14 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // Armour type on the soak card: the other rating's TN goes in the box, which stays typed over by hand.
+  html.querySelectorAll('.sr-soak-armor-type').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const tn = sel.closest('.sr-soak-card')?.querySelector('.sr-soak-tn');
+      if (tn && sel.selectedOptions[0]?.dataset.tn) tn.value = sel.selectedOptions[0].dataset.tn;
+    });
+  });
+
   // Roll Soak button on soak card (also handles spell-resist soak via same handler)
   html.querySelectorAll('.sr-soak-roll-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'soakroll', i)) return;
