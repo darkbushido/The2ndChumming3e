@@ -6,7 +6,7 @@
  * prints 7) is asserted as it IS, so a change either way is noticed. No screenshot: the stats are the point.
  */
 import { test, expect } from './fixtures.mjs';
-import { deleteActors } from './foundry.mjs';
+import { deleteActors, createTestActor, fireAndForget, selectTarget, clearChatAll } from './foundry.mjs';
 
 const PACK = 'The2ndChumming3e.sr3e-sr3-archetypes';
 /** The sixteen the core rulebook prints (SR3 pp.65-80), as named in tools/data/core-archetypes.mjs. */
@@ -20,7 +20,8 @@ async function sample(page, name) {
     const pack = game.packs.get(PACK);
     const entry = pack.index.find(e => e.name === name);
     if (!entry) return { error: `${name} not in ${PACK}` };
-    const a = await game.actors.importFromCompendium(pack, entry._id, { name: `__TEST ${name}` });
+    // keepId false: by default Foundry 14 REPLACES a world actor imported from the same entry.
+    const a = await game.actors.importFromCompendium(pack, entry._id, { name: `__TEST ${name}` }, { keepId: false });
     const s = a.system;
     const at = k => ({ base: s.attributes[k]?.base, value: s.attributes[k]?.value });
     const skill = n => a.items.find(i => i.type === 'skill' && (i.system.skillName ?? i.name) === n)?.system;
@@ -164,6 +165,70 @@ test.describe('core sample characters (TODO 274)', () => {
     expect(after.loaded).toBeGreaterThan(20);
     const total = xs => xs.reduce((s, x) => s + x.n, 0);
     expect(total(after.stock)).toBe(total(before.stock) - (after.loaded - 20));
+  });
+
+  // TESTING §75 (TODO 334): the sample in a real fight — its gun is drawn and fired on its Turn and the rounds leave the magazine.
+  test('Combat Decker in a combat: the Black Scorpion fires and its magazine counts down', async ({ janitor }) => {
+    test.setTimeout(180_000);
+    const page = janitor.page, NAME = '__TEST Combat Decker', FOE = '__TEST Sample Foe';
+    const r = await read(page, 'Combat Decker');
+    const foe = await createTestActor(page, { name: FOE, x: 1700, y: 1700, system: { attributes: { body: { base: 4 }, quickness: { base: 4 }, intelligence: { base: 4 }, willpower: { base: 4 } } } });
+    made.push(foe.id);
+    const combatId = await page.evaluate(async ({ id, foeId }) => {
+      await game.settings.set('The2ndChumming3e', 'gmApprovesTN', 'off');
+      const a = game.actors.get(id), proto = (await a.getTokenDocument({ x: 1500, y: 1700 })).toObject();
+      const [t] = await canvas.scene.createEmbeddedDocuments('Token', [proto]);
+      const f = canvas.scene.tokens.find(x => x.actorId === foeId);
+      const c = await Combat.create({ scene: canvas.scene.id });
+      await c.createEmbeddedDocuments('Combatant', [{ tokenId: t.id, actorId: id, sceneId: canvas.scene.id, initiative: 20 }, { tokenId: f.id, actorId: foeId, sceneId: canvas.scene.id, initiative: 5 }]);
+      await c.activate(); await c.startCombat();
+      await a.items.find(i => /Black Scorpion/.test(i.name)).update({ 'system.ready': true });
+      return c.id;
+    }, { id: r.id, foeId: foe.id });
+    try {
+      const gun = () => page.evaluate(id => { const w = game.actors.get(id).items.find(i => /Black Scorpion/.test(i.name)); return { rounds: w.system.loadedRounds, mode: w.system.mode, combatant: game.combat?.combatant?.name }; }, r.id);
+      const before = await gun(); expect(before.rounds).toBe(35); expect(before.combatant).toMatch(/Combat Decker/);
+      await fireAndForget(page, `await game.actors.get('${r.id}').items.find(i => /Black Scorpion/.test(i.name)).rollWeapon();`);
+      await selectTarget(page, FOE);
+      // Whatever windows follow (fire mode, called shot, roll options): take each default until the attack card is up.
+      const card = page.locator('#chat .message, .chat-log .message', { hasText: /Black Scorpion/ }).last();
+      for (let i = 0; i < 40 && !(await card.count()); i++) {
+        const d = page.locator('.application.dialog').last();
+        if (await d.isVisible().catch(() => false)) await d.locator('button[autofocus], button.default, footer button').first().click({ timeout: 3000 }).catch(() => {});
+        await page.waitForTimeout(400);
+      }
+      await expect.poll(async () => (await gun()).rounds).toBeLessThan(35);
+      await expect.poll(() => page.evaluate(n => game.messages.contents.some(m => m.content.includes('Black Scorpion') && /success/i.test(m.content)), NAME), 'the attack roll is on a card').toBe(true);
+    } finally {
+      await page.evaluate(async c => { await game.settings.set('The2ndChumming3e', 'gmApprovesTN', 'always'); await game.combats.get(c)?.delete(); }, combatId);
+      await clearChatAll(page);
+    }
+  });
+
+  // TESTING §75 (TODO 329, 330, 346): a sample imported before the update gets the equipped deck, the active rig and the spell limits; a GM's own choice stays.
+  test('old samples through the update: deck, rig and limits filled; the GM\'s choices kept', async ({ janitor }) => {
+    const page = janitor.page;
+    const r = await page.evaluate(async P => {
+      const pack = game.packs.get(P), names = ['Combat Decker', 'The Tech-Wiz', 'Drone Rigger', 'Vehicle Rigger', 'Combat Mage', 'Street Shaman'];
+      const LIM = ['limitExclusive', 'limitFetish'], ids = {}, own = {};
+      const load = async (name, blank) => {
+        const a = await game.actors.importFromCompendium(pack, pack.index.find(e => e.name === name)._id, { name }, { keepId: false });
+        await a.unsetFlag('The2ndChumming3e', 'isTemplate');
+        const spells = a.items.filter(i => i.type === 'spell' && LIM.some(k => i.system[k]));
+        if (blank) { await a.update({ 'system.equippedCyberdeck': '', 'system.activeVCRItemId': '' }); await a.updateEmbeddedDocuments('Item', spells.map(i => ({ _id: i.id, 'system.limitExclusive': '', 'system.limitFetish': '' }))); }
+        return a;
+      };
+      const read = a => ({ deck: a.items.get(a.system.equippedCyberdeck)?.name ?? '', rig: a.items.get(a.system.activeVCRItemId)?.name ?? '', limits: a.items.filter(i => i.type === 'spell').map(i => [i.name, i.system.limitExclusive || i.system.limitFetish || '']).filter(x => x[1]) });
+      const made = [], shipped = {}; for (const n of names) { const a = await load(n, false); shipped[n] = read(a); await a.delete(); const b = await load(n, true); ids[n] = b.id; made.push(b.id); own[n] = read(b); }
+      // The GM's own choice: another limit side on a second Combat Mage.
+      const mage = await load('Combat Mage', false); made.push(mage.id); const ball = mage.items.find(i => /^Manaball/.test(i.name)); await ball.update({ 'system.limitExclusive': 'sorcery' });
+      await game.sr3e.SR3EMigrations.force();
+      return { made, shipped, blanked: own, after: Object.fromEntries(names.map(n => [n, read(game.actors.get(ids[n]))])), kept: ball.system.limitExclusive };
+    }, PACK);
+    made.push(...r.made);
+    for (const n of Object.keys(r.after)) { expect(r.blanked[n], n).toEqual({ deck: '', rig: '', limits: [] }); expect(r.after[n], n).toEqual(r.shipped[n]); }
+    expect([r.after['Combat Decker'].deck, r.after['Drone Rigger'].rig, r.after['Combat Mage'].limits.length]).toEqual([expect.stringMatching(/Avatar/), expect.stringMatching(/Vehicle Control Rig/), 2]);
+    expect(r.kept, 'the GM chose the other side').toBe('sorcery');
   });
 
   test('Shamans and the Street Mage', async ({ janitor }) => {

@@ -150,11 +150,13 @@ export const DesignCosts = {
   /** The row for an item — by name and book page (and its cfCost where one name+page has several), or null. */
   rowFor(item) {
     if (item?.type !== 'vehiclemod') return null;
+    // An owned rated mod carries its level in its name ("Nitrous Oxide Injectors (Vehicle) [6]"); the rows are by family.
+    const family = String(item.name ?? '').replace(/ \[\d+\]$/, '');
     const cited = String(item?.system?.bookPage ?? '').trim();
     // An older world's copy may still carry the page the packs cited before 0.10.0.
-    const page = PAGE_ROWS.find(r => r.type === 'vehiclemod' && r.name === item.name && r.from === cited)?.to ?? cited;
+    const page = PAGE_ROWS.find(r => r.type === 'vehiclemod' && r.name === family && r.from === cited)?.to ?? cited;
     return DESIGN_COSTS.find(([name, bookPage, disc]) =>
-      name === item.name && bookPage === page && (disc == null || disc === String(item.system?.cfCost ?? ''))) ?? null;
+      name === family && bookPage === page && (disc == null || disc === String(item.system?.cfCost ?? ''))) ?? null;
   },
 
   /**

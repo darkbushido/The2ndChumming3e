@@ -1369,6 +1369,13 @@ const MIGRATIONS = [
     /** 0.9.0 looked "Muscle Augmentation [3]" up by that whole name and found nothing. Blank only; idempotent. */
     fixItem: item => (item.type === 'bioware' ? Legality.fillDelta(item) : null),
   },
+
+  {
+    version: '0.10.0',
+    label: "The design figures 0.9.0 missed on an owned vehicle mod named with its level (TODO 287, 338)",
+    /** 0.9.0 looked "Nitrous Oxide Injectors (Vehicle) [6]" up by that whole name and found nothing. Blanks only; idempotent. */
+    fixItem: item => DesignCosts.fillDelta(item),
+  },
 ];
 
 /**

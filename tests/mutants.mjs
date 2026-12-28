@@ -13133,4 +13133,9 @@ MUTANTS.push(
     needsOriginal: 'priceOriginal', was: 'spell defense, shielding and centering foci had no price, though MitS p.169 prints one',
     impl(kind, force, reach) { return ['spelldefense', 'shielding', 'centering'].includes(kind) ? null : this.priceOriginal(kind, force, reach); },
   },
+  {
+    id: 'levelled-mod-gets-no-design-figures', suite: 'design-costs', module: '../scripts/data/design-costs.mjs', klass: 'DesignCosts', method: 'rowFor',
+    needsOriginal: 'rowForOriginal', was: 'an owned "Nitrous Oxide Injectors (Vehicle) [6]" never got its design figures from the update (R3R p.126)',
+    impl(item) { return / \[\d+\]$/.test(item?.name ?? '') ? null : this.rowForOriginal(item); },
+  },
 );

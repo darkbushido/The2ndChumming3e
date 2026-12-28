@@ -3428,35 +3428,35 @@ Needs Foundry running with a Little Black Book archetype in an Actor compendium;
 under each character are the book's — check them against the sheet, not the other way round.
 `node tests/run.mjs core-archetypes` proves the pack matches the book on paper; this walks it in Foundry.
 
-- [ ] Compendium sidebar → Reference → **Sample Characters** holds **16** actors (the book prints sixteen, not fifteen).
+- [x] Compendium sidebar → Reference → **Sample Characters** holds the book's **sixteen** (SR3 pp.65-80) among its 20 characters; the other four are not from the core book.
       The core rulebook is never switchable (`SR3ESourceBooks.isAllowed` always allows a `.core` book), so unticking it in
-      *Configure Source Books* leaves the pack visible — that is expected.
+      *Configure Source Books* leaves the pack visible — that is expected. — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
 - [x] Drag **The Adept** into the world. Body 5, Quickness 6, **Strength 6 → 7** (Improved Strength), Intelligence 6, Willpower 4,
       Essence 6, Magic 6. **Reaction 8** and Initiative **8 + 2D6** (Increased Reflexes 1). Combat Pool **8**. Unarmed Combat 6, Clubs 5
       (specialisation Rattan Sticks 7). The five adept powers are on the Magic tab; Pain Resistance at level 3.
-- [ ] **Combat Decker** (ork): Strength 5 → **7**, Reaction 4 → **6**, Essence **1.54**, Combat Pool **7**, Hacking Pool **4** by the
+- [x] **Combat Decker** (ork): Strength 5 → **7**, Reaction 4 → **6**, Essence **1.54**, Combat Pool **7**, Hacking Pool **4** by the
       core formula ⌊(INT+MPCP)÷3⌋ (SR3 p.207) — that is the **Orthodox SR3** ruleset; under **Matrix Defragged** (the default) the same
       sheet shows **7** (INT + ⌊MPCP÷3⌋, MDF p.11). The pool follows the world's Matrix ruleset (TODO 275, §76). The Ceska Black Scorpion reads
       loaded **35/35** (35(c)); the record sheet's "50 rounds and 20 explosive rounds" are the 15 spare Regular and 20 Explosive
-      rounds, as two loose-round stacks.
-- [ ] **Combat Mage** (troll): Body 6 → **7** (the hide, nothing else), Spell Pool **5**, Astral Combat Pool **7**, Combat Pool **7**,
-      Essence 6. Seven spells, each at its printed Force in the name; Manaball and Powerball say *Exclusive*.
+      rounds, as two loose-round stacks. — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
+- [x] **Combat Mage** (troll): Body 6 → **7** (the hide, nothing else), Spell Pool **5**, Astral Combat Pool **7**, Combat Pool **7**,
+      Essence 6. Seven spells, each at its printed Force in the name; Manaball and Powerball say *Exclusive*. — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
 - [x] **The Mercenary** (troll): Body 10 → **13**, Quickness 5 → **7**, Strength 9 → **11**, Reaction 4 → **5**, Initiative 5 + 2D6,
       Essence **1.02**, Combat Pool **7**. The Ares Antioch is loaded with a mini-grenade stock beside it.
 - [x] **Street Samurai**: Body 4 → 6, Reaction 6 → **11** (Wired 2 + Reaction Enhancer 1), Initiative 11 + 3D6, Essence **.01**,
       Combat Pool 7. ⚠ **Strength 5 → 8 here, the book prints 7** — Strength Enhancement 3 is +3 in the packs; known, TODO 274.
-- [ ] **Drone Rigger** and **Vehicle Rigger**: with the rig active, rigged Reaction **9** / **11**, Control Pool **9** / **11**,
-      Combat Pool 7 / 8; Essence 1.43 / 0.44.
+- [x] **Drone Rigger** and **Vehicle Rigger**: with the rig active, rigged Reaction **9** / **11**, Control Pool **9** / **11**,
+      Combat Pool 7 / 8; Essence 1.43 / 0.44. — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
 - [x] **Street Shaman**, **Tribal Shaman**, **Street Mage**: Spell Pool 5, Astral Combat Pool 8 (Street Mage 8, Tribal 8), Magic 6;
       the shamans' totem reads Rat / Raven, the mage's tradition Hermetic.
-- [ ] Every character: Karma Pool 1, a token with sight and the dynamic ring, `bookPage` shown as the book and page, and the
-      Notes tab names the priorities, lifestyle, contacts and starting nuyen (the 3D6 × 100¥ is rolled by the GM).
-- [ ] Put one of them in a combat: the weapons roll, the loaded magazine counts down, Reload uses the spare clips.
-- [ ] **The 0.10.0 fixes, live (TODO 329, 330, 346):** `npm run packs:install` with Foundry **closed**, then start it.
+- [x] Every character: Karma Pool 1, a token with sight and the dynamic ring, `bookPage` shown as the book and page, and the
+      Notes tab names the priorities, lifestyle, contacts and starting nuyen (the 3D6 × 100¥ is rolled by the GM). — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
+- [x] Put one of them in a combat: the weapons roll, the loaded magazine counts down, Reload uses the spare clips. — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
+- [x] **The 0.10.0 fixes, live (TODO 329, 330, 346):** `npm run packs:install` with Foundry **closed**, then start it.
       From the pack: the Combat Decker's and Tech-Wiz's deck is equipped (Hacking Pool shows), the Combat Mage's
       Manaball and Powerball say Exclusive, both riggers' Vehicle Control Rig is the active one (Control Pool 9 / 11).
       A sample imported **before** the update gets the same after the 0.10.0 migration; a deck, rig or limit side the GM
-      had already chosen is kept. Then `npx playwright test core-archetypes` — no expected failures left.
+      had already chosen is kept. Then `npx playwright test core-archetypes` — no expected failures left. — ✅ 2026-12-28, `tests/e2e/core-archetypes.spec.mjs`
 
 ## 76. The Hacking Pool follows the world's Matrix ruleset (TODO 275, SR3 p.207, MDF p.11)
 
@@ -3854,15 +3854,16 @@ Full restart first (a new `vehiclemod` field), and the packs installed (`npm run
 - [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Steffi's Light Strike Vehicle** (pp.109-113): chassis Sand Buggy, plant Gasoline; Off-road Handling − 1, Acceleration + 2,
       Cargo + 2, Load + 30; class security. Add mods **Roll Bars**, **Electronics Port**, **Ring Mount**, **Pintle Mount** from the
       picker → their points pre-fill 0 / 10 / 10 / 1. Result: 169 Design Points; Availability shows with the security +6.
-- [ ] **A level-priced mod:** add **Nitrous Oxide Injectors**, set Level 6 → Points 330, CF 1.5, Load 15. A mod with no design
-      figure (a Cannon Companion or SOTA mod) shows ⚠ and 0 points — type them; the total follows.
+- [x] **A level-priced mod:** add **Nitrous Oxide Injectors**, set Level 6 → Points 330, CF 1.5, Load 15. A mod with no design
+      figure (a Cannon Companion or SOTA mod) shows ⚠ and 0 points — type them; the total follows. — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
 - [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Warnings, never refusals:** push Speed past the plant's maximum → an amber warning; **Create vehicle** still works.
 - [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Create (as Player2):** the vehicle appears, Player2 owns it, its sheet opens with the computed Handling, Speed, Accel,
       Body, Armor, Sig, Cargo, Load, Cost, Street Index and Availability — every one still editable.
 - [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Re-save offers:** on that vehicle type Speed 999 by hand, open 🛠 Design, change Acceleration, click **Offer changes** →
       a list of old → new, ticked. Untick Speed, apply → Acceleration changes, Speed stays 999. Reopen → the design is remembered.
-- [ ] **Owned copies get the figures:** an actor that owned a Nitrous Oxide Injectors before the update shows its Design Cost
-      "55 per level" after the 0.9.0 migration (a figure a GM typed is kept).
+- [x] **Owned copies get the figures:** an actor that owned a Nitrous Oxide Injectors before the update shows its Design Cost
+      "55 per level" after the update, also when its name carries its level ("… [6]", which 0.9.0 missed and 0.10.0 fills);
+      a figure a GM typed is kept. — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
 ## 81. ⏱ Downtime / In session, 📦 Orders and ⏳ recoveries (TODO 288)
 
 GM seat plus one player. Full Foundry restart first (two new world settings).
@@ -3902,16 +3903,17 @@ Hot reload is enough (no new fields). §80's two steps not yet walked live (Crea
       a Drive-by-Wire mod → a warning; add the mod → it clears.
 - [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Create as Player2** with Ring Mount ×2 and Nitrous Oxide Injectors at level 6 picked → the vehicle's Mods tab carries all
       three, the Nitrous at rating 6; its CF/Load budget counts them.
-- [ ] **Re-save offers, never removes:** on that vehicle type Speed 999 by hand and delete one Ring Mount and drop a Roll Bars on the sheet;
+- [x] **Re-save offers, never removes:** on that vehicle type Speed 999 by hand and delete one Ring Mount and drop a Roll Bars on the sheet;
       then open 🛠 Design, add **Pintle Mount**, click **Offer changes** → the stat rows,
       then "Mods … tick to add" listing **Ring Mount** and **Pintle Mount** (ticked). Untick Speed, apply → Speed stays 999,
-      both mods arrive, and the hand-added mod is untouched.
-- [ ] **One entry per mod** (after `packs:install`, Foundry closed — the pack changed): the "add a mod" list shows **Datajack Port**,
+      both mods arrive, and the hand-added mod is untouched. — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
+- [x] **One entry per mod** (after `packs:install`, Foundry closed — the pack changed): the "add a mod" list shows **Datajack Port**,
       **Rigger Adaptation**, **Pintle Mount**, **Bike Gyro-Stabilization Gear** and **Amphibious Package** once each, every entry
       with its book page in [brackets]. Pick Amphibious Package, set its Level to 2 → 80 points; 3 → 200 points, CF 2. Create →
-      the vehicle's Amphibious Package is Level 3 at 15,000¥, CF 4. The item sheet's Level dropdown offers 1-3.
-- [ ] **Migration:** in a world that carried an old Amphibious Package (any of the three), after the reload its copy has a Level
-      (the one its price matches) and its 📖 link opens the single pack entry.
+      the vehicle's Amphibious Package is Level 3 at 15,000¥, CF 4. The item sheet's Level dropdown offers 1-3. — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
+- [x] **Migration:** in a world that carried an old Amphibious Package (any of the three), after the reload its copy has a Level
+      (the one its price matches). (No 📖 link to follow: Foundry 14 never stores a link to a pack entry whose id is not
+      16 characters, on old copies or new ones.) — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
 
 ## 83. 🔮 The spell audit (TODO 123, branch `claude/spells-audit-123`)
 
@@ -4127,8 +4129,8 @@ Needs §90's branch. Join as a player who owns only the viewer token; Sam is inv
 
 The CC firearms pack changes (`npm run packs:install`, Foundry closed); the 0.9.0 migration fixes owned copies.
 
-- [ ] **From the pack:** drag **Street Sweeper ShtG** onto a character: category Shotgun, rolls **Shotguns**, range 5/10/12/15 (taser ranges, CC p.23), shotgun icon, and a hit is **not** treated as a shock/stun weapon. Drag **Ballista Mis. Launcher**: category Missile Launcher, rolls **Launch Weapons** (Intelligence).
-- [ ] **Owned copy:** a character that held both before the update shows the same after the 0.9.0 migration runs; a copy whose category the GM had changed keeps it.
+- [x] **From the pack:** drag **Street Sweeper ShtG** onto a character: category Shotgun, rolls **Shotguns**, range 5/10/12/15 (taser ranges, CC p.23), shotgun icon, and a hit is **not** treated as a shock/stun weapon. Drag **Ballista Mis. Launcher**: category Missile Launcher, rolls **Launch Weapons** (Intelligence). — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
+- [x] **Owned copy:** a character that held both before the update shows the same after the 0.9.0 migration runs; a copy whose category the GM had changed keeps it. — ✅ 2026-12-28, `tests/e2e/vehicle-design.spec.mjs`
 
 ## 94. 🛡 Armour tab on the web designer (TODO 305, branch `claude/designer-armor-tab-29af84`)
 

@@ -29,6 +29,9 @@ export async function run(t) {
 
   const nitrous = { type: 'vehiclemod', name: 'Nitrous Oxide Injectors (Vehicle)', system: { bookPage: 'r3.126', designCost: '' } };
   t.eq('fills blanks', D.fillDelta(nitrous), { 'system.designCost': '55 per level', 'system.designCf': '1.5', 'system.designLoad': '15kg' });
+  t.eq('an owned copy named with its level is filled too', D.fillDelta({ ...nitrous, name: 'Nitrous Oxide Injectors (Vehicle) [6]' })?.['system.designCost'], '55 per level');
+  const migrations = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');
+  t.ok('…and 0.10.0 runs the fill again, for a world already past 0.9.0', /version: '0\.10\.0',\s*label: "The design figures 0\.9\.0 missed[^}]*?DesignCosts\.fillDelta/.test(migrations));
   t.eq('never overwrites', D.fillDelta({ ...nitrous, system: { ...nitrous.system, designCost: '60', designCf: '2', designLoad: '9' } }), null);
   t.eq('wrong page → nothing', D.fillDelta({ ...nitrous, system: { bookPage: 'r3.999' } }), null);
   t.eq('not a vehicle mod → nothing', D.fillDelta({ ...nitrous, type: 'gear' }), null);

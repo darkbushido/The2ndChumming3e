@@ -108,6 +108,60 @@ test.describe('vehicle design, the shop, and the web import (TODOs 287, 297, 298
     void janitor;
   });
 
+  test('§80, §82: the mod shop by hand — an unpriced mod typed, Nitrous 6, Amphibious 1-3, a Pintle Mount on a re-save', async ({ player2, janitor }) => {
+    const p = player2.page;
+    await p.evaluate(async n => { const app = game.sr3e.SR3EVehicleDesigner.open(null, { design: { name: n, chassis: 'sand-buggy', plant: 'G', improve: {}, options: [], mods: [] } }); app.step = 4; window.__vd = app; await app.render({ force: true }); }, NAME);
+    const w = p.locator('.application').filter({ has: p.locator('.vd-shop') }).first(); await w.waitFor();
+    const redraw = () => p.evaluate(() => window.__vd.render()), figures = () => p.evaluate(() => window.__vd.design.mods.map(m => [m.name, m.level ?? null, m.dp, m.cf, m.load]));
+    // One entry per mod, each with its page.
+    const list = await p.evaluate(async () => (await window.__vd._mods()).map(m => [m.name, m.system?.bookPage ?? ''])); const named = re => list.filter(([n]) => re.test(n));
+    for (const re of [/^Datajack Port \(Vehicle\)/, /^Rigger Adaptation/, /^Pintle Mount \(Vehicle\)/, /^Bike Gyro/, /^Amphibious/]) { expect(named(re).length, String(re)).toBe(1); expect(named(re)[0][1]).toMatch(/\d/); }
+    expect(list.filter(([, b]) => !b), 'every entry names its page').toEqual([]); expect(new Set(list.map(x => x[0])).size).toBe(list.length);
+
+    const add = async (q, re) => { const n = (await figures()).length; await w.locator('.vd-all-mods').check(); await w.locator('.vd-search').fill(q); await w.locator('.vd-search').press('Enter'); const card = w.locator('.vd-mod').filter({ has: p.locator('.vd-card-name', { hasText: re }) }).first(); await card.waitFor(); const text = (await card.innerText()).replace(/\s+/g, ' '); await card.locator('[data-add-mod]').click(); await expect.poll(async () => (await figures()).length).toBe(n + 1); return text; };
+    const set = async (i, k, v) => { const f = w.locator(`[data-path="mods.${i}.${k}"]`); await f.fill(String(v)); await f.press('Tab'); };
+    await add('Active Thermal', /Active Thermal/); let f = await figures(); expect(f[0][2], 'no design figure: 0').toBe(0);
+    await expect(w.locator('.vd-cart-item').first()).toContainText('⚠');
+    const dp = () => p.evaluate(async SYS => { const { VehicleDesign } = await import(`${SYS}vehicle-design.mjs`); return VehicleDesign.evaluate(window.__vd.design).dp.total; }, SYS); const was = await dp(); await set(0, 'dp', 25); await expect.poll(dp).toBe(was + 25);
+    await add('Nitrous', /Nitrous/); await set(1, 'level', 6); await expect.poll(async () => (await figures())[1].slice(1)).toEqual([6, 330, 1.5, 15]);
+    await add('Amphibious', /Amphibious/); await set(2, 'level', 2); await expect.poll(async () => (await figures())[2][2]).toBe(80); await set(2, 'level', 3); await expect.poll(async () => (await figures())[2].slice(1, 4)).toEqual([3, 200, 2]); await redraw();
+    await p.evaluate(async () => { await window.__vd._save(); await window.__vd.close(); });
+    await expect.poll(() => vehicleState(p, NAME).then(s => s?.mods.length ?? 0), { timeout: 20_000 }).toBe(3);
+    const amph = await p.evaluate(n => { const i = game.actors.getName(n).items.find(x => /^Amphib/.test(x.name)); return [i.system.rating, i.system.cost, Number(i.system.cfCost)]; }, NAME); expect(amph, 'Level 3 at 15,000¥, CF 4').toEqual([3, 15000, 4]);
+    const dom = await p.evaluate(async n => { const s = game.actors.getName(n).items.find(x => /^Amphib/.test(x.name)).sheet; await s.render({ force: true }); return s.element.id; }, NAME); expect(await p.locator(`[id="${dom}"] .mod-rating-select option`).evaluateAll(l => l.map(o => o.value))).toEqual(['1', '2', '3']); await p.evaluate(n => game.actors.getName(n).items.find(x => /^Amphib/.test(x.name)).sheet.close(), NAME);
+
+    // Re-save with a Pintle Mount added in the window: offered, ticked, fitted.
+    await p.evaluate(async n => { const app = game.sr3e.SR3EVehicleDesigner.open(game.actors.getName(n)); app.step = 4; window.__vd = app; await app.render({ force: true }); }, NAME); await w.waitFor(); await add('Pintle', /^\s*Pintle Mount\s*$/);
+    const saving = p.evaluate(async () => { await window.__vd._save(); await window.__vd.close(); }); const dlg = p.locator('.application.dialog').filter({ has: p.locator('.window-title', { hasText: /Design changes/ }) }).first(); await dlg.waitFor();
+    await expect(dlg).toContainText('Pintle Mount'); await expect(dlg.locator('input[name^="mod:"]')).toHaveCount(1); await expect(dlg.locator('input[name^="mod:"]')).toBeChecked(); await dlg.getByRole('button', { name: /Apply ticked/ }).click(); await saving;
+    await expect.poll(() => vehicleState(p, NAME).then(s => s.mods.filter(m => /^Pintle/.test(m.name)).length)).toBe(1); void janitor;
+  });
+
+  test('§71, §80, §82: old copies through the update — Nitrous figures, the Amphibious level, the Sweeper and the Ballista', async ({ janitor }) => {
+    const gm = janitor.page;
+    const a = await createTestActor(gm, { name: '__TEST Old Garage', type: 'vehicle', withToken: false }), h = await createTestActor(gm, { name: '__TEST Old Guns', withToken: false });
+    const r = await gm.evaluate(async ({ a, h, SYS }) => {
+      const find = async (re, name) => { for (const p of game.packs.filter(x => re.test(x.collection))) { const e = (await p.getIndex()).find(i => i.name === name); if (e) return p.getDocument(e._id); } throw new Error(name); };
+      const nitro = await find(/sr3e-r3-vehicle-mods/, 'Nitrous Oxide Injectors (Vehicle)'), amph = await find(/sr3e-r3-vehicle-mods/, 'Amphibious Package (Vehicle)');
+      const old = (doc, sys, src) => { const o = doc.toObject(); delete o._id; Object.assign(o.system, sys); if (src) o._stats = { ...o._stats, compendiumSource: src }; return o; };
+      await game.actors.get(a).createEmbeddedDocuments('Item', [old(nitro, { designCost: '', designCf: '', designLoad: '' }), { ...old(nitro, { designCost: '99' }), name: 'Nitrous Oxide Injectors (Vehicle)' },
+        old(amph, { rating: 0, cost: 7500 })]);
+      const made = game.actors.get(a).items.find(i => /^Amphib/.test(i.name)); const before = [made.name, made.system.rating, made._stats.compendiumSource];
+      const sw = await find(/cc-firearms/, 'Street Sweeper ShtG'), bal = await find(/cc-firearms/, 'Ballista Mis. Launcher');
+      const g = i => [i.system.category, i._getWeaponSkill(), i._getDefaultAttribute(), i.system.rangeOverride ?? '']; const { ShockStun } = await import(`${SYS}shock-stun.mjs`); const fresh = [g(sw), g(bal)], shock = [ShockStun.isShock(sw), sw.img];
+      await game.actors.get(h).createEmbeddedDocuments('Item', [old(sw, { category: 'Tasr', skill: 'Tasers', rangeOverride: '' }), { ...old(sw, { category: 'HPist' }) }, old(bal, { category: 'BlsTa', skill: 'Gunnery', attribute: 'quickness' })]);
+      await game.sr3e.SR3EMigrations.force();
+      const am = game.actors.get(a).items.find(i => /^Amphib/.test(i.name)); return { before, nitro: game.actors.get(a).items.filter(i => /^Nitrous/.test(i.name)).map(i => i.system.designCost).sort(), amph: [am.system.rating, am.name, am._stats.compendiumSource], fresh, shock, own: game.actors.get(h).items.map(i => [i.name, ...g(i)]) };
+    }, { a: a.id, h: h.id, SYS });
+    expect(r.nitro).toEqual(['55 per level', '99']); expect(r.amph[0], 'the level its 7,500¥ matches').toBe(2);
+    // Foundry 14 never stores a link to a pack entry whose id is not 16 characters, so there is no link to follow here.
+    expect(r.amph[2]).toBe(null);
+    expect(r.shock[0], 'a shotgun is no shock weapon').toBe(false); expect(r.shock[1]).toMatch(/shotgun/);
+    expect(r.fresh[0].slice(0, 2)).toEqual(['ShtG', 'Shotguns']); expect(r.fresh[0][3]).toBe('5/10/12/15'); expect(r.fresh[1].slice(0, 3)).toEqual(['MisLn', 'Launch Weapons', 'intelligence']);
+    expect(r.own.filter(x => /Sweeper/.test(x[0])).map(x => x[1]).sort(), 'the GM\'s own category stays').toEqual(['HPist', 'ShtG']); expect(r.own.find(x => /Ballista/.test(x[0])).slice(1, 4)).toEqual(['MisLn', 'Launch Weapons', 'intelligence']);
+    await deleteActors(gm, [a.id, h.id]);
+  });
+
   test('§80: three ways in — the Actors header button, the world macro, the vehicle sheet', async ({ player2 }) => {
     const p = player2.page;
     const r = await p.evaluate(() => {
@@ -178,7 +232,9 @@ test.describe('vehicle design, the shop, and the web import (TODOs 287, 297, 298
     }, design);
     expect(res.owner).toBe(true);
     expect(res.template, 'a copy, not a template').toBe(false);
-    expect(res.mods.map(m => m.cost), 'at the page’s prices').toEqual(res.pageCosts);
+    // Sorted: Foundry 14.371 does not always return new items in the order given.
+    const byCost = l => [...l].sort((x, y) => x - y);
+    expect(byCost(res.mods.map(m => m.cost)), 'at the page’s prices').toEqual(byCost(res.pageCosts));
     expect(res.got, 'the sheet’s stats match the page’s').toEqual(res.want);
   });
 
@@ -198,7 +254,7 @@ test.describe('vehicle design, the shop, and the web import (TODOs 287, 297, 298
         const items = await game.sr3e.SR3EDesignImport.create(pr.result, id);
         return items.map(i => ({ type: i.type, name: i.name, installed: i.system.installed?.map(m => m.name) ?? null }));
       }, { d: design, id: a.id });
-      expect(made[0]).toEqual({ type: 'firearm', name: 'Ares Predator', installed: ['Silencer (Weapon)'] });
+      expect(made.find(i => i.type === 'firearm')).toEqual({ type: 'firearm', name: 'Ares Predator', installed: ['Silencer (Weapon)'] });
       expect(made.length, 'the gun and one ammo stockpile').toBe(2);
       // A player with no character to import onto: the targets list is empty for an actor-less user (checked on the list).
       const targets = await p.evaluate(() => game.sr3e.SR3EDesignImport.targets().map(t => t.value));
