@@ -13,19 +13,22 @@ An unofficial Foundry VTT **v14** system for **Shadowrun 3rd Edition** (`system.
 developed against build **14.365.0**). Built with **ApplicationV2** — zero Handlebars; all sheet HTML is
 JavaScript template literals.
 
-## Testing — read `TESTING.md` before saying a check "needs the maintainer"
+## Testing — read `LIVE-CHECKS.md` before saying a check "needs the maintainer"
+
+⚠ **`TESTING.md` holds only what needs the maintainer** (their rule, 2026-12-28): their eye, their world, their files, their decisions. If a check can be a
+test, write the test. If the agent can do it, it goes in `LIVE-CHECKS.md` **and the agent does it**. `tests/testing-list.test.mjs` enforces the shape.
 
 **Every change gets tests** (the maintainer's standing rule): a unit test for a rule, a source-level check for
 sheet/dialog code that can't be imported without Foundry, a mutant in `tests/mutants.mjs` for a rules bug that
-shipped, and a step in the branch's Foundry checklist for anything only a live client can show.
+shipped, and an e2e test (or, until it is written, a step in `LIVE-CHECKS.md`) for anything only a live client can show.
 
 **The agent CAN test in a live Foundry.** The in-app Browser pane reaches `http://localhost:30000`; world
 `test-shadowrun` is a **test world** with passwordless users (join as **mcp-api** or **Player2/3** — the
-maintainer holds Gamemaster), and `javascript_tool` drives `game.sr3e.*`. Full steps are in **`TESTING.md`**,
+maintainer holds Gamemaster), and `javascript_tool` drives `game.sr3e.*`. Full steps are in **`LIVE-CHECKS.md`**,
 *Agent-driven live checks*.
 
 **Simulated combat — a GM and two players — is `npx playwright test`** (Player2 attacks, Player3 defends,
-mcp-api is GM). Release those seats first. TESTING.md → *Simulated combat*.
+mcp-api is GM). Release those seats first. LIVE-CHECKS.md → *Simulated combat*.
 
 ```bash
 node tests/run.mjs      # unit + source-level suites (no Foundry)

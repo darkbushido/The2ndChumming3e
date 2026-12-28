@@ -106,5 +106,5 @@ export async function run(t) {
   t.ok('the gear guesses read usesRules', /const shotgun = Shotgun\.usesRules\(weapon\)/.test(read('scripts/SR3ECombatModifiers.js')));
   t.ok('FirearmData declares shotgunRules (default false)', /shotgunRules:\s+new BooleanField\(\{ initial: false \}\)/.test(read('scripts/data/ItemDataModels.js')));
   t.ok('the item sheet has the checkbox', /_check\('Shotgun rules[^']*', 'shotgunRules'/.test(read('scripts/sheets/SR3EItemSheet.js')));
-  t.ok('TESTING.md says the data-model field needs a full restart', /shotgunRules/.test(read('TESTING.md')));
+  t.ok('LIVE-CHECKS.md says the data-model field needs a full restart', /shotgunRules/.test(read('LIVE-CHECKS.md')));
 }

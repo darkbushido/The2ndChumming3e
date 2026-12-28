@@ -1,5 +1,5 @@
 /**
- * The Magic ATTRIBUTE is the effective rating — F5 (TESTING.md).
+ * The Magic ATTRIBUTE is the effective rating — F5 (LIVE-CHECKS.md).
  *
  * > "If the Force of the spell is greater than the caster's Magic Attribute, the Drain causes
  * > physical damage." — SR3 p.183; the same words for dispelling and for summoning, and a ward's

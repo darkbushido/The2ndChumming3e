@@ -243,5 +243,5 @@ Artist**.
 
 ---
 
-*See `TESTING.md` for step-by-step checks and expected numbers, and `CLAUDE.md` for implementation
+*See `LIVE-CHECKS.md` for step-by-step checks and expected numbers, and `CLAUDE.md` for implementation
 detail.*

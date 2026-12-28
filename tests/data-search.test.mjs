@@ -2,7 +2,7 @@
  * 🔎 Data search — the Search Test, Matrix pp.129-131 (TODO 441).
  *
  * The rules (`scripts/data/data-search.mjs`), the card and the two buttons with Foundry stubbed, and
- * source-level invariants for the window and the wiring, which need a live client (TESTING.md §247).
+ * source-level invariants for the window and the wiring, which need a live client (LIVE-CHECKS.md §247).
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame, makeActor, useScriptedRolls } from './helpers/foundry.mjs';

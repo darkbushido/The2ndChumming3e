@@ -3,7 +3,7 @@
  *
  * The rules are `tests/legwork.test.mjs`. Here: what the roll is set up with (`roll`), what the card says
  * (`rolled`, with Foundry stubbed), and source-level invariants for the dialog, which needs a live client
- * (TESTING.md, *Legwork*).
+ * (LIVE-CHECKS.md, *Legwork*).
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame, makeActor, useScriptedRolls } from './helpers/foundry.mjs';

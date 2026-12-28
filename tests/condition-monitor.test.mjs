@@ -1,7 +1,7 @@
 /**
  * The Condition Monitor laid out like the record sheet · TODO 324 (SR3 p.125-126; the Character Record Sheet
  * at the back of the core book). The box marks are pure (`scripts/data/condition-monitor.mjs`); the sheet
- * markup is checked at source level, and TESTING.md walks it in a live client.
+ * markup is checked at source level, and LIVE-CHECKS.md walks it in a live client.
  */
 import { readFileSync } from 'node:fs';
 const { ConditionMonitor, BOXES } = await import('../scripts/data/condition-monitor.mjs');

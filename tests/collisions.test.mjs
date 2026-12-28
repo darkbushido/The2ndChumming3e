@@ -4,7 +4,7 @@
  * The rules are pure (`scripts/data/collisions.mjs`) and tested against the book's worked examples and
  * every band edge of the Impact Damage Levels Table. The cards are built from them with stubbed actors.
  * The dialog, the buttons and the entry points live in code that cannot be imported without Foundry, so
- * those are SOURCE-LEVEL invariants, backed by TESTING.md §51 in a live world.
+ * those are SOURCE-LEVEL invariants, backed by LIVE-CHECKS.md §51 in a live world.
  */
 import { readSource } from './helpers/source.mjs';
 import { installGlobals, installGame, makeActor } from './helpers/foundry.mjs';

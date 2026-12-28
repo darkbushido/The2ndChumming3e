@@ -3,7 +3,7 @@
  *
  * The rules and the "what is visible" heuristic are pure (`scripts/data/concealment.mjs`) and tested here.
  * The dialogs, the chat card and the entry points need a live client: they are SOURCE-LEVEL invariants,
- * backed by TESTING.md §52.
+ * backed by LIVE-CHECKS.md §52.
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame, makeActor } from './helpers/foundry.mjs';

@@ -537,7 +537,7 @@ The spell hides a token via core `invisible` (+ `sr3e-improved-invisible` for Im
 ### Insect spirits and shamans · *MitS pp.127-137* (TODO 312)
 Table and flesh-form rules `scripts/data/insect-spirits.mjs` (`InsectSpirits`); hive, nest, Queen, free spirits, Mosquito, Mantid
 `scripts/data/insect-hive.mjs` (`InsectHive`); UI `scripts/SR3EInsectHive.js`; summon dialog in `SR3ESpiritSummoning.js`. Tests
-`insect-spirits`, `insect-hive` (23 mutants). TESTING.md §180.
+`insect-spirits`, `insect-hive` (23 mutants). LIVE-CHECKS.md §180.
 - **The table** has every row of MitS pp.136-137: workers, soldiers, males, females, **Queens** (Ant, Termite, Wasp, Fly), **Mothers** (Beetle, Cicada,
   Firefly, Mosquito, Roach), the Firefly's shared Male/Female row and the **female Mantid**. The Body column's second number is stored (`FLESH_BODY_TABLE`)
   and **not applied** (the maintainer 2026-11-20: the MitS p.128 prose wins; flesh Body follows the host).

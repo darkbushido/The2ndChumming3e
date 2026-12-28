@@ -5,7 +5,7 @@
  * and the step is lost. The maintainer chose all three remedies — a "Waiting on…" panel by the combat
  * tracker, a highlight and chat-tab count for the player a card waits on, and folding finished cards.
  * The rules are pure and tested here; the Foundry side needs a live client, so it is checked at source
- * level and in TESTING.md's live checklist.
+ * level and in LIVE-CHECKS.md's live checklist.
  */
 import { readFileSync } from 'node:fs';
 import { OpenSteps, STEP_BUTTONS } from '../scripts/data/open-steps.mjs';

@@ -1,5 +1,5 @@
 /**
- * Which actors a picker offers — F2 (TESTING.md), reported in play 2026-09-14:
+ * Which actors a picker offers — F2 (LIVE-CHECKS.md), reported in play 2026-09-14:
  * *"they also show up on the rewards rollable table and a few other things they probably
  * shouldn't"* and *"chunky salsa lists everything, not just the actors on the scene."*
  *

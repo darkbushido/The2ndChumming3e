@@ -3,7 +3,7 @@
  *
  * Arithmetic and ledger wording are pure (`Funds`) and tested behaviourally; the dialog is sheet code and the
  * verb is a GM handler, neither importable without Foundry, so those are SOURCE-LEVEL checks backed by the
- * TESTING.md §47 steps in a live world.
+ * LIVE-CHECKS.md §47 steps in a live world.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

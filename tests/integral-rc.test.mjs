@@ -88,5 +88,5 @@ export async function run(t) {
   t.ok('…the result carries the weapon figure, so a short burst recomputes with it', /weaponComp: wComp/.test(item) && /fireModeResult\.weaponComp \?\? IntegralRC\.totalComp\(this\.system, false\)/.test(item));
   t.ok('FirearmData declares both fields', /recoilModIntegral: new NumberField\(\{ integer: true, nullable: true, initial: null, min: 0 \}\)/.test(read('scripts/data/ItemDataModels.js')) && /integralInUse:\s+new BooleanField\(\{ initial: false \}\)/.test(read('scripts/data/ItemDataModels.js')));
   t.ok('the item sheet has the field', /'recoilModIntegral'/.test(read('scripts/sheets/SR3EItemSheet.js')));
-  t.ok('TESTING.md has the live step', /integral accessories in use/i.test(read('TESTING.md')));
+  t.ok('LIVE-CHECKS.md has the live step', /integral accessories in use/i.test(read('LIVE-CHECKS.md')));
 }

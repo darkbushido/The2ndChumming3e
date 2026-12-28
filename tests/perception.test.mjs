@@ -1,7 +1,7 @@
 /**
  * The Perception Test — TODO 304 · SR3 p.231-232.
  * Rules are pure (`scripts/data/perception.mjs`); the dialog and the sheet button are source-level invariants,
- * backed by TESTING.md §87.
+ * backed by LIVE-CHECKS.md §87.
  */
 import { readFileSync } from 'node:fs';
 const { Perception, PERCEPTION_MODIFIERS, BASE_TN } = await import('../scripts/data/perception.mjs');

@@ -1,5 +1,5 @@
 /**
- * Opposed rolls wait for their explosions — F4 (TESTING.md).
+ * Opposed rolls wait for their explosions — F4 (LIVE-CHECKS.md).
  *
  * The Rule of Six (SR3 p.38): above TN 6 a 6 is not yet a success and is rolled again, one 💥 click
  * per wave. Melee, astral, contested and cybercombat posted their result card straight after the

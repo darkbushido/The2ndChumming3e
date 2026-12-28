@@ -60,7 +60,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 the p.134 stat line (Reaction through the override), powers and weakness, the red neon icon. Anyone may pick it; a
 conjurer with no item or note naming *Sacrificing* gets a warning, never a refusal. The ritual hours, the sacrifice's death
 and the Blood Spirit Table's Force caps, the Force x 100 m leash and the 1-Essence-a-day upkeep are stated on the dialog and
-the ✅ card — nothing is applied. Live steps: TESTING.md, *Blood spirits*. Left out:
+the ✅ card — nothing is applied. Live steps: LIVE-CHECKS.md, *Blood spirits*. Left out:
 
 - **Great form** (an initiate or dragon sacrifice + invoking, MitS p.106-107, 134) — not offered.
 - **No Force cap is checked** against the sacrifice — the dialog states the table; the GM rules. No victim picker.
@@ -114,7 +114,7 @@ field) is new rules work — a data model, migration and PDF check — not part 
 
 **Tests:** the layout as a pure module under `scripts/data/` (host + IC + deckers → drawable model),
 unit-tested and mutated; a source check that the window hooks re-render and never calls a roll; a
-TESTING.md section per phase, checked live.
+LIVE-CHECKS.md section per phase, checked live.
 
 ## 441. Orthodox Matrix: what upstream built in December 2026 — **from the upstream review, 2026-12-25**
 
@@ -124,7 +124,7 @@ Upstream (`c1576c7f..36bd4960`, MIT) added to Orthodox: otaku with living person
 agents and IC constructs (88-92); program plans and programming (76-81); Ultraviolet hosts and random paydata (48-50); security sheaves and nasty
 surprises (113-116); data searches and Matrix contacts (126-131). First list what ours already has of each, then build from the PDFs, a piece at a time.
 
-**Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112), random paydata (p.50), random sheaves and Nasty Surprises for an existing host (pp.113-116) and the GM prompt when a tally passes a trigger step; TESTING.md §246. Not built: Ultraviolet hosts, grid sheaves, and everything else on the list above that is the decker side.
+**Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112), random paydata (p.50), random sheaves and Nasty Surprises for an existing host (pp.113-116) and the GM prompt when a tally passes a trigger step; LIVE-CHECKS.md §246. Not built: Ultraviolet hosts, grid sheaves, and everything else on the list above that is the decker side.
 **Built so far:** data searches (MTX pp.129-131) — 🔎 Data search on the Matrix tab, both rulesets (TESTING §247, not yet seen live). The rest, Matrix contacts included, is open.
 **Built so far:** the IC options (MTX pp.83-87: armor, shield, shift, expert offense and defense, cascading, trap, party cluster; `data/orthodox-ic-options.mjs`), live check TESTING 248.
 **Built so far:** the decker interface: pure DNI, reality filter, trodes, ICCM and the RAS override, Orthodox only
@@ -192,7 +192,7 @@ archetypes with no matching portrait job **fall back to the nearest one for now*
   `sr3e.actor.create`, whose new `set` is a whitelist (img, token art, metatype, gender, ethnicity); then the contact's
   `npcUuid`, name and — only when stock — picture. 🎲 on the Contacts tab (GM only), the face on the row for everyone.
 - `contact.npcUuid` — new field: **full Foundry restart**.
-- Live check: TESTING.md, *Meet the contact*.
+- Live check: LIVE-CHECKS.md, *Meet the contact*.
 
 ## 300. Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)
 
@@ -204,7 +204,7 @@ cards with a one-liner, key stats and page (`scripts/data/weapon-catalog.mjs`); 
 that don't fit hidden behind a switch, dashed with an amber reason, still addable. Art: a picture per model from the
 maintainer's ComfyUI (`tools/weapon-art-prompts.mjs` → `tools/key-art.py` → `styles/weapons/`, listed in
 `scripts/data/weapon-art.mjs` `PICTURES`); until then the group's silhouette. An imported design's item uses its picture.
-Tests: `tests/weapon-designer-shop.test.mjs`; live: TESTING.md §87.
+Tests: `tests/weapon-designer-shop.test.mjs`; live: LIVE-CHECKS.md §87.
 - [ ] Run the ComfyUI batch and key it (the maintainer's GPU).
 
 ## 302. 🖨 Print a character sheet — **requested 2026-11-17**
@@ -224,7 +224,7 @@ the actor's sidebar menu already round-trips the whole actor as JSON.
   **totals only**, nuyen and reputation, magic, skills by type with specialisations, weapons, armour,
   cyber/bioware, gear, spells, adept powers, contacts, and a stat block per **linked vehicle/drone** the
   user can see. No Karma ledger, biography or notes.
-- Pure module `scripts/data/print-sheet.mjs`; `tests/print-sheet.test.mjs`; TESTING.md §71.
+- Pure module `scripts/data/print-sheet.mjs`; `tests/print-sheet.test.mjs`; LIVE-CHECKS.md §71.
 
 ## 355. 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302)) — **requested 2026-12-03**
 
@@ -347,7 +347,7 @@ All 103 shipped armour models have a picture (`styles/armor/`, Flux dev, 2026-12
 - [ ] Judge the pictures; re-roll any with `tools/comfy-run.mjs --only <slug>` (steps in `tools/armor-art-prompts.mjs`).
   Weakest: the three "Clothing" sets (folded stacks or an empty outfit), Massaging Liners, Plastic Restraint Melters,
   the Electro riot shield, Diving Armor (very dark on the dark card).
-- [ ] Live pass: TESTING.md, *Armour pictures — TODO 306*.
+- [ ] Live pass: LIVE-CHECKS.md, *Armour pictures — TODO 306*.
 
 ### 📦 Content gaps
 

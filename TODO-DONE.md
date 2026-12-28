@@ -922,7 +922,7 @@ maintainer step, Foundry closed), and the shotgun-shot smartlink row (TESTING §
 >   - So recoil never uses up the movement offset, and difficult-terrain running alone is +6.
 >   - The GM window's *Gyro N — off movement* is pre-filled with the full rating and stays editable.
 >   - The shared-allowance reading it replaced is kept as a mutant (`gyro-shared-allowance`).
-> - TESTING.md §40.
+> - LIVE-CHECKS.md §40.
 > - **Not modelled:**
 >   - The actor side still reads item names (smartlink cyberware, smart goggles). That is the pair
 >     condition, and the names are reliable.
@@ -1012,7 +1012,7 @@ outright (unlike the Orthodox IC one below) — each drove a control that should
 leftover hook sat waiting and wired the next dialog titled the same.
 
 `tests/dialog-wiring.test.mjs` fails on any global hook (comments ignored) and on a `wireX` that no
-`render` option calls. Needs one live pass over the 18 dialogs — TESTING.md, *Dialog wiring*.
+`render` option calls. Needs one live pass over the 18 dialogs — LIVE-CHECKS.md, *Dialog wiring*.
 
 **Two down, 2026-08-13**, both while covering their cards in [#24](#24):
 
@@ -3164,7 +3164,7 @@ or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remain
 > Draw** (Concealability 4+ firearms: Reaction (4), +2 unholstered, one success draws and fires in one
 > Simple Action, a card's 🎯 Fire) or **Attack anyway** — never refuses. Rules: `scripts/data/ready-weapon.mjs`.
 > **Still open here:** quick-drawing two guns at once (+2 each) waits on #49's hands; readying a batch
-> of throwing weapons is shown in the tooltip (½ Quickness) but the stack is one item. TESTING.md §40.
+> of throwing weapons is shown in the tooltip (½ Quickness) but the stack is one item. LIVE-CHECKS.md §40.
 
 **Reported 2026-08-11:** *"you shouldn't be able to attack with a weapon you don't have equipped."*
 Correct, and RAW says so outright. Core **p.107**, Simple Actions:
@@ -3241,7 +3241,7 @@ billing stays on [#49](#49).
 > the action ledger*: combatant-flag ledger, self-charging flows, pips for everyone, and the GM's
 > ↺ undo that also puts back what the action spent (ammo, pool dice, recoil) and deletes its cards
 > (the maintainer, 2026-09-15). **Still open here:** Take Aim as cross-phase state (below); dual
-> wield billing one Simple for two guns waits on #49. Live check: TESTING.md §40.
+> wield billing one Simple for two guns waits on #49. Live check: LIVE-CHECKS.md §40.
 
 **Asked 2026-08-11:** *"right now the GM decides if a player does a simple or complex action. Some of
 these should auto apply. Is that possible?"* **Yes**, and for most combat actions the answer is not
@@ -3401,7 +3401,7 @@ remainders above (one Simple for both guns, recoil crossing over, matched spurs,
 > the Weapons tab says what is held and warns when it is more than the hands. **p.112's second gun is a
 > guess in the GM's TN window** — the row now renders (it had no `mvp` flag), pre-ticked when a second
 > ready pistol/SMG-class gun is in hand, withdrawing the smartlink / goggles / laser guesses. Rules:
-> `scripts/data/hands.mjs`. TESTING.md §40.
+> `scripts/data/hands.mjs`. LIVE-CHECKS.md §40.
 > **Still open here:** firing both guns for ONE Simple Action (each shot is charged; the GM ↺s one),
 > uncompensated recoil crossing to the other gun, matched hand razors/spurs +½ Strength (p.121), quick-
 > drawing two (+2 each), and folding `equippedMelee` into the hand slots.
@@ -3668,7 +3668,7 @@ dodge fields ride, and adding them without noticing would have reproduced it.
 > - The Cyber tab lists the holes under Essence; the ✕ that forgets one is the GM's.
 > - **Still not modelled:** the surgery flow itself — Thresholds, Stress, procedure options (TODO 109).
 >   The +2 is stated, never enforced.
-> - Tests: `tests/essence-holes.test.mjs`. Checklist: TESTING.md §40.
+> - Tests: `tests/essence-holes.test.mjs`. Checklist: LIVE-CHECKS.md §40.
 
 Found 2026-08-14, when the essence work in [#5](#5) was challenged on sourcing and the
 answer turned out to be in Man & Machine rather than core.
@@ -3853,7 +3853,7 @@ half of this — the code is complete and the content is missing.
 > - The GM's ↺ undo puts the record back with the rest of the action.
 > - ⚠ It is an ObjectField, so an update MERGES. The code clears it with the full empty record
 >   (`PhaseTargets.EMPTY`), never `{}`.
-> - Tests: `tests/phase-targets.test.mjs`. Checklist: TESTING.md §40.
+> - Tests: `tests/phase-targets.test.mjs`. Checklist: LIVE-CHECKS.md §40.
 
 Raised 2026-08-18, alongside the walking-fire fix. Both numbers that make a multi-target
 full-auto attack correct are typed in by hand, and each has a source of truth already sitting
@@ -3948,7 +3948,7 @@ to that arithmetic being hand-entered, not about the arithmetic.
 >   - The cone as a template, where everyone inside is a valid target.
 >   - The +1 Damage Resistance die per other target in front.
 >   - Both are stated on the card for the GM.
-> - Tests: `tests/shotgun.test.mjs`. Checklist: TESTING.md §40.
+> - Tests: `tests/shotgun.test.mjs`. Checklist: LIVE-CHECKS.md §40.
 
 Split out of [#52](#52), which needed the spread as an input and found nothing to read it from.
 
@@ -4924,7 +4924,7 @@ Covered by `tests/adept-powers.test.mjs` (26 assertions) and 3 mutants.
 >   a confirm the GM or player can accept, and the card says it was allowed.
 > - Used after the pass began, it plays the adept next, and the card says RAW wants it first.
 > - A mid-round initiative edit rebuilds the queue and drops the move.
-> - Tests: `tests/quick-strike.test.mjs`. Checklist: TESTING.md §40.
+> - Tests: `tests/quick-strike.test.mjs`. Checklist: LIVE-CHECKS.md §40.
 
 The other borderline power from [#70](#70)'s "correctly inert" list, and the one that genuinely
 is not inert-by-nature: it has a hard mechanical effect on turn order. **Cost 3, no levels.**
@@ -7297,7 +7297,7 @@ merges a stack of reloads by its count. Rules in `scripts/data/ammo-stock.mjs` (
 **Also found:** `config.js` labelled **`b` "Belt" and `m` "Magazine"**; the book's codes are break
 action and *internal* magazine (14 shipped guns are `(b)`, all break-action). Belt feed is now
 `belt`. And the reload dialog **offered stock from storage**. Both fixed. Live-walked 2026-09-13
-(TESTING.md, *Rounds or reloads*).
+(LIVE-CHECKS.md, *Rounds or reloads*).
 
 **Found while fixing it:** the importer brought the generator's `10-Rnd Clip (Explosive)` (Amount 2)
 in with **0 rounds and type Regular** — unloadable with `trackAmmo` on, and the wrong ammunition off
@@ -7684,7 +7684,7 @@ for the spellcasting helper for the maintainer to review before anything is buil
 > **Built** (0.6 feature, not yet merged). See CLAUDE.md → *Drugs*. Addiction, tolerance, Edge,
 > fixes, the monthly test, kicking, withdrawal/forced/recovery and relapse (M&M pp.108-110); effects
 > and crashes for the drugs whose text gives numbers (pp.117-123); a standing TN that rides with
-> sustaining everywhere; the M&M drug pack rebuilt as one item per drug. Live check: TESTING.md §39.
+> sustaining everywhere; the M&M drug pack rebuilt as one item per drug. Live check: LIVE-CHECKS.md §39.
 >
 > **For the maintainer — the book disagrees with itself or is silent:**
 > 1. **Voluntary withdrawal's example vs its rule (p.110).** The rule drops the rating 1 per two
@@ -7768,7 +7768,7 @@ something from 2nd edition"*
 >   - Each wound lands after **(Body) Combat Turns**, with a box of Stun every turn after — the
 >     book's Body 8 example is asserted.
 >   - ⚠ **The tiers are "up to"** — exactly Strength × 5 is still free.
-> - Tests: `tests/carried-load.test.mjs`. Checklist: TESTING.md §40.
+> - Tests: `tests/carried-load.test.mjs`. Checklist: LIVE-CHECKS.md §40.
 > - **Not modelled:** the movement penalties themselves (there is no movement rate), and nothing
 >   applies the Stun — the GM ticks boxes, as with every other wound.
 
@@ -7877,7 +7877,7 @@ Mainframe Support module. Any implementation should report that, not enforce it.
 > (`orthodox-sheaf.mjs`, SR3 p.211-212; the maintainer chose the ramped rating, the alert ladder and rolling the steps); the Defragged
 > sheaf has ten rows with Convergence as the tenth (`sheaf-steps.mjs`, MDF p.23-24, migration 0.9.0); a crash offers Dumpshock on both
 > rulesets (`dump-shock.mjs`, MDF p.26-27), and Tortoise/AR users are now immune as the book says. 18 mutants (crash, sheaf, Dumpshock,
-> Orthodox sheaf); live steps in TESTING.md §18. **Still open:** Black IC (the Orthodox IC sheet has no Black type), a stocking summary on
+> Orthodox sheaf); live steps in LIVE-CHECKS.md §18. **Still open:** Black IC (the Orthodox IC sheet has no Black type), a stocking summary on
 > the host sheet, and applying the sheaf's −10/phase offset automatically (the maintainer chose "offer on the card").
 
 > **Closed 2026-11-30** (branch `claude/defragged-host-run-f1c54a`, with the host run, TODO 120): the Sheaf card offers the triggered
@@ -7953,7 +7953,7 @@ back to a Willpower resist; remove them once #131 is done, so nobody revives the
 > rule) after the targets and before the Spell Pool; rows from `spellModifierGroups()` (no Gear; an area
 > cast drops Target, p.182). Touch-range spells never ask (p.182: *"not subject to cover or visibility
 > modifiers"*). The GM's difference moves the roll's TN and every target's. The dead spell-soak route is
-> removed. Tests: `tests/elemental-spells.test.mjs`, two mutants; live check TESTING.md §41.
+> removed. Tests: `tests/elemental-spells.test.mjs`, two mutants; live check LIVE-CHECKS.md §41.
 
 ## 132. ✅ Astral damage: dual beings resist with Body, not Willpower — `2143c8ed`
 
@@ -7992,7 +7992,7 @@ resist (p.174 gives it the pool; whether it covers resistance is not stated), an
 Ready Weapon keep fighting), which made every NEW weapon read as drawn: a starting character held its whole kit and
 a grenade always showed ✋. A `preCreateItem` hook now puts any weapon created on a character or NPC away
 (`ReadyWeapon.putAwayOnCreate`; body weapons, `hands: 0` cyberguns and vehicle mounts excepted) and takes new
-armour off. Mutant `new-weapons-arrive-in-hand`; live check in TESTING.md §40.
+armour off. Mutant `new-weapons-arrive-in-hand`; live check in LIVE-CHECKS.md §40.
 
 ## 137. ✅ The damage chat card assigns damage again after the player already assigned it through the popup · fixed `89104472`
 
@@ -8097,7 +8097,7 @@ code (`10S/10D(f)`) reads its first alternative. The data is unchanged. What the
 **Done 2026-09-24** (merged `529b980b`): all three — the ⏳ Waiting-on panel in the combat tracker, a
 gold edge + "Waiting on you" line + chat-tab count for the user owed, and folding finished cards
 (client setting). The record is the message's `acted` flag. The two-client checks (a player's view)
-are in TESTING.md under *Open combat steps*, not yet walked.
+are in LIVE-CHECKS.md under *Open combat steps*, not yet walked.
 
 In a busy fight, a card still waiting on someone (a soak, a dodge declaration, a Drain, a
 Knockdown) scrolls away under newer cards, and important steps get lost. The maintainer asks
@@ -8300,7 +8300,7 @@ defensive rounds go back into their box; fire at 3 m and see the arming warning.
 
 ## 164. ✅ Non-damaging area grenades: how to show and use their area — `45320465`
 
-**Done 2026-10-17 (`45320465`, `feature/spells-grenades`)**, the maintainer chose all of it: (0) the cloud is **clipped to the walls** — a visibility polygon swept from the blast point over the scene's closed movement walls (`AreaShape.clipCircle`, `SR3EActor._wallSegments`; an open door is no wall); (1) expiry and 🧹 kept, now removing the texture with the Region (`deleteRegion` hook); (2) a **look per kind** — Foundry v14 Regions carry no texture, so a Region plus a pattern-filled Drawing textured by small SVGs in `styles/regions/` (smoke, infra-red smoke, gas, flash; no binary art) — and the GM's **🌬 wind** buttons (−1 / +1 Combat Turn); (3) a fighter in smoke gets the p.112 Visibility Table row **preselected** in the ranged and spell TN windows (Heavy Smoke/Fog/Rain; Thermal Smoke for infra-red), editable; (4) each token in a gas cloud gets a **Neuro-Stun resistance card** (Body, no armour, 6S, +2 disorientation, repeat at +4 — SR3 p.249-250), with the VII/VIII discrepancy noted on the card; (5) the **Flash-Pak tick list** — the GM ticks who was facing it and each gets the +4 (+2 flare compensation) and +2 strobe card (p.283); (6)/(7) wind is (2); Thermal Smoke is already recognised by `AreaEffect.kind` and the 2nd-edition grenades stay parked in `archive/sr2/`. Live steps: `TESTING.md` §49 (**the canvas parts are unverified until a real client runs them**). Open questions for the maintainer: which p.112 smoke row an ordinary smoke grenade should offer (Heavy was chosen; the book says only "applying visibility modifiers"), and the VII/VIII split in the grenade item itself (a pack fix would need a migration for owned copies, so it is noted on the card instead).
+**Done 2026-10-17 (`45320465`, `feature/spells-grenades`)**, the maintainer chose all of it: (0) the cloud is **clipped to the walls** — a visibility polygon swept from the blast point over the scene's closed movement walls (`AreaShape.clipCircle`, `SR3EActor._wallSegments`; an open door is no wall); (1) expiry and 🧹 kept, now removing the texture with the Region (`deleteRegion` hook); (2) a **look per kind** — Foundry v14 Regions carry no texture, so a Region plus a pattern-filled Drawing textured by small SVGs in `styles/regions/` (smoke, infra-red smoke, gas, flash; no binary art) — and the GM's **🌬 wind** buttons (−1 / +1 Combat Turn); (3) a fighter in smoke gets the p.112 Visibility Table row **preselected** in the ranged and spell TN windows (Heavy Smoke/Fog/Rain; Thermal Smoke for infra-red), editable; (4) each token in a gas cloud gets a **Neuro-Stun resistance card** (Body, no armour, 6S, +2 disorientation, repeat at +4 — SR3 p.249-250), with the VII/VIII discrepancy noted on the card; (5) the **Flash-Pak tick list** — the GM ticks who was facing it and each gets the +4 (+2 flare compensation) and +2 strobe card (p.283); (6)/(7) wind is (2); Thermal Smoke is already recognised by `AreaEffect.kind` and the 2nd-edition grenades stay parked in `archive/sr2/`. Live steps: `LIVE-CHECKS.md` §49 (**the canvas parts are unverified until a real client runs them**). Open questions for the maintainer: which p.112 smoke row an ordinary smoke grenade should offer (Heavy was chosen; the book says only "applying visibility modifiers"), and the VII/VIII split in the grenade item itself (a pack fix would need a migration for owned copies, so it is noted on the card instead).
 
 Follow-up to [#155](#155), which lands gas, smoke and flash grenades and marks a coloured Region that ends with its Combat Turns. What it does **not** do yet, and what has to be decided:
 
@@ -8532,7 +8532,7 @@ throwing knife, grenade; vehicle weapons by mount and kind (gun, cannon, missile
 chainsaw, pipe, staff…), projectiles (bow, crossbow, sling, throwing knife, shuriken, grenade, caltrops, net) and
 vehicle weapons by `weaponType` (mounted gun, cannon, missile, launcher, laser, mechanical arm). 167 pack documents
 re-pointed; the 0.6.2 pictures migration reaches owned copies with no new entry (it calls `restockImage`); the grenade
-generator uses the grenade icon. Foundry step: TESTING.md §42.
+generator uses the grenade icon. Foundry step: LIVE-CHECKS.md §42.
 Still open: **the live check** (§42, after `packs:install`), and **vehicle weapons "by mount"** — the data has no
 mount field (`VehicleWeaponData` carries `weaponType` only), so today the icon follows the kind, not the mount.
 
@@ -8670,7 +8670,7 @@ barrier** (material → Barrier Rating) — and *how* — **ram** (Ramming Test,
    tool's job — offer it, don't apply it.
 6. A dodge for a pedestrian is **not** in the book — built as an optional, labelled house rule (decision above).
 7. Tests: the pure module's unit tests and mutants; a source-level check that the Collision dialog
-   uses `wait()`'s `render` option; a TESTING.md step for each target in a live Foundry.
+   uses `wait()`'s `render` option; a LIVE-CHECKS.md step for each target in a live Foundry.
 
 ## 190. ✅ DocWagon and lifestyle expire — track the date and let a month go by — **requested 2026-09-27** · done on `claude/calendar-52b53a` `b557d9eb`
 
@@ -8679,7 +8679,7 @@ runs out. Wanted: an expiry date on each, and a way to handle a month passing (s
 offer the charge through the 📒 Ledger — offer, never apply). Check the book first for the payment
 periods. This is a feature, so it goes on a branch.
 **Built** with TODO 318 (book: lifestyles monthly SR3 p.239-240, missed payments p.240; DocWagon yearly p.303-304) —
-`.claude/rules/karma-and-economy.md`, live check TESTING.md §115.
+`.claude/rules/karma-and-economy.md`, live check LIVE-CHECKS.md §115.
 
 ## 191. ✅ Buff spells on yourself or an ally should not need to hit — `dfb91371`
 
@@ -9194,7 +9194,7 @@ one browser; it ignored the `already` answer of its own `sr3e.card.mark` claim (
 It now stands down on `already`, and `_usedButtons`/`_autoOpened` are shared on `globalThis` so a second evaluation
 of sr3e.js (hot reload) cannot act as a first. Foundry was not running, so the exact duplicate path was not
 reproduced live; the soak card follows the dodge once per declaration. Test: `tests/dodge-declare-once.test.mjs`
-(source-level, no mutant possible: sr3e.js is not importable). Live steps: TESTING.md section 43.
+(source-level, no mutant possible: sr3e.js is not importable). Live steps: LIVE-CHECKS.md section 43.
 
 ## 222. ✅ Guide pages: physical adepts, spells, initiation, weapons, vehicles, drones — **requested 2026-10-11** · `b7129853`
 
@@ -9239,13 +9239,13 @@ Drain Power and the Stun/Physical switch (Force > Magic, SR3 p.180) from the ful
 - Say so on the cast card, and warn (never refuse) when a fetish-limited spell is cast — the fetish
   must be touching the caster — and that an exclusive one is an Exclusive Action (p.160).
 - Unit tests for the Drain Force with each limit, a mutant for the full Force, a source check that
-  the cast reads the spell's limit, and a TESTING.md step.
+  the cast reads the spell's limit, and a LIVE-CHECKS.md step.
 
 **Fixed (27d5e14a).** `system.limitFetish` / `system.limitExclusive` (`''`/`'drain'`/`'learning'`) on the spell; the Learn-a-spell
 dialog asks where each limit is taken (the old free number is gone); `SpellLimits` (`scripts/data/spell-limits.mjs`) gives the
 Drain Force and the learning reduction; the cast drains as the reduced Force (Stun/Physical test, Drain Power, Drain card) and
 warns, never refuses. No migration: old spells default to unlimited. Tests `tests/spell-limits.test.mjs`, mutants
-`limited-spell-drains-at-full-force` and `limit-off-the-cost-also-cuts-drain`; TESTING.md section 44. Not modelled: the
+`limited-spell-drains-at-full-force` and `limit-off-the-cost-also-cuts-drain`; LIVE-CHECKS.md section 44. Not modelled: the
 reduction on Dispel/other Drain sources, and Exclusive Actions forcing a drop.
 
 This is a feature, so it goes on a branch.
@@ -9254,7 +9254,7 @@ This is a feature, so it goes on a branch.
 
 The captain's chair (RCD) dropped a VCR rigger's Initiative bonus, and RCD drones rolled the rigger's
 Gunnery and vehicle skill instead of their own Pilot Rating. Fixed in `Rigging.droneTestRoller` /
-`usesVcrInitiative`; live check in TESTING.md, *RCD with a VCR — the captain's chair*.
+`usesVcrInitiative`; live check in LIVE-CHECKS.md, *RCD with a VCR — the captain's chair*.
 
 ## 225. ✅ Typing a Combat Pool total under a gyro stores the wrong modifier — **found 2026-10-17** (building #213) — closed in 13b5c53d
 
@@ -9264,7 +9264,7 @@ character with base 5 (shown 2) who typed 4 stored a modifier of +2, which makes
 a gyro the two agree. **Fix:** `CombatPool.modForTotal` (`scripts/data/combat-pool.mjs`) inverts `figure()`
 exactly — the smallest modifier that reads the typed total; the sheet passes base + Combat Sense − armour and a
 `data-pool-gyro` flag. A total that cannot be hit (negative, fractional) is rounded to the nearest and warned,
-never refused. Live step: TESTING.md §50. This is a bug fix, so it goes on `main`.
+never refused. Live step: LIVE-CHECKS.md §50. This is a bug fix, so it goes on `main`.
 
 ## 226. ✅ Pain Resistance against pain itself — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -9286,7 +9286,7 @@ feature, on a branch.
 **Built 2026-12-09** (`scripts/data/off-road.mjs`; scope ruled by the maintainer the same day): car, motorcycle, military
 and drone get the choice, saved on the vehicle; the Speed Rating halves (not a typed current speed), off-road suspension
 (SR3 p.131) exempts it with an editable override, and Restricted / Tight terrain only hints. Not run live (needs a full
-Foundry restart): TESTING.md §100.
+Foundry restart): LIVE-CHECKS.md §100.
 
 ## 228. ✅ (commit 16d8163a) Initiation, metamagic, geasa and magical groups — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -9358,7 +9358,7 @@ rocket/missile path (rules check `rules/weapons.md#101-109`). Wanted: the items,
 rules the grenade flow already has, with missile Intelligence added.
 
 **Built, waiting on the pack build** (2026-12-08): `scripts/data/rocket.mjs`, the attack flow and the six items in
-`packs-src/`. Left: `npm run packs:build` with Foundry closed, then TESTING.md §127. Remainders are [#365](#365).
+`packs-src/`. Left: `npm run packs:build` with Foundry closed, then LIVE-CHECKS.md §127. Remainders are [#365](#365).
 
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
@@ -9384,7 +9384,7 @@ conversion kit for a personal firearm on a fixed mount or turret (p.136), a fixe
 does not value. **Signature is shown, never changed** (the maintainer, 2026-10-27): external mounts −1, each turret −1 (not a
 concealed pop-up), an internal mount −1 more while its weapon is out. **A firearm on a mount fires with it**: fixed mounts and
 turrets halve the uncompensated recoil, **rounded down** (the maintainer), and cancel the heavy double (the shotgun burst double
-stays); a pintle gives RC 2 (p.138), a ring RC 6 (p.139), in their own box in the fire dialog, never written back. TESTING.md §78a.
+stays); a pintle gives RC 2 (p.138), a ring RC 6 (p.139), in their own box in the fire dialog, never written back. LIVE-CHECKS.md §78a.
 Missile mounts and launch control systems (p.137) are not weapon mounts here. Vehicle weapons' recoil: [#282](#282).
 - **Reversed 2026-10-27 ([#265](#265)):** the Signature is APPLIED — the maintainer: "I was wrong, External fixed mounts
   reduce the vehicle's Signature by 1 (SR3 p.307)". The standing −1s reach the rolls through `vehicle-mods.mjs`; the conditional
@@ -9629,7 +9629,7 @@ cyberlimb (category `Cyberlimb Mods`; SR3 p.303, M&M p.36), which is correct for
 
 **Group:** ✨ Features & UI · **Systems:** cyberware
 
-**Audit 2026-12-02:** The 2026-11-07 "still open" is done: the built-in price is in the purchase dialog (`modded-buy.mjs` `CyberCapacity.builtInCost`, `tests/modded-buy.test.mjs`) and #255's corrections reach owned copies (0.8.0 migration, `SR3EMigrations.js` `ModBookFixes.fixItem`). Live check left: TESTING.md cyberlimb section.
+**Audit 2026-12-02:** The 2026-11-07 "still open" is done: the built-in price is in the purchase dialog (`modded-buy.mjs` `CyberCapacity.builtInCost`, `tests/modded-buy.test.mjs`) and #255's corrections reach owned copies (0.8.0 migration, `SR3EMigrations.js` `ModBookFixes.fixItem`). Live check left: LIVE-CHECKS.md cyberlimb section.
 
 82 `Cyberlimb Mods` entries share a name with the ordinary implant (`Smartlink II` at .25 and at .5), and
 nothing in the compendium, on the item or on the sheet says which is which. The maintainer chose all four
@@ -9948,7 +9948,7 @@ vehicle's own, editable; a **rated system gives the higher** of the vehicle's ra
 Armor +1 a point, +1 Handling (on- and off-road) per full 6 added (R3R pp.131-132; the two together warned); Ablative +2 a level,
 the Armor raised no higher than Body (p.131); Advanced Drone Pilot, Autonav, Sensors, ECM, ECCM (pp.127, 143-147). Prepared into
 `attributes.X.value` / `derived.ew` by `_prepareVehicle`, never saved; every reader goes through `vehicleStat` (source-level test).
-The Stats tab shows "→ N" beside the typed figure; the Mods tab lists what changed and why. TESTING.md §78b.
+The Stats tab shows "→ N" beside the typed figure; the Mods tab lists what changed and why. LIVE-CHECKS.md §78b.
 - **Fixed in passing:** the budget's Cargo / Load and the mounts' Body read the stored `attributes.X.value`, which no input updates —
   a GM's edit of Cargo was ignored. They read `base` now.
 - **Added to the packs (2026-10-27, the maintainer: "Drive by wire is on page r3.129 … Turbocharging … r3.126 … Signature …
@@ -9982,7 +9982,7 @@ shows its CF / Load as counted, the printed text in the tooltip. Read: numbers, 
 "Nkg x Body", "Body^2*Nkg", "N*Armor" (Smart Armor: 3 CF per point of the vehicle's Armor, p.133); "Nkg+Weapon" counts the N and
 reminds the GM the weapon weighs extra (p.136). **Per Armor point** (p.131-132, not in the pack fields): Vehicle Armor's Load,
 Concealed Armor's CF and Load (`PER_POINT`). Unread and named "not counted": the missile mounts' "weight of the missiles" and
-FRA's VAUBAN "Upgrade". TESTING.md §78.
+FRA's VAUBAN "Upgrade". LIVE-CHECKS.md §78.
 - ⚠ **Read as:** "passenger seats" = `seating` − 1 (the driver's seat is not a passenger's). Not ruled — say if `seating`
   already excludes the driver.
 - **Pack data, noticed:** Concealed Armor's `cfCost` is "3" — the customization figure, per point (p.132; design is 2 per point).
@@ -10093,7 +10093,7 @@ ceil(Intelligence ÷ 2) at once, Level 2/3 contacts +1/+2 dice.
   lives in its description. Built by `tools/build-legwork-tables.mjs`. ⚠ **Not yet `packs:install`ed** (Foundry
   must be closed, and the live install follows the main checkout).
 - Guide: `guides/street/contacts.md`, *Legwork in The 2nd Chumming*.
-- Live check: TESTING.md §108 — walked 2026-12-02 on main f94d4d90 by the coordinator; two lines not walked (no Etiquette specialisation in the test world; the NPC fill).
+- Live check: LIVE-CHECKS.md §108 — walked 2026-12-02 on main f94d4d90 by the coordinator; two lines not walked (no Etiquette specialisation in the test world; the NPC fill).
 - **Rules re-verified against the PDF 2026-12-02** (SR3 p.253 test, TN 4, cumulative tiers; p.254 fee — optional, GM may set it —, ear to the ground +2 TN / 2D6 h, rushed meet +2 TN on the info test, Matrix: Etiquette (Matrix), no Hacking Pool, 2D6 h, ceil(Int ÷ 2) searches; p.256 Level 2/3 +1/+2 dice). All match the code. The book lets a decker trade successes for search time at no stated rate — GM call, the card shows base time.
 
 ## 269. ✅ Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection — 1a0236ed — **requested 2026-10-25**
@@ -10135,7 +10135,7 @@ in play had an empty gun. Built on `feature/npc-loaded-guns`: `NpcAmmo.plan` (`s
 `tests/npc-ammo.test.mjs`, three mutants) and a `createActor` hook in `sr3e.js` — on the creating client, once, when a
 character/NPC becomes a world actor: each empty firearm loaded with regular rounds, plus 3–6 reloads stamped with the
 gun's class. An actor already carrying ammunition, a grenade launcher and a gun with no magazine size are left alone.
-Close when merged and checked live (TESTING.md, *NPC loaded guns*).
+Close when merged and checked live (LIVE-CHECKS.md, *NPC loaded guns*).
 - Not covered: NPCs already in a world, and actors made while `trackAmmo` was off — a GM tool, if wanted, is a new item.
 
 ## 271. ✅ 🛒 Buy ammo from the gun — **requested 2026-10-25** — closed in ceddd694
@@ -10151,7 +10151,7 @@ alone is 197 documents, one per clip size and type, so a search for a pistol's a
   `WEAPON_SPECIFIC` for the munitions the packs file as classless rounds; `stamp` (fill blanks); `describe`.
 - 🛒 Buy ammo on the firearm / nocking-bow sheet → `SR3EPurchase.open(actor, null, { forWeapon })`: the list shows at
   once, typing narrows it; the class rides to 💴 on both the store and the contact path.
-- `tests/ammo-shop.test.mjs`, mutants `ammo-shop-*`; live check TESTING.md §73.
+- `tests/ammo-shop.test.mjs`, mutants `ammo-shop-*`; live check LIVE-CHECKS.md §73.
 - Not done: the packs still carry no class on the weapon-specific munitions — stating one per box would let
   `reload()` refuse them for the wrong gun too.
 
@@ -10167,7 +10167,7 @@ maximum (p.245), never below 1; Essence and skills unchanged; metavariants out o
 **Built (branch `claude/metatype-shift-c4c21d`):** `scripts/data/metatype-shift.mjs` (pure), applied by
 `SR3EMeetContact` after the NPC is created; the amber line says what was adjusted. `tests/metatype-shift.test.mjs`.
 Troll dermal armour, troll Reach and racial vision already follow `system.metatype`. **Not modelled:** a dwarf's
-+2 Body against disease and toxins (p.56, TODO 98). Live check: TESTING.md §74.
++2 Body against disease and toxins (p.56, TODO 98). Live check: LIVE-CHECKS.md §74.
 
 ## 273. Race-agnostic generic NPCs — **requested 2026-10-25** ✅ `aebc91a2` (live walk, maintainer 2026-12-04)
 
@@ -10182,7 +10182,7 @@ actor stays the template and a live actor (TODO 260).
 
 **Built (same branch):** `scripts/data/generic-npc.mjs` (pure), `scripts/SR3EGenericNpc.js`, a synchronous
 `preCreateToken` hook and a `ready` warm-up of the portrait index in `sr3e.js`. `tests/generic-npc.test.mjs`.
-Live check: TESTING.md §74.
+Live check: LIVE-CHECKS.md §74.
 
 ## 274. ✅ The core rulebook's sample characters as an Actor pack — **requested 2026-10-25** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #334)**
 
@@ -10196,7 +10196,7 @@ The maintainer wants the SR3 core rulebook's runner archetypes as stat blocks, b
 - Pack `sr3e-sr3-archetypes` — **16** characters, not 15: the book prints sixteen (*"sixteen pre-generated Sample
   Characters"*, SR3 p.64), the sixteenth being the **Weapons Specialist** (p.80). A book-gated Actor pack (`book: sr3`).
 - Data `tools/data/core-archetypes.mjs`, builder `tools/build-core-archetypes.mjs` (generated — never hand-edit the
-  pack source), suite `tests/core-archetypes.test.mjs`, Foundry steps in TESTING.md, *Core archetypes*.
+  pack source), suite `tests/core-archetypes.test.mjs`, Foundry steps in LIVE-CHECKS.md, *Core archetypes*.
 - ⚠ **Attributes are the book's natural rating**; cyberware, adept powers and a troll's hide add the parenthesised
   figure themselves. Race is the book's own, never converted (SR3 p.56 is a rule on top).
 - Gear and weapons come from the record sheets (pp.326-329); firearms are loaded, spare ammunition follows.
@@ -10327,7 +10327,7 @@ band) — the maintainer, 2026-10-27: *"I dont like your rule on extreme but let
    smartlinks (internal, no mount), gas vents I-III, stocks, silencer / suppressor, scopes, bipod, tripod, shock pads, fore
    grip, hip brace, gyro mount; launchers, designators, the heavy barrel and every "either / or" stay text. Mutants
    `integral-accessory-counted-twice`, `integral-tripod-offered-as-pod`, `integral-mount-clash-warned`, `integral-filled-twice`,
-   `integral-greedy-match`. TESTING.md §77i. ⚠ Packs rebuilt: `npm run packs:install` with Foundry CLOSED.
+   `integral-greedy-match`. LIVE-CHECKS.md §77i. ⚠ Packs rebuilt: `npm run packs:install` with Foundry CLOSED.
 4. ~~**Weapon mounts by weapon class**~~ — built 2026-11-07 (the open questions below, Q4-Q7). With it, [#235](#235)'s compatibility list (SR3 pp.276-277, rules check `#194`): revolvers take no
    silencer or sound suppressor.
 5. ~~Cyberlimbs~~ — built (above; its remainders listed there). **Vehicles and
@@ -10341,7 +10341,7 @@ band) — the maintainer, 2026-10-27: *"I dont like your rule on extreme but let
    2026-11-07 (Q13): *"Move bracketed RC to GM's TN window"*. Built: the fire dialog counts the plain figure and only names the
    bracket; the GM's TN window offers "Integral accessories … in use" beside the pods, worth the bracket less the plain RC
    (`IntegralRC.extra` / `podEntry` — "2(3)" adds 1, "(6)" adds 6), applied like a pod before the heavy doubling. The old
-   `integralInUse` field is left on the gun, unread. Mutant `integral-rc-whole-bracket`, TESTING.md §77m. Combo scopes: Q11 below.
+   `integralInUse` field is left on the gun, unread. Mutant `integral-rc-whole-bracket`, LIVE-CHECKS.md §77m. Combo scopes: Q11 below.
 
 **Built — the cyberlimb slice (2026-10-27):** `scripts/data/cyber-capacity.mjs` (`tests/cyber-capacity.test.mjs`, mutants
 `eye-mods-never-free`, `cyber-capacity-ignores-grade`, `dni-does-not-stack`):
@@ -10378,7 +10378,7 @@ band) — the maintainer, 2026-10-27: *"I dont like your rule on extreme but let
   to the nearest .25 ECU (M&M p.36: reduce "equipment capacity units available in a limb by 10 percent for alphaware…"), so a
   10-ECU arm holds 9 / 8 / 7.5. `CyberCapacity.ECU_GRADE` / `capacity`; `ecuOf` (a mod's size) stays ungraded. Eyes and ears keep the
   2026-10-27 ruling (*"a deltaware eye can fix the same number of mods as a normal grade eye"*): their .5 takes the grade's Essence
-  multiplier. Mutant `limb-capacity-by-essence-factor`, TESTING.md §77n.
+  multiplier. Mutant `limb-capacity-by-essence-factor`, LIVE-CHECKS.md §77n.
 - ✔ **Prices in M&M pp.36-39** (Q16) → read 2026-11-07: the packs already hold the book's figures (Cyberskates 1,000¥ / 2,500¥; DNI
   adaptation 4,500¥, .1 Essence, .25 ECU); `tests/cyber-capacity.test.mjs` now pins them and DNI's +50% on a built-in.
 - ✔ **Free Essence for mods** → ruled 2026-11-07: *"for cyberware, they all should have some "free essence" for mods. if the
@@ -10399,12 +10399,12 @@ value today; none settled by picking a side):
   pistols cannot mount any accessories"; p.277: "SMGs cannot use silencers, but can use sound suppressers"; "Shotguns cannot mount
   silencers or sound suppressers". `WeaponAccessories.classWarnings` (a revolver is "(cy)" in its Ammunition, p.276; pistols are
   LPist/MPist/HPist/VHP — machine pistols are SMG-class). `tests/weapon-class-mods.test.mjs`, mutant `weapon-class-rules-unwarned`,
-  TESTING.md §77l.
+  LIVE-CHECKS.md §77l.
 - ✔ **Sport rifles and shotguns** → ruled 2026-11-07: *"SR3 is right Remington 750 and 950 should not take them. so warn."* SR3
   p.278: "Neither weapon can take underbarrel-mounted accessories"; p.279, the Defiance T-250: "It has no underbarrel mount." So a mod
   that would go underbarrel on any of the three warns, never refuses (`WeaponAccessories.noUnderbarrel` / `installWarnings`); a
   top-or-under one goes on top. The ruling also says, in general: *"if SR3 and CC are at odds, CC will usually win"* — here SR3's
-  per-gun line wins over CC p.75's frames. `tests/laser-smartlink.test.mjs`, mutant `remington-underbarrel-unwarned`, TESTING.md §77k.
+  per-gun line wins over CC p.75's frames. `tests/laser-smartlink.test.mjs`, mutant `remington-underbarrel-unwarned`, LIVE-CHECKS.md §77k.
 - ✔ **Imaging scopes and the rangefinder** (Q3) → ruled 2026-11-07: **Top or Under** (CC p.82, "Mount: Top or under", over SR3
   p.280's "may only be top-mounted"). `ItemMods.mountsOf` gives every imaging scope and rangefinder Top/Under whatever its text
   says (a typed `system.mount` still wins); Top is tried first. Mutant `imaging-scope-top-only`.
@@ -10422,7 +10422,7 @@ value today; none settled by picking a side):
   (SR3 p.281: "Laser sights may not be used with a smartlink system"). Installing one beside the other warns
   (`WeaponAccessories.installWarnings`); the GM's TN window unticks the other row (`exclusiveGear`); the guess offers only the
   smart row; `sumModifiers` counts only the better. `tests/laser-smartlink.test.mjs`, mutant `laser-with-smartlink-unwarned`,
-  TESTING.md §77k.
+  LIVE-CHECKS.md §77k.
 - ✔ **Imaging scope with a smartlink** (Q2) → ruled 2026-11-07: **warn on install**, either way round (SR3 p.280: imaging scopes "may
   not be used with smartlink systems"). `WeaponAccessories.installWarnings`; `tests/weapon-class-mods.test.mjs`.
 - ✔ **Stocks on rifles** → ruled 2026-10-27: *"you should not be able to install a stock on a rifle since it has one by default"* —
@@ -10454,7 +10454,7 @@ value today; none settled by picking a side):
     blank reading the description's "Mount:" line;
   - **"Smartgun, internal (Weapon)"** (SR3 p.282, `sr3e-sr3-gear`) and **"Smartlink-2 Modification, Internal (Weapon)"** (M&M p.32,
     `sr3e-mm-gear`) — hand-added (the gear builder keeps them), 0¥, priced from the gun at install (Q10).
-  `tests/mod-markings.test.mjs`, mutant `cyberlimb-mod-unmarked`, TESTING.md §77o. ⚠ **Full restart** (`GearData` gained a field).
+  `tests/mod-markings.test.mjs`, mutant `cyberlimb-mod-unmarked`, LIVE-CHECKS.md §77o. ⚠ **Full restart** (`GearData` gained a field).
 
 **Walked live, 2026-10-27** (§77, §77b-§77g, as mcp-api with a canvas, and Player2 for the owner's moves). Fixed on the way:
 - A Level picked on an INSTALLED mod kept the old price — the ✎ sheet's form submit followed with the stale cost and the temporary
@@ -10474,7 +10474,7 @@ entry in `tools/build-default-gear.mjs` (and owned copies) when the packs are ne
 **Implant weapon moved into a limb (seen in step 1):** it got a new id and lost its weapon entry — fixed in step a (re-armed
 from inside the limb, linked by the path id).
 
-**🧪 Test in Foundry** — TESTING.md §77 (full restart: data models gained fields).
+**🧪 Test in Foundry** — LIVE-CHECKS.md §77 (full restart: data models gained fields).
 
 ## 277. ✅ Gas vents can't simply be taken off — **requested 2026-10-27** · built `f955968c`
 
@@ -10554,7 +10554,7 @@ which frames take it (pp.76-77; the Sport Rifle row's caps are blurry — flagge
 
 ## 280. ✅ 21 shipped firearms carry RC 0 where the book prints their integral accessories' RC — **found 2026-10-27** · fixed `d00a2cb0`
 
-Seen walking TESTING.md §77i: of the 33 shipped guns with an integral RC accessory (TODO 276 step b), 21 have `recoilMod` 0 and
+Seen walking LIVE-CHECKS.md §77i: of the 33 shipped guns with an integral RC accessory (TODO 276 step b), 21 have `recoilMod` 0 and
 no bracketed RC — the Ares Crusader, Colt Cobra TZ-110, HK MP-5 TX, Ares MP-LMG, FN MAG-5 MMG, Barret Model 121 and others.
 The book prints the figure: the Cannon Companion's machine-pistol table gives the Crusader **RC 2**, its integral Rating 2 gas
 vent. So these guns fire with no recoil compensation at all — before step b too (the text was never parsed), so not a regression.
@@ -10738,7 +10738,7 @@ read them from rendered pages (`pdftoppm`), never from `pdftotext`.
   mod priced by its design figures. `scripts/SR3EVehicleDesigner.js` — the window. Entry points: 🛠 Design a vehicle
   (Actors directory header), the "SR3E Vehicle Designer" world macro, 🛠 Design on the vehicle sheet.
 - Tests: `tests/design-costs.test.mjs`, `tests/vehicle-design-actor.test.mjs`; mutant `design-cost-per-level-ignored`.
-  Live check: TESTING.md §80.
+  Live check: LIVE-CHECKS.md §80.
 - Not yet: picked mods are not embedded as items on the created vehicle (the design lists them; drop them on the sheet) —
   part of slice 3 with the catalogue.
 
@@ -10757,7 +10757,7 @@ read them from rendered pages (`pdftoppm`), never from `pdftotext`.
 - `VehicleDesign.bodyOf`: a ship's or submarine's Hull rating ('5H') now reads as its Body — slice 1 read it as 0.
 - `VehicleDesignActor.missingMods` / `modItemData`; the window's `_embedMods` copies the compendium mod at the design's level.
 - Tests: `tests/design-options.test.mjs`, more in `tests/vehicle-design-actor.test.mjs`; mutants `design-option-override-ignored`,
-  `design-option-effects-dropped`, `design-mods-counted-once`. Live check: TESTING.md §82.
+  `design-option-effects-dropped`, `design-mods-counted-once`. Live check: LIVE-CHECKS.md §82.
 
 **For the maintainer — book findings (R3R, printed pages; the code follows the itemised rule):**
 - **Brickyard Beauty** (pp.111-114): its steps add to **1,377** points (897 + 480 for the mods); the book prints 1,401, then
@@ -10784,7 +10784,7 @@ possible"*. Today 💴 Pay (`SR3EPurchase.pay`) delivers at once, though a conta
 ÷ successes, SR3 p.272) and the meet comes halfway; healing cards state the Healing Table time (p.127) and *Heal these
 boxes* applies whenever it is clicked. **Wanted:** a GM toggle — between missions (instant, as today) or in session (time
 must pass) — an open-orders list with a GM 📦 Deliver, and the same toggle governing healing. Builds on `data/cart.mjs`
-(`Cart.deliver`). **Built** (26ab824a) to the design the maintainer confirmed 2026-11-07 — see `.claude/rules/karma-and-economy.md`; live check TESTING.md §81.
+(`Cart.deliver`). **Built** (26ab824a) to the design the maintainer confirmed 2026-11-07 — see `.claude/rules/karma-and-economy.md`; live check LIVE-CHECKS.md §81.
 
 ## 289. ✅ A rules digest and lookup — load the rules in fewer tokens — **requested 2026-11-07** · done cc80ed0c
 
@@ -10899,7 +10899,7 @@ worlds (exact old grade only).
 **Done:** four contacts print a grade (Mercenary p.40, Corp Bodyguard p.49, SWAT Team Member p.63 alphaware;
 Elite Black Clinic Cybersurgeon p.65 betaware, printed "betware"); no other contact or bioware line does. 26
 implants regraded with graded Essence and cost, `scripts/data/johnson-grades.mjs`, `tools/fix-johnson-grades.mjs`,
-0.10.0 migration, TESTING.md §149.
+0.10.0 migration, LIVE-CHECKS.md §149.
 
 <a id="295"></a>
 
@@ -11129,7 +11129,7 @@ SR3 p.169) against TN 4, the Perception Test Modifiers Table and the Visibility 
 pre-selected (SR3 p.231-232, p.111). Every number editable; the target number field is the GM's override. The result card
 reads the Perception Success Table (p.232) and decides nothing. Rules `scripts/data/perception.mjs` (also `groupDice`,
 p.231, for the planned GM "request a skill check" tool); dialog `scripts/SR3EPerception.js`; tests
-`tests/perception.test.mjs`; Foundry checklist TESTING.md §87.
+`tests/perception.test.mjs`; Foundry checklist LIVE-CHECKS.md §87.
 
 ## 305. ✅ (1f6feaf2) 🛡 Armour tab on the web gear designer — **requested 2026-11-19**
 
@@ -11138,7 +11138,7 @@ p.231, for the planned GM "request a skill check" tool); dialog `scripts/SR3EPer
 Branch `claude/designer-armor-tab-29af84`. Pick armour (four chips), a mods shop (CC modifications + SR3 p.284 helmet
 options, one of each, levels in the cart), a price step; `GearDesign.assembleArmor` (armor-mods.mjs) prices it, and
 📥 Import design puts it on a character (mods inside, not worn) or in the world. Tests: `tests/armor-designer.test.mjs`.
-- [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
+- [x] Live check in Foundry (LIVE-CHECKS.md checklist 94) and a preview of the page — walked 2026-12-03 by
   `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
 
 ## 306. 🛡 Per-model armour art, as the weapons, vehicles and drones have — **requested 2026-11-19** ✅ (12cc579a)
@@ -11153,7 +11153,7 @@ pipeline: a prompt list per armour model (`tools/weapon-art-prompts.mjs` is the 
 - [x] Run the ComfyUI batch and key it — 103 pictures, 2026-12-07; the keeper review and live look are [#362](TODO.md#362).
 - [x] Wire `PICTURES` into the designer's armour cards and into armour import; source-level test — `scripts/data/armor-art.mjs`
   (empty set), `ArmorDesignerView.pic`, `GearDesign.assembleArmor`, the page build copies `styles/armor/`; `tests/armor-art.test.mjs`,
-  mutant `armor-art-import-drops-picture`. Live look: TESTING.md, *Armour pictures — TODO 306*.
+  mutant `armor-art-import-drops-picture`. Live look: LIVE-CHECKS.md, *Armour pictures — TODO 306*.
   ⚠ The CC pack has mojibake twins (`Zo� "Futura" …` beside `Zoe "Futura" …`) — two slugs each; draw the `zoe-` ones and copy.
 
 ## 308. Side-firing fixed mounts: recoil onto Handling and a Crash Test ✅ `9e454a62` — **found in the 0.9.0 rules check, 2026-11-19**
@@ -11194,7 +11194,7 @@ Rolls and reports; Karma is spent separately afterwards. Instructor shortfalls w
 the button on a skill row; an instructor's bonus (core: dice, Companion: successes); the warning for an
 under-rated teacher; with the Companion rule, the days and the 💴 Pay button debiting nuyen.
 
-**Closed 2026-12-04:** all walked live by `tests/e2e/training.spec.mjs` (TESTING.md → *Train first*).
+**Closed 2026-12-04:** all walked live by `tests/e2e/training.spec.mjs` (LIVE-CHECKS.md → *Train first*).
 
 ## 310. ✅ Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95) — **requested 2026-11-19** — done 0f80b234
 
@@ -11249,7 +11249,7 @@ goes with which tradition and spirit type, and whether the astral version follow
 **Done 8e8390ef:** the whole list is built — Queens and Mothers (all nine table rows), the Firefly female, the female Mantid (flesh-only, host-based), Mother Drain +50 %,
 incubation (Force weeks; 10 days for Mosquito, Roach, Mothers), Karma Pool 4, hive/nest limits as dialog warnings, Insect Potency (`system.insectPotency`), Spirit Energy,
 the Queen's fall with free-spirit tests, the Mosquito's feeding and the Mantid's cycle, worker skills, aura masking, a GM button for the host's death. Rules
-`scripts/data/insect-hive.mjs`, UI `scripts/SR3EInsectHive.js`; live steps TESTING.md §180. Ruling questions are listed in `.claude/rules/magic.md` (*Insect spirits and shamans*).
+`scripts/data/insect-hive.mjs`, UI `scripts/SR3EInsectHive.js`; live steps LIVE-CHECKS.md §180. Ruling questions are listed in `.claude/rules/magic.md` (*Insect spirits and shamans*).
 
 0.9.1 summons **true-form and flesh-form** workers, soldiers, males and females (`scripts/data/insect-spirits.mjs`,
 MitS p.128-129, 136-137) by the ordinary Conjuring Test and Drain; insect totems are on the totem list; the GM, and insect
@@ -11288,7 +11288,7 @@ Built on `claude/pushback-move-384343`: the result card's **↩ Move <name> back
 Open-steps step) and a Token HUD **Step 1 m** open one dialog — direction (directly away from the attacker, or eight
 compass points) and a distance in scene units — and write **x/y only**, never `rotation`
 (`scripts/SR3ETokenNudge.js`, geometry in `scripts/data/token-nudge.mjs`, GM verb `sr3e.token.nudge`).
-Still to check live: TESTING.md → *Knockdown push-back*. About Face has no standard suppress option; the update
+Still to check live: LIVE-CHECKS.md → *Knockdown push-back*. About Face has no standard suppress option; the update
 carries `sr3eNudge: true` for any module that wants to skip it.
 
 **Maintainer's ruling, 2026-12-20, built:** a blocked push offers '+2 TN, can't step back' as a click (owner or GM, one-shot). It sets the actor flag `cornered`, which `rollPool` adds as +2 (not on soak/resist rolls) and the token's next move clears (`TokenNudge.corneredMod` / `movesAway`, `SR3ETokenNudge.offerCornered` / `applyCornered`). TESTING §215.
@@ -11327,7 +11327,7 @@ reason about the choice). Feature, so a branch — not in the 0.9.2 patch (the m
 through a contact (with the "GM decides" note) — and a **mixed cart splits into two purchases**. The player sees one
 routing line, never the radio; the GM keeps it as an override for the whole cart. The contact card's 📝 Place order
 hand-off to `pendingWaits` is unchanged, for #318's calendar. Tests `legality` + mutants `legality-route-*`; e2e
-`buy-gear-route.spec.mjs`; TESTING.md §114.
+`buy-gear-route.spec.mjs`; LIVE-CHECKS.md §114.
 
 ## 318. ✅ 📅 A GM-controlled in-game calendar — healing waits and gear delivery — **requested 2026-11-22 (game session), feature → 0.10.0** · done on `claude/calendar-52b53a` `b557d9eb`
 
@@ -11336,7 +11336,7 @@ hours" — nobody tracks when those come due. Wanted: a world date/time the GM a
 📦 orders — `pendingWaits`, TODO 288, which today has "no world clock — the GM judges the time") stamped with its due
 date, so the cards and 📦 Orders window say **how many days are left** before the next healing roll or the delivery.
 Goes with [#190](#190) (DocWagon / lifestyle expiry needs the same clock). Feature, so a branch (the maintainer, 2026-11-23).
-**Built** to the design the maintainer confirmed 2026-12-04 (grilled in three rounds) — `.claude/rules/karma-and-economy.md`, live check TESTING.md §115.
+**Built** to the design the maintainer confirmed 2026-12-04 (grilled in three rounds) — `.claude/rules/karma-and-economy.md`, live check LIVE-CHECKS.md §115.
 
 ## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
 
@@ -11503,7 +11503,7 @@ the GM — the book gives none). MDF p.13's limits (Firewall ≤ ⌊MPCP/2⌋, R
 The card shows the price; the GM's ✅ Charge & create (ledgered) or 🎁 Create free makes a `cyberdeck` item. Rules
 `scripts/data/deck-design.mjs` (`DeckDesign`), window `scripts/SR3EDeckDesigner.js`; opened from the Matrix tab, the Actors
 directory header, the "SR3E Deck Designer" macro and the web gear designer's 💻 Deck / 📀 Program tabs (imported
-through the design link, which opens this window). Live steps: TESTING.md, *Deck designer and programming calculator*. Left:
+through the design link, which opens this window). Live steps: LIVE-CHECKS.md, *Deck designer and programming calculator*. Left:
 
 - **Orthodox** (the Matrix sourcebook's design / software / cook / install, Matrix pp.54-63) — a later slice.
 - **Street Index of a whole deck** — MDF gives one per part; the card shows the highest. The GM's call.
@@ -11548,7 +11548,7 @@ the maintainer (grilling, 2026-11-30/12-01):
   impaired (SR3 p.112). When smoke (TODO 164) also applies, the pre-fill is whichever gives the larger modifier for the
   pre-selected eyes.
 - Everything stays an editable default; nothing is applied.
-- Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
+- Rules in `scripts/data/` (pure, tested, mutated); a LIVE-CHECKS.md checklist for the canvas look and the dialogs.
 
 ## 326. ✅ Split or retype the Little Black Book's 12 compound gear stubs — **found closing #86, 2026-12-02** · **DONE 2026-12-22** (ee275109)
 
@@ -11966,7 +11966,7 @@ Built for Orthodox SR3: the pool cap and tortoise bar (SR3 p.44, `data/hacking-p
 Test against a utility, with the Tar Pit Test (p.228-230, `data/orthodox-tar-ic.mjs`, `SR3ETarIC.js`). Tar Baby had only been a
 name in the Orthodox type list, so both were built. Maintainer's rulings, 2026-12-12: a cybercombat attack caps at the utility
 rating; Tortoise has no pool; the Tar Pit Test rolls the IC's Rating; the card offers to mark the program. Not walked live
-(TESTING.md). Left: [#388](#388).
+(LIVE-CHECKS.md). Left: [#388](#388).
 
 ## 373. Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](#176) (provisional number) ✅ 19ef0537
 
@@ -12034,7 +12034,7 @@ one success per stricture, at the next initiation). TODO 228 prices a group init
 Built on branch `claude/jovial-carson-546959` (maintainer's design, 2026-12-12): a world list of groups edited in a GM
 window (`SR3EMagicGroups.js`, rules `data/magic-group.mjs`), joining and link tests, leaving with the Magic loss check,
 strictures and the breach test in the initiation dialog, Sacrifice pre-ticked on awards. Left as #389: finding a group,
-resources and dues, patrons. ⚠ No live client was available: TESTING.md §134 is unwalked (needs a full Foundry restart).
+resources and dues, patrons. ⚠ No live client was available: LIVE-CHECKS.md §134 is unwalked (needs a full Foundry restart).
 
 ## 379. ✅ (commit 58d1f419) What each metamagic technique does — **split from 228, 2026-12-11**
 
@@ -12085,7 +12085,7 @@ price, Instruction dice and Sorcery-successes fields, the Spell Points tally and
 
 Built: the Sorcery Test ends in a card with a Learn button, Magic Background rolled as a complementary skill (p.97);
 bonded foci and typed starting spirits in the tally; lodge / library and nuyen shown; **⏳ Set aside successes** on a
-Permanent cast; part turns round up (maintainer rulings, 2026-12-13). Checklist: TESTING.md §145. Remainder: #401.
+Permanent cast; part turns round up (maintainer rulings, 2026-12-13). Checklist: LIVE-CHECKS.md §145. Remainder: #401.
 
 ## 383. ✅ Extended Sense detection spells (provisional number) — split from [#230](#230) — **DONE 2026-12-13**
 
@@ -12262,7 +12262,7 @@ returns at least 1, not 2 — check which the book means when this is built.
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
 
-TESTING.md §145 has not been walked (Foundry was not used; needs a full restart). SR3 p.180 also allows totem
+LIVE-CHECKS.md §145 has not been walked (Foundry was not used; needs a full restart). SR3 p.180 also allows totem
 modifiers (shaman) and an elemental's **Aid Study** (mage, +Force dice for one service, p.187) on the learning test,
 and Karma Pool works on any test (p.246); the roll offers none of them — only the Instruction dice field.
 
@@ -12272,7 +12272,7 @@ and Karma Pool works on any test (p.246); the roll offers none of them — only 
 
 **Group:** 🧪 Live checks · **Systems:** magic
 
-Unit tests, source checks and mutants only. Walk the TESTING.md step *Extended Sense and non-damaging spell results*
+Unit tests, source checks and mutants only. Walk the LIVE-CHECKS.md step *Extended Sense and non-damaging spell results*
 (needs a full Foundry restart: `extendedSense`, `senseLOS`).
 
 ## 403. ✅ Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number) — 9dd7b1cf

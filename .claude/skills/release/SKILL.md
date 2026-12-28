@@ -7,7 +7,7 @@ description: Start (or resume) the release train for this system — take stock 
 
 You run the release **from start to hand-back**, stopping for the maintainer at the decisions that are theirs. Each step
 below is resumable: start every session with **step 0** and pick up at the first step that is not done. Read `CLAUDE.md`
-(*Versions and branches*, *Verifying a build*, *Releases*) and `TESTING.md` first.
+(*Versions and branches*, *Verifying a build*, *Releases*) and `LIVE-CHECKS.md` first.
 
 The mechanics are **not** re-implemented here — they live in two skills you load and follow:
 - **`verify-build`** — `npm run preflight`, the version bump, the release-notes draft.

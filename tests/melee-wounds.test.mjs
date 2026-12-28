@@ -1,5 +1,5 @@
 /**
- * Wounds raise a fighter's own melee and astral target number — F3 (TESTING.md).
+ * Wounds raise a fighter's own melee and astral target number — F3 (LIVE-CHECKS.md).
  *
  * The Melee Modifiers Table (SR3 p.123) carries *"Character is wounded — Damage Modifier (see
  * p. 126)"*, and astral combat *"uses the same rules as Melee Combat"* (p.174). `rollPool` folds

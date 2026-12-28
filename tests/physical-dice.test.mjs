@@ -3,7 +3,7 @@
  *
  * The pure choice and click ledger (scripts/data/roll-mode.mjs), the one producer of a roll's first dice
  * (`SR3EActor.firstDice`) with the real prompt against a stubbed DialogV2, and source-level checks for the wiring
- * that only a live client can run. Live steps: TESTING.md §244.
+ * that only a live client can run. Live steps: LIVE-CHECKS.md §244.
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';

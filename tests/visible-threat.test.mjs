@@ -1,7 +1,7 @@
 /**
  * How visibly armed — the header badge and the Perception scan · TODO 321 (provisional). SR3 p.45, p.231-232, p.112.
  * Rules are pure (`scripts/data/visible-threat.mjs`); the sheet and canvas wiring are source-level invariants,
- * backed by TESTING.md §99.
+ * backed by LIVE-CHECKS.md §99.
  */
 import { readSource } from './helpers/source.mjs';
 const { VisibleThreat: V } = await import('../scripts/data/visible-threat.mjs');

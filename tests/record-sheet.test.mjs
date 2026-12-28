@@ -3,7 +3,7 @@
  *
  * The field mapping (`scripts/data/record-sheet.mjs`) is tested behaviourally; the PDF builder is run for
  * real against the vendored pdf-lib and its form fields read back. The sheet's header control is a
- * SOURCE-LEVEL check; TESTING.md §88 and tests/e2e/record-sheet.spec.mjs cover the live client.
+ * SOURCE-LEVEL check; LIVE-CHECKS.md §88 and tests/e2e/record-sheet.spec.mjs cover the live client.
  *
  * Suites call through `RecordSheet.*` so the mutants in tests/mutants.mjs can reach them.
  */

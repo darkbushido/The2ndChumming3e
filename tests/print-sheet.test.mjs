@@ -3,7 +3,7 @@
  *
  * The snapshot and the HTML are pure (`scripts/data/print-sheet.mjs`) and tested behaviourally. The header
  * control and the print window are sheet code, not importable without Foundry, so those are SOURCE-LEVEL
- * checks, backed by the TESTING.md step in a live world.
+ * checks, backed by the LIVE-CHECKS.md step in a live world.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

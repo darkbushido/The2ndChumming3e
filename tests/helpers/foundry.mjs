@@ -8,7 +8,7 @@
  *
  * These are stubs, not a Foundry emulator. They exist to let pure logic — dice pools,
  * queue ordering, parsers — be exercised without a browser. Anything that genuinely needs
- * Foundry (rendering, persistence, hooks) belongs in TESTING.md as a manual check.
+ * Foundry (rendering, persistence, hooks) belongs in LIVE-CHECKS.md as a manual check.
  */
 
 let _randomIdSeq = 0;
