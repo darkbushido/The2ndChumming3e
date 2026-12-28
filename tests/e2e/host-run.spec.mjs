@@ -1,5 +1,5 @@
 /**
- * The Defragged host — TESTING.md §101 (IC damage, MDF pp.26, 40-44), §102 (the host run, pp.8, 15-17, 23-24), §104 (the map) and "the ten-row sheaf, Dumpshock on a
+ * The Defragged host — LIVE-CHECKS.md §101 (IC damage, MDF pp.26, 40-44), §102 (the host run, pp.8, 15-17, 23-24), §104 (the map) and "the ten-row sheaf, Dumpshock on a
  * crash" (pp.23-27). Player2 is a VR-Hot decker; the GM runs the host, its IC and a second decker in AR.
  */
 import { test, expect } from './fixtures.mjs';

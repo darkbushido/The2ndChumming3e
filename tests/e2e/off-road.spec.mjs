@@ -1,4 +1,4 @@
-/** Off-road Handling and Speed in every vehicle window — TESTING.md §131 (SR3 pp.130-131). */
+/** Off-road Handling and Speed in every vehicle window — LIVE-CHECKS.md §131 (SR3 pp.130-131). */
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 
@@ -71,7 +71,7 @@ test.describe('off-road', () => {
       await c.waitFor({ state: 'visible', timeout: 15_000 });
       await c.locator('#cl-kmh').fill('108');       // 90 metres a Combat Turn
       await c.locator(`input[name="cl-how"][value="${how}"]`).evaluate(e => e.click());
-      await c.locator('input[name="cl-kind"][value="barrier"]').check();
+      await c.locator('input[name="cl-kind"][value="barrier"]').evaluate(e => e.click());
       await c.getByRole('button', { name: /roll the test/i }).click();
       d = titled(gm, re);
       await d.waitFor({ state: 'visible', timeout: 15_000 });

@@ -1,5 +1,5 @@
 /**
- * Two guns in one action, across real clients — TESTING.md §40 (TODO 49) and §143 (TODO 375).
+ * Two guns in one action, across real clients — LIVE-CHECKS.md §40 (TODO 49) and §143 (TODO 375).
  *
  * Player2 fires, Player3 is shot at, the janitor (mcp-api) is the GM. Each shot is read off the GM's target number window
  * (the recoil and the second-firearm row) and the action ledger off the combatant flag.

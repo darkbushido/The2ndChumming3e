@@ -1,5 +1,5 @@
 /**
- * 🛒 Buy gear, routed by legality — TODO 317, TESTING.md §114. Player2 owns a runner with ¥5,000
+ * 🛒 Buy gear, routed by legality — TODO 317, LIVE-CHECKS.md §114. Player2 owns a runner with ¥5,000
  * and one contact; everything the player does is from Player2's seat.
  *
  * The routing is `Legality.route` (unit-tested in tests/legality.test.mjs); this is what only a client shows: the

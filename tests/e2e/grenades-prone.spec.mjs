@@ -1,5 +1,5 @@
 /**
- * Grenade timing, going prone, and a rigger dodging gunfire, played at the table — TESTING.md §138 (TODO 373).
+ * Grenade timing, going prone, and a rigger dodging gunfire, played at the table — LIVE-CHECKS.md §138 (TODO 373).
  * SR3 pp.106, 118-119, 149, 282. The throw is aimed with the player's own mouse; the launcher and the shot at the car
  * go in at the roll (`rollPool`), where the rules under test begin.
  */

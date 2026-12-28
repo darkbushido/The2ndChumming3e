@@ -454,7 +454,7 @@ World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, 
 
 ## Blood spirits — TODO 315 (branch `claude/blood-spirits-247240`) — needs a live pass
 - [ ] Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
-- [ ] Summon, Confirm → NPC **Blood Spirit F4**: Body 5, Quickness 6, Strength 2, Cha/Int/Wil/Ess/Mag 4, **Reaction 5** (not (Q+I)/2); powers Essence Drain, Fear, Guard, Materialization, Noxious Breath + Weakness: Essence Loss; image the red neon blood-drop icon. The ✅ card repeats the cost and the leash (400 m) and upkeep. Nothing is done to any other actor.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon, Confirm → NPC **Blood Spirit F4**: Body 5, Quickness 6, Strength 2, Cha/Int/Wil/Ess/Mag 4, **Reaction 5** (not (Q+I)/2); powers Essence Drain, Fear, Guard, Materialization, Noxious Breath + Weakness: Essence Loss; image the red neon blood-drop icon. The ✅ card repeats the cost and the leash (400 m) and upkeep. Nothing is done to any other actor.
 - [ ] In a started combat, the summoned spirit enters at astral Initiative 25 + 1D6.
 
 ## Meet the contact — TODO 262 (`feature/meet-the-contact`)
@@ -533,12 +533,12 @@ switches to chat and flashes the card. Deleting the messages clears the panel an
 ## Gear ratings in the field — TODO 118 (0.5.2) — needs a live pass
 
 Data-model change (gear's `rating` is nullable): **full Foundry restart** first.
-- [ ] A new gear item named *Medkit* (no bracket) → its sheet's Rating box shows **3**, and the gear tab reads *Medkit [3]*.
-- [ ] *Medkit [6]* created by hand → Rating 6; the gear tab reads *Medkit [6]* (not doubled).
-- [ ] Clearing the Rating box on a gear item → blank stays blank (no rating); healing no longer finds a rating on it.
-- [ ] *Stabilization Unit* → 2; the healing Stabilize form pre-ticks it.
-- [ ] `game.sr3e.SR3EMigrations.force()` on a world gear item with rating 0 and a name with none → rating becomes blank (null).
-- [ ] Cyberware is unchanged: *Wired Reflexes [2]* dragged from the pack still gives its bonus and shows no suffix.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* A new gear item named *Medkit* (no bracket) → its sheet's Rating box shows **3**, and the gear tab reads *Medkit [3]*.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* *Medkit [6]* created by hand → Rating 6; the gear tab reads *Medkit [6]* (not doubled).
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Clearing the Rating box on a gear item → blank stays blank (no rating); healing no longer finds a rating on it.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* *Stabilization Unit* → 2; the healing Stabilize form pre-ticks it.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* `game.sr3e.SR3EMigrations.force()` on a world gear item with rating 0 and a name with none → rating becomes blank (null).
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Cyberware is unchanged: *Wired Reflexes [2]* dragged from the pack still gives its bonus and shows no suffix.
 
 ## Book and page — TODO 117 (`feature/book-pages`)
 
@@ -558,14 +558,14 @@ First, **with Foundry closed**: `node tools/build-default-gear.mjs --install` (w
 packs and `system.json`), then `npm run packs:check`. New packs and a data-model change (gear
 `category` / `concealability`) → **full restart**.
 - [ ] The Compendium sidebar shows *Weapons & Gear → Gear / Ammunition / Medical* folders, one pack per book, labelled with the book's name.
-- [ ] Configure Source Books → untick Cannon Companion → `sr3e-cc-gear` and `sr3e-cc-ammunition` disappear; re-tick → back.
-- [ ] Drag *Medkit* (Shadowrun 3rd → Medical) onto a character → the 🩹 Healing flow finds it.
-- [ ] Drag *15-Rnd Clip (APDS)* onto a character with an Ares Predator, tracking on → ↻ Reload offers it as one reload of 15, and the gun loads 15 APDS.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Configure Source Books → untick Cannon Companion → `sr3e-cc-gear` and `sr3e-cc-ammunition` disappear; re-tick → back.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Drag *Medkit* (Shadowrun 3rd → Medical) onto a character → the 🩹 Healing flow finds it.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Drag *15-Rnd Clip (APDS)* onto a character with an Ares Predator, tracking on → ↻ Reload offers it as one reload of 15, and the gun loads 15 APDS.
 - [ ] Drag *APDS Rnds* → it is 10 rounds at 70¥; reloading a break-action or internal-magazine gun from it tops up round by round.
-- [ ] Drag *Arrows* onto a bow-user → ↻ Reload on the bow nocks one.
-- [ ] Open *Gyro Mount* (SR3 gear) → two entries, reading *Gyro Mount [5]* and *[6]*; the sheet shows Category *Firearms Accessories*, the Rating field filled.
-- [ ] Open *ACTH* (Man & Machine drugs) → one item carrying tolerance **and** vector, with *Also listed* in its notes.
-- [ ] Nothing already shipped was duplicated — search *Armor Jacket* in Shadowrun 3rd: one result.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Drag *Arrows* onto a bow-user → ↻ Reload on the bow nocks one.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Open *Gyro Mount* (SR3 gear) → two entries, reading *Gyro Mount [5]* and *[6]*; the sheet shows Category *Firearms Accessories*, the Rating field filled. *(One entry since TODO 261: its Level picks 5 or 6.)*
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Open *ACTH* (Man & Machine drugs) → one item carrying tolerance **and** vector, with *Also listed* in its notes. *(The later pack has nothing left to list twice.)*
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Nothing already shipped was duplicated — search *Armor Jacket* in Shadowrun 3rd: one result.
 
 ---
 
@@ -573,13 +573,13 @@ packs and `system.json`), then `npm run packs:check`. New packs and a data-model
 
 Reported 2026-11-09: the Vehicle Designer offered VAUBAN mods from the France Sourcebook, which is off.
 Configure Source Books → untick one book that ships gear, one with vehicles and one with an archetype, then:
-- [ ] its packs vanish from the Compendium sidebar.
-- [ ] 🛒 Buy gear: search finds none of its items; dragging one in still fills in, with the "switched off" warning.
-- [ ] An item sheet's *Pick from compendium* lists none of its entries.
-- [ ] Character sheet → add a vehicle: its vehicles are not in the compendium groups.
-- [ ] Character sheet → link an archetype: its archetypes are not listed.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* its packs vanish from the Compendium sidebar.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* 🛒 Buy gear: search finds none of its items; dragging one in still fills in, with the "switched off" warning.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* An item sheet's *Pick from compendium* lists none of its entries.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Character sheet → add a vehicle: its vehicles are not in the compendium groups.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Character sheet → link an archetype: its archetypes are not listed. *(No switchable book ships one; the vehicle list stands for the actor packs.)*
 - [ ] Vehicle Designer mod shop (once `claude/vehicle-designer-shop` lands): none of its mods.
-- [ ] Re-tick the book → everything comes back, no reload.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Re-tick the book → everything comes back, no reload.
 
 ## Dialog wiring — TODO 20 (0.5.2) — needs a live pass
 
@@ -3112,24 +3112,24 @@ packs), a copy of the **DocWagon Paramedic** contact, a second character with an
 "Cyberspace Designs Dalmation" on a scene. Log in as the GM and reload once (the migration runs on the active GM's load).
 
 - [ ] The console reports the 0.7.0 migration; the notification says it migrated documents.
-- [ ] Sap damage reads **(STR+2)M Stun**; the Monofilament Whip has **Reach 2**; the Shock Glove's damage is
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: an old owned copy)* Sap damage reads **(STR+2)M Stun**; the Monofilament Whip has **Reach 2**; the Shock Glove's damage is
       **(STR-1)M Stun** and its notes carry the extra **+7S Stun** (the roller handles one code — the GM adds the 7S).
-- [ ] The Combat Axe is now **Pole Arms/Staff** (POL); its Thrusting Point is **Concealability 12, Reach 0, POL**.
-- [ ] The Str Min 3 bow is **5M**; a Str Min 2 bow is still **4M**. Heavy Crossbow **6S**.
-- [ ] The Taser fires **SS**, the Uzi III **SA/BF**.
-- [ ] Hughes WK-2 Cargo **72**; the Generic Surveillance Drone costs **8,125¥**; the old "Dalmation" is now
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: an old owned copy)* The Combat Axe is now **Pole Arms/Staff** (POL); its Thrusting Point is **Concealability 12, Reach 0, POL**.
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: an old owned copy)* The Str Min 3 bow is **5M**; a Str Min 2 bow is still **4M**. Heavy Crossbow **6S**.
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the Uzi III in the pack; left: the Taser, an old owned copy)* The Taser fires **SS**, the Uzi III **SA/BF**.
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the drone prices in the pack; left: Cargo 72, the renamed drone on its scene)* Hughes WK-2 Cargo **72**; the Generic Surveillance Drone costs **8,125¥**; the old "Dalmation" is now
       "Cyberspace Designs Dalmatian" (still on its scene, not deleted), 16,000¥, Speed 105.
 - [ ] The Paramedic's medkit is **Medkit [Rating 5]**; the other character's ordinary Medkit is **still Rating 3**.
 - [ ] A value the GM had typed beforehand (e.g. a Sap at (STR+3)M) is **not** changed. Reloading again changes nothing.
-- [ ] In the vehicle compendium there is a **Chrysler-Nissan G12A(passenger)** (57,000¥, Cargo 12, Load 250, 10 seats)
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: price and Availability; left: Cargo, Load, seats)* In the vehicle compendium there is a **Chrysler-Nissan G12A(passenger)** (57,000¥, Cargo 12, Load 250, 10 seats)
       beside the cargo variant, and only one Dalmatian in the drones.
-- [ ] Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the pack values; left: old copies and the fire dialog)* Firearm Recoil Compensation: an old-pack **HK227**, **Ingram Smartgun**, **Ranger Arms SM-3** and **FN HAR** now show
       **Recoil Comp 2** on the item sheet, the **Ingram Valiant 3**; the FN HAR's accessories no longer list a Fold Stock.
       The fire-mode dialog's weapon-comp field opens at that figure. A copy whose Recoil Comp the GM set is untouched.
-- [ ] Gear compendium: **Imaging Scope, Low-Light** and **Imaging Scope, Thermographic** (1,500¥, Concealability -2, Top mount,
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Gear compendium: **Imaging Scope, Low-Light** and **Imaging Scope, Thermographic** (1,500¥, Concealability -2, Top mount,
       sr3.282) replace the single untyped "Imaging Scope"; the Rating 1-3 magnification scopes are unchanged. An
       "Imaging Scope" already on an actor is left as it was (its kind cannot be known).
-- [ ] Both **Chrysler-Nissan G12A** variants show Availability **3/72 hrs** (a world copy at the old 4/96 hrs is corrected).
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: both pack entries; left: a world copy)* Both **Chrysler-Nissan G12A** variants show Availability **3/72 hrs** (a world copy at the old 4/96 hrs is corrected).
 
 ## 54. Spell cast target numbers from the Target code (rules check 0.7.0, SR3 pp.182, 192-197)
 
@@ -3259,7 +3259,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a world with a vehicle copied from the **old** packs (an owned Cessna C750(Cargo) with Speed 135, or any aircraft made before this change), a fresh Cessna C750(Cargo) from the Vehicles pack, a GM and a player who can drive it.
 
-- [ ] **Packs.** The new Cessna C750(Cargo) shows **Speed 340** and **Stall Speed 135** on its Stats tab (the book row is 135/340, SR3 p.310). GMC Banshee: Speed 1000, Stall 250. A Cunard liner / any boat: Stall Speed 0, Speed unchanged.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* **Packs.** The new Cessna C750(Cargo) shows **Speed 340** and **Stall Speed 135** on its Stats tab (the book row is 135/340, SR3 p.310). GMC Banshee: Speed 1000, Stall 250. A Cunard liner / any boat: Stall Speed 0, Speed unchanged.
 - [ ] **Migration.** Load the world with the old Cessna: it becomes Speed 340 / Stall 135. Then edit its Speed to 200 by hand and run `game.sr3e.SR3EMigrations.force()`: Speed stays 200 (the GM's value), Stall Speed stays 135.
 - [ ] **Editable.** Type a Stall Speed on any vehicle; it saves and survives a reload. Blank/0 means none.
 - [ ] **Speed rating.** In a Chase Scene give the Cessna a speed of 200 m/turn × 1.2 = 240 km/h: the Accel/Brake dialog's "Exceeds speed rating" tick is **off** (it was on while Speed held 135). At 500 km/h (417 m/turn) it ticks on (above 340).
@@ -3332,15 +3332,15 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 The packs change (`npm run packs:install`, Foundry closed). Copies already on characters keep their old numbers until the 0.7.1 migration (TODO 256).
 
 - [x] **In-limb weapons.** Install the Cyberlimb Mods **Spur** (SR3 Cyberware) and **CyGun Shotgun(ShtG)(CYB)** (M&M Cyberware) on a new character: a melee **Spur** (STR)M and a firearm **CyGun Shotgun** 8S appear on the weapons tab, each linked to its implant. The in-limb **Venom Sack** makes no weapon. *Walked by the agent 2026-10-23 (mcp-api as active GM, a disposable actor, deleted).*
-- [ ] **Pack values.** After `packs:install`, drag from the compendiums: Direct Neural Interface 4,500¥ 5P-Q; the SR3 in-limb Smartlink 6/4 days, Street Index 1.5; Mount, Tracking 25,000¥; Cyber Holster 5P-N; the Cyberlimbs Fingertip Compartment 0 Essence; Rigger Decryption Module **[10]** (Cyberlimb Mods) at 175,000¥, and only one [1].
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the Interface, Mount, Holster and Compartment; left: Smartlink, the Decryption Module)* **Pack values.** After `packs:install`, drag from the compendiums: Direct Neural Interface 4,500¥ 5P-Q; the SR3 in-limb Smartlink 6/4 days, Street Index 1.5; Mount, Tracking 25,000¥; Cyber Holster 5P-N; the Cyberlimbs Fingertip Compartment 0 Essence; Rigger Decryption Module **[10]** (Cyberlimb Mods) at 175,000¥, and only one [1].
 
 ## 70. Weapon mods — book corrections in the generated accessories (TODO 258, SR3 p.281-282, CC pp.33, 80-83)
 
 The gear packs change (`npm run packs:install`, Foundry closed).
 
-- [ ] **Cannon Companion gear:** Sawed-Off Shotgun Barrel 64¥; Rangefinder's description reads **Mount: Top**; **Laser Sight, Low-Power** 800¥, Mount Top/Under, page cc.82, and its description gives Design Points +100 × 8.
-- [ ] **SR3 core gear:** no low-power laser sight remains; Smart Shades I (Cost 6000¥) shows page sr3.281 and the "double the nuyen" line; Ultrasound Shades and Gas Vent I carry their source notes.
-- [ ] **Man & Machine gear:** Smart Shades II say "Derived; not printed".
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: all but the +100 × 8 line)* **Cannon Companion gear:** Sawed-Off Shotgun Barrel 64¥; Rangefinder's description reads **Mount: Top**; **Laser Sight, Low-Power** 800¥, Mount Top/Under, page cc.82, and its description gives Design Points +100 × 8.
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: the Shades; left: no low-power sight, the Gas Vent note)* **SR3 core gear:** no low-power laser sight remains; Smart Shades I (Cost 6000¥) shows page sr3.281 and the "double the nuyen" line; Ultrasound Shades and Gas Vent I carry their source notes.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* **Man & Machine gear:** Smart Shades II say "Derived; not printed".
 
 ## 71. Karma on NPCs, and Total Karma in the ledger (Karma audit, 2026-10-25, SR3 p.242-246)
 
@@ -3369,37 +3369,37 @@ owned by a player. JS only — reload the tabs, no restart.
 need `npm run packs:install` (Foundry closed) and a restart.
 
 **The card is recorded on the message**
-- [ ] Player2 buys a Fichetti Security 500 through a contact and gets a "Source found" card. Player2 presses 🤝 and
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Player2 buys a Fichetti Security 500 through a contact and gets a "Source found" card. Player2 presses 🤝 and
       haggles. **On the GM's tab** the card's 🤝 and 💴 are now greyed out (hover: "Already haggled…" / "The haggle set
       a new price…"), and only the haggle card's 💴 is live.
-- [ ] Player2 presses 💴 on the haggle card and confirms. On the GM's tab that 💴 is greyed out ("Paid."). **F5 on both
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Player2 presses 💴 on the haggle card and confirms. On the GM's tab that 💴 is greyed out ("Paid."). **F5 on both
       tabs**: still greyed out.
-- [ ] Press 💴 on a fresh card and **Cancel** the confirm: the button is live again and nothing was paid.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Press 💴 on a fresh card and **Cancel** the confirm: the button is live again and nothing was paid.
 
 **At the store, or through a contact** (needs the restart: new `legality` field)
-- [ ] 🛒 Buy gear → search "armor jacket" (Legal, SR3 p.284): the dialog opens on 🏪 **At the store**, the contact,
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* 🛒 Buy gear → search "armor jacket" (Legal, SR3 p.284): the dialog opens on 🏪 **At the store**, the contact,
       Etiquette, TN and Street Index rows are hidden, the preview reads "List price ¥900". Buy at the store → a
       "🏪 At the store" card at ¥900 with 💴 Pay; paying adds the jacket and the 📒 Ledger line. No Etiquette roll.
-- [ ] Search "ares predator" (6P-E): the dialog opens on 🤝 **Through a contact**; the legality note says a permit is
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Search "ares predator" (6P-E): the dialog opens on 🤝 **Through a contact**; the legality note says a permit is
       needed. Switch to 🏪: the note turns amber but the button still works (warn, never refuse).
 - [ ] Switch a Legal item to 🤝: the contact flow runs as before (Etiquette, Street Index, 🤝 haggle for the discount).
-- [ ] The haggle's result card counts the dice: "N vs M — net K" matches the two roll cards' successes, and the price moves
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* The haggle's result card counts the dice: "N vs M — net K" matches the two roll cards' successes, and the price moves
       5% per net success (it read "0 vs 0 — no movement" whatever was rolled until 2026-10-26).
-- [ ] The item sheet of a Katana shows Legality "5-B", editable. A clip of Regular rounds reads "As Weapon".
-- [ ] `game.sr3e.SR3EMigrations.force()` on a character with an old Ares Predator from the compendium (Legality blank):
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* The item sheet of a Katana shows Legality "5-B", editable. A clip of Regular rounds reads "As Weapon".
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* `game.sr3e.SR3EMigrations.force()` on a character with an old Ares Predator from the compendium (Legality blank):
       it reads 6P-E afterwards; one whose Legality was typed keeps it.
 
 **One item per level** (restart Foundry after `npm run packs:install`)
 - [ ] The SR3 gear compendium has ONE "Pocket Computer". Its sheet's Level dropdown reads 10 Mp, 25 Mp … 1000 Mp, and
       picking 250 Mp sets the cost to 25,000¥. Dragged onto a character it reads "Pocket Computer [10]".
-- [ ] 🛒 Buy gear → search "pocket computer": one hit; the Level picker says "250 Mp"; buying it adds
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* 🛒 Buy gear → search "pocket computer": one hit; the Level picker says "250 Mp"; buying it adds
       "Pocket Computer [250]" at 25,000¥ list.
 - [ ] Same for Wrist Computer, Telecom, Table Top PC, headware Memory (cyberware), ECCM, a SkillSoft Jukebox (its
       ports) and the Virtual Instrument chips.
 - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* The SR3 adept powers have ONE "Imp. Reflexes": dropped on an adept it reads "Imp. Reflexes [1]"; picking level 3
       on its sheet makes it "Imp. Reflexes [3]", 5 Power Points, +3 Initiative dice, and on a Magic 2 adept the sheet
       warns it is above Magic. "Killing Hands" dropped on the same adept keeps its plain name.
-- [ ] `game.sr3e.SR3EMigrations.force()` on a character holding an old "Pocket Computer (250Mp)" and "Combat Sense +2":
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the computer; left: Combat Sense)* `game.sr3e.SR3EMigrations.force()` on a character holding an old "Pocket Computer (250Mp)" and "Combat Sense +2":
       they become "Pocket Computer [250]" (rating 250) and "Combat Sense [2]" (level 2, still two Combat Pool dice).
 
 ## 73. 🛒 Buy ammo from the gun (TODO 271, branch `feature/buy-ammo-from-gun`)
@@ -3834,16 +3834,16 @@ mods). A car with cost 40,000¥, Body 4, Handling 4 / 5 off-road, Speed 100, Acc
 **Prerequisites:** a troll character owned by Player2 with an Ares Thunderer (or any clip-fed gun), a fixer contact, ¥5,000.
 JS only — no restart.
 
-- [ ] Gun sheet → 🛒 Buy ammo → pick its 10-Rnd Clip (¥31 list) → **Quantity 4**, 🏪 at the store. Preview and card read
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Gun sheet → 🛒 Buy ammo → pick its 10-Rnd Clip (¥31 list) → **Quantity 4**, 🏪 at the store. Preview and card read *(The clip is ¥25 now, so ¥125.)*
       **¥155** (4 × ¥31 = ¥124, +25% troll on the total, SR3 p.272). 💴 Pay: nuyen −155, ONE clip item on the sheet with
       **4 reloads** ("4 reloads × 10 rounds"), stamped with the gun's class; the 📒 reason reads "Bought 4 × 10-Rnd Clip".
-- [ ] Buy gear → a box of loose rounds × 3: one item with 3× the rounds. A stackable item (grenade, medkit) × 2: one item,
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: two blades are two items; left: loose rounds, a stack)* Buy gear → a box of loose rounds × 3: one item with 3× the rounds. A stackable item (grenade, medkit) × 2: one item,
       quantity 2. A gun × 2: two copies.
-- [ ] **Cart.** Buy gear → pick the clip, Qty 2, **➕ Add to cart**; pick an armour jacket, Qty 1, ➕; pick a Predator (form
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **Cart.** Buy gear → pick the clip, Qty 2, **➕ Add to cart**; pick an armour jacket, Qty 1, ➕; pick a Predator (form
       left filled). Through a contact: the preview's TN and base time are the **slowest** item's (the highest TN, the longest
       time). Find a source: ONE Etiquette roll; the Source found card lists each line with its own Street Index and one asking
       price. 🤝 Negotiate moves the whole total. 💴 Pay once: all three land on the sheet.
-- [ ] ✕ on a cart row removes it; an emptied form is not bought as "gear".
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* ✕ on a cart row removes it; an emptied form is not bought as "gear".
 
 
 ## 80. 🛠 The Vehicle Designer (TODO 287, slice 2 — R3R pp.109-121; the maintainer's rulings of 2026-11-07)
@@ -3873,20 +3873,20 @@ Full restart first (a new `vehiclemod` field), and the packs installed (`npm run
 
 GM seat plus one player. Full Foundry restart first (two new world settings).
 
-- [ ] GM tools (Rollable Tables tab) show **⏱ Downtime (instant)** and **📦 Orders (0)** to the GM only. Click ⏱: it reads
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* GM tools (Rollable Tables tab) show **⏱ Downtime (instant)** and **📦 Orders (0)** to the GM only. Click ⏱: it reads
       **⏱ In session (time passes)**; the player's 🛒 Buy gear dialog shows the In session note.
-- [ ] In session, player buys **through a contact**: the Source found card's money button reads **📝 Place order — ¥X due at
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the order, the sheet list, the count; left: 📝 on the negotiated card)* In session, player buys **through a contact**: the Source found card's money button reads **📝 Place order — ¥X due at
       delivery**. Click: nuyen unchanged, nothing on the sheet; a 📝 chat line; the Gear tab shows **📦 On order** with the
       delivery time; GM's 📦 Orders lists it. 🤝 Negotiate first: the negotiated card also offers 📝.
-- [ ] In session, **🏪 at the store**: 💴 Pay as before — instant.
-- [ ] GM 📦 Deliver: confirm, nuyen drops, the items land (stacked as in §79), 📒 reads "Delivered …", the On order list empties.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* In session, **🏪 at the store**: 💴 Pay as before — instant.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* GM 📦 Deliver: confirm, nuyen drops, the items land (stacked as in §79), 📒 reads "Delivered …", the On order list empties.
       With the buyer short: an amber warning, Deliver still works, nuyen stops at 0.
-- [ ] GM ✕ Cancel: the chat line says the contact's Availability *may* rise (p.273); nothing changes on the buyer.
-- [ ] Healing in session: 🩹 Healing → heal one stage → the card's button is **⏳ Start recovery — Lower the wound … (time)**;
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* GM ✕ Cancel: the chat line says the contact's Availability *may* rise (p.273); nothing changes on the buyer.
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: the recovery, wounds moved, ✅; left: the healing card's own button)* Healing in session: 🩹 Healing → heal one stage → the card's button is **⏳ Start recovery — Lower the wound … (time)**;
       click → nothing healed, it appears in 📦 Orders. Wound the character more → the row shows the amber **Wounds changed**
       line; ✅ Recovered asks and then applies against the live track. Stun rest's *Erase 1 Stun box* likewise. First aid
       and a Heal spell stay instant.
-- [ ] With an order and a recovery waiting, flip to ⏱ Downtime: a ticked dialog. Untick the recovery, Confirm: the order is
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* With an order and a recovery waiting, flip to ⏱ Downtime: a ticked dialog. Untick the recovery, Confirm: the order is
       delivered, the recovery stays. Flip again and press Esc: nothing happens.
 
 
@@ -4149,14 +4149,14 @@ The CC firearms pack changes (`npm run packs:install`, Foundry closed); the 0.9.
 
 Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants). Dialog: `scripts/SR3EModdedBuy.js`.
 
-- [ ] Character sheet, Karma/nuyen block: **🔧 Buy modded…** sits beside 🛒 Buy gear and opens the dialog.
-- [ ] Search "Predator", pick it; search mods — only weapon mods are offered. Add Gas Vent and an Internal Smartgun: the
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Character sheet, Karma/nuyen block: **🔧 Buy modded…** sits beside 🛒 Buy gear and opens the dialog.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Search "Predator", pick it; search mods — only weapon mods are offered. Add Gas Vent and an Internal Smartgun: the
       breakdown shows the smartgun "from the host" at the gun's price, a Total, and "Sourced against the slowest part".
-- [ ] Add a second barrel mod: an amber mount warning, and both still count in the total.
-- [ ] Drop a vehicle from a compendium onto the dialog, then Drive-by-Wire: a level dropdown; level 2 is 50% of the vehicle's price.
-- [ ] Armour Vest + Gel Packs: the total is the vest ×5, Availability ×2/×4.
-- [ ] **Add without paying**: the gun lands on the sheet with its mods inside (open it — the mods list); nuyen unchanged.
-- [ ] **🛒 Buy…** opens Buy gear with one cart line "<host> (+N mods)" at the total; at the store → 💴 Pay: nuyen falls by the
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Add a second barrel mod: an amber mount warning, and both still count in the total.
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: left: a Foundry restart (the vehicle packs' labels))* Drop a vehicle from a compendium onto the dialog, then Drive-by-Wire: a level dropdown; level 2 is 50% of the vehicle's price.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Armour Vest + Gel Packs: the total is the vest ×5, Availability ×2/×4.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **Add without paying**: the gun lands on the sheet with its mods inside (open it — the mods list); nuyen unchanged.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* **🛒 Buy…** opens Buy gear with one cart line "<host> (+N mods)" at the total; at the store → 💴 Pay: nuyen falls by the
       total, the ledger reads "Bought <host> (+N mods)", and the modded item appears. For a vehicle, the vehicle is created with its mods
       and linked to the buyer.
 
@@ -4176,13 +4176,13 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Foundry: drop it on an SMG's mods — an amber warning with the same reason, and it **is** installed. On an AK-97: no warning.
 
 ## 97. 👻 Spirit icons (0.9.1 fix — summoned spirits pointed at `systems/sr3e/assets/spirits/…`, a broken image)
-- [ ] Summon an elemental and a nature spirit: the new actor's sheet and its token both show the spirit icon (orange flame / green leaf), no broken image.
-- [ ] A spirit summoned before the fix (broken picture) is repointed on the next world load; a spirit whose art a GM changed keeps it.
-- [ ] Summon dialog lists Sea Spirit (and Hearth, Prairie, Mist, Storm, Lake); summoning a Sea Spirit creates it with the leaf icon.
-- [ ] Summon a Sea Spirit at Force 4: its sheet shows B 6, Q 4, S 4, C/I/W/Magic 4, R 3 (Waters class, SR3 p.267); the card lists Accident, Concealment, Confusion, Engulf, Fear, Guard, Materialization, Movement, Search.
-- [ ] Summon a Prairie Spirit (B 8, Q 2, S 8, R 2) and a Storm Spirit (B 2, Q 7, S 1, R 6; Innate Spell (Lightning Bolt)); with a combat running, the notice names the astral Initiative base (F + 20) and the physical one.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon an elemental and a nature spirit: the new actor's sheet and its token both show the spirit icon (orange flame / green leaf), no broken image.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* A spirit summoned before the fix (broken picture) is repointed on the next world load; a spirit whose art a GM changed keeps it.
+- [ ] *(partly live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`: each spirit and its picture; left: the dialog list)* Summon dialog lists Sea Spirit (and Hearth, Prairie, Mist, Storm, Lake); summoning a Sea Spirit creates it with the leaf icon.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon a Sea Spirit at Force 4: its sheet shows B 6, Q 4, S 4, C/I/W/Magic 4, R 3 (Waters class, SR3 p.267); the card lists Accident, Concealment, Confusion, Engulf, Fear, Guard, Materialization, Movement, Search.
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon a Prairie Spirit (B 8, Q 2, S 8, R 2) and a Storm Spirit (B 2, Q 7, S 1, R 6; Innate Spell (Lightning Bolt)); with a combat running, the notice names the astral Initiative base (F + 20) and the physical one.
 - [ ] A spirit summoned before this fix keeps its old stats (no migration — editable).
-- [ ] Summon a Sea Spirit at Force 4: the sheet's **Reaction reads 3** (book, SR3 p.267), not the derived (Q4+I4)/2 = 4; Prairie F4 reads 2, Storm F4 reads 6; an insect (Wasp female) shows its table Reaction (8). The Reaction field is still editable by the GM. Spirits summoned before this fix keep the derived Reaction — no migration; the GM edits it (tick the Reaction override).
+- [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon a Sea Spirit at Force 4: the sheet's **Reaction reads 3** (book, SR3 p.267), not the derived (Q4+I4)/2 = 4; Prairie F4 reads 2, Storm F4 reads 6; an insect (Wasp female) shows its table Reaction (8). The Reaction field is still editable by the GM. Spirits summoned before this fix keep the derived Reaction — no migration; the GM edits it (tick the Reaction override).
 
 ### Knockdown push-back · TODO 313
 - [x] Make a Knockdown Test come out *some successes but below the threshold*: the card says "driven back about a metre" and shows **↩ Move <name> back 1 m**. A full-success or no-success result shows no such button.
@@ -5108,11 +5108,11 @@ Give a token Quickness 5, then walk through each step with its movement set on t
 
 ## 185. 💳 Credstick grades limit a payment (TODO 391 — SR3 p.239; reload all clients, no restart)
 Give a character a **Standard Credstick** from the gear compendium, then 🛒 Buy gear:
-- [ ] A ¥4,000 item: the 💴 Pay dialog shows no card warning. A ¥5,000 item: still none (the limit is inclusive).
-- [ ] A ¥6,000 item: the dialog says *the best credstick carried is standard (up to ¥5,000)... needs a silver stick (up to ¥20,000)* and still lets you pay; Pay works, and the paid card repeats the 💳 line.
-- [ ] Add a **Silver Credstick**: ¥6,000 and ¥20,000 pass quietly, ¥25,000 warns for gold. A **Gold** stick covers ¥150,000, not ¥250,000 (platinum). An **Ebony Credstick** never warns.
-- [ ] Put the best stick in **storage**: it stops counting. Carry a **Cert. Credstick** with a standard one: no warning at any price. A character with **no** stick is never warned.
-- [ ] A 📦 delivery (GM, in session): the paid card carries the 💳 line the same way; nothing is refused anywhere.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* A ¥4,000 item: the 💴 Pay dialog shows no card warning. A ¥5,000 item: still none (the limit is inclusive).
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* A ¥6,000 item: the dialog says *the best credstick carried is standard (up to ¥5,000)... needs a silver stick (up to ¥20,000)* and still lets you pay; Pay works, and the paid card repeats the 💳 line.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Add a **Silver Credstick**: ¥6,000 and ¥20,000 pass quietly, ¥25,000 warns for gold. A **Gold** stick covers ¥150,000, not ¥250,000 (platinum). An **Ebony Credstick** never warns.
+- [x] *(live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`)* Put the best stick in **storage**: it stops counting. Carry a **Cert. Credstick** with a standard one: no warning at any price. A character with **no** stick is never warned.
+- [ ] *(partly live 2026-12-28, `tests/e2e/shop-and-orders.spec.mjs`: 💳 on a paid card; left: on a delivery)* A 📦 delivery (GM, in session): the paid card carries the 💳 line the same way; nothing is refused anywhere.
 
 ## 186. 🪃 The Sling Launcher ranges and scatters as an aerodynamic grenade (TODO 413 — CC p.13, SR3 p.119; reload all clients; no restart)
 Setup: a scene with the attacker's token and room to place a blast 30+ m away; a character with Projectile Weapons, Strength 4 or more, the **Sling Launcher** (CC projectiles) and a few grenades; a second and a third character for anchors.

@@ -1,5 +1,5 @@
 /**
- * What a cast asks before it is rolled, from the player's client: the GM's cover window — TESTING.md §41 (SR3 pp.182-183), limited spells —
+ * What a cast asks before it is rolled, from the player's client: the GM's cover window — LIVE-CHECKS.md §41 (SR3 pp.182-183), limited spells —
  * §44 (pp.180-181), willing subjects — §48 (pp.178, 183) — and target numbers read from the spell's Target code — §54 (pp.182, 192-197).
  */
 import { test, expect } from './fixtures.mjs';

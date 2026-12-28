@@ -1,5 +1,5 @@
 /**
- * Who sees the invisible on the map — TESTING.md §179 (SR3 p.195; M&M pp.18, 75, 79): every kind of eye against Invisibility, Improved Invisibility and both
+ * Who sees the invisible on the map — LIVE-CHECKS.md §179 (SR3 p.195; M&M pp.18, 75, 79): every kind of eye against Invisibility, Improved Invisibility and both
  * Silences, on a throwaway lit scene. The shots and blows are in `spells-in-fights.spec.mjs`.
  */
 import { test, expect } from './fixtures.mjs';

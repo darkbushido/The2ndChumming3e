@@ -1,5 +1,5 @@
 /**
- * A Wu Fa and the spirits of the elements — TESTING.md §§220, 223, 161 (MitS pp.18-19, 105-106; M&M p.109): the Magic tab, the cast and the
+ * A Wu Fa and the spirits of the elements — LIVE-CHECKS.md §§220, 223, 161 (MitS pp.18-19, 105-106; M&M p.109): the Magic tab, the cast and the
  * Summon window's warnings, a sylph from the window to the sunrise, contesting it, the generator round trip, and a drug user's Magic Loss card.
  */
 import { readFileSync } from 'node:fs';

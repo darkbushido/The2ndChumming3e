@@ -1,5 +1,5 @@
 /**
- * More Edges and Flaws at the table — TESTING.md §203, §206, §208, §209 (SRComp pp.16, 19-21, 25, 27-29, 60). Player2 owns the runner; the GM answers.
+ * More Edges and Flaws at the table — LIVE-CHECKS.md §203, §206, §208, §209 (SRComp pp.16, 19-21, 25, 27-29, 60). Player2 owns the runner; the GM answers.
  */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';

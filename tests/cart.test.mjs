@@ -63,4 +63,6 @@ export async function run(t) {
   t.ok('the store price is the cart\'s', /Cart\.storePrice\(/.test(src));
   t.ok('the contact rolls once against the slowest line', /Cart\.slowest\(/.test(src));
   t.ok('the asking price is the cart\'s', /Cart\.askingPrice\(/.test(src));
+  t.ok('a mixed cart\'s preview asks the contact for the contact\'s lines only (the store\'s were counted twice)',
+    /const asked = split\.contact\.length \? split\.contact : lot;/.test(src) && /Cart\.slowest\(asked\)/.test(src) && /Cart\.askingPrice\(asked,/.test(src));
 }

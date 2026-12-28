@@ -1,5 +1,5 @@
 /**
- * Karma from Player2's seat, and a forced migration on a burned Pool — TODO 328 (#267's step 3), TESTING.md §71.
+ * Karma from Player2's seat, and a forced migration on a burned Pool — TODO 328 (#267's step 3), LIVE-CHECKS.md §71.
  *
  *   · Player2's own character, Bio → Resources: "Karma Pool L / S" is read-only and UNNAMED (so the sheet's submit
  *     never carries it), and → Attributes switches tabs.

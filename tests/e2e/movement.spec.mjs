@@ -1,5 +1,5 @@
 /**
- * Movement: the once-a-round declaration, the round's budget and the figures on tests — TESTING.md §184 (TODO 390) and §202 (TODO 429).
+ * Movement: the once-a-round declaration, the round's budget and the figures on tests — LIVE-CHECKS.md §184 (TODO 390) and §202 (TODO 429).
  *
  * Player2 owns the runner (Quickness 6: walk 6 m, run 18 m); a second fighter is the GM's. The scene has 1 m squares. Not covered: the
  * ruler's colours while a mouse drags (unit-tested in move-budget; a look in the browser).

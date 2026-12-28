@@ -1,5 +1,5 @@
 /**
- * ⏳ Healing takes time (TODO 196, SR3 pp.126-127) — TESTING.md §193.
+ * ⏳ Healing takes time (TODO 196, SR3 pp.126-127) — LIVE-CHECKS.md §193.
  *
  * A player rests off Stun, records the result, records it again (warned), the GM moves the clock with Foundry's OWN
  * time control, and the due list lands the box. Then ✔ Apply now, and a recovery whose patient was hurt meanwhile.

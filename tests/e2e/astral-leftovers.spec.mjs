@@ -1,5 +1,5 @@
 /**
- * Leftovers of TESTING.md §173 (a spirit attacker, a stacked focus, the loss that outlasts a fight, Magic 0), §163 (the bonder's Spell Defense
+ * Leftovers of LIVE-CHECKS.md §173 (a spirit attacker, a stacked focus, the loss that outlasts a fight, Magic 0), §163 (the bonder's Spell Defense
  * of a focus, SR3 p.176) and §162 (Reflecting asks for no focus dice). Player2 attacks and casts, Player3 bonds and defends, the janitor is GM.
  */
 import { test, expect } from './fixtures.mjs';

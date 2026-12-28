@@ -1,5 +1,5 @@
 /**
- * Good Karma from Magic in the Shadows — TESTING.md §183 (MitS pp.44-45, 98, 100, 104, 110-116) — and learning a technique by astral
+ * Good Karma from Magic in the Shadows — LIVE-CHECKS.md §183 (MitS pp.44-45, 98, 100, 104, 110-116) — and learning a technique by astral
  * quest, §170 (MitS pp.69-70). The player buys from Spend Karma; the GM undoes from the ledger.
  */
 import { test, expect } from './fixtures.mjs';

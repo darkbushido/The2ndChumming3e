@@ -1,5 +1,5 @@
 /**
- * Projecting while jacked in — TESTING.md §172 (TODO 426; MitS p.31). Player2 owns the magician, decker and rigger; Player3 only looks.
+ * Projecting while jacked in — LIVE-CHECKS.md §172 (TODO 426; MitS p.31). Player2 owns the magician, decker and rigger; Player3 only looks.
  */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';

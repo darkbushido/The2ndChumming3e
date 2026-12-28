@@ -1,5 +1,5 @@
 /**
- * Learning a spell and writing a thesis — TESTING.md §§168, 169 (SR3 pp.180, 187, 246; MitS pp.47-48, 61): totem and Aid Study dice, Karma dice, and the thesis
+ * Learning a spell and writing a thesis — LIVE-CHECKS.md §§168, 169 (SR3 pp.180, 187, 246; MitS pp.47-48, 61): totem and Aid Study dice, Karma dice, and the thesis
  * ordeal's design test from the window to the Magic tab.
  */
 import { test, expect } from './fixtures.mjs';
@@ -52,7 +52,7 @@ test.describe('studying magic', () => {
     // Two Karma dice cost 1 + 2.
     const spent = () => gm.evaluate(i => { const s = game.actors.get(i).system; return [s.karmaPool, s.karmaPoolSpent]; }, sham); await clearChatAll(gm); w = await learn(page, sham, 'Detect Life'); console.log('KROW', flat(await w.locator('label', { hasText: 'Karma Pool dice' }).innerText())); await change(w, '#sp-karma', '2'); await change(w, '#sp-force', '3'); expect(await roll(page, w, [6, 6, 1, 1])).toEqual([8, 6]); await expect.poll(spent).toEqual([6, 3]); const kc = await chat(page); console.log('KARMACARD', kc.slice(0, 700)); expect(kc).toMatch(/\+2 🍀/);
     let c = await card(page, /studies Detect Life/); console.log('STUDY', c); await button(page, '.sr-learnspell-btn'); await expect.poll(() => gm.evaluate(i => [game.actors.get(i).items.getName('Detect Life').system.force, game.actors.get(i).system.karma], sham)).toEqual([3, 27]);
-    await gm.evaluate(i => game.actors.get(i).update({ 'system.karmaPool': 30, 'system.karmaPoolSpent': 0 }), sham); await page.waitForFunction(i => game.actors.get(i).system.karmaPool === 30, sham); await spy(page); w = await learn(page, sham, 'Manabolt'); await change(w, '#sp-karma', '6'); await roll(page, w, [1]); const over = await spy(page); console.log('OVER', over); expect(over).toMatch(/[Kk]arma/);
+    await gm.evaluate(i => game.actors.get(i).update({ 'system.karmaPool': 30, 'system.karmaPoolSpent': 0 }), sham); await page.waitForFunction(i => game.actors.get(i).system.karmaPool === 30, sham); await spy(page); w = await learn(page, sham, 'Manabolt'); await change(w, '#sp-karma', '6'); await roll(page, w, [1]); await expect.poll(() => spy(page), 'the warning comes with the spend').toMatch(/[Kk]arma/);
 
     const mage = await make(gm, { name: MAGE, withToken: false, system: { magicType: 'Full Magician', magicTradition: 'Hermetic', karma: 30 }, items: [sk('Sorcery', 6), { name: 'Sorcery Library (Rating 6)', type: 'gear', system: { rating: 6 } }, ...known] });
     w = await learn(page, mage, 'Mask'); expect(await w.locator('#sp-totem').inputValue()).toBe('0'); expect(flat(await w.innerText())).toMatch(/a mage has none/); await change(w, '#sp-totem', '1'); expect(await warns(w)).toMatch(/Totem modifiers are a shaman/); expect(await roll(page, w, [1])).toEqual([7, 2]);

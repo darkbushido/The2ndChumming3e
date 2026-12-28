@@ -1,5 +1,5 @@
 /**
- * Every sheet button that opens a window: open it, Cancel (or ✕), and nothing may have changed (TESTING.md §238). Runs inside the page, a second
+ * Every sheet button that opens a window: open it, Cancel (or ✕), and nothing may have changed (LIVE-CHECKS.md §238). Runs inside the page, a second
  * or so a button. `deep` buttons are walked window by window with the default answers; the rest are cancelled at the first window only, because
  * answering them would buy, create or award something.
  */

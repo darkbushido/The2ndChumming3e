@@ -1,6 +1,6 @@
 /**
  * A spell focus from the player's own sheet: added, activated, bonded, spent on the cast and the Drain, back next Combat Turn —
- * TESTING.md §156 (SR3 pp.189-191).
+ * LIVE-CHECKS.md §156 (SR3 pp.189-191).
  */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, SYSTEM, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, clickNewestChatButton, closeDialogs } from './foundry.mjs';

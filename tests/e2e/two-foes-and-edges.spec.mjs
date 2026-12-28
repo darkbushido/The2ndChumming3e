@@ -1,5 +1,5 @@
 /**
- * One fighter, two opponents in a Combat Phase — TESTING.md §40 (SR3 p.122) — and Edges and Flaws where they are read: every
+ * One fighter, two opponents in a Combat Phase — LIVE-CHECKS.md §40 (SR3 p.122) — and Edges and Flaws where they are read: every
  * compendium entry's own sheet, the disease and toxin dice on Body (§203, §206; SRComp pp.20-21). Two browsers.
  */
 import { test, expect } from './fixtures.mjs';

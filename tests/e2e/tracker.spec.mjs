@@ -1,5 +1,5 @@
 /**
- * The tracker's turn order on three screens: every round through, an initiative changed mid-round and a latecomer — TESTING.md §227, §235.
+ * The tracker's turn order on three screens: every round through, an initiative changed mid-round and a latecomer — LIVE-CHECKS.md §227, §235.
  */
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';

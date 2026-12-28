@@ -1,5 +1,5 @@
 /**
- * A card button whose window is closed works again (TESTING.md §238). Until 2026-12-24 a Knockdown Test, Spell Defense, aura reading, defaulted
+ * A card button whose window is closed works again (LIVE-CHECKS.md §238). Until 2026-12-24 a Knockdown Test, Spell Defense, aura reading, defaulted
  * healing, crash or driving button went dead for good, and closing the Full Defense Dodge gave the dodge up. Each button is posted with the
  * payload its own card carries, pressed, its window closed with ✕, pressed again, and then rolled.
  */

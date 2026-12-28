@@ -1,5 +1,5 @@
 /**
- * Geasa on adept powers, a lost Magic point, initiation and the magician adept — TESTING.md §141 (TODO 380).
+ * Geasa on adept powers, a lost Magic point, initiation and the magician adept — LIVE-CHECKS.md §141 (TODO 380).
  * MitS pp.24, 33, 57-60; SR3 p.168. Pressed on the player's own sheet; the undo is the GM's.
  */
 import { test, expect } from './fixtures.mjs';

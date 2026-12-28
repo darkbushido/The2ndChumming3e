@@ -1,5 +1,5 @@
 /**
- * 🛒 Buy ammo from the gun — TODO 271, TESTING.md §73. Player2 owns a runner with an Ares Predator (15(c), heavy
+ * 🛒 Buy ammo from the gun — TODO 271, LIVE-CHECKS.md §73. Player2 owns a runner with an Ares Predator (15(c), heavy
  * pistol), an Ares Antioch grenade launcher, a Standard Bow, a knife and ¥5,000; everything is done from Player2's seat.
  *
  * The list is `AmmoShop.fits` (unit-tested in tests/ammo-shop.test.mjs); this is what only a client shows: the button,

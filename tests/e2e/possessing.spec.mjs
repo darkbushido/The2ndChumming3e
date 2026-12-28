@@ -1,5 +1,5 @@
 /**
- * Possessing another's body — TESTING.md §177 (MitS pp.76-77): the attempt and its warnings, the ride's numbers, the hours by the world clock, and leaving, from
+ * Possessing another's body — LIVE-CHECKS.md §177 (MitS pp.76-77): the attempt and its warnings, the ride's numbers, the hours by the world clock, and leaving, from
  * the initiate's own seat with the host's owner at another.
  */
 import { test, expect } from './fixtures.mjs';

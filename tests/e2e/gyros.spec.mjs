@@ -1,4 +1,4 @@
-/** Gyros — TESTING.md §197: the Cyberarm Gyromount (M&M pp.36-37), vehicle gyro-stabilization (R3 p.142), and a smartlinked shotgun (§40). Player2 fires, the GM sets the TN. */
+/** Gyros — LIVE-CHECKS.md §197: the Cyberarm Gyromount (M&M pp.36-37), vehicle gyro-stabilization (R3 p.142), and a smartlinked shotgun (§40). Player2 fires, the GM sets the TN. */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, SYSTEM, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 

@@ -1,5 +1,5 @@
 /**
- * The action ledger, Ready Weapon and hands — TESTING.md §40, TODOs 47 / 48 / 49, across real clients.
+ * The action ledger, Ready Weapon and hands — LIVE-CHECKS.md §40, TODOs 47 / 48 / 49, across real clients.
  *
  * Player2's shooter is the active combatant; Player3's mark is in the same combat but not acting; the
  * janitor (mcp-api) is the GM. Every assertion reads the combatant flag (`flags.The2ndChumming3e.actions`)

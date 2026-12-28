@@ -1,5 +1,5 @@
 /**
- * Vehicles at the table — TESTING.md §190 (their guns' recoil, SR3 p.153), §218 (the chase strip, pp.140-142), §51 (a pedestrian rammed in a chase, p.148),
+ * Vehicles at the table — LIVE-CHECKS.md §190 (their guns' recoil, SR3 p.153), §218 (the chase strip, pp.140-142), §51 (a pedestrian rammed in a chase, p.148),
  * §221 (a dizzy passenger), §226 (the right driving skill, pp.88-89), and Drone Comprehension (p.157). Player2 drives; the GM runs the chase.
  */
 import { test, expect } from './fixtures.mjs';

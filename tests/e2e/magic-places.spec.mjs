@@ -1,5 +1,5 @@
 /**
- * 🗺 Hermetic circles and shamanic lodges on the canvas — TESTING.md §§200 and 204 (SR3 pp.166-167, 172, 174, 186; MitS pp.34, 83).
+ * 🗺 Hermetic circles and shamanic lodges on the canvas — LIVE-CHECKS.md §§200 and 204 (SR3 pp.166-167, 172, 174, 186; MitS pp.34, 83).
  * Player2 owns the mage and the shaman, Player3 a mundane, mcp-api is GM. The canvas is read through its documents and meshes, not its pixels.
  */
 import { test, expect } from './fixtures.mjs';

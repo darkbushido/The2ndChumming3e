@@ -109,7 +109,7 @@ export const SR3EPurchase = {
     const packAllowed = !pack || (game.sr3e?.SR3ESourceBooks?.packAllowed(pack) ?? true);
     for (const w of GearSearch.dropWarnings({ name: dropped.name, type: dropped.type, packAllowed }, SR3EPurchase.BUYABLE)) ui.notifications.warn(w);
     // ⚠ The plain name — no "[N]" (TODO 261). The dialog offers the item's levels when the table has them.
-    const entry = { ...GearSearch.fields(dropped), name: dropped.name, type: dropped.type, uuid: dropped.uuid,
+    const entry = { ...GearSearch.fields(dropped), name: dropped.name, type: dropped.type, uuid: drop.uuid,
       levels: ModRatings.levelsFor(dropped, SR3EPurchase.bookAllowed), levelUnit: ModRatings.unitOf(dropped), rating: Number(dropped.system?.rating) || null,
       // What a gun's 🛒 Buy ammo checks the drop against (`AmmoShop.dropWarning`) — the search's index carries the same.
       ammo: dropped.type === 'ammunition' ? { ...dropped.system } : null };
@@ -402,15 +402,17 @@ export const SR3EPurchase = {
           const cut = Purchasing.reduceAvailability({ tn: n('#sr-buy-tn'), time: n('#sr-buy-time') },
             n('#sr-buy-index') || 1, n('#sr-buy-reduce'));
           const lot = [...cart, readLine(el)];
-          const slow = Cart.slowest(lot);
+          // TODO 317: the legal lines are a store sale of their own — a contact is asked for the rest only, as the card is.
+          const split = routeNow();
+          const asked = split.contact.length ? split.contact : lot;
+          const slow = Cart.slowest(asked);
           const lotCut = Purchasing.reduceAvailability(slow, 1, n('#sr-buy-reduce'));
-          const ask = Cart.askingPrice(lot, { reduce: n('#sr-buy-reduce'), metatype: actor.system?.metatype });
+          const ask = Cart.askingPrice(asked, { reduce: n('#sr-buy-reduce'), metatype: actor.system?.metatype });
           if (cartEl) {
             cartEl.innerHTML = cart.map((l, i) => `<div>🛒 ${esc(Cart.label(l.name, l.quantity))} · ¥${(l.cost * l.quantity).toLocaleString('en-US')}
               <a class="sr-buy-cart-x" data-i="${i}" title="Remove">✕</a></div>`).join('')
               + (cart.length ? '<div style="color:var(--sr-muted);font-size:11px">…plus the item in the form, if named. Through a contact: one Etiquette Test against the slowest item.</div>' : '');
           }
-          const split = routeNow();
           if (pre && !split.contact.length) {
             const list = Cart.storePrice(lot, { metatype: actor.system?.metatype });
             pre.textContent = `List price ¥${list.total.toLocaleString('en-US')}`

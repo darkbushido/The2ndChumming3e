@@ -1,5 +1,5 @@
 /**
- * Accessory TN modifiers, the gyro and the second gun — TESTING.md §40, TODO 18 and TODO 49's GM-window row.
+ * Accessory TN modifiers, the gyro and the second gun — LIVE-CHECKS.md §40, TODO 18 and TODO 49's GM-window row.
  *
  * The GM's TN window is opened on the janitor (an Assistant GM) directly with a real attacker and weapon —
  * the same `_promptGMAttackWindow` the `sr3e.attack.negotiate` relay calls — so each pre-tick is read off

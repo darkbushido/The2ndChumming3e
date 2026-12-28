@@ -1,5 +1,5 @@
 /**
- * Prices by formula, outfits that add up, weight plus Body, and the top-only Rangefinder — TESTING.md §264.
+ * Prices by formula, outfits that add up, weight plus Body, and the top-only Rangefinder — LIVE-CHECKS.md §264.
  * The rules are unit-tested (book-formulas, armor-outfits, carried-load, item-mods); this is what only a client shows.
  */
 import { test, expect } from './fixtures.mjs';

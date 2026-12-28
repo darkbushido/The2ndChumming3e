@@ -1,5 +1,5 @@
 /**
- * Magical groups at the GM's seat — TESTING.md §174 (MitS pp.64-66): finding one, rolling one at random, its resources, dues and patron, joining with the
+ * Magical groups at the GM's seat — LIVE-CHECKS.md §174 (MitS pp.64-66): finding one, rolling one at random, its resources, dues and patron, joining with the
  * ledger's undo, and the calendar's monthly dues. The world's own groups, clock and due orders are put back or left waiting.
  */
 import { test, expect } from './fixtures.mjs';

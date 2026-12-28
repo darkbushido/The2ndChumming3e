@@ -1,5 +1,5 @@
 /**
- * A materialized spirit's own attack — TESTING.md §242 (SR3 pp.264-267): Reaction dice, Combat Pool, the printed Damage Code and Reach, on both
+ * A materialized spirit's own attack — LIVE-CHECKS.md §242 (SR3 pp.264-267): Reaction dice, Combat Pool, the printed Damage Code and Reach, on both
  * corners of the card; an air elemental has powers only. The spirits are made as the summoning makes them; the summoning roll is not played.
  */
 import { test, expect } from './fixtures.mjs';

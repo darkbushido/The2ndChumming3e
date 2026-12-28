@@ -1,5 +1,5 @@
 /**
- * Ritual sorcery from the leader's seat — TESTING.md §§157, 166 (MitS pp.34-38, SR3 p.187): the window's numbers and warnings, an elemental's aid, a member who
+ * Ritual sorcery from the leader's seat — LIVE-CHECKS.md §§157, 166 (MitS pp.34-38, SR3 p.187): the window's numbers and warnings, an elemental's aid, a member who
  * leaves, a reload in the middle, the Spell Resistance cards, holding a spell, and a broken ritual. The whole chain across seats is in magic-shared.spec.mjs.
  */
 import { test, expect } from './fixtures.mjs';

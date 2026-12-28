@@ -1,5 +1,5 @@
 /**
- * What the first two 0.10.0 specs left — TESTING.md §§243, 244, 250, 251, 258, 261: surprise with unlinked copies, a hidden token and the
+ * What the first two 0.10.0 specs left — LIVE-CHECKS.md §§243, 244, 250, 251, 258, 261: surprise with unlinked copies, a hidden token and the
  * GM's window; typed initiative; a legal import; old contacts and items through the update; a generated Defragged host's IC.
  */
 import { readFileSync } from 'node:fs';

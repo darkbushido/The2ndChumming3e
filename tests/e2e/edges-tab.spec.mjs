@@ -1,5 +1,5 @@
 /**
- * The ⚖ Edges/Flaws tab, and the Edges that touch a soak, a healing test, the attribute limits and Perception — TESTING.md §203, §206
+ * The ⚖ Edges/Flaws tab, and the Edges that touch a soak, a healing test, the attribute limits and Perception — LIVE-CHECKS.md §203, §206
  * (TODO 432, 434; SRComp pp.16-21) — and the 🍀 Karma award table — §194 (TODO 232, SR3 p.244). Pressed on the real sheet.
  */
 import { test, expect } from './fixtures.mjs';

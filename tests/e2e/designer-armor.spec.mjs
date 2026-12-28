@@ -1,5 +1,5 @@
 /**
- * 🛡 The web gear designer's Armour tab (TODO 305, TESTING.md §94) — the page on its own, then its link pasted into
+ * 🛡 The web gear designer's Armour tab (TODO 305, LIVE-CHECKS.md §94) — the page on its own, then its link pasted into
  * Foundry's 📥 Import gear design.
  *
  *   · the four chips; Armor Jacket + Insulation 4 → 1,500¥, Conceal 4, 4 kg; Insulation 10 → the CC p.52 cap warning,
@@ -48,7 +48,7 @@ const INSULATION = 'sr3e-cc-gear/f5622ba024014e00';
 const GEL = 'sr3e-cc-gear/c6a735824804bd54';
 const line = (root, label) => root.locator('.vd-price .vd-line', { hasText: label }).locator('b').first();
 
-pageTest.describe('the Armour tab on the page (TESTING.md §94)', () => {
+pageTest.describe('the Armour tab on the page (LIVE-CHECKS.md §94)', () => {
   pageTest('the chips show clothing, body armour, helmets and shields', async ({ page }) => {
     await page.goto(server.url);
     await page.locator('[data-kind="armor"]').click();
@@ -91,7 +91,7 @@ pageTest.describe('the Armour tab on the page (TESTING.md §94)', () => {
   });
 });
 
-test.describe('the Armour tab\'s link imported into Foundry (TESTING.md §94)', () => {
+test.describe('the Armour tab\'s link imported into Foundry (LIVE-CHECKS.md §94)', () => {
   let created = [];
   test.beforeAll(async () => { server ??= await startDesigner(); });
   test.beforeEach(async ({ janitor }) => { await sweepTestActors(janitor.page); created = []; });

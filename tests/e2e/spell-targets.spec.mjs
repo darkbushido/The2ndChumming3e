@@ -1,5 +1,5 @@
 /**
- * What a spell does to a target that is not simply a person in the open: a ward — TESTING.md §160 (SR3 p.176), someone inside a vehicle —
+ * What a spell does to a target that is not simply a person in the open: a ward — LIVE-CHECKS.md §160 (SR3 p.176), someone inside a vehicle —
  * §165 (pp.149-150), a sense learned the long way and a spell with a Threshold — §146 (MitS p.140, SR3 p.183), and Magic Loss — §59, §161 (p.160).
  */
 import { readFileSync } from 'node:fs';
@@ -190,7 +190,7 @@ test.describe('what a spell is cast at', () => {
     r = await cast(gm, page, 'Fling', FOE, { fling: '10M', faces: hits(1), tn: 4 }); s = await soak(); expect(s.text).toMatch(/10M/); expect(s.tn).toBeGreaterThanOrEqual(8);
   });
 
-  test('a Fireball brought in by the Nullsheen importer is cast like the compendium\'s: a dodge, then a soak (SR3 p.183; TESTING.md §236)', async ({ janitor, player2 }) => {
+  test('a Fireball brought in by the Nullsheen importer is cast like the compendium\'s: a dodge, then a soak (SR3 p.183; LIVE-CHECKS.md §236)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;
     await make(gm, { name: FOE, type: 'npc', x: 1950, y: 1750 });
     const base = JSON.parse(readFileSync(new URL('../fixtures/nullsheen-full-export.json', import.meta.url), 'utf8')), had = await gm.evaluate(() => game.actors.map(a => a.id));

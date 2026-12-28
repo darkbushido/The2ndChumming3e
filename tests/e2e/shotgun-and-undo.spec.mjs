@@ -1,5 +1,5 @@
 /**
- * Shot, its choke and spread (SR3 p.117, TODO 57), the GM's ↺ on a second target (TODO 56.2) and on an action that broke an aim (TODO 341). TESTING.md §40, §125.
+ * Shot, its choke and spread (SR3 p.117, TODO 57), the GM's ↺ on a second target (TODO 56.2) and on an action that broke an aim (TODO 341). LIVE-CHECKS.md §40, §125.
  * Player2 shoots, the GM answers. 100 pixels are 1 m on the test scene.
  */
 import { test, expect } from './fixtures.mjs';

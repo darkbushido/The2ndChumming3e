@@ -1,5 +1,5 @@
 /**
- * The world clock and the astral — TESTING.md §175 (SR3 pp.173, 186): hours away from the body, a part hour carried, sunrise and sunset for nature spirits, the
+ * The world clock and the astral — LIVE-CHECKS.md §175 (SR3 pp.173, 186): hours away from the body, a part hour carried, sunrise and sunset for nature spirits, the
  * clock moved from core's own controls. The world's date, sunset, and anything else that comes due are put back or left waiting.
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * ⚖ Edges and Flaws on Initiative and at the wheel — TESTING.md §206, §214, §221 (SRComp pp.22, 25, 32).
+ * ⚖ Edges and Flaws on Initiative and at the wheel — LIVE-CHECKS.md §206, §214, §221 (SRComp pp.22, 25, 32).
  */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';

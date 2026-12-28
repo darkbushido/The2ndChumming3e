@@ -1,5 +1,5 @@
 /**
- * Session's end and the sheet's money — 🎖 Session Rewards (TESTING.md §194), the GM's Karma boxes, why Combat Pool is lower, ± Funds (§47),
+ * Session's end and the sheet's money — 🎖 Session Rewards (LIVE-CHECKS.md §194), the GM's Karma boxes, why Combat Pool is lower, ± Funds (§47),
  * the action tracker's pips, the healing list's order and 🔎 Buy gear's search (§45). SR3 pp.105, 242-246, 282, 285.
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * Anchoring foci from the owner's sheet — TESTING.md §176 (MitS pp.45, 70-73, 169): bonding, linking a spell and its Drain, a failed link, firing it with the noted
+ * Anchoring foci from the owner's sheet — LIVE-CHECKS.md §176 (MitS pp.45, 70-73, 169): bonding, linking a spell and its Drain, a failed link, firing it with the noted
  * dice, turning it off (which must empty it), and an anchor beaten or killed in astral combat.
  */
 import { test, expect } from './fixtures.mjs';

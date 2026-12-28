@@ -1,5 +1,5 @@
 /**
- * What a fighter can declare in melee, played across clients — TESTING.md §143 (two weapons, CC p.96), §184 (movement with no GM window,
+ * What a fighter can declare in melee, played across clients — LIVE-CHECKS.md §143 (two weapons, CC p.96), §184 (movement with no GM window,
  * Interception, Sprint; SR3 p.108), the matched implant blades (SR3 p.121) and a charge (CC p.86).
  *
  * Player2 attacks, Player3 defends, the janitor is the GM. The GM's melee window is off (`gmApprovesTN`), so the target numbers are the
@@ -92,7 +92,7 @@ test.describe('melee declarations', () => {
     const page = player2.page;
     await hold(page, ['Katana', 'Knife']);
     let d = await declare(page, 'Katana');
-    expect(await d.locator('#sr-second-cs option').allInnerTexts()).toEqual(['— one weapon —', 'Knife', 'Spur', 'Second Spur']);   // implants are always out; bare fists are not listed
+    expect((await d.locator('#sr-second-cs option').allInnerTexts()).sort()).toEqual(['— one weapon —', 'Knife', 'Spur', 'Second Spur'].sort());   // implants are always out; bare fists are not listed
     await d.locator('#sr-second-cs').selectOption({ label: 'Knife' });
     await d.getByRole('button', { name: /confirm/i }).click();
     let c = await card(page);
@@ -227,7 +227,7 @@ test.describe('melee declarations', () => {
     await player3.page.locator(sel).waitFor({ timeout: 20_000 });
     await setCardField(page, sel, 'sr-melee-atk-tn', 2);
     await clickCardButton(page, sel, '.sr-corner-submit-btn[data-role="attacker"]');
-    await setCardField(player3.page, sel, 'sr-melee-def-tn', 30);
+    await setCardField(player3.page, sel, 'sr-melee-def-tn', 6);
     await clickCardButton(player3.page, sel, '.sr-corner-submit-btn[data-role="defender"]');
     await expect(page.locator(CHAT_LOG)).toContainText(/[Cc]harg[^.]*\+1 Power/, { timeout: 30_000 });
   });

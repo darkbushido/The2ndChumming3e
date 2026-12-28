@@ -437,6 +437,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehiclemod"
+          ],
           "book": "fra"
         }
       }
@@ -453,6 +456,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehicleweapon"
+          ],
           "book": "fra"
         }
       }
@@ -656,6 +662,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehiclemod"
+          ],
           "book": "r3"
         }
       }
@@ -672,6 +681,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehicleweapon"
+          ],
           "book": "r3"
         }
       }
@@ -850,6 +862,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehiclemod"
+          ],
           "book": "sota2"
         }
       }
@@ -1032,6 +1047,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehiclemod"
+          ],
           "book": "sr3"
         }
       }
@@ -1048,6 +1066,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehicleweapon"
+          ],
           "book": "sr3"
         }
       }
@@ -1318,6 +1339,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehiclemod"
+          ],
           "book": "twl"
         }
       }
@@ -1334,6 +1358,9 @@
       },
       "flags": {
         "The2ndChumming3e": {
+          "itemTypes": [
+            "vehicleweapon"
+          ],
           "book": "twl"
         }
       }

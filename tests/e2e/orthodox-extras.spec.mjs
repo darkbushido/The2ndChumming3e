@@ -1,5 +1,5 @@
 /**
- * TODO 441's Orthodox Matrix work in a live Orthodox world — TESTING.md §§246-249 and the worms: host shutdown, trigger steps, paydata,
+ * TODO 441's Orthodox Matrix work in a live Orthodox world — LIVE-CHECKS.md §§246-249 and the worms: host shutdown, trigger steps, paydata,
  * data search, IC options, the decker's interface, black IC with an ICCM filter, worms. Needs `E2E_ORTHODOX=1` (foundry.mjs, orthodoxWorld).
  */
 import { test, expect } from './fixtures.mjs';

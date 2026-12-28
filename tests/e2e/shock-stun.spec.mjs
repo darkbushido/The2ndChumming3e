@@ -1,5 +1,5 @@
 /**
- * A shock weapon stuns — TESTING.md §68 (SR3 pp.124-125): the Stun Baton in melee, the test, the mark, the count, the +2 while it lasts,
+ * A shock weapon stuns — LIVE-CHECKS.md §68 (SR3 pp.124-125): the Stun Baton in melee, the test, the mark, the count, the +2 while it lasts,
  * and a Super Shock fired at someone already stunned — and a called shot at a weapon in melee, §187 (SR3 p.114).
  */
 import { test, expect } from './fixtures.mjs';

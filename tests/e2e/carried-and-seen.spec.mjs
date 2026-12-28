@@ -1,5 +1,5 @@
 /**
- * What someone carries and who notices — the GM's 👁 Concealment view (TESTING.md §52), the sheet's badge and 👁 Scan (§99),
+ * What someone carries and who notices — the GM's 👁 Concealment view (LIVE-CHECKS.md §52), the sheet's badge and 👁 Scan (§99),
  * a missile launcher fired too close (§55), and a crash passenger whose seat-belt question is cancelled (§237).
  * SR3 pp.45, 111, 147, 231-232, 236-237.
  */

@@ -3027,6 +3027,13 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'modded-buy-search-offers-any-mod',
+    suite:  'modded-buy',
+    module: '../scripts/data/modded-buy.mjs', klass: 'ModdedBuy', method: 'listed',
+    was:    'found live 2026-12-28 - the search entry never carried what a mod is for, so a gun was offered armour mods and plain gear',
+    impl:   (kind, entry) => kind === 'vehicle' ? entry?.type === 'vehiclemod' : entry?.type !== 'vehiclemod',
+  },
+  {
     id:     'modded-buy-first-part-sets-availability',
     suite:  'modded-buy',
     module: '../scripts/data/cart.mjs', klass: 'Cart', method: 'slowest',

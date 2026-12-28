@@ -49,9 +49,18 @@ export const ModdedBuy = {
     if (mod.type === 'vehiclemod' || mod.type === 'vehicle') return false;
     // A gun is not a gun mod ("Ingram Smartgun" matched a Smartgun search, live check 2026-11-19); a cyberlimb may hold a cyberweapon.
     if (['firearm', 'melee', 'projectile', 'thrown', 'ammunition'].includes(mod.type) && kind !== 'cyberware') return false;
-    const modFor = mod.system?.modFor ?? '';
+    const modFor = mod.system?.modFor ?? mod.modFor ?? '';   // a document, or a flat search entry
     const want = kind === 'cyberware' ? 'cyberlimb' : kind;
     return !modFor || modFor === want;
+  },
+
+  /**
+   * Is this search entry listed for the host? Stricter than `offerable`: an item that says nothing about what it is a mod for
+   * (a medkit, a jacket) may be dropped in by hand, but is not a search hit. Every shipped mod says it (TODO 266).
+   */
+  listed(kind, entry) {
+    if (!ModdedBuy.offerable(kind, entry)) return false;
+    return kind === 'vehicle' || !!(entry.system?.modFor ?? entry.modFor);
   },
 
   /** A part's Availability as a cart line's `{ tn, time, unit }` (unparsed → 0, which never wins `slowest`). */
@@ -107,12 +116,16 @@ export const ModdedBuy = {
         }
         if (!(cost > 0)) basis = 'unpriced';
       }
-      if (basis === 'unpriced') warnings.push(`${mod.name}: no price — 0¥ until the GM types one.`);
       mod.system = { ...mod.system, cost };
+      const worn = kind === 'armor' ? ArmorMods.cost(built) : 0;
       priced.push(mod);
       refs.push({ itemUuid: entry.ref ?? '', level: entry.level ?? null, cost });
-      lines.push({ name: mod.name, cost, basis, availability: String(mod.system?.availability ?? ''), part: 'mod' });
       if (kind !== 'vehicle') built = { ...built, system: { ...built.system, installed: ItemMods.install(ItemMods.installed(built), mod, newId) } };
+      // Gel Packs carry no price of their own: they multiply the suit's (CC p.53), so the line shows what they add.
+      let shown = cost;
+      if (basis === 'unpriced' && kind === 'armor' && ArmorMods.cost(built) > worn) { shown = ArmorMods.cost(built) - worn; basis = 'host'; }
+      if (basis === 'unpriced') warnings.push(`${mod.name}: no price — 0¥ until the GM types one.`);
+      lines.push({ name: mod.name, cost: shown, basis, availability: String(mod.system?.availability ?? ''), part: 'mod' });
     }
     if (kind === 'vehicle') warnings.push(...(VehicleMods.effective(built, priced).warnings ?? []));
     if (kind === 'armor') warnings.push(...ArmorMods.problems(built).map(p => (typeof p === 'string' ? p : p?.message ?? String(p))));

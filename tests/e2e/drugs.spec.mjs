@@ -1,5 +1,5 @@
 /**
- * Drugs in play — TODO 124, TESTING.md §39.
+ * Drugs in play — TODO 124, LIVE-CHECKS.md §39.
  *
  * Player2 owns the users; Player3 is "a second player" who must not press their buttons; the janitor is the GM.
  * Doses go through the sheet's 💊 and the Substances block's own buttons; rolls through the cards' 🎲, with the

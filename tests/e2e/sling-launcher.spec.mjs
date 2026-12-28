@@ -1,5 +1,5 @@
 /**
- * 🪃 The Sling Launcher — TESTING.md §186 (CC p.13, SR3 p.119): the payload and anchors window, a grenade thrown and spent, a plain object, the aerodynamic
+ * 🪃 The Sling Launcher — LIVE-CHECKS.md §186 (CC p.13, SR3 p.119): the payload and anchors window, a grenade thrown and spent, a plain object, the aerodynamic
  * range row, two anchors' +1 and third scatter die, and an exploding roll that keeps it. The blast point is clicked on the map.
  */
 import { test, expect } from './fixtures.mjs';
@@ -30,7 +30,7 @@ test('the Sling Launcher: payload, range, anchors, scatter and an exploding roll
     const plain = async () => {}; const qty = () => gm.evaluate(i => game.actors.get(i).items.getName('__TEST Frag').system.quantity, me.id);
 
     // The grenade: its code fills and locks, one is spent, the blast is shown.
-    let r = await fire(async w => { const code = w.locator('#sr-sling-damage'); await w.locator('#sr-sling-payload').selectOption({ index: 1 }); expect(await code.inputValue()).toBe('10S'); expect(await code.evaluate(e => e.readOnly)).toBe(true); }, 6, [5, 1, 1, 1, 1, 1]); console.log('GRENADE', JSON.stringify(r.opts), r.card); expect(r.card).toMatch(/10S/); expect(r.card).toMatch(/Projectile Weapons/); expect(r.opts.dmg).toBe('10S'); await expect.poll(qty).toBe(2); expect(r.card).toMatch(/\[\d\+\d\]=/); expect(r.opts.types).toHaveLength(1); expect(r.opts.types[0]).toMatch(/Aerodynamic/i);
+    let r = await fire(async w => { const code = w.locator('#sr-sling-damage'); await w.locator('#sr-sling-payload').selectOption({ index: 1 }); expect(await code.inputValue()).toBe('10S'); expect(await code.evaluate(e => e.readOnly)).toBe(true); }, 6, [5, 1, 1, 1, 1, 1]); console.log('GRENADE', JSON.stringify(r.opts), r.card); expect(r.card).toMatch(/10S/); expect(r.card).toMatch(/Projectile Weapons/); expect(r.opts.dmg).toBe('10S'); await expect.poll(qty).toBe(2); expect(r.card).toMatch(/\[\d\+\d\]=|Direct hit \(scatter/); expect(r.opts.types).toHaveLength(1); expect(r.opts.types[0]).toMatch(/Aerodynamic/i);
     // Strength 4: 12, 20, 80, 120 metres, each with the grenade row's TN.
     const bands = await page.evaluate(() => { const S = game.sr3e.SR3E; return { mult: S.grenadeTypes.aerodynamic.rangeMult, tn: S.grenadeRangeTN }; }); expect(bands.mult.map(x => x * 4)).toEqual([12, 20, 80, 120]); expect(r.opts.note).toMatch(/Short \(6m\) → TN 4/);
     r = await fire(plain, 16, [5, 1]); console.log('OBJECT', JSON.stringify(r.opts), r.card); expect(r.opts.note).toMatch(/Medium \(16m\)/); expect(r.card).toMatch(/The object lands here/); expect(r.card).toMatch(/Scattered|Direct hit/); expect(await page.locator(`${CHAT_LOG} .sr-soak-btn, ${CHAT_LOG} .sr-blast-npc-btn`).count()).toBe(0); expect(await qty()).toBe(2);

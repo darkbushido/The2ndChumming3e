@@ -1,5 +1,5 @@
 /**
- * 🚀 Rockets, missiles and the named launchers — TESTING.md §127, §181, §182 (SR3 pp.111, 116, 120, 149; CC pp.27-28; SotA2064 p.34): what each launcher buys
+ * 🚀 Rockets, missiles and the named launchers — LIVE-CHECKS.md §127, §181, §182 (SR3 pp.111, 116, 120, 149; CC pp.27-28; SotA2064 p.34): what each launcher buys
  * and loads, its ranges, a missile's dice and a vehicle's Signature, blast circles and falloff, who resists what, scatter, exhaust, and a spent launcher.
  * The blast point is given to the client (placing it by hand is played in `sling-launcher.spec.mjs`); scatter and success dice are forced where it matters.
  */

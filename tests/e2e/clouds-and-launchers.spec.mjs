@@ -1,5 +1,5 @@
 /**
- * Smoke, gas and flash grenades at the table — TESTING.md §49 (SR3 pp.112, 249-250, 283); a launcher too close and APDS against a
+ * Smoke, gas and flash grenades at the table — LIVE-CHECKS.md §49 (SR3 pp.112, 249-250, 283); a launcher too close and APDS against a
  * vehicle — §55, §56 (SR3 pp.111, 116); one grenade bought from the shop — §237.
  */
 import { test, expect } from './fixtures.mjs';

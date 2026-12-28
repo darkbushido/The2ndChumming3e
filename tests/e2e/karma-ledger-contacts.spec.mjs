@@ -1,5 +1,5 @@
 /**
- * Between runs — the 📒 Ledger tab and the GM's ✕ (TESTING.md §46), a Combat Pool typed under a gyro (§50), Attribute maximums and
+ * Between runs — the 📒 Ledger tab and the GM's ✕ (LIVE-CHECKS.md §46), a Combat Pool typed under a gyro (§50), Attribute maximums and
  * specialisations in Spend Karma (§58), undoing an award and correcting the Karma Pool (§150), and contacts with a Level (§195).
  * SR3 pp.84, 244-246, 253-256, 282.
  */

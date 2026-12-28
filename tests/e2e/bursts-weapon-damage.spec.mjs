@@ -1,5 +1,5 @@
 /**
- * Bursts: recoil, integral recoil compensation and a nearly empty clip — TESTING.md §67, §77 (SR3 pp.110, 115, 276) — and damage to a
+ * Bursts: recoil, integral recoil compensation and a nearly empty clip — LIVE-CHECKS.md §67, §77 (SR3 pp.110, 115, 276) — and damage to a
  * weapon, from the GM's tool and from a called shot at it — §187 (SR3 pp.114, 119).
  */
 import { test, expect } from './fixtures.mjs';
@@ -57,7 +57,8 @@ test.describe('bursts and broken guns', () => {
     if (called) { await o.locator('#sr-called').selectOption('subtarget'); await o.locator('#sr-subtarget').fill(called); if (tn) await o.locator('#sr-tn').evaluate((e, v) => { e.value = v; }, tn); }
     await o.getByRole('button', { name: /confirm|roll/i }).first().click();
     const card = page.locator(`${CHAT_LOG} .message`).filter({ hasText: /Successes:|hits? incoming/ }).last();
-    await card.waitFor({ state: 'visible', timeout: 30_000 });
+    // A 6 against TN 7 or more waits for its 💥 click.
+    await expect.poll(async () => { if (await card.count()) return true; await page.locator(`${CHAT_LOG} .sr-explode-btn:not([disabled])`).last().evaluate(e => e.click(), null, { timeout: 500 }).catch(() => {}); return false; }, { timeout: 60_000 }).toBe(true);
     await page.waitForTimeout(1500);
     out.text = flat(await page.locator(`${CHAT_LOG}`).evaluate(e => e.textContent));
     await closeDialogs(gm, page);

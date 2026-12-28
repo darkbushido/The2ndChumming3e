@@ -1,4 +1,4 @@
-/** Keeping contacts · Shadowrun Companion pp.60-64 (TESTING.md §201): upkeep, a year let slip, raising with the GM's approval, a Friend of a Friend and the Wrong Party Test. Two browsers. */
+/** Keeping contacts · Shadowrun Companion pp.60-64 (LIVE-CHECKS.md §201): upkeep, a year let slip, raising with the GM's approval, a Friend of a Friend and the Wrong Party Test. Two browsers. */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 

@@ -1,5 +1,5 @@
 /**
- * 💥 Collision — a car and a pedestrian, another car, a barrier (TESTING.md §51). SR3 pp.124, 142-143, 147-148.
+ * 💥 Collision — a car and a pedestrian, another car, a barrier (LIVE-CHECKS.md §51). SR3 pp.124, 142-143, 147-148.
  */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';

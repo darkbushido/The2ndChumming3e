@@ -1,5 +1,5 @@
 /**
- * What every fight touches (TESTING.md: Open combat steps, F4, F7, §40, §100): a melee exchange whose dice explode on both sides, 💥 after a
+ * What every fight touches (LIVE-CHECKS.md: Open combat steps, F4, F7, §40, §100): a melee exchange whose dice explode on both sides, 💥 after a
  * reload and pressed by two people at once, ⏳ Waiting on… on two screens, wounds in contested and Knockdown tests, the Condition Monitor,
  * ⚔ Equip as a Ready Weapon, and physical dice cancelled in melee. Player2 attacks, Player3 defends, the janitor is GM.
  */

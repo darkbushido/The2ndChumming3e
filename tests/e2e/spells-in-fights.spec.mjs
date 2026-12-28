@@ -1,5 +1,5 @@
 /**
- * Sustained spells in a fight — TESTING.md §12 (SR3 p.178), an invisible target against each kind of eyes — §179 (SR3 pp.111, 123, 195, 282) —
+ * Sustained spells in a fight — LIVE-CHECKS.md §12 (SR3 p.178), an invisible target against each kind of eyes — §179 (SR3 pp.111, 123, 195, 282) —
  * and a healing spell cast on an ally — §54, §145 (SR3 pp.178, 193).
  */
 import { test, expect } from './fixtures.mjs';

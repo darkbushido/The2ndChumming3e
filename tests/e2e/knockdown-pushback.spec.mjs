@@ -1,6 +1,6 @@
 /**
  * Knockdown "driven back" — the ↩ Move card button and the Token HUD's Step 1 m (TODO 313, SR3 p.124).
- * Walks TESTING.md → *Knockdown push-back*: who may press it, the dialog's choices, and that a move writes
+ * Walks LIVE-CHECKS.md → *Knockdown push-back*: who may press it, the dialog's choices, and that a move writes
  * x/y while the token's rotation never changes. Unit coverage: tests/token-nudge.test.mjs.
  *
  * The result card is posted with `SR3EActor._postKnockdownResult` directly — the Knockdown Test's dice are

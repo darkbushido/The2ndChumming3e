@@ -1,5 +1,5 @@
 /**
- * Metatype Shift and Generic NPCs, the rest of TESTING.md §74 — TODO 272, 273.
+ * Metatype Shift and Generic NPCs, the rest of LIVE-CHECKS.md §74 — TODO 272, 273.
  * (npcs.spec.mjs walks Meet the contact's shift, Make Generic, the untouched sidebar actor and a troll-only mix.)
  *
  *   · Caps and floor: human archetypes made trolls — nothing above round(limit × 1.5) (SR3 p.245), nothing below 1

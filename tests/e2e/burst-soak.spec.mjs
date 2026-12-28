@@ -1,4 +1,4 @@
-/** A three-round burst dodged and soaked by a target who is sustaining a spell · SR3 pp.113, 115, 178 (TESTING.md §12). Player2 shoots, the GM resists (two browsers). */
+/** A three-round burst dodged and soaked by a target who is sustaining a spell · SR3 pp.113, 115, 178 (LIVE-CHECKS.md §12). Player2 shoots, the GM resists (two browsers). */
 import { test, expect } from './fixtures.mjs';
 import { fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs, CHAT_LOG, SYSTEM } from './foundry.mjs';
 

@@ -1,5 +1,5 @@
 /**
- * 📥 The Nullsheen importer in a live world — TESTING.md §236. The world's own macro is run and its box filled, as a GM does.
+ * 📥 The Nullsheen importer in a live world — LIVE-CHECKS.md §236. The world's own macro is run and its box filled, as a GM does.
  * Rulebook numbers: contacts SR3 p.62, leftover cash p.63, Improved Reflexes p.169.
  */
 import { readFileSync } from 'node:fs';
@@ -114,7 +114,7 @@ test.describe('nullsheen import', () => {
     expect(await all(again.id)).toEqual(await all(id));
   });
 
-  test('vehicles, the Karma and nuyen log and every Magic Type go out and come back (TESTING.md §219)', async ({ janitor }) => {
+  test('vehicles, the Karma and nuyen log and every Magic Type go out and come back (LIVE-CHECKS.md §219)', async ({ janitor }) => {
     test.setTimeout(400_000);
     const gm = janitor.page, all = () => gm.evaluate(() => game.actors.map(a => a.id)), had = await all();
     try {

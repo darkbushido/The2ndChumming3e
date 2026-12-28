@@ -1,5 +1,5 @@
 /**
- * 🐛 Insect spirits — TESTING.md §180, the TODO 312 walk and the Queen's Mental Flaws (MitS pp.127-137): Potency, the Summon window's notes and
+ * 🐛 Insect spirits — LIVE-CHECKS.md §180, the TODO 312 walk and the Queen's Mental Flaws (MitS pp.127-137): Potency, the Summon window's notes and
  * warnings, true-forms and flesh-forms against the Insect Spirit Table, the hive window, a Queen's fall, the Mosquito, the Mantid, and a reload.
  * The dice are forced; the Drain is not rolled.
  */

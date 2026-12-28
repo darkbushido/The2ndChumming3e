@@ -1,5 +1,5 @@
 /**
- * Take Aim over several phases, throwing knives by the handful, and Pain Resistance — TESTING.md §125, §129 (TODO 341, 342, 226).
+ * Take Aim over several phases, throwing knives by the handful, and Pain Resistance — LIVE-CHECKS.md §125, §129 (TODO 341, 342, 226).
  * SR3 pp.107, 170. Everything is pressed on the player's own sheet and windows.
  */
 import { test, expect } from './fixtures.mjs';

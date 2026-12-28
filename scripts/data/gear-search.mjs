@@ -23,6 +23,7 @@ import { AMMO_INDEX_FIELDS } from './ammo-shop.mjs';
 export const INDEX_FIELDS = ['system.availability', 'system.cost', 'system.streetIndex', 'system.bookPage', 'system.rating',
   'system.category', 'system.cyberwareCategory',   // these two tell ModRatings which kind of item a row is
   'system.legality', 'system.legalCode', 'system.legalityCode',   // the Legality Code (2026-10-25) — store or contact
+  'system.modFor',   // which host a mod is for — 🔧 Buy modded lists only those
   ...AMMO_INDEX_FIELDS];   // what a box of ammunition fits — 🛒 Buy ammo from the gun (2026-10-25)
 
 /** At most this many hits are drawn. */
@@ -98,6 +99,7 @@ export const GearSearch = {
       // An ammunition row's fit to a gun (`AmmoShop.fits`) — its system subset; null for anything else.
       ammo: row?.type === 'ammunition' ? Object.fromEntries(AMMO_INDEX_FIELDS.map(k => [k.slice(7), sys[k.slice(7)]])) : null,
       rating: Number(sys.rating) || null,
+      modFor: sys.modFor ?? '',
     };
   },
 

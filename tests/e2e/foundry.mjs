@@ -452,13 +452,15 @@ export async function createTestActor(gmPage, {
       const proto = await actor.getTokenDocument({ x: tx, y: ty });
       const [placed] = await game.scenes.active.createEmbeddedDocuments('Token', [proto.toObject()]);
       tokenId = placed?.id ?? null;
+      // The document exists before the canvas has drawn it; a slow machine is not a missing token.
+      for (let i = 0; i < 100 && tokenId && !actor.getActiveTokens().length; i++) await new Promise(r => setTimeout(r, 50));
     }
 
     return {
       id: actor.id,
       name: actor.name,
       tokenId,
-      hasToken: actor.getActiveTokens().length > 0,
+      hasToken: !!tokenId,
       magic: actor.system?.attributes?.magic?.value ?? 0,
       astralPool: actor.system?.derived?.astralPool ?? null,
       skills: actor.items.filter(i => i.type === 'skill').map(i => i.name),
@@ -485,6 +487,7 @@ export async function closeDialogs(...pages) {
       for (const app of [...foundry.applications.instances.values()]) {
         if (app instanceof Dialog) await app.close({ animate: false }).catch(() => {});
       }
+      ui.notifications?.clear?.();   // the last test's notices lie over this one's buttons
     }).catch(() => {});
   }
 }
@@ -621,6 +624,9 @@ export async function clearChatAll(page) {
     }
     const ids = game.messages.contents.map(m => m.id);
     if (ids.length) await ChatMessage.deleteDocuments(ids);
+    // A card deleted while Foundry was still drawing it is put into the log afterwards and never leaves.
+    await new Promise(r => setTimeout(r, 150));
+    for (const e of document.querySelectorAll('#chat .message[data-message-id]')) if (!game.messages.has(e.dataset.messageId)) e.remove();
     return { deleted: ids.length, remaining: game.messages.contents.length };
   });
   if (res.error) throw new Error(`clearChatAll: ${res.error}`);

@@ -1,5 +1,5 @@
 /**
- * One Characters compendium — TODO 314, TESTING.md §99. Needs a FULL Foundry restart after 0.9.1 (system.json changed).
+ * One Characters compendium — TODO 314, LIVE-CHECKS.md §99. Needs a FULL Foundry restart after 0.9.1 (system.json changed).
  *
  *   · One pack, "Shadowrun 3rd — Characters", in the Characters folder; no "Example Characters" pack or folder.
  *   · Six role folders with the right counts; nothing loose.

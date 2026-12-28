@@ -1,5 +1,5 @@
 /**
- * Chunky Salsa reads the map — TESTING.md §216 (TODO 204; SR3 p.119, p.124). The spec builds a scene of its own (never activated) with a
+ * Chunky Salsa reads the map — LIVE-CHECKS.md §216 (TODO 204; SR3 p.119, p.124). The spec builds a scene of its own (never activated) with a
  * room of four walls: the east one 2 m from the blast, the other three 3 m. Player2 throws and works the tool; mcp-api rates the walls.
  */
 import { test, expect } from './fixtures.mjs';

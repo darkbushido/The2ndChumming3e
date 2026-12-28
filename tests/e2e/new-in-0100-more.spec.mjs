@@ -1,5 +1,5 @@
 /**
- * More of 0.10.0 in a live world — TESTING.md §§244, 250, 251, 252, 259, 261, 262: what a cancelled typed roll gives back, the patches, the
+ * More of 0.10.0 in a live world — LIVE-CHECKS.md §§244, 250, 251, 252, 259, 261, 262: what a cancelled typed roll gives back, the patches, the
  * Spell Pool cap, flechette blasts, Matrix Defragged's icons, and the packs' corrected figures.
  */
 import { test, expect } from './fixtures.mjs';

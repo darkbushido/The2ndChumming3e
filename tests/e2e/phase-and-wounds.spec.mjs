@@ -1,5 +1,5 @@
 /**
- * Who was already shot at this Combat Phase, walking a smartgun's fire, and the GM's 🎲 Wound effects (TESTING.md §40).
+ * Who was already shot at this Combat Phase, walking a smartgun's fire, and the GM's 🎲 Wound effects (LIVE-CHECKS.md §40).
  * SR3 pp.111, 116; Man & Machine pp.126-129.
  */
 import { test, expect } from './fixtures.mjs';

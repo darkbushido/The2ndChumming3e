@@ -1,5 +1,5 @@
 /**
- * What the GM's target number window says about a shot — TESTING.md §138 (TODO 373): declared movement, a perceiving magician's +2
+ * What the GM's target number window says about a shot — LIVE-CHECKS.md §138 (TODO 373): declared movement, a perceiving magician's +2
  * and a laser sight that is out of reach or smothered (SR3 pp.107, 108, 112, 172, 260).
  */
 import { test, expect } from './fixtures.mjs';

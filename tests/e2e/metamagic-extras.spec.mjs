@@ -1,5 +1,5 @@
 /**
- * The metamagic techniques at the table — TESTING.md §178 (MitS pp.72-79, 83, 89, 106-107, 133-134): centering, quickening (a tattoo too),
+ * The metamagic techniques at the table — LIVE-CHECKS.md §178 (MitS pp.72-79, 83, 89, 106-107, 133-134): centering, quickening (a tattoo too),
  * invoking, masking, cleansing, divining, sacrificing and shielding, from the player's own seat. Reflecting is in magic.spec.mjs.
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * Stacked foci, a weapon focus, and the controlling contest — TESTING.md §171 (TODO 425; MitS pp.44-45; SR3 pp.176, 189-191).
+ * Stacked foci, a weapon focus, and the controlling contest — LIVE-CHECKS.md §171 (TODO 425; MitS pp.44-45; SR3 pp.176, 189-191).
  * Player2 owns the mage with the stacked focus, Player3 the second mage, mcp-api is GM.
  */
 import { test, expect } from './fixtures.mjs';

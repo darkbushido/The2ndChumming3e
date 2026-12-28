@@ -1,5 +1,5 @@
 /**
- * Initiation tests from the player's seat — TESTING.md §144 (MitS pp.58-61, 69-70): the window's rows and numbers, the meditation ordeal with an
+ * Initiation tests from the player's seat — LIVE-CHECKS.md §144 (MitS pp.58-61, 69-70): the window's rows and numbers, the meditation ordeal with an
  * explosion in the middle, the astral signature, a teacher, a free spirit, a failure, Karma dice and who may press the buttons.
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * 🍀 Karma Pool at the table (TODO 232, SR3 pp.246, 248) and ⚖ Edges and Flaws in play (TODO 432, SRComp pp.16-29) — TESTING.md §194, §203.
+ * 🍀 Karma Pool at the table (TODO 232, SR3 pp.246, 248) and ⚖ Edges and Flaws in play (TODO 432, SRComp pp.16-29) — LIVE-CHECKS.md §194, §203.
  */
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs, answerDialog, fireAndForget } from './foundry.mjs';

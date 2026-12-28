@@ -57,6 +57,10 @@ export async function run(t) {
   const codes   = new Set(Object.keys(SOURCE_BOOKS));
   const orphans = Object.keys(perBook).filter(b => !codes.has(b));
   t.eq('every book code used by a pack has a SOURCE_BOOKS entry', orphans, []);
+  // The shop, 🔧 Buy modded and Pick from compendium find a pack by the types it says it holds: the nine vehicle packs said nothing.
+  const { documentTypes, packs: declared } = JSON.parse(readFileSync(new URL('../system.json', import.meta.url), 'utf8'));
+  t.eq('every Item pack says which item types it holds', declared.filter(p => p.type === 'Item'
+    && !(p.flags?.[SYS]?.itemTypes?.length && p.flags[SYS].itemTypes.every(x => x in documentTypes.Item))).map(p => p.name), []);
   t.ok('every registered book has a label and an edition',
     Object.values(SOURCE_BOOKS).every(b => b.label && b.edition));
   t.ok('the manifest declares at least one pack', packs.length > 0);

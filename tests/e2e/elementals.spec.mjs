@@ -1,5 +1,5 @@
 /**
- * A mage and their elementals, from the player's own sheet — TESTING.md §158 (SR3 pp.166-167, 186-187): the places, the Summon window's
+ * A mage and their elementals, from the player's own sheet — LIVE-CHECKS.md §158 (SR3 pp.166-167, 186-187): the places, the Summon window's
  * preparation notes, Aid Sorcery at the cast and Aid Study at the learning.
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * ⚡ Shock Glove charges (TODO 239, SR3 p.276) — TESTING.md §198.
+ * ⚡ Shock Glove charges (TODO 239, SR3 p.276) — LIVE-CHECKS.md §198.
  *
  * Player2 wins an exchange with the compendium's own glove: the card offers a charge, only its owner may spend it. Emptied, the
  * next hit delivers no shock and only the GM can deliver it anyway. The recharge follows the world clock.

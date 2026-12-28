@@ -1,5 +1,5 @@
 /**
- * One spell over two unlinked copies of one NPC: each has its own target number, hits and defenders — TESTING.md §142
+ * One spell over two unlinked copies of one NPC: each has its own target number, hits and defenders — LIVE-CHECKS.md §142
  * (SR3 pp.182-183, MitS p.79).
  */
 import { test, expect } from './fixtures.mjs';

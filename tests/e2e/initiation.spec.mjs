@@ -1,4 +1,4 @@
-/** Initiation, geasa and metamagic from the player's own Magic tab — TESTING.md §132 (MitS pp.30-34, 57-61). */
+/** Initiation, geasa and metamagic from the player's own Magic tab — LIVE-CHECKS.md §132 (MitS pp.30-34, 57-61). */
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, SYSTEM, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 

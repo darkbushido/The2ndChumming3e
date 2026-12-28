@@ -1,5 +1,5 @@
 /**
- * A magician adept: Magical Power is the Magic of Sorcery and Conjuring — TESTING.md §155 (TODO 397, MitS pp.22, 24) —
+ * A magician adept: Magical Power is the Magic of Sorcery and Conjuring — LIVE-CHECKS.md §155 (TODO 397, MitS pp.22, 24) —
  * and Focused Concentration's sustaining limit (§206, SRComp p.28).
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * Foci in Spell Defense, shielding, Dispelling, banishing and Centering; focus addiction; the secret cast — TESTING.md §162, §156
+ * Foci in Spell Defense, shielding, Dispelling, banishing and Centering; focus addiction; the secret cast — LIVE-CHECKS.md §162, §156
  * (TODO 419, 369). SR3 p.190, MitS pp.44-46. Every focus is already bonded and active here: adding and bonding are in `foci.spec.mjs`.
  */
 import { test, expect } from './fixtures.mjs';

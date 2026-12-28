@@ -1,5 +1,5 @@
 /**
- * Cancel means cancel — every window of every common flow, one after another (TESTING.md §238). Until 2026-12-24 Cancel in Select Target
+ * Cancel means cancel — every window of every common flow, one after another (LIVE-CHECKS.md §238). Until 2026-12-24 Cancel in Select Target
  * attacked the first person listed, and no play had ever pressed it. For each flow: cancel the first window, then the second, and so on; after
  * each, no actor may have changed, nothing may be in chat, on the map or on the turn order, and no window may be left open. ✕ and Cancel alternate.
  */
@@ -52,7 +52,7 @@ test.describe('Cancel means cancel', () => {
       tokens: s.tokens.filter(t => t.name.startsWith('__TEST')).map(t => [t.name, t.x, t.y, strip(t.delta?.toObject?.() ?? {})]), chat: game.messages.size, map: [s.regions.size, s.drawings.size, s.tiles.size, s.lights.size], fights: game.combats.size }; });
   /** Answer (or cancel) the newest unanswered dialog on this client. Returns its title, or null. */
   const answer = (page, how, foe) => page.evaluate(({ how, foe }) => {
-    const d = [...foundry.applications.instances.values()].filter(a => a instanceof foundry.applications.api.DialogV2 && a.rendered && a.element?.isConnected && !a.__walked).at(-1);
+    const d = [...foundry.applications.instances.values()].filter(a => a instanceof foundry.applications.api.DialogV2 && a.rendered && a.element?.isConnected && !a.__walked && !/Declare Response/.test(a.title)).at(-1);   // the foe's answer comes after the throw is made: nothing left to cancel
     if (!d) return null;
     d.__walked = true; const el = d.element, title = d.title;
     if (how === 'close') { d.close(); return title; }

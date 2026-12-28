@@ -1,5 +1,5 @@
 /**
- * What 0.10.0 adds at the table, seen in a live world — TESTING.md §§243, 244, 258, 259, 260, 262.
+ * What 0.10.0 adds at the table, seen in a live world — LIVE-CHECKS.md §§243, 244, 258, 259, 260, 262.
  * Surprise (SR3 p.109), typed dice, the import's creation check, blasts on Impact (p.119), astral damage (p.176), patches and first aid (pp.82, 129, 305).
  */
 import { readFileSync } from 'node:fs';

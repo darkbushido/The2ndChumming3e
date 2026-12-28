@@ -1,5 +1,5 @@
 /**
- * A blast against a vehicle, a blast past a fallen wall, and the sling — TESTING.md §151, §152 (TODO 363, 364, 411, 412).
+ * A blast against a vehicle, a blast past a fallen wall, and the sling — LIVE-CHECKS.md §151, §152 (TODO 363, 364, 411, 412).
  * CC p.13, SR3 pp.119, 149-150. Blasts go in at the roll (`rollPool`) with a known centre; the sling is fired from its item.
  */
 import { test, expect } from './fixtures.mjs';

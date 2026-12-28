@@ -54,7 +54,7 @@ export const SR3EModdedBuy = {
       if (!doc) { ui.notifications.warn('That could not be found.'); return false; }
       if (!ModdedBuy.kindOf(doc)) ui.notifications.warn(`${doc.name} does not take mods — it is quoted on its own.`);
       state.host = doc.toObject();
-      state.hostUuid = doc.uuid;
+      state.hostUuid = uuid;   // the address it was found at — a pack document can come back with a null id, and its own uuid then leads nowhere
       state.mods = [];
       return true;
     };
@@ -63,7 +63,7 @@ export const SR3EModdedBuy = {
       if (!doc || doc.documentName !== 'Item') { ui.notifications.warn('Only an item can be a mod.'); return false; }
       const levels = ModRatings.levelsFor(doc, P.bookAllowed);
       const level = levels ? Math.min(...Object.keys(levels).map(Number)) : null;
-      state.mods.push({ data: doc.toObject(), ref: doc.uuid, level, levels });
+      state.mods.push({ data: doc.toObject(), ref: uuid, level, levels });
       return true;
     };
 
@@ -90,7 +90,7 @@ export const SR3EModdedBuy = {
       hostQ?.addEventListener('input', () => hitList(hostHits, hostQ.value.trim() ? GearSearch.search(hosts, hostQ.value) : [], 'sr-mb-host-hit'));
       modQ?.addEventListener('input', () => {
         const kind = ModdedBuy.kindOf(state.host);
-        hitList(modHits, modQ.value.trim() && kind ? GearSearch.search(gear, modQ.value, { limit: 60 }).filter(e => ModdedBuy.offerable(kind, e)).slice(0, 20) : [], 'sr-mb-mod-hit');
+        hitList(modHits, modQ.value.trim() && kind ? GearSearch.search(gear, modQ.value, { limit: 60 }).filter(e => ModdedBuy.listed(kind, e)).slice(0, 20) : [], 'sr-mb-mod-hit');
       });
       el.addEventListener('click', async ev => {
         const h = ev.target.closest?.('.sr-mb-host-hit'), m = ev.target.closest?.('.sr-mb-mod-hit'), x = ev.target.closest?.('.sr-mb-x');
@@ -140,6 +140,7 @@ export const SR3EModdedBuy = {
     const line = ModdedBuy.cartLine(q, { hostUuid: state.hostUuid, legality: Legality.of(state.host) || '' });
     if (result === 'buy') return game.sr3e.SR3EPurchase.open(actor, null, { lines: [line] });
     const made = await SR3EModdedBuy.materialise(actor, line);
+    if (!made.item && !made.vehicle) return;   // `materialise` has said why; nothing was added
     if (made.item) await actor.createEmbeddedDocuments('Item', [made.item]);
     ui.notifications.info(`${line.name} added to ${actor.name} without paying.`);
   },

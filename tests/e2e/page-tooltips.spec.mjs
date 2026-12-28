@@ -1,4 +1,4 @@
-/** TODO 438 — the book and page in the sheets' tooltips, on rendered sheets (TESTING.md §245). */
+/** TODO 438 — the book and page in the sheets' tooltips, on rendered sheets (LIVE-CHECKS.md §245). */
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors, closeDialogs } from './foundry.mjs';
 

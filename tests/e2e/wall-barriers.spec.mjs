@@ -1,5 +1,5 @@
 /**
- * 🧱 Barrier Ratings on map walls — TESTING.md §196 (SR3 pp.116, 119, 124-125): the wall's own fields, the bulk tool, a blast that breaches a wall and the
+ * 🧱 Barrier Ratings on map walls — LIVE-CHECKS.md §196 (SR3 pp.116, 119, 124-125): the wall's own fields, the bulk tool, a blast that breaches a wall and the
  * hole put back, short walls, wall ends and doors, and the Barrier Damage tool reading the selected wall.
  */
 import { test, expect } from './fixtures.mjs';

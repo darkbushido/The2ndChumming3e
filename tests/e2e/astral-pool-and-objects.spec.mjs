@@ -1,5 +1,5 @@
 /**
- * The initiate's Astral Pool, and attacking a ward or a focus (TESTING.md §61, §173, §238): the sheet, astral Initiative, Assensing, a skill
+ * The initiate's Astral Pool, and attacking a ward or a focus (LIVE-CHECKS.md §61, §173, §238): the sheet, astral Initiative, Assensing, a skill
  * while perceiving, both kinds of Astral Combat pool, physical dice cancelled in astral combat and a contested roll; then the Opposed Test
  * against a ward and a focus, the reductions, the destruction test and the backlash. Player2 attacks, Player3 defends, the janitor is GM.
  * MitS p.58, SR3 pp.174-176.

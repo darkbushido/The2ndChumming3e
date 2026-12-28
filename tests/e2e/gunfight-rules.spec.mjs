@@ -1,5 +1,5 @@
 /**
- * Gunfight details — range bands and one thrown knife (TESTING.md §55), an explosive round's misfire (§57), the
+ * Gunfight details — range bands and one thrown knife (LIVE-CHECKS.md §55), an explosive round's misfire (§57), the
  * Roomsweeper's shotgun rules (§65), the integral Recoil Compensation box (§67) and Full Defense declaring once (§43).
  * SR3 pp.110-111, 115-119, 276-279.
  */

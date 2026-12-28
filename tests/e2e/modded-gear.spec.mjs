@@ -1,5 +1,5 @@
 /**
- * Mods on the real sheets and in the shot they change — TESTING.md §77, §77b-§77e (TODO 276, 277; SR3 pp.110, 277, 280; CC pp.51-54, 79) —
+ * Mods on the real sheets and in the shot they change — LIVE-CHECKS.md §77, §77b-§77e (TODO 276, 277; SR3 pp.110, 277, 280; CC pp.51-54, 79) —
  * and a vehicle's hardened armour against a single shot, a burst and full auto — §63 (SR3 pp.132, 149).
  */
 import { test, expect } from './fixtures.mjs';

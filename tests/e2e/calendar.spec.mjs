@@ -1,5 +1,5 @@
 /**
- * 📅 The world calendar (TODO 318) and 💴 upkeep (TODO 190) — TESTING.md §115.
+ * 📅 The world calendar (TODO 318) and 💴 upkeep (TODO 190) — LIVE-CHECKS.md §115.
  *
  *  · A new character carrying "DocWagon Gold" gets a yearly Upkeep row, paid until today + 1 year.
  *  · A stamped 📦 order counts its days left in the Orders window.

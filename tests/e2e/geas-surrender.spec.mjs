@@ -1,5 +1,5 @@
 /**
- * Giving up a geas for good — TESTING.md §155 (TODO 396, MitS pp.30, 33) — adept powers above Magic — §60 (SR3 p.168) —
+ * Giving up a geas for good — LIVE-CHECKS.md §155 (TODO 396, MitS pp.30, 33) — adept powers above Magic — §60 (SR3 p.168) —
  * and a magician adept's spirit rows in Spend Karma (§155). Pressed on the player's own sheet.
  */
 import { test, expect } from './fixtures.mjs';

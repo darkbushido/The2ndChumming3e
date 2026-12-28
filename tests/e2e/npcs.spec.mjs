@@ -1,6 +1,6 @@
 /**
  * NPCs from Mr. Johnson's Little Black Book — TODO 262 (Meet the contact), 270 (loaded guns), 272 (Metatype Shift),
- * 273 (Generic NPCs). TESTING.md: *Meet the contact*, *NPC loaded guns*, §74.
+ * 273 (Generic NPCs). LIVE-CHECKS.md: *Meet the contact*, *NPC loaded guns*, §74.
  *
  * The archetype is the SWAT Team Member (an ORK in the book, p.62, with guns): Body 6, Quickness 5, Strength 7,
  * Charisma 3, Intelligence 4, Willpower 5. Racial Modifications (SR3 p.56): ork +3 Body +2 Str −1 Cha −1 Int;

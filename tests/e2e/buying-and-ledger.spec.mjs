@@ -1,5 +1,5 @@
 /**
- * Buying through a contact, haggling and paying (TESTING.md §40, TODO 82), and the karma / nuyen ledger (TODO 79) · SR3 pp.272-273.
+ * Buying through a contact, haggling and paying (LIVE-CHECKS.md §40, TODO 82), and the karma / nuyen ledger (TODO 79) · SR3 pp.272-273.
  * Player2 is the buyer; the GM awards, and holds a card for somebody else's runner.
  */
 import { test, expect } from './fixtures.mjs';

@@ -1,5 +1,5 @@
 /**
- * The last steps of the magic live passes no other spec reaches — TESTING.md §§134, 148, 154, 156, 158: a token beyond a sense's range,
+ * The last steps of the magic live passes no other spec reaches — LIVE-CHECKS.md §§134, 148, 154, 156, 158: a token beyond a sense's range,
  * what the player hears when the GM cancels, Clairvoyance and Combat Sense, wards and Spell Defense, an area spell with no scene, a focus
  * bonded from Spend Karma and its own sheet, and a spell held by a bound elemental.
  */
