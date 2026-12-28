@@ -743,9 +743,10 @@ export class SR3ESpiritSummoning {
     } catch (err) {
       console.error('SR3E | dismissing a spirit failed:', err);
       ui.notifications.error(`Could not remove ${name} — is a GM connected?`);
-      return;
+      return false;
     }
     ui.notifications.info(`${name} has departed.`);
+    return true;
   }
 
   /** GM side of a summoning (`sr3e.spirit.summon`): the actor, who runs it, and its place in a running fight. */
@@ -763,14 +764,14 @@ export class SR3ESpiritSummoning {
 
   /** GM side of a dismissal (`sr3e.spirit.dismiss`): its combat rows, its tokens, then the actor. */
   static async _dismissAsGM(spiritActor) {
-    for (const combat of game.combats) {
-      const rows = combat.combatants.filter(c => c.actorId === spiritActor.id).map(c => c.id);
-      if (rows.length) await combat.deleteEmbeddedDocuments('Combatant', rows);
-    }
-    for (const scene of game.scenes) {
-      const tokens = scene.tokens.filter(t => t.actorId === spiritActor.id).map(t => t.id);
-      if (tokens.length) await scene.deleteEmbeddedDocuments('Token', tokens);
-    }
+    // A row or token someone else is deleting at this moment (a GM clearing the map) is refused as "does not exist"; the spirit
+    // still has to go, so that is noted and passed over.
+    const clear = async (parent, type, ids) => {
+      if (!ids.length) return;
+      try { await parent.deleteEmbeddedDocuments(type, ids); } catch (err) { console.warn(`SR3E | ${type} already gone while dismissing ${spiritActor.name}:`, err); }
+    };
+    for (const combat of game.combats) await clear(combat, 'Combatant', combat.combatants.filter(c => c.actorId === spiritActor.id).map(c => c.id));
+    for (const scene of game.scenes) await clear(scene, 'Token', scene.tokens.filter(t => t.actorId === spiritActor.id).map(t => t.id));
     await spiritActor.delete();
   }
 }

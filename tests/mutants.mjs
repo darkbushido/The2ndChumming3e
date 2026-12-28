@@ -12978,6 +12978,11 @@ module: '../scripts/data/armor-outfits.mjs', klass: 'ArmorOutfits', method: 'com
     impl: () => 125,
     was: "a bike's gyro-stabilization cost a flat 125 (R3R p.129: a quarter of the bike's price)",
   },
+  {
+    id: 'sunrise-names-a-spirit-that-stayed', suite: 'day-night',
+    was: 'The Sunrise / Sunset card said a spirit vanished when its dismissal had failed and it was still there (2026-12-28)',
+    source: { file: 'scripts/SR3EAstralDomains.js', to: 'if (await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit)) names.push(spirit.name);', from: 'await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit); names.push(spirit.name);' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

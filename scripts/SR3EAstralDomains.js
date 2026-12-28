@@ -241,14 +241,12 @@ export class SR3EAstralDomains {
   /** Remove these nature spirits (tokens and actors) and announce it. */
   static async departSpirits(list) {
     const names = [];
+    // The dismissal takes the tokens and combat rows too. Deleting the tokens here first raced it: Foundry was clearing the same
+    // combat rows, the dismissal failed on the missing row and the spirit stayed while the card said it left.
     for (const spirit of list) {
-      names.push(spirit.name);
-      for (const scene of game.scenes) {
-        const tokens = scene.tokens.filter(tk => tk.actorId === spirit.id).map(tk => tk.id);
-        if (tokens.length) await scene.deleteEmbeddedDocuments('Token', tokens);
-      }
-      await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit);
+      if (await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit)) names.push(spirit.name);
     }
+    if (!names.length) return;
     await ChatMessage.create({
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🌅 Sunrise / Sunset</div>`
         + `<div class="sr-roll-result">The nature spirits vanish (SR3 p.186): ${names.join(', ')}.</div></div>`,

@@ -249,7 +249,7 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
     // re-made out of range: the same unlinked actor, the same name, an empty delta like the original's.
     const moved = await gm.evaluate(async b => { const t = canvas.scene.tokens.find(x => x.name === b);
       window.__goonRegions = canvas.scene.regions.map(r => r.id);
-      const to = Math.max(canvas.dimensions.sceneX, t.x - 1200);
+      const to = t.x + 1600;   // to the right: the map's left edge is closer than the blast
       const data = t.toObject(); delete data._id; data.x = to;
       await t.delete();
       await canvas.scene.createEmbeddedDocuments('Token', [data]);

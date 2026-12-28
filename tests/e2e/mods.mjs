@@ -54,8 +54,9 @@ export async function giveItems(page, actorName, uuids) {
     const a = game.actors.getName(n);
     const data = [];
     for (const u of uuids) data.push((await fromUuid(u)).toObject());
-    const made = await a.createEmbeddedDocuments('Item', data);
-    return made.map(i => i.id);
+    // `createEmbeddedDocuments` does not promise its input order: match by name.
+    const left = [...await a.createEmbeddedDocuments('Item', data)];
+    return data.map(d => left.splice(Math.max(0, left.findIndex(i => i.name === d.name)), 1)[0].id);
   }, { n: actorName, uuids });
 }
 

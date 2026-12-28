@@ -159,7 +159,7 @@ test.describe('astral objects: the leftovers', () => {
     for (let i = 0; i < 100 && !(await sd.count()); i++) { if (await willing.isVisible()) await press(willing.getByRole('button', { name: /^cast$/i })).catch(() => {}); else if (await sp.isVisible()) await press(sp.getByRole('button', { name: /confirm/i })).catch(() => {}); await gm.waitForTimeout(250); }
     await expect(sd.last()).toContainText('Reflect (6 dice'); await press(sd.last());
     const dice = titled(p3, /Spell Defense$/i); await dice.waitFor(); await press(dice.getByRole('button', { name: /^roll$/i }));
-    await expect.poll(pool).toBe(0); await expect(p3.locator(CHAT_LOG)).toContainText(/reflecting hits/);
+    await expect.poll(pool).toBe(0); await expect(p3.locator(CHAT_LOG)).toContainText(/reflecting hits?/);
     expect(await titled(p3, /Focus dice/i).count()).toBe(0);
     expect(await gm.evaluate(n => game.actors.getName(n).items.filter(i => (i.system.focusSpent ?? 0) > 0).length, KEEPER)).toBe(0);
   });

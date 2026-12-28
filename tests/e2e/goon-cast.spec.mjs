@@ -28,10 +28,10 @@ test.describe('a cast at two copies of one goon', () => {
     regions = await gm.evaluate(() => game.scenes.active.regions.map(r => r.id));
     const at = (magic, more = {}) => ({ attributes: { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: magic } }, magicType: 'Full Magician', magicTradition: 'Hermetic', ...more });
     const sorcery = { name: 'Sorcery', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower' } };
-    created.push((await createTestActor(gm, { name: MAGE, ownerUserName: 'Player2', x: 700, y: 1700, system: at(6), items: [sorcery,
+    created.push((await createTestActor(gm, { name: MAGE, ownerUserName: 'Player2', x: 2900, y: 1700, system: at(6), items: [sorcery,
       { name: 'Stunball', type: 'spell', system: { category: 'Combat', type: 'Mana', target: 'W', drain: '(DL+1)', range: 'LOS (A)', duration: 'Instant', force: 3 } },
       { name: 'Detect Life', type: 'spell', system: { category: 'Detection', type: 'Mana', target: 'DT', drain: '(F/2)M', range: 'T (A)', duration: 'Sustained', force: 4 } }] })).id);
-    created.push((await createTestActor(gm, { name: WARDEN, type: 'npc', x: 700, y: 1900, system: at(6, { initiateGrade: 2, metamagic: [{ key: 'shielding', grade: 2, via: 'initiation', area: '' }] }), items: [sorcery] })).id);
+    created.push((await createTestActor(gm, { name: WARDEN, type: 'npc', x: 2900, y: 1900, system: at(6, { initiateGrade: 2, metamagic: [{ key: 'shielding', grade: 2, via: 'initiation', area: '' }] }), items: [sorcery] })).id);
     const g = (await createTestActor(gm, { name: GOON, type: 'npc', withToken: false, system: { attributes: { body: { base: 3 }, quickness: { base: 3 }, strength: { base: 3 }, charisma: { base: 3 }, intelligence: { base: 3 }, willpower: { base: 3 } } } })).id;
     created.push(g);
     await gm.evaluate(async ({ g, A, B }) => {

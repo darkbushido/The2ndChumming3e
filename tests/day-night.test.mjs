@@ -2,6 +2,7 @@
  * The calendar drives astral projection and sunrise/sunset · SR3 p.173, p.186. TODO 387.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { DayNight } from '../scripts/data/day-night.mjs';
 import { AstralProjection } from '../scripts/data/astral-projection.mjs';
 import { HOUR, DAY } from '../scripts/data/calendar.mjs';
@@ -48,7 +49,7 @@ export async function run(t) {
   t.is('a short advance adds nothing', A({ hours: 0, since: null, now: 0, advance: 59 * 60 }), 0);
 
   /* ── Wiring (source checks) ─────────────────────────────────────────────────── */
-  const ui = read('scripts/SR3EAstralDomains.js');
+  const ui = readSource('scripts/SR3EAstralDomains.js');
   const cal = read('scripts/SR3ECalendar.js');
   const main = read('scripts/sr3e.js');
   const models = read('scripts/data/ActorDataModels.js');
@@ -61,4 +62,9 @@ export async function run(t) {
   t.ok('the offer ends in a Confirm / Leave dialog', /Leave as it is/.test(ui) && /pick\.hours/.test(ui));
   t.ok('the Essence Attribute is still never written', !/system\.attributes\.essence/.test(ui));
   t.ok('the 🌅 tool shares the departure code', /departSpirits\(spirits\.filter/.test(ui));
+  // Seen live on 14.371 (2026-12-28): the tokens were deleted before the dismissal, which then failed on the combat row Foundry
+  // was clearing, and the card named a spirit that had stayed.
+  const depart = ui.slice(ui.indexOf('static async departSpirits'), ui.indexOf('static async departSpirits') + 900);
+  t.ok('departing leaves the tokens to the dismissal', !/deleteEmbeddedDocuments/.test(depart));
+  t.ok('the card names only the spirits that left', /if \(await game\.sr3e\.SR3ESpiritSummoning\.dismissSpirit\(spirit\)\) names\.push/.test(depart));
 }

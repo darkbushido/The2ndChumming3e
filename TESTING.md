@@ -5853,7 +5853,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 5. The compendium has the **Aeroquip Redball Express** and the **Saeder-Krupp D.J. Locker**, and the Steel Lynx reads R3 p.175.
 
 ## 264. 💴 Prices by formula, outfits that add up, and corrected gear (SR3 pp.284, 298, 302-303; CC pp.33-53; data model: **full Foundry restart**; the packs need `npm run packs:install` with Foundry closed)
-*Not seen live yet.*
+*Steps 1-7 seen live on 14.371, 2026-12-28 (`tests/e2e/gear-prices.spec.mjs`), but for Safe Target System, the load total following a raised Body, and the two-jacket warning. Step 8 waits for the 0.10.0 world update.*
 
 1. Drop **Memory (Varies)** on a character and open it: a *Memory (Mp)* box sits above Cost. Type 300: Cost becomes 45,000 and Essence 1. Set the grade to Alpha, type 150: the price is Alpha's, once. Type over Cost by hand: it stays.
 2. 🛒 Buy gear, search **Builtin Device**: the box asks for the device's normal price; 1,500 makes the base cost 6,000. Add it to the cart, pay, receive: the item costs 6,000. Pick another item: the box goes away.
