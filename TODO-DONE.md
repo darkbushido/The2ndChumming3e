@@ -11909,7 +11909,7 @@ GM-only offers on a called shot naming a weapon and on a blast; nothing applied.
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
 
-**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §156. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §157. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §158. Leftovers: [#419](#419)–[#422](TODO.md#422).
+**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §156. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §157. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §158. Leftovers: [#419](#419)–[#422](#422).
 
 ## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
 
@@ -11920,7 +11920,7 @@ Several spells in one action (+2 Drain each); Spell Defense subjects and range (
 subjects, range and plane (p.183), warned rather than refused, successes off the protected targets only (maintainer's
 rulings); the Drain button on the counterspelled path now carries sustaining, Drain Spell Pool and the new modifier.
 **Detection spells rolled by the GM (p.182) are left to [#230](#230)**, which builds them.
-Left over: [#385](TODO.md#385) (live pass), [#386](#386).
+Left over: [#385](#385) (live pass), [#386](#386).
 
 ## 371. ✅ Astral projection and nature-spirit domains — remainder of [#176](#176) (provisional number) — 36837cd3
 
@@ -11955,7 +11955,7 @@ and grade matching per M&M p.45 (replacing the 2026-10-27 limb warning). Belt an
 book adjusts only Concealability and Availability, both already built. Not yet tried in Foundry (TESTING §138). Credstick
 limits: [#391](#391).
 
-## 375. ✅ Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](#49) — **filed 2026-12-09** (04a7252b; live pass in [#398](TODO.md#398))
+## 375. ✅ Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](#49) — **filed 2026-12-09** (04a7252b; live pass in [#398](#398))
 
 TODO 49 built the core rules (SR3 p.106, p.107, p.112, p.121). Left, all from CC and the maintainer's call on each:
 - **Ambidexterity Edge** (CC pp.96-97, 2-8 points): every 2 points cut the second-firearm penalty by 1; at 6-8 no Off-Hand skill.
@@ -12059,6 +12059,13 @@ Force × Magic × 10 m — and Drain Level +1 again lets the subject be in line 
 
 Every resisted spell that is not Elemental stages `damageBase` from the net successes, so a Control or Illusion
 spell ends in a wound button. Detection spells are fixed (they read the Results table); the others are not.
+
+## 385. TODO 370's live pass — Foundry was not used when it was built (provisional number) — **filed 2026-12-12** ✅ a14667c6
+
+**Group:** 🧪 Live checks · **Systems:** magic
+
+Unit tests, source checks and mutants are green. Walk TESTING §134 (needs a full Foundry restart: `spellDefenseSubjects`).
+After 230 merges, check a detection spell inside 🔮 Cast several still pays the +2 Drain.
 
 ## 386. Spell Defense: vehicles and astral barriers — remainder of [#370](#370) (provisional number) ✅ **8f22ea1e**
 
@@ -12183,6 +12190,13 @@ on pp.22 and 24. `attr.magic.skillValue` feeds `SR3EActor.skillMagic` (Spell Poo
 spell defence); a lost point comes off Magical Power first and at 0 it is removed and `magicalPowerLost` set; a broken geas on
 it bars the skills (said on the roll, never refused). The power focus is a typed number on the Magic tab — see #418.
 
+## 398. TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number) — **filed 2026-12-14** ✅ a14667c6
+
+**Group:** 🧪 Live checks · **Systems:** ranged, melee
+
+Unit tests, source checks and mutants are green; the branch was not live in Foundry. After the merge: a full restart and
+`packs:install` (new actor field `ambidexterity`, four Off-Hand skills), then walk TESTING §143.
+
 ## 399. ✅ The thesis ordeal's formula test — remainder of 381 (provisional number) — **filed 2026-12-13** — **DONE 2026-12-15** (`390114c2`)
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
@@ -12212,6 +12226,13 @@ modifiers (shaman) and an elemental's **Aid Study** (mage, +Force dice for one s
 and Karma Pool works on any test (p.246); the roll offers none of them — only the Instruction dice field.
 
 **Built** (`spell-learning.mjs`, `data/totem-spell-dice.mjs`; TESTING §168): totem dice, Aid Study with its category check, Karma Pool. The §145 live walk stays a live-check line at the top of §168.
+
+## 402. TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](#383), [#384](#384) ✅ a14667c6
+
+**Group:** 🧪 Live checks · **Systems:** magic
+
+Unit tests, source checks and mutants only. Walk the TESTING.md step *Extended Sense and non-damaging spell results*
+(needs a full Foundry restart: `extendedSense`, `senseLOS`).
 
 ## 403. ✅ Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number) — 9dd7b1cf
 
@@ -12273,6 +12294,12 @@ Damage Level down one, Power halved, no effect at or under Armor, **and** the ve
 ward targeted by a spell today gets the ordinary Resist card on an attribute it does not have. A focus cannot be targeted at all, so
 its bonder cannot defend it either; circles and lodges are not modelled as barriers (MitS p.83 warnings read wards only).
 
+## 409. TODO 386's live pass — Foundry was not used when it was built (provisional number) — **filed 2026-12-14** ✅ a14667c6
+
+**Group:** 🧪 Live checks · **Systems:** magic, vehicles
+
+Unit tests, source checks and mutants are green. Walk TESTING §148.
+
 ## 411. The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number) — **found in TODO 363** ✅ `4695bdfa`
 
 **Group:** 📕 Rules not implemented · **Systems:** ranged, gear
@@ -12317,6 +12344,12 @@ TESTING §186, mutants `sling-*`. The Sling Shot keeps the shuriken bands.
 damage as (STR Min + 2)L Stun and cost as 5¥ × STR Min, and `0032` is the real Strength 2 sling (4L, 10¥). `rawdata`
 calls it "for 1 STR" but carries "1+" for every sling. The sling's range uses the thrower's Strength, so only the
 listed minimum is wrong. A pack fix needs a world migration too.
+
+## 415. Live pass for spells on vehicles — Foundry was not used when they were built (provisional number) — **from TODO 238, 406, 407** ✅ a14667c6
+
+**Group:** 🧪 Live checks · **Systems:** magic, vehicles
+
+Unit tests, source checks and mutants only. Walk TESTING §154.
 
 ## 416. ✅ Fling and Clout against a vehicle are reduced (`8a503477`) (provisional number) — **found in TODO 407**
 
@@ -12368,6 +12401,12 @@ The Sorcery Test's own **Spell Resistance and Spell Effect** are stated on the c
 **Built (2026-12-15):** the ritual's hours and an interrupted ritual; calling, stand-by and the 24-hour service; the radius, measured and offered; uncontrolled elementals; Aid Sorcery's vanish and recall; a bound spirit's daily Force loss; nature-spirit services; Remote Service's end; the Charisma limit; commanding. `scripts/data/conjuring-calls.mjs`, TESTING §167. **Open ruling:** whether an interrupted ritual's materials are spent — the book is silent; the card leaves it to the GM.
 
 A summoned spirit is created at once, as before. Not modelled (SR3 pp.186-188): the **hours of the conjuring ritual** and an interrupted one failing; **calling a bound elemental** (an Exclusive Complex Action) and sending it on **stand-by**; **one extra service per 24 hours present** (`Conjuring.idleServices` exists, nothing counts the hours); the **radius** a called elemental must stay within; an elemental **uncontrolled** when its master dies or the Drain knocks them out (the Force (6) Test); **Aid Sorcery's vanish-and-recall** beyond the flag reaching 0; a **bound sustaining spirit's** daily loss of Force; a nature spirit's services. Features, on a branch.
+
+## 422. Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) ✅ a14667c6
+
+**Group:** 🧪 Live checks · **Systems:** magic
+
+TESTING §156, §157 and §158 were written, not run: no Foundry client was used for TODO 369. Needs a **full Foundry restart** (gear and sustained-spell models gained fields). Walk the three sections with a mage, a second and third caster and a target NPC; the ritual needs three clients (leader and two members).
 
 ## 423. ✅ A focus cannot be targeted by a spell, so its bonder cannot defend it (provisional number) — remainder of [#408](#408) — fff88361 — **filed 2026-12-15**
 
