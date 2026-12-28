@@ -4173,7 +4173,7 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Web designer (`npm run designer:serve`): on an SMG, a shotgun, a heavy pistol and a sporting rifle it is hidden; **Show the ones that
       don't fit** shows it dashed with "smaller than an assault rifle — no underbarrel grenade launcher"; it can still be added.
 - [ ] …on an assault rifle and an LMG it is listed normally, no reason.
-- [ ] Foundry: drop it on an SMG's mods — an amber warning with the same reason, and it **is** installed. On an AK-97: no warning.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Foundry: drop it on an SMG's mods — an amber warning with the same reason, and it **is** installed. On an AK-97: no warning.
 
 ## 97. 👻 Spirit icons (0.9.1 fix — summoned spirits pointed at `systems/sr3e/assets/spirits/…`, a broken image)
 - [x] *(live 2026-12-28, `tests/e2e/packs-and-spirits.spec.mjs`)* Summon an elemental and a nature spirit: the new actor's sheet and its token both show the spirit icon (orange flame / green leaf), no broken image.
@@ -4492,7 +4492,7 @@ Throwing Knives, Quickness 6, in a started combat.
 - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`, the reload and its ↺; the skill charge from code and the put-away 2026-12-23, `aim-knives-pain`)* Aim, then roll a skill in your phase (and separately: reload, put a weapon away): the aim is gone. The GM's ↺ of
       that action offers to put it back.
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
-- [ ] A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: each throw's knife spent from code)* ✋ the knives: 3 in hand. Shift-click ✋: 6. Throw until 0: the stack reads put away, and the next throw offers Ready.
 
 ## 126. 📎 Spare clips belong to one weapon (TODO 203 — SR3 p.281)
@@ -4520,10 +4520,10 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
 
 ## 128. 🔧 Barrel repair reference and smart gear that reaches the shooter (TODO 278, 18)
 **Prerequisites:** reload the client (no restart). A character with a smartgun pistol.
-- [ ] A gun marked for repair (fail a gas-vent removal): **✔ Repaired** pre-fills 50% of the gun's cost and shows a muted line
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* A gun marked for repair (fail a gas-vent removal): **✔ Repaired** pre-fills 50% of the gun's cost and shows a muted line
       "For reference: a Barrel Extension is 15 DP — 120¥ customised (CC p.74, p.80)". The card says "50% of the gun".
-- [ ] Put **Smart Goggles** in Storage and fire the smartgun: the GM window does NOT pre-tick smart goggles. Take them out: it does.
-- [ ] Install a **Smartlink** into a cyberarm (drop it on the arm's row) and fire: the smartlink row is pre-ticked.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Put **Smart Goggles** in Storage and fire the smartgun: the GM window does NOT pre-tick smart goggles. Take them out: it does.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Install a **Smartlink** into a cyberarm (drop it on the arm's row) and fire: the smartlink row is pre-ticked.
 
 ## 129. 🩹 Pain Resistance against pain — TODO 226 (branch `claude/todo-226-pain-resistance-4ed07d`) — needs a live pass
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: unwounded; only a character whose Magic type is Adept gets the box)* Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
@@ -4748,7 +4748,7 @@ Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a 
 ## 152. 🏹 The sling rolls Projectile Weapons; a fallen wall comes off before a vehicle halves (TODO 411, 412 — CC p.13, SR3 p.119; reload all clients, full restart for the pack)
 Setup: a character with Projectile Weapons and Throwing Weapons at different ratings, a Sling Shot added before this change and one dragged fresh from CC projectiles; a scene with a wall, a car and a PC or NPC behind it, and a thrower with grenades.
 - [ ] *(partly live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: a fresh one from the pack and a shuriken; still to see: a sling added before the change, the range bands)* Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
-- [ ] A character with no Projectile Weapons defaults on Strength.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* A character with no Projectile Weapons defaults on Strength.
 - [ ] Migration (GM): a sling already on a sheet reads "Roll it from the sheet (Projectile Weapons)" in its description after the reload; any text you added to it is kept.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the blast entered at the roll)* Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: Power 12 at the centre)* Press 🧱 the wall fell with a Barrier Rating of 4: the car's line reads "(P − 4) ÷ 2" (Power 10 → 3, a Level down); the character's reads "P − 4". Each resist button shows the same code.
@@ -5126,14 +5126,14 @@ Setup: a scene with the attacker's token and room to place a blast 30+ m away; a
 
 ## 187. 🔫 Damage to a weapon (TODO 367 — SR3 p.114, p.119, p.124-125, CC p.86; reload all clients; no restart)
 Setup: two NPCs with firearms (give one a melee weapon too), a PC with a pistol; the GM logged in; a scene with a grenade thrower.
-- [ ] A bow, a club, a whip and a staff start at **Barrier Rating 4** in the dialog (Average Material); a pistol and a sword at 6; typing over it works.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* A bow, a club, a whip and a staff start at **Barrier Rating 4** in the dialog (Average Material); a pistol and a sword at 6; typing over it works.
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; opened by its code, not from the 🧰 list)* 🧰 tools list **🔫 Weapon Damage**. Open it: pick an NPC, its pistol, *Called shot at the weapon (ranged)*, Power 5. The preview says **no effect** (Power 5 against 12). Power 6: rating 6 → 5. Power 24: out of action. Record: a card posts, the pistol shows a ⚠ chip, and its sheet shows the banner.
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; the "rolling it warns" part is not checked)* Hit it again for 6: the preview starts from 5 and ends at 4; at 3 or less the card says **out of action**, the weapon is flagged *needs repair* and rolling it warns (never refuses).
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; from the banner)* ✔ Repaired on the weapon's sheet (the banner, or the damaged chip): the dialog pre-fills **50% of the weapon's cost**; afterwards the chip and the banner are gone and the next preview starts at 6.
-- [ ] *(partly live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`: Power 0; a typed Power is not checked)* Choose *Dropped or knocked away* with Power 0: *no damage (CC p.86)*. Type a Power: it reads at the normal rating.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Choose *Dropped or knocked away* with Power 0: *no damage (CC p.86)*. Type a Power: it reads at the normal rating.
 - [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`: ranged, the player's disabled button, "tires" and Cancel; melee and the soak button in `shock-stun.spec.mjs`)* Fire a ranged attack at an NPC with **Called Shot → Specific sub-target**, component *their gun*: on a hit the card carries **🔫 GM: damage a weapon…** (the target's soak button stays). As a player the button is disabled. A component *tires* shows no such button. Do the same in melee.
-- [ ] Throw a grenade among two NPCs and a PC: the card has one **🔫 GM** button; its dialog lists each character caught with the Power that reached them, and filling Power follows the pick. Cancel hands the button back.
-- [ ] Roll the called shot with a 6 at TN 7+ and 💥: the offer is still on the final card.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Throw a grenade among two NPCs and a PC: the card has one **🔫 GM** button; its dialog lists each character caught with the Power that reached them, and filling Power follows the pick. Cancel hands the button back.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Roll the called shot with a 6 at TN 7+ and 💥: the offer is still on the final card.
 
 ## 188. 💻 Orthodox cybercombat, the icon rules (TODO 403 — SR3 pp.226-227; **full Foundry restart**: the IC data model gained `orthodoxMatrixCM`; reload all clients; world set to *Orthodox*)
 Setup: an Orthodox host (Orange, Security Value 6), a decker with a deck and Attack-S 6, Armor 3, logged on to it; a deployed white or gray IC (a Killer, Rating 5); the GM and the decker's player.
@@ -5172,11 +5172,11 @@ Open a vehicle with an **MMG or HMG** vehicle weapon (FA) and a **Small Turret**
 
 ## 191. 🚙 Side-firing fixed mounts (TODO 308 — SR3 p.307, R3R p.136; reload all clients, no restart)
 On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a picker: fires forward / rear / side. Turrets and pintles show none.
-- [ ] Set it to **side** and link an MMG to it. Fire a burst: a card posts saying the recoil is added to Handling, with a **🚗 Driving Test vs Handling N** button and a **💥 Crash Test** button. Nothing was rolled for you.
-- [ ] Click **Driving Test**: the dialog's Handling and Final TN include the recoil (and keep it if you flip On road / Off-road). Only the driver (or the GM) can click it; another owner sees it disabled. Fail the test (0 successes): the card offers the 💥 Crash Test; pass it: none.
-- [ ] The **Crash Test** button on the side card also opens the Crash dialog for the vehicle's owner.
-- [ ] Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
-- [ ] Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Set it to **side** and link an MMG to it. Fire a burst: a card posts saying the recoil is added to Handling, with a **🚗 Driving Test vs Handling N** button and a **💥 Crash Test** button. Nothing was rolled for you.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Click **Driving Test**: the dialog's Handling and Final TN include the recoil (and keep it if you flip On road / Off-road). Only the driver (or the GM) can click it; another owner sees it disabled. Fail the test (0 successes): the card offers the 💥 Crash Test; pass it: none.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* The **Crash Test** button on the side card also opens the Crash dialog for the vehicle's owner.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.
 
 ## 192. 🦠 Orthodox IC that does not fight like killer IC (TODO 404 — SR3 pp.227-231, Matrix pp.104-109; **full Foundry restart**: the IC data model gained `orthodoxIcAttribute`; reload all clients; world set to *Orthodox*)
 Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a deck (MPCP 6, Bod 6, Evasion 6, Masking 5, Hardening 2) and a Computer skill, and one deployed IC of each type below, linked to the host.
@@ -5202,7 +5202,7 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 ## 194. 🍀 The Karma award table, extended actions and the Open Test re-roll (TODO 232 — SR3 p.242-248; **full Foundry restart**: characters gained `system.karmaPoolCommitments`; reload all clients)
 - [x] *(live 2026-12-24, `tests/e2e/edges-tab.spec.mjs`)* **Award Karma…** (Bio → Resources): the dialog has team boxes (survival, success, danger — empty, the book prints no amounts), a dropdown per individual award, and "anything more". Tick Excellent roleplaying (+2) and Guts (+1) with team 1/1/1: the Karma number reads 6. Type over it: your number stays until you change a box again. Over 10 shows an amber "amazing run" line, over 12 "highly unlikely". Award it and the Total Karma / Good Karma / Pool split is as before.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **🎖 Session Rewards**: the team boxes fill the share box; each character has an "Individual awards" fold with its own total and a **Did not survive** tick (no team share). The card lists each character's amount and what earned it.
-- [ ] **Spend Karma…** says Good Karma is spent between adventures and points at the Training button.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* **Spend Karma…** says Good Karma is spent between adventures and points at the Training button.
 - [x] *(live 2026-12-24, `tests/e2e/karma-edges.spec.mjs`; the single refresh, not Refresh Karma Pools for everyone)* Sheet, Karma Pool block: **⏳ Extended action…** commits points (they count as spent) and lists the action with **✔ Done**. The GM's 🍀 Refresh (and Refresh Karma Pools) then asks first, naming the action; Done lifts the hold.
 - [x] *(live 2026-12-24, `tests/e2e/karma-edges.spec.mjs`)* **🎲 Open Test** (below Success Test): roll N dice; the card shows each die (6s already rolled again) and the highest. **🍀 Re-roll with Karma Pool** with 1 die spends 1, with 2 spends 3, with 3 spends 6; it re-rolls the lowest dice and posts a new card. A different player sees the button disabled.
 - [ ] The same 🍀 button is on the **adept Centering Open Test** card (Initiation window → 🎲 Open Test…) and on the finished **Chase Scene Driver Points** card (not on a card still waiting on 💥 explosions). Re-rolling 2 dice costs 3 on each; the Centering re-roll keeps its "skill dice + Centering" line; a Driver Points re-roll updates the Driver Points shown in the chase window. With the Chase Scene window closed on that client, the Driver Points button warns and spends nothing.
@@ -5211,9 +5211,9 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 Setup: a character with three contacts saved before this build, with Loyalty 1, 2 and 5 (Connection anything), and one bare contact with no stats.
 - [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the dots, the hover and no old columns; not a migrated contact)* After the migration, the Contacts tab shows a **Level** column of 1, 2 and 3 dots (Loyalty 5 held to 3) — no Loyalty or Connection column. Hovering the dots reads the level's bonus dice and opposed test.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Open a contact: **Level (1-3)** plus Charisma / Intelligence / Etiquette fields. Level 3 shows an amber "never start at Level 3" note; 1 and 2 show none. Setting Level 4 is refused by the field (max 3).
-- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the card for Level 2; not Levels 1 and 3)* 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
-- [ ] 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
+- [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the 🛒 list; left: the print and record sheets)* 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
 - [ ] Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).
 
 ## 196. 🧱 Barrier Ratings on map walls and holes a blast opens (TODO 209 — SR3 p.116, p.119, p.124-125; reload all clients, no restart; GM and one player; a scene with a few walls)
@@ -5263,11 +5263,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Web designer → Weapon → 🛠 Design from a frame.** Pick Shotgun; tick Ammo Loading (Clip), Firing Mode (SA/BF), Heavy Barrel, Increased Power level 2, Selectable Clip, Metahuman Design: the chips read Design Points **475**, FCU left **0.25 of 2.5**. Tick Improved Ammo Capacity 10, Foregrip, Shock/Hip Pads: **585 DP, 2,925¥, RC 3** (CC p.78's Thunderer). Tick Full-Auto: a warning that it cannot be built into a design.
 - [ ] Copy the link, open it in a fresh tab: the same frame page and totals. **📥 Import design** in Foundry: the preview shows the gun, 2,925¥ and the built-in mods; Import onto a character puts a firearm there with its mods inside (marked *integral*) and RC 3.
 - [ ] That gun's sheet: **Base FCU** field and "FCU n used · n left of 2.5" under Installed mods; with nothing over, no warning.
-- [ ] A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
-- [ ] Drop a **Voice Activation** (no price on the item) on a gun: a note "50 DP × 8 = 400¥", the price is on the mod, and a dialog offers the install test: gunsmith, Electronics B/R dice, TN 6, 24 h, contact rate. **Not now** closes it with nothing changed; **Roll** posts the card with time = base ÷ successes. A mod with two skills (Safe Target System) rolls twice, one after the other.
-- [ ] A **listed** accessory (Laser Sight from the gear pack) installs at its own price with no install dialog; an **internal smartgun** is priced from the gun as before.
+- [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the frame, the vents' warning and install; left: the 🔧 tooltip, a Carbine)* A stock SMG (Base FCU blank): the sheet reads 1.5 from the SMG frame ("from the Submachine Gun frame"). Drop a **Gas Vent III** on it, then a **Gas Vent IV**: a warning that the IV needs 1 FCU and 0.75 is used of 1.5 — the IV still installs. The actor-sheet 🔧 tooltip shows the FCU line, in amber/"⚠ over" when over. A Carbine (no frame twin) says to type its Base FCU.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Drop a **Voice Activation** (no price on the item) on a gun: a note "50 DP × 8 = 400¥", the price is on the mod, and a dialog offers the install test: gunsmith, Electronics B/R dice, TN 6, 24 h, contact rate. **Not now** closes it with nothing changed; **Roll** posts the card with time = base ÷ successes. A mod with two skills (Safe Target System) rolls twice, one after the other.
+- [ ] *(partly live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`: the Laser Sight opens no dialog; left: an internal smartgun's price)* A **listed** accessory (Laser Sight from the gear pack) installs at its own price with no install dialog; an **internal smartgun** is priced from the gun as before.
 - [ ] Take a gas vent off (⏏): the removal dialog still offers TN 5, 24 h (now read from the gunsmithing table).
-- [ ] Sawed-off barrel on a shotgun: the warning about +1 to target numbers when installed with a kit.
+- [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* Sawed-off barrel on a shotgun: the warning about +1 to target numbers when installed with a kit.
 
 
 ## 200. 🗺 Circle and lodge tiles for summoning and ritual (TODO 311 — SR3 pp.166-167, p.172, p.186; MitS p.34; JS/CSS hot-reload, art is `styles/magic-places/*.svg`; reload all clients so the new GM verb `sr3e.tile.place` is loaded)

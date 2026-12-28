@@ -9,6 +9,7 @@
  * caller hands it both.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 const { guessGearModifiers, sumModifiers, exclusiveGear, SMART_ROWS } = await import('../scripts/SR3ECombatModifiers.js');
 const { WeaponAccessories } = await import('../scripts/data/weapon-accessories.mjs');
@@ -21,6 +22,8 @@ export async function run(t) {
   const smartGun = { type: 'firearm', name: 'Smart pistol', system: { category: 'HPist', smartgun: true } };
   const stored = { type: 'gear', name: 'Smart Goggles', flags: { The2ndChumming3e: { stored: true } } };
   t.is('smart goggles in Storage give no −1 (TODO 18)', guessGearModifiers({ items: [stored] }, smartGun).smartGoggles, false);
+  t.ok('…and the name test takes shades', /goggle\|shades\|glasses/.test(readSource('scripts/SR3ECombatModifiers.js')));
+  t.is('Smart Shades are smart goggles (SR3 p.281)', guessGearModifiers({ items: [{ type: 'gear', name: 'Smart Shades I (Cost 6000¥) (Weapon)' }] }, smartGun).smartGoggles, true);
   t.is('…carried, they do', guessGearModifiers({ items: [{ type: 'gear', name: 'Smart Goggles' }] }, smartGun).smartGoggles, true);
   const arm = { type: 'cyberware', id: 'arm', name: 'Cyberarm', system: { installed: [{ _id: 'sl', type: 'cyberware', name: 'Smartlink' }] } };
   t.is('a smartlink built into a cyberarm counts (TODO 18)', guessGearModifiers({ items: [arm] }, smartGun).smartlink, true);

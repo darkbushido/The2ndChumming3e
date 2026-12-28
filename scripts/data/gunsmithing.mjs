@@ -444,6 +444,16 @@ export const Gunsmithing = {
   },
 
   /**
+   * `modOfName` for a mod's data. A gas vent whose name carries no level has it in its Rating — the shipped one is
+   * "Gas Vent (Weapon)", Rating 2-4 — and the level sets its FCU, price and parts (CC p.81).
+   */
+  modOf(mod) {
+    const ref = Gunsmithing.modOfName(mod?.name);
+    const level = { 2: 'II', 3: 'III', 4: 'IV' }[Number(mod?.system?.rating)];
+    return ref?.key === 'gasVent' && level && !/gas vent\s*(?:iv|iii|ii|[2-4])\b/i.test(mod.name) ? { ...ref, choice: level } : ref;
+  },
+
+  /**
    * The gun's FCU bookkeeping: `{ base, used, left, rows, source, unknown }`. `base` is the gun's own `system.fcu` when set,
    * else its category's frame (CC p.75) — null when neither (the sheet then asks for it). Each installed mod is read by name
    * (`modOfName`) or by `flags.The2ndChumming3e.gunsmith`; a "(r)" mod counts only when `flags…gunsmith.permanent` (built in
@@ -458,7 +468,7 @@ export const Gunsmithing = {
     for (const m of gun?.system?.installed ?? []) {
       if (m?.flags?.The2ndChumming3e?.integral === true) continue;
       const tag = m?.flags?.The2ndChumming3e?.gunsmith;
-      const ref = tag?.key ? { key: tag.key, choice: tag.choice } : Gunsmithing.modOfName(m?.name);
+      const ref = tag?.key ? { key: tag.key, choice: tag.choice } : Gunsmithing.modOf(m);
       if (!ref) { unknown.push(m?.name ?? '?'); continue; }
       const fcu = Gunsmithing.fcuOf(ref, { permanent: tag?.permanent === true });
       used -= Math.min(0, fcu);
@@ -470,7 +480,7 @@ export const Gunsmithing = {
 
   /** Warnings for installing `mod` (item data) into `gun` — FCU left, the frame's mounts and lists; never a refusal. */
   installWarnings(gun, mod) {
-    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOfName(mod?.name);
+    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOf(mod);
     if (!ref) return [];
     const def = MODIFICATIONS[ref.key];
     const out = [];
@@ -493,7 +503,7 @@ export const Gunsmithing = {
    */
   unlistedPrice(gun, mod) {
     if (num(mod?.system?.cost) > 0) return null;
-    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOfName(mod?.name);
+    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOf(mod);
     if (!ref) return null;
     const frameKey = Gunsmithing.frameOfCategory(gun?.system?.category) ?? 'smg';
     const dp = Gunsmithing.dpOf(ref, { choice: ref.choice, frame: frameKey, rounds: ref.rounds });
@@ -506,7 +516,7 @@ export const Gunsmithing = {
    * two skills listed means two tests (CC p.80) — both are returned.
    */
   installTest(mod, weaponSkill = '') {
-    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOfName(mod?.name);
+    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOf(mod);
     const def = ref && MODIFICATIONS[ref.key];
     if (!def) return null;
     return { key: ref.key, name: def.name, skills: def.skills.map(k => (k === 'Weapon B/R' ? (weaponSkill || 'Weapon B/R') : `${k} B/R`.replace(' B/R B/R', ' B/R'))),

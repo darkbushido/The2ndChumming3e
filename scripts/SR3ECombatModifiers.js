@@ -497,7 +497,8 @@ export function guessGearModifiers(actor, weapon) {
   // ⚠ Not the Personalized Smartlink Safety: an accessory to a smartlink, not one (M&M p.32).
   const hasSmartlink = hasItem(/^(?!.*safety).*smart\s*(gun\s*)?link/);
   // Goggles/glasses are gear rather than cyber; same pair requirement.
-  const hasGoggles   = hasItem(/smart\s*(goggle|glasses|display)/);
+  // Smart shades are the same goggles rigged as mirrored sunglasses (SR3 p.281).
+  const hasGoggles   = hasItem(/smart\s*(goggle|shades|glasses|display)/);
 
   // A gun in each hand (p.112, TODO 49): this one is pistol/SMG class and another of that class is
   // ready in the other hand. It "negates any target number reductions from smartlinks, smart goggles

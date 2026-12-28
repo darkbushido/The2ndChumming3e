@@ -71,6 +71,7 @@ test.describe('grenades, prone and a dodging rigger (TODO 373)', () => {
         await page.waitForTimeout(1500);
       }
       await d.waitFor({ state: 'visible', timeout: 20_000 });
+      expect(await d.locator('#sr-aim').count(), 'a grenade may be aimed (SR3 p.107)').toBe(1);
       await d.locator('#sr-tn').fill('4');
       if (impact) await d.locator('#sr-impact').check();
       await d.getByRole('button', { name: /roll to throw/i }).click();

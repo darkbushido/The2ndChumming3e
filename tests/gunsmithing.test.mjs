@@ -150,6 +150,11 @@ export async function run(t) {
   t.is('…built in it uses .25', Gunsmithing.gunFcu(gun({}, [{ ...sil, flags: { The2ndChumming3e: { gunsmith: { key: 'silencer', permanent: true } } } }])).used, 0.25);
   t.is('an integral mod is the gun as printed — not counted', Gunsmithing.gunFcu(gun({}, [{ ...vent, flags: { The2ndChumming3e: { integral: true } } }])).used, 0);
   t.ok('a mod it cannot name is listed, not counted', Gunsmithing.gunFcu(gun({}, [{ name: 'Mystery Box' }])).unknown.includes('Mystery Box'));
+  const rated = rating => ({ name: 'Gas Vent (Weapon)', system: { rating } });
+  t.eq('the shipped vent\'s level is its Rating (CC p.81)', [1, 2, 3, 4].map(r => Gunsmithing.modOf(rated(r)).choice), ['II', 'II', 'III', 'IV']);
+  t.eq('…a level in the name wins', Gunsmithing.modOf({ name: 'Gas Vent II (Weapon)', system: { rating: 4 } }).choice, 'II');
+  t.is('…and it counts that level\'s FCU', Gunsmithing.gunFcu(gun({}, [{ _id: 'r', ...rated(4) }])).used, 1);
+  t.ok('…and warns by it', Gunsmithing.installWarnings(gun({}, [{ _id: 'r', ...rated(3) }]), rated(4)).some(w => /needs 1 FCU/.test(w)));
   t.eq('Gas Vent IV by name', Gunsmithing.modOfName('Gas Vent IV (Weapon)'), { key: 'gasVent', choice: 'IV' });
   t.ok('installing a gas vent IV (1 FCU) after a vent III (.75) in a 1.5 SMG warns', Gunsmithing.installWarnings(gun({}, [vent]), { name: 'Gas Vent IV (Weapon)' }).some(w => /FCU/.test(w)));
   t.is('…one that fits does not', Gunsmithing.installWarnings(gun(), { name: 'Gas Vent II (Weapon)' }).length, 0);

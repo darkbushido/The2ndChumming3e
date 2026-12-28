@@ -13219,4 +13219,13 @@ MUTANTS.push(
     id: 'open-sense-blames-force-for-its-tn', suite: 'detection-spells', was: 'a Detection spell with nothing ticked rolled at the table\'s 6 but its card said "Force 6"',
     source: { file: 'scripts/documents/SR3EItem.js', to: 'if (openSense)                                             tnSource', from: 'if (false)                                                 tnSource' },
   },
+  {
+    id: 'smart-shades-are-not-goggles', suite: 'laser-smartlink', was: 'Smart Shades (goggles rigged as sunglasses, SR3 p.281) gave a smartgun no −1 in the GM\'s window',
+    source: { file: 'scripts/SR3ECombatModifiers.js', to: '(goggle|shades|glasses|display)', from: '(goggle|glasses|display)' },
+  },
+  {
+    id: 'rated-gas-vent-counts-as-level-two', suite: 'gunsmithing', was: 'the pack\'s "Gas Vent (Weapon)" at Rating 3 or 4 took a level II\'s FCU (CC p.81)',
+    ...GUNSMITHING, method: 'modOf', needsOriginal: '_modOfOriginal',
+    impl(mod) { return this.modOfName(mod?.name); },
+  },
 );
