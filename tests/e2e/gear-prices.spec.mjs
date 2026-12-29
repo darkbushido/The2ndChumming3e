@@ -123,6 +123,13 @@ test.describe('💴 prices by formula and corrected gear (§264)', () => {
     await expect.poll(() => gm.evaluate(({ n, g }) => Number(game.actors.getName(n).items.get(g).system.cost), { n: BIKE, g })).toBe(3000);
   });
 
+  test('the Rangefinder and the standard Quick Draw Holster weigh 1 from the installed pack (CC p.33)', async ({ janitor }) => {
+    const gm = janitor.page; await make(gm);
+    const ids = await give(gm, [[['sr3e-cc-gear'], '/^Rangefinder/'], [['sr3e-cc-gear'], '/^Quick Draw Holster \\(Stand/']]);
+    expect(ids).toHaveLength(2);
+    for (const id of ids) expect(await read(gm, id, 'weight')).toEqual([1]);
+  });
+
   test('the added vehicles and the Steel Lynx page are in the installed packs (§263)', async ({ janitor }) => {
     const got = await janitor.page.evaluate(async () => {
       const out = {};
