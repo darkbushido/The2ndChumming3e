@@ -12,8 +12,6 @@ Only things the maintainer has to do, look at or decide. Everything else is a te
 
 ## On your real world, after the update
 
-- [ ] **Ploder's Karma Pool** (TODO 410): read the 📒 Ledger, set Total Karma to what was really awarded, then use **Set Pool to N…** on
-  Bio → Resources. *Only you: it is the play world, and only you know what was awarded.*
 - [ ] **🧹 Reset shared NPCs** (TODO 344): click it once in the GM tools, then say so and the button is removed for good. *Only you: the play world.*
 
 ## Files only you can get

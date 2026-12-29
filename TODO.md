@@ -34,14 +34,14 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**32 open.** 411 done — see [TODO-DONE.md](TODO-DONE.md).
+**31 open.** 412 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[442](#442) Magic after Essence loss: a point per point lost, or a cap? |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[441](#441) Orthodox Matrix: what upstream built in December 2026 |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](TODO-DONE.md#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules |
-| 🧪 Live checks | [337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number) |
+| 🧪 Live checks | [337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
 | 🔧 Tooling & infrastructure | [121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[327](#327) Import one real generator export per metatype |
@@ -248,14 +248,6 @@ One box is left, for the maintainer's eye (TESTING.md):
   needs the CC p.82 mode prices read first. A feature: after the Jan 3 game.
 - **Walked 2026-12-28** (`mods-installed`, `modded-gear`, `migrations` specs). The walk is
   complete (LIVE-CHECKS.md §77); only the combo scope is left.
-
-## 410. Correct Ploder's Karma Pool on prod (provisional number) — **left from [#217](TODO-DONE.md#217)**
-
-**Group:** 🧪 Live checks · **Systems:** karma
-
-The maintainer's, on the prod world: read Ploder's 📒 Ledger for where the Pool points came from (an old import is the
-likely source; a Total Karma left at 0 then re-grants points on the next award), set Total Karma to what was really
-awarded, then use **Set Pool to N…** on Bio → Resources and check Good Karma by hand. TESTING §150.
 
 ### 🎨 Art & icons
 

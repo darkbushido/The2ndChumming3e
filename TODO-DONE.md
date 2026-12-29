@@ -9154,7 +9154,7 @@ many (`tests/karma.test.mjs`, `tests/importer.test.mjs`). One gap remained and i
 its recorded split, leaving a Pool point the next award granted again; the split now comes from the current Total Karma.
 Old imports keep their figures: the GM sees an amber line with a confirmed **Set Pool to N…** button (never applied on
 its own). World macros refresh themselves since TODO 261, so nothing needs deleting on prod. Ploder's own cause could not
-be confirmed from the repo: [#410](TODO.md#410).
+be confirmed from the repo: [#410](#410).
 
 ## 218. ✅ Karma Pool editable by the GM only — **requested in play, 2026-10-11** · `1a4c47bc`
 
@@ -12457,6 +12457,16 @@ its bonder cannot defend it either; circles and lodges are not modelled as barri
 **Group:** 🧪 Live checks · **Systems:** magic, vehicles
 
 Unit tests, source checks and mutants are green. Walk TESTING §148.
+
+## 410. ✅ Correct Ploder's Karma Pool on prod (provisional number) — **left from [#217](#217)** (7747b293)
+
+**Group:** 🧪 Live checks · **Systems:** karma
+
+**Closed 2026-12-28, nothing to do:** the old world's characters all died, so there is no Karma to correct (the maintainer). The bug itself was fixed in 7747b293.
+
+The maintainer's, on the prod world: read Ploder's 📒 Ledger for where the Pool points came from (an old import is the
+likely source; a Total Karma left at 0 then re-grants points on the next award), set Total Karma to what was really
+awarded, then use **Set Pool to N…** on Bio → Resources and check Good Karma by hand. TESTING §150.
 
 ## 411. The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number) — **found in TODO 363** ✅ `4695bdfa`
 

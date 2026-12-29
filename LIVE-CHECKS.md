@@ -4736,7 +4736,7 @@ Setup: a human player character with Total Karma 0, Karma Pool 1.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **Set Pool to 4…** → Cancel changes nothing; again → Set it: Pool 4, one 📒 line "Karma Pool corrected to Total Karma", the line goes.
 - [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Pool 2 on the same character: no line (burned points are normal).
 - [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* 🛒 or a world **Virt Instr Gen.** with its "At the table" note: pick Level 7 — the price changes and the note stays. Same for a cyberware item with a level (e.g. Cerebral Booster 2) and its "In this system" note.
-- [ ] Prod, Ploder: read their 📒 Ledger, set Total Karma to what was really awarded, then use the button (TODO 410).
+- [x] *(not needed, the maintainer, 2026-12-28: that character is dead)* Prod, Ploder: read their 📒 Ledger, set Total Karma to what was really awarded, then use the button (TODO 410).
 
 ## 151. 🪨 A sling is kept, and a grenade is reduced against a vehicle (TODO 363/364 — CC p.13, SR3 pp.149-150; reload all clients)
 Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a shuriken stack; a scene with a car, a troll NPC and a PC with grenades.
