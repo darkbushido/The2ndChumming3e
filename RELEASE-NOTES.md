@@ -6,15 +6,12 @@ What changed, for the people running games with it. Newest first.
 
 _0.9.2 was never released; its changes ship here._
 
-- **Surprise is remembered** (SR3 p.109). The ⚡ Surprise roll is kept for the Combat Turn: a card and the combat tracker show who is surprised by whom, and the attack, Combat Pool and dodge windows warn — nothing is blocked. The GM can change or clear it from the tracker.
-
 A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a Matrix host run, and the Shadowrun Companion. Also bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
 
 ### Before you upgrade
 
 - **Fully restart Foundry** after updating — the compendium packs changed.
 - **A world migration runs once on the GM's client.** It adds the new descriptions to items characters already own, **adding a note below the existing text** — a GM's own text is kept, and a spell's description is replaced only if it is still the text we shipped — corrects two spells, and applies the compendium corrections below to owned items.
-
 - **Contacts now have a Level from 1 to 3** (SR3 pp.255-256) instead of Loyalty and Connection. The migration takes the old Loyalty, held to 1-3, as the Level; Connection is dropped. Check your players' contacts.
 - **The Shadowrun Companion is on by default**, with its contact upkeep, enemies, and Edges and Flaws. Switch it off in the Source Books setting if your table does not use it.
 - **The old Ambidexterity box becomes the Ambidexterity Edge**, and any hand-made Quality item becomes an Edge or Flaw.
@@ -37,6 +34,7 @@ A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a
 
 **Combat**
 
+- **Surprise is remembered** (SR3 p.109). The ⚡ Surprise roll is kept for the Combat Turn: a card and the combat tracker show who is surprised by whom, and the attack, Combat Pool and dodge windows warn — nothing is blocked. The GM can change or clear it from the tracker.
 - **Two guns** (SR3 pp.107, 112; CC pp.94-96): fire both in one Simple Action, with recoil and penalties on each; draw two at once; Ambidexterity.
 - **Movement is declared once a Combat Turn**, and the drag ruler is coloured by walking and running distance. Running changes every test that turn (SR3 pp.107-108). Interception and Change Position are in too.
 - **Take Aim is kept from one Combat Phase to the next** (SR3 p.107).
@@ -76,7 +74,6 @@ A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a
 - ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
 - **Smart Shades count as smart goggles** (SR3 p.281).
 - **Orthodox Matrix: a tortoise user takes no dump shock or black IC damage** (SR3 p.208).
-
 - **The chase window has the whole Vehicle Points Table** (SR3 p.140): boats, Semiballistic (-25, apart from HSCT/Suborbital), small airplane, ultra-light, tracked vehicle, tractor trailer and train. A boat now starts as a small motorboat, not a car.
 - **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
 - **The Trace IC's location cycle now finds your Camo utility** (Matrix pp.70, 104): it had been looked up as "Carom", a misreading. A program named Carom still counts.
