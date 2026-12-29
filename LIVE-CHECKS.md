@@ -2977,7 +2977,7 @@ could not be laid) — the Region still works.
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the Region reaches every client, not looked at on screen)* Players who can't see the spot still see the marker (the Region is visible to all).
 
 **Looks (item 2)**
-- [ ] Smoke is grey and dense, **Smoke (IR)** reads rose/warm, **Gas** a thin green haze, **Flash-Pak** a bright white
+- [x] *(live 2026-12-28, looked at in the Browser pane, light and dark map; both smokes thickened)* Smoke is grey and dense, **Smoke (IR)** reads rose/warm, **Gas** a thin green haze, **Flash-Pak** a bright white
       wash with strobe spokes. Check each on a busy map and on both a light and a dark scene.
 
 **Wind (items 2 and 6)**
@@ -4298,10 +4298,10 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 ## 105. 👁 Senses that don't hide the map (TODO 325)
 
 Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
-- [ ] Thermo token on a scene with art: the map is mostly grey with a faint warm cast — not brighter; in a dark corner the floor still shows.
-- [ ] Thermo: every character and NPC wears a strong orange-red glow; a drone or car does not; the viewer's own token does not.
-- [ ] Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
-- [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
+- [x] *(live 2026-12-28, looked at in the Browser pane; two faults fixed there: a black map, and core's gold ring over every aura)* Thermo token on a scene with art: the map is mostly grey with a faint warm cast — not brighter; in a dark corner the floor still shows.
+- [x] *(live 2026-12-28, looked at in the Browser pane; two faults fixed there: a black map, and core's gold ring over every aura)* Thermo: every character and NPC wears a strong orange-red glow; a drone or car does not; the viewer's own token does not.
+- [x] *(live 2026-12-28, looked at in the Browser pane; two faults fixed there: a black map, and core's gold ring over every aura)* Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
+- [x] *(live 2026-12-28, looked at in the Browser pane; two faults fixed there: a black map, and core's gold ring over every aura)* Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
 - [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
 
 ### 105b. Attack windows read the map (TODO 325)

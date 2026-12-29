@@ -31,8 +31,12 @@ import { InvisibilityRules } from './data/invisibility.mjs';
 import { TokenSenses } from './data/token-senses.mjs';
 
 const SYS = FLAG_SCOPE;
-/** How hard a sense glow shines (TODO 325) — core's detection glow is 3 for both; the maintainer asked for brighter auras, 2026-12-01. */
-const GLOW_STRENGTH = { outer: 6, inner: 4 };
+/**
+ * How hard a sense glow shines (TODO 325; the maintainer asked for brighter auras, 2026-12-01). An edge pixel has a bit under half its
+ * ring covered, so an outer 3 is the full colour there; much more clips — at 6 heat turned yellow and a mundane aura white (seen
+ * live 2026-12-28). `ebb` is how far the pulse falls back.
+ */
+const GLOW_STRENGTH = { outer: 3, inner: 1.5, ebb: 0.8 };
 
 /** Read the facts the pure rules need off a Foundry token placeable. */
 function tokenFacts(token) {
@@ -82,9 +86,12 @@ export class SR3ESenses {
     const GlowOverlayFilter = foundry.canvas.rendering.filters.GlowOverlayFilter;
 
     // TODO 325 (the maintainer, 2026-12-01: "thermo in light still washes everything out"): the vision source's coloration
-    // layer ADDS sight.color over everything in range, so a pale tint bleached a lit scene. Zero it here; the tint still
-    // multiplies the background (background-vision colorTint), so the map keeps its cast without being brightened.
-    const NO_ADDED_COLOUR = { colorEffect: [0, 0, 0] };
+    // layer ADDS sight.color over everything in range, so a pale tint bleached a lit scene. That layer is not drawn; the tint
+    // still multiplies the background (background-vision colorTint), so the map keeps its cast without being brightened.
+    // ⚠ NEVER zero it with `uniforms: { colorEffect: [0, 0, 0] }`: core copies a mode's array INTO the uniform, which is the very
+    // array colorTint holds (`_updateVisionModeUniforms`, point-vision-source.mjs), so every tinted sense saw a black map
+    // (found live 2026-12-28, 14.371).
+    class NoAddedColour extends S.ColorationVisionShader { get isRequired() { return false; } }
     // ── Vision modes ────────────────────────────────────────────────────────────────────────────
     Object.assign(CONFIG.Canvas.visionModes, {
       // SR3 p.112: low-light needs some light. Dim reads as bright, colour kept, darkness stays dark.
@@ -114,7 +121,7 @@ export class SR3ESenses {
         vision: {
           darkness: { adaptive: false },
           defaults: { attenuation: 0, contrast: 0, saturation: -0.8, brightness: 0 },
-          coloration: { uniforms: NO_ADDED_COLOUR },
+          coloration: { shader: NoAddedColour },
         },
       }),
       // M&M p.18, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.
@@ -132,7 +139,7 @@ export class SR3ESenses {
         vision: {
           darkness: { adaptive: false },
           defaults: { attenuation: 0.3, contrast: 0.1, saturation: -1, brightness: 0 },
-          coloration: { uniforms: NO_ADDED_COLOUR },
+          coloration: { shader: NoAddedColour },
         },
       }),
       // SR3 p.173: the astral is lit by auras, so light does not matter; mundane things are grey.
@@ -151,7 +158,7 @@ export class SR3ESenses {
         vision: {
           darkness: { adaptive: false },
           defaults: { attenuation: 0, contrast: 0, saturation: -1, brightness: 0 },
-          coloration: { uniforms: NO_ADDED_COLOUR },
+          coloration: { shader: NoAddedColour },
         },
       }),
     });
@@ -595,25 +602,41 @@ export class SR3ESenses {
     return { kind, ...result, note: InvisibilityRules.blindFireNote(kind, targetToken.name, result) };
   }
 
-  /** Glow one token for this client's viewer (TokenSenses.senseGlow, TODO 325). */
+  /**
+   * Glow one token for this client's viewer (TokenSenses.senseGlow, TODO 325).
+   * Drawn as the token's `detectionFilter`, in place of core's: core sets its own on every token only a special sense
+   * sees and paints it OVER the token, so a mundane aura wore core's gold ring and read as Awakened; and a filter on
+   * `mesh` lies under the vision layer, which greys it (both found live 2026-12-28). Core clears it in `isVisible`,
+   * which every caller of this follows. `knockout` draws the rim alone, so the picture under it keeps the sense's grey
+   * (sonar has no colour, M&M p.18).
+   */
   static _tokenGlow(token) {
-    const mesh = token?.mesh;
-    if (!mesh) return;
+    if (!token?.mesh) return;
     const viewer = canvas.tokens?.controlled?.[0];
     const mode = viewer?.document?.sight?.visionMode ?? '';
     const distance = viewer ? canvas.grid.measurePath([viewer.center, token.center]).distance : 0;
     const range = Number(viewer?.document?.detectionModes?.[DETECTION.ultrasound]?.range) || ULTRASOUND_RANGE;
     const kind = viewer ? senseGlow(mode, { ...tokenFacts(token), isViewer: token === viewer, distance }, range) : null;
-    const GlowOverlayFilter = foundry.canvas.rendering.filters.GlowOverlayFilter;
     SR3ESenses._glows ??= {};
-    const mine = Object.values(SR3ESenses._glows);
-    const others = (mesh.filters ?? []).filter(f => !mine.includes(f));
-    if (!kind) { mesh.filters = others.length ? others : null; return; }
-    // Brighter than core's detection glow (strength 3/3): the maintainer, 2026-12-01, "put the aura colors brighter".
-    const glow = SR3ESenses._glows[kind] ??= Object.assign(
-      GlowOverlayFilter.create({ glowColor: GLOW_COLORS[kind], distance: 32, alpha: 1, knockout: false }),
-      { outerStrength: GLOW_STRENGTH.outer, innerStrength: GLOW_STRENGTH.inner });
-    mesh.filters = [...others, glow];
+    if (!kind) {
+      if (Object.values(SR3ESenses._glows).includes(token.detectionFilter)) token.detectionFilter = null;
+      return;
+    }
+    token.detectionFilter = SR3ESenses._glows[kind] ??= SR3ESenses._glowFilter()
+      .create({ glowColor: GLOW_COLORS[kind], distance: 32, alpha: 1, knockout: true });
+  }
+
+  /** Core's glow, but as bright at every zoom: core scales its strength by the zoom and by a 0.5–2 pulse, so it is faint far out and clips close in. */
+  static _glowFilter() {
+    return SR3ESenses._GlowClass ??= class SenseGlowFilter extends foundry.canvas.rendering.filters.GlowOverlayFilter {
+      /** @override */
+      apply(filterManager, input, output, clear) {
+        const pulse = canvas.photosensitiveMode ? 1 : Math.oscillation(GLOW_STRENGTH.ebb, 1, canvas.app.ticker.lastTime, 2000);
+        this.uniforms.outerStrength = GLOW_STRENGTH.outer * pulse;
+        this.uniforms.innerStrength = GLOW_STRENGTH.inner * pulse;
+        filterManager.applyFilter(this, input, output, clear);
+      }
+    };
   }
 
   /** Is this client looking through astral sight right now? */

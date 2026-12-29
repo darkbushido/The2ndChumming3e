@@ -65,8 +65,8 @@ export const AreaEffect = {
   look(kind) {
     const base = 'systems/The2ndChumming3e/styles/regions';
     return ({
-      smoke:   { color: '#8a9099', fillAlpha: 0.6,  texture: `${base}/smoke.svg` },
-      irsmoke: { color: '#a0646a', fillAlpha: 0.6,  texture: `${base}/irsmoke.svg` },
+      smoke:   { color: '#8a9099', fillAlpha: 0.9,  texture: `${base}/smoke.svg` },
+      irsmoke: { color: '#a0646a', fillAlpha: 0.9,  texture: `${base}/irsmoke.svg` },
       gas:     { color: '#6fbf73', fillAlpha: 0.45, texture: `${base}/gas.svg` },
       flash:   { color: '#f5f5dc', fillAlpha: 0.55, texture: `${base}/flash.svg` },
     })[kind] ?? null;

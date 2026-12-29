@@ -11,6 +11,7 @@
  *   forms are seen only by astral sight; an aura shows Awakened/mundane and nothing more without a roll.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { TokenSenses as TS } from '../scripts/data/token-senses.mjs';
 const { detectVision } = await import('../scripts/SR3ECombatModifiers.js');
 
@@ -104,7 +105,7 @@ export async function run(t) {
   t.eq("the HUD field's ultrasound range replaces the token's", fielded[TS.DETECTION.ultrasound], { enabled: true, range: 30 });
   t.eq("with the field unused, the token's range still wins", TS.detectionUpdate({ [TS.DETECTION.ultrasound]: { enabled: true, range: 20 } },
     TS.detectionModesFor({ modes: ['normal'], ultrasound: true, ultrasoundRange: 50 }))[TS.DETECTION.ultrasound].range, 20);
-  t.ok('SR3ESenses passes whether the field was used', /ultrasoundSet: typed != null/.test(readFileSync(new URL('../scripts/SR3ESenses.js', import.meta.url), 'utf8')));
+  t.ok('SR3ESenses passes whether the field was used', /ultrasoundSet: typed != null/.test(readSource('scripts/SR3ESenses.js')));
   const every = Object.values(TS.detectionUpdate({}, TS.detectionModesFor({ modes: ['thermo', 'normal'], ultrasound: true, astral: 'perceive' })));
   t.ok('every detection range written is a finite number (turning Dual Natured off threw, 2026-11-11)', every.length === 3 && every.every(m => Number.isFinite(m.range)));
   t.is('Infinity is not finite: UNLIMITED', TS.finiteRange(Infinity), TS.UNLIMITED);
@@ -198,7 +199,7 @@ export async function run(t) {
   t.eq('Best clears the choice', TS.paletteClick({ key: 'best', kind: 'mode' }, ''), { [`flags.${SYS}.vision`]: '' });
 
   /* ── Foundry side (source-level) ──────────────────────────────────────────────────────── */
-  const src = readFileSync(new URL('../scripts/SR3ESenses.js', import.meta.url), 'utf8');
+  const src = readSource('scripts/SR3ESenses.js');
   const main = readFileSync(new URL('../scripts/sr3e.js', import.meta.url), 'utf8');
   const init = main.slice(main.indexOf("Hooks.once('init'"), main.indexOf("Hooks.once('ready'"));
   t.ok('registered inside the init hook', /SR3ESenses\.register\(\)/.test(init));
@@ -268,9 +269,15 @@ export async function run(t) {
     /Hooks\.on\('canvasReady'[\s\S]{0,200}activeGM\?\.isSelf[\s\S]{0,300}SR3ESenses\.apply\(a\)/.test(src));
   t.ok('thermo keeps the scene lighting (no brightened map)', !/\[VISION\.thermo\]: new VM\(\{[\s\S]{0,300}lighting:/.test(src));
   t.ok('thermo, ultrasound and astral add no colour over the map — the tint only multiplies (washed out in light, 2026-12-01)',
-    /NO_ADDED_COLOUR = \{ colorEffect: \[0, 0, 0\] \}/.test(src) && (src.match(/coloration: \{ uniforms: NO_ADDED_COLOUR \}/g) ?? []).length === 3);
-  t.ok('sense glows shine harder than core detection glows (brighter auras, 2026-12-01)',
-    /GLOW_STRENGTH = \{ outer: ([4-9]|\d\d), inner: ([4-9]|\d\d) \}/.test(src) && /outerStrength: GLOW_STRENGTH\.outer, innerStrength: GLOW_STRENGTH\.inner/.test(src));
+    /class NoAddedColour extends S\.ColorationVisionShader \{ get isRequired\(\) \{ return false; \} \}/.test(src) && (src.match(/coloration: \{ shader: NoAddedColour \}/g) ?? []).length === 3);
+  t.ok('…and none by zeroing a colour uniform, which blacks the map: core shares that array with the tint (found live 2026-12-28)',
+    !/uniforms: *\{ *colorEffect|uniforms: *NO_ADDED/.test(src.replace(/^\s*\/\/.*$/gm, '')));
+  t.ok('the glow replaces core detection ring, which painted every aura gold over ours (found live 2026-12-28)',
+    /token\.detectionFilter = SR3ESenses\._glows\[kind\] \?\?=/.test(src) && !/mesh\.filters = /.test(src.slice(src.indexOf('static _tokenGlow('), src.indexOf('static viewerIsAstral('))));
+  t.ok('only the rim is drawn, so a portrait stays grey under sonar (M&M p.18)', /GLOW_COLORS\[kind\], distance: 32, alpha: 1, knockout: true/.test(src));
+  t.ok('sense glows reach their full colour and never clip past it, at any zoom (2026-12-28)',
+    /GLOW_STRENGTH = \{ outer: 3, inner: 1\.5, ebb: 0\.(?:[5-9]\d*) \}/.test(src)
+    && /outerStrength = GLOW_STRENGTH\.outer \* pulse;/.test(src) && /canvas\.photosensitiveMode \? 1 :/.test(src));
   t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
 
   // The light on a target (SR3 p.112's rows are offered from it): bright, dim, neither.

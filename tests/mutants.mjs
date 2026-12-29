@@ -1811,6 +1811,16 @@ export const MUTANTS = [
   },
 
   {
+    id: 'tinted-senses-see-a-black-map', suite: 'token-senses',
+    was: 'thermographic, ultrasound and astral tokens saw a black map: zeroing colorEffect zeroed the tint sharing its array (found live 2026-12-28)',
+    source: { file: 'scripts/SR3ESenses.js', to: 'coloration: { shader: NoAddedColour }', from: 'coloration: { uniforms: { colorEffect: [0, 0, 0] } }' },
+  },
+  {
+    id: 'mundane-aura-under-cores-gold-ring', suite: 'token-senses',
+    was: "a mundane aura wore Foundry's gold detection ring and read as Awakened (found live 2026-12-28)",
+    source: { file: 'scripts/SR3ESenses.js', to: 'token.detectionFilter = SR3ESenses._glows[kind] ??=', from: 'token.mesh.filters = [SR3ESenses._glows[kind]]; SR3ESenses._glows[kind] ??=' },
+  },
+  {
     id: 'dim-lamp-bright-at-its-centre', suite: 'token-senses',
     module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'lightBand',
     was: 'a target carrying a dim-only light, or standing on one, read as brightly lit, so no Partial Light was offered (found live 2026-12-28)',
