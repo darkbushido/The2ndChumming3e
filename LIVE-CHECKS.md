@@ -955,7 +955,7 @@ thrower never paid the wound modifier (SR3 p.126). Layered armour (p.285) was mi
 **Walked by the agent 2026-09-14** (mcp-api, the dialog opened directly — the pane draws no canvas):
 a Moderate wound at 12 m starts at **TN 6** (4 + 2, Short), says *"Wound +2 (pre-applied)"*, and keeps
 the +2 when the grenade type changes.
-- [ ] A real throw on a drawn canvas by a wounded character: the dialog's TN includes the wound, and the throw card rolls at that TN (not +2 again).
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`)* A real throw on a drawn canvas by a wounded character: the dialog's TN includes the wound, and the throw card rolls at that TN (not +2 again).
 
 ### Blast power at distance - passed
 `Power at target = weapon power − distance in metres` (from the scattered epicentre).
@@ -3274,7 +3274,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 **Prerequisites:** a character with Pistols, a fresh Rmngton Roomsweeper ShG from the Firearms pack, a copy owned before this change, a target token, and (Items) Shotgun-class shot ammunition (an Ammunition item, Ammo Type Shot) plus ordinary heavy-pistol rounds.
 
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the two ticks)* **Item sheet.** The Roomsweeper shows **Shotgun rules (p.117; implied for category Shotgun)** ticked; category is still Heavy Pistol, Damage 9S(f). An ordinary Ares Predator is unticked.
-- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`, `tests/e2e/fight-and-care-odds.spec.mjs`: a ShtG with the box unticked keeps its range row; left: firing it)* **Migration.** The copy owned before this change gains the tick on load (or `game.sr3e.SR3EMigrations.force()`). Untick it by hand and force again: it is set again (the shipped value was wrong); a ShtG keeps working with the box unticked.
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`)* **Migration.** The copy owned before this change gains the tick on load (or `game.sr3e.SR3EMigrations.force()`). Untick it by hand and force again: it is set again (the shipped value was wrong); a ShtG keeps working with the box unticked.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the shot was loaded from a box, not an empty gun; 12 m = 2 spreads, 7S)* **Shot, by default.** With nothing loaded, fire at a token 12 m away: the fire dialog shows **Choke** and the spread box, the recoil line says "Shotgun: 2x uncompensated recoil in Burst Fire", the damage code is **9S(f)** less one Power per spread. Range band is the **heavy pistol** range table (not a shotgun's).
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the soak card not looked at)* **Ammunition.** ↻ Reload offers both the heavy-pistol rounds and the shot box (not rifle rounds). Load the **normal rounds**: fire again: no choke row ("Slugs loaded"), damage code **9M**, the soak card applies no flechette rule. Load the **shot**: 9S(f), choke row back.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* A Gel or APDS box is not offered for the Roomsweeper.
@@ -3496,7 +3496,7 @@ the gear compendium; a second user (Player2) owning the character.
       Close it: the Predator's row shows **RC 2** in Changes, the summary chip "RC 2" (tooltip "RC 2: Gas Vent II +2").
 - [x] *(live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`)* **The fire dialog:** fire the Predator SA → Recoil comp → Weapon reads **2** (tooltip names the Gas Vent). Type 3 over it,
       fire: reopen the gun's sheet — its own RC is **1**, not 3 (the vent's 2 is never baked in).
-- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: dropped on the gun's row, moved, 🔧2; not the pre-ticked Smartgun box)* **Move, not copy:** drag a Smartgun, external from the compendium into the character's inventory, then drag it from the
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`: an Uzi's full-auto box: a Predator has none)* **Move, not copy:** drag a Smartgun, external from the compendium into the character's inventory, then drag it from the
       inventory onto the **Predator's row** on the Combat tab → it is installed and gone from the inventory; the row shows 🔧2.
       Give it a change "Smartgun system" (ticked) → the fire dialog's Smartgun box is pre-ticked.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Mount warning, never a refusal:** install a second barrel accessory (a Silencer) → a warning "The barrel mount already
@@ -3648,7 +3648,7 @@ works, and the same implant **built in** now does it too.
       entry grows only by Essence over its .5.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Concealment** (GM tool): a Datajack built into a cyberhand appears as "Datajack (in …)", note "Built into …"; storing the
       hand removes it.
-- [ ] *(partly live 2026-12-28, `tests/e2e/guns-and-drones.spec.mjs`: the Driving Test and its pool; left: the chase row)* **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`)* **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
       and its Control Pool; the chase's driver row, too.
 - [x] *(live 2026-12-28, `tests/e2e/modded-gear.spec.mjs`, `tests/e2e/mods-installed.spec.mjs`)* **Healing:** Dermal Plating 2 built into the arm (unusual, but a GM's call) counts in the permanent-damage test's dermal armour.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Removing the limb:** delete the arm with built-ins → its weapon entries go; the Essence hole grows by the arm's own cost only
@@ -4461,7 +4461,7 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 - [x] Link the LMG to the pintle: **light mg · pintle** with the post badge. Move it to the hardpoint: **· fixed**, the bracket badge.
 - [x] Unlink it (blank in the dropdown): back to the plain icon. Link it again, then **delete the Pintle Mount**: the LMG goes back to plain.
 - [x] A weapon whose picture you chose yourself never changes when linked or unlinked.
-- [ ] As a **player** owning the vehicle, link a weapon: the badge appears (the GM's client makes the change).
+- [x] *(live 2026-12-28, `tests/e2e/mount-badge-player.spec.mjs`)* As a **player** owning the vehicle, link a weapon: the badge appears (the GM's client makes the change).
 - [x] In a world stamped 0.9.x with a weapon already linked, the first GM load after the update badges it (the 0.10.0 migration). *(Agent: a linked cannon set back to the plain icon was badged by `SR3EMigrations.force()`; a chosen picture stayed.)*
 
 ## 123. 🚚 Vehicle top views are to scale (TODO 356)
@@ -4619,7 +4619,7 @@ Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (con
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: launched from code; the tick on the launcher's own sheet not used)* Launch a mini-grenade at under 5 m: the card says it did not arm, with a GM override. Tick **safety disabled** on the launcher: it arms.
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`)* System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: the shot rolled from code; their player owns the car, else the GM rolls its resistance)* Shoot the rigger's vehicle: the rigger (not the GM's vehicle) is offered a dodge at the Handling, with Control Pool capped at the driving skill. Fail it: the soak card takes the carried hits and offers the rest of the Control Pool. The pool shows as spent on the rigger and refreshes next turn.
-- [ ] Gunnery, a Driving Test with the VCR, a chase Driver Points roll and a ram soak each spend the same pool.
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`: the ram's soak rolled from code)* Gunnery, a Driving Test with the VCR, a chase Driver Points roll and a ram soak each spend the same pool.
 
 ## 139. ⚖ The street — fines, ID, permits, fencing, scanners, removal, grades (TODO 374 — SR3 pp.237-239, 273-274, M&M pp.45, 147; needs a FULL Foundry restart: `sin` and `permits` are new actor fields; two clients)
 1. **Officer check** (GM, sheet → **⚖ Street**, a PC with a pistol): TN 6 for 6P-E; area +3 → 9, −3 → 3. Offence *Use* shows 10,000¥ / 1 yr. Tick *concealed*: Perception rolls first, and no success ends it. The verdict is whispered to the GM; no nuyen moves. A player's menu has no officer button.
@@ -4747,7 +4747,7 @@ Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a 
 
 ## 152. 🏹 The sling rolls Projectile Weapons; a fallen wall comes off before a vehicle halves (TODO 411, 412 — CC p.13, SR3 p.119; reload all clients, full restart for the pack)
 Setup: a character with Projectile Weapons and Throwing Weapons at different ratings, a Sling Shot added before this change and one dragged fresh from CC projectiles; a scene with a wall, a car and a PC or NPC behind it, and a thrower with grenades.
-- [ ] *(partly live 2026-12-28, `tests/e2e/blast-vehicle-sling.spec.mjs`, `tests/e2e/fight-and-care-odds.spec.mjs`: a fresh one, a shuriken, an old one's text after the migration and its range row; left: the bands as the window shows them)* Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`)* Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
 - [x] *(live 2026-12-28, `tests/e2e/side-mounts-and-gunsmithing.spec.mjs`)* A character with no Projectile Weapons defaults on Strength.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-refreshed.spec.mjs`)* Migration (GM): a sling already on a sheet reads "Roll it from the sheet (Projectile Weapons)" in its description after the reload; any text you added to it is kept.
 - [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the blast entered at the roll)* Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
@@ -5549,7 +5549,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 ## 228. 🚗 Vehicles face the way they drive (2026-12-23; 171 top views turned round, art only, **reload all clients**)
 
 - [ ] *(partly live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`: a car, a helicopter and a jet; left: a truck and a tank)* Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
-- [ ] With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.
+- [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`)* With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.
 
 ## 229. 🛑 Interception, the light and the offer to run (2026-12-23; JS only, **reload all clients**; GM, two fighters on a scene)
 - [ ] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`: Full Darkness picked in the GM's window, the TN at 4, 5 and 8; the friends not checked)* Intercept in a dark scene with friends in the melee: the interceptor's TN stays **4** (5 walking, 8 running); the passer's takes every row. The window says so, and the card offers no further opponents (SR3 p.108).
