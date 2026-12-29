@@ -137413,7 +137413,7 @@
       "code": [
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6908,
+          "line": 6914,
           "snippet": "const cost = GK.powerPointCost(1);"
         },
         {
@@ -137540,7 +137540,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6908,
+          "line": 6914,
           "snippet": "const cost = GK.powerPointCost(1);"
         }
       ]
@@ -140680,12 +140680,12 @@
       "code": [
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6908,
+          "line": 6914,
           "snippet": "const cost = GK.powerPointCost(1);"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 7083,
+          "line": 7089,
           "snippet": "await actor.update({ 'system.powerPointsBought': had + 1, 'system.karma': karma - chosenCost },"
         }
       ],
@@ -149680,7 +149680,7 @@
       "code": [
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6920,
+          "line": 6926,
           "snippet": "GK.spellCost(next), GK.spellCost(next) <= karma));"
         },
         {
@@ -172338,7 +172338,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 7040,
+          "line": 7046,
           "snippet": "const parts  = chosen.split(':');"
         }
       ]
@@ -172554,7 +172554,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6691,
+          "line": 6697,
           "snippet": "static async _onAwardKarma() {"
         }
       ],
@@ -172942,7 +172942,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6842,
+          "line": 6848,
           "snippet": "const cost  = game.sr3e.SR3EActor.karmaAttributeCost(next, limit);"
         }
       ]
@@ -172997,7 +172997,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6839,
+          "line": 6845,
           "snippet": "const cur   = attrs[a.key]?.base ?? 0;"
         },
         {
@@ -173012,7 +173012,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6841,
+          "line": 6847,
           "snippet": "const limit = game.sr3e.SR3EActor.racialLimitOf(this.actor, a.key);"
         }
       ],
@@ -173039,7 +173039,7 @@
       "code": [
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6816,
+          "line": 6822,
           "snippet": "const IMPROVABLE_ATTRS = ["
         }
       ],
@@ -173120,7 +173120,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6856,
+          "line": 6862,
           "snippet": "const attrRating = attrs[linkedAttr]?.base ?? 0;"
         }
       ]
@@ -173438,7 +173438,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 7223,
+          "line": 7229,
           "snippet": "specs.push({ name: specName, level: 1 });"
         }
       ],
@@ -173470,12 +173470,12 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6875,
+          "line": 6881,
           "snippet": "const specCap = game.sr3e.SR3EActor.karmaMaxSpecialisations(attrRating);"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6880,
+          "line": 6886,
           "snippet": "if (specs.length < specCap) {"
         }
       ]
@@ -173517,7 +173517,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6878,
+          "line": 6884,
           "snippet": "const overSpec = n => (GK.specOverCeiling(rating, n)"
         },
         {
@@ -173619,12 +173619,12 @@
       "code": [
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6856,
+          "line": 6862,
           "snippet": "const attrRating = attrs[linkedAttr]?.base ?? 0;"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6870,
+          "line": 6876,
           "snippet": "const skillCost = SR3EActorSheet._skillCost(rating + 1, attrRating, isActive);"
         }
       ],
@@ -173706,12 +173706,12 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6908,
+          "line": 6914,
           "snippet": "const cost = GK.powerPointCost(1);"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 7083,
+          "line": 7089,
           "snippet": "await actor.update({ 'system.powerPointsBought': had + 1, 'system.karma': karma - chosenCost },"
         }
       ]
@@ -173817,7 +173817,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 7147,
+          "line": 7153,
           "snippet": "cost = GK.bondingCost(GK.focusType(focus)?.key, force, focus.system?.reach ?? 0) ?? 0;"
         }
       ]
@@ -174994,22 +174994,22 @@
       "code": [
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6844,
+          "line": 6850,
           "snippet": "const note  = next > max   ? ` <span style=\"color:var(--sr-red)\">past max ${max}</span>`"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6845,
+          "line": 6851,
           "snippet": "? ` <span style=\"color:var(--sr-amber)\">above limit ${limit} — 3×</span>`"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6879,
+          "line": 6885,
           "snippet": "over ${GK.specCeiling(rating)}</span>"
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 7147,
+          "line": 7153,
           "snippet": "cost = GK.bondingCost(GK.focusType(focus)?.key, force, focus.system?.reach ?? 0) ?? 0;"
         },
         {
@@ -175019,7 +175019,7 @@
         },
         {
           "file": "scripts/sheets/SR3EActorSheet.js",
-          "line": 6911,
+          "line": 6917,
           "snippet": "magicHtml.push(row('pp:buy', barred"
         },
         {
