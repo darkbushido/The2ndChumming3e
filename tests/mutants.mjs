@@ -1811,6 +1811,11 @@ export const MUTANTS = [
   },
 
   {
+    id: 'named-design-loses-its-picture', suite: 'weapon-designer-shop',
+    was: 'a weapon design with a name of its own imported with the plain pack icon (found 2026-12-28)',
+    source: { file: 'scripts/data/gear-design.mjs', to: 'if (weapon && pic) weapon.img = pic;\n    if (weapon && design.name) weapon.name = design.name;', from: 'if (weapon && design.name) weapon.name = design.name;\n    if (weapon && pic) weapon.img = pic;' },
+  },
+  {
     id: 'tinted-senses-see-a-black-map', suite: 'token-senses',
     was: 'thermographic, ultrasound and astral tokens saw a black map: zeroing colorEffect zeroed the tint sharing its array (found live 2026-12-28)',
     source: { file: 'scripts/SR3ESenses.js', to: 'coloration: { shader: NoAddedColour }', from: 'coloration: { uniforms: { colorEffect: [0, 0, 0] } }' },

@@ -429,10 +429,11 @@ export const GearDesign = {
       cost += num(mod.system?.cost);
       weapon = { ...weapon, system: { ...weapon.system, installed: ItemMods.install(ItemMods.installed(weapon), mod, newId) } };
     }
-    if (weapon && design.name) weapon.name = design.name;
-    // Its model's picture, once the ComfyUI batch has drawn one (TODO 300); else the pack icon stays.
+    // Its model's picture, once the ComfyUI batch has drawn one (TODO 300); else the pack icon stays. Before the rename:
+    // with no mods `weapon` IS `base`, and a design with a name of its own lost its picture.
     const pic = base && WeaponArt.pictureOf(base.name);
     if (weapon && pic) weapon.img = pic;
+    if (weapon && design.name) weapon.name = design.name;
     const ammo = [];
     for (const entry of design.ammo) {
       const data = await get(entry.ref);

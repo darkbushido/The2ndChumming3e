@@ -5,6 +5,8 @@
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { WeaponCatalog as C, GROUPS, CATEGORY_NAMES } from '../scripts/data/weapon-catalog.mjs';
+import { readSource } from './helpers/source.mjs';
+import { GearDesign } from '../scripts/data/gear-design.mjs';
 import { WeaponArt as A, PICTURES, GROUP_IDS, slug } from '../scripts/data/weapon-art.mjs';
 import { WeaponDesignerView as V, MOD_SHELVES } from '../scripts/data/weapon-designer-view.mjs';
 import { KIND_OF } from '../tools/build-designer.mjs';
@@ -78,7 +80,12 @@ export async function run(t) {
   t.ok('step 1 lists melee too', /i\.kind === 'melee'/.test(view));
   t.ok("the shop has the don't-fit switch, dashed cards and the amber reason", view.includes('vd-wall-mods') && view.includes('vd-misfit') && view.includes('vd-amber'));
   t.ok('a misfit is still addable (warn, never refuse)', !/why \? '' : `<button/.test(view) && /data-wadd-mod/.test(view));
-  t.ok('the importer uses the model picture', src('scripts/data/gear-design.mjs').includes('WeaponArt.pictureOf(base.name)'));
+  t.ok('the importer uses the model picture', readSource('scripts/data/gear-design.mjs').includes('WeaponArt.pictureOf(base.name)'));
+  const brought = async (gun, name = '') => (await GearDesign.assemble({ base: { pack: 'p', id: 'x' }, mods: [], ammo: [], name },
+    async () => ({ name: gun, type: 'firearm', img: 'icons/pack.webp', system: {} }))).weapon.img;
+  t.is('an imported AK-47 wears its own picture, whatever the design is called', await brought('AK-47', 'Old Faithful'), 'systems/The2ndChumming3e/styles/weapons/ak-47.webp');
+  t.ok('…because the picture is looked up before the rename', /weapon\.img = pic;\s*if \(weapon && design\.name\) weapon\.name = design\.name;/.test(readSource('scripts/data/gear-design.mjs')));
+  t.is('a weapon with no picture keeps its pack icon', await brought('Unheard-of Gun'), 'icons/pack.webp');
   t.ok('the page points the art at its own folder', src('designer/app.js').includes("WeaponArt.dir = 'weapons'"));
   t.ok('the build publishes the pictures', src('tools/build-designer.mjs').includes("'styles', 'weapons'"));
 }
