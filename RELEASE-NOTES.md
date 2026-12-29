@@ -6,7 +6,7 @@ What changed, for the people running games with it. Newest first.
 
 _0.9.2 was never released; its changes ship here._
 
-A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a Matrix host run, and the Shadowrun Companion. Also bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
+A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a Matrix host run, much more of the Orthodox Matrix, and the Shadowrun Companion. The bugs found in 0.9.1 are fixed, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
 
 ### Before you upgrade
 
@@ -15,6 +15,9 @@ A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a
 - **Contacts now have a Level from 1 to 3** (SR3 pp.255-256) instead of Loyalty and Connection. The migration takes the old Loyalty, held to 1-3, as the Level; Connection is dropped. Check your players' contacts.
 - **The Shadowrun Companion is on by default**, with its contact upkeep, enemies, and Edges and Flaws. Switch it off in the Source Books setting if your table does not use it.
 - **The old Ambidexterity box becomes the Ambidexterity Edge**, and any hand-made Quality item becomes an Edge or Flaw.
+- **Tested on Foundry 14.371.** If you run your own server, that version needs Node 24.22.3 or later.
+
+**Once it has updated, look at:** contacts' Levels, initiates' Magic, characters brought in from Nullsheen (Reaction and Initiative), and the Essence of anyone with implants fitted into a cyberlimb or cybereye.
 
 ### New
 
@@ -54,6 +57,8 @@ A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a
 - **📤 Export a character to Nullsheen**, vehicles and Karma log included, and import it again. **Wu Fa** is a magic type.
 - **🖨 Print sheet makes the book's Character Record Sheet**, a two-page PDF you can fill in and edit.
 - **The Condition Monitor is laid out like the record sheet** (SR3 pp.125-126).
+- **Physical dice can be your default.** A new per-player setting (System settings, *Physical dice*) has every roll ask for your successes; Shift-click any roll button to swap for that one roll. Off unless you turn it on. Cancelling the entry window cancels the roll and hands pool dice back. Open Tests and automatic side rolls are still rolled.
+- **Aptitude and Incompetence in Sorcery or Conjuring** now count on casting, dispelling, summoning, banishing and learning a spell (−1 or +1 to the target number).
 
 **Matrix and rigging**
 
@@ -62,75 +67,143 @@ A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a
 - **Orthodox Matrix**: the icon's own Condition Monitor, combat maneuvers, tar IC, and the Matrix book's IC: data bomb, Pavlov, scout, cerebropathic and psychotropic (Matrix pp.103-109).
 - **Drones commanded from a deck** (SR3 pp.154-157): subscriber list, range, ECCM and one primary drone.
 - **Off-road Handling and Speed** on driving, crash and chase tests (SR3 pp.130-131), and a range-band strip in the Chase Scene.
+- **Orthodox IC can carry the Matrix book's options** (Matrix pp.83-87): armor, shield, shift, expert offense and defense, cascading, trap and party cluster, set on the IC sheet. The attack windows show what each changes as named lines; cascading steps and traps are offered for the GM to click. Penetration, chaser and area utilities are ticks in the decker's attack window.
+- **🔎 Data search** on the Matrix tab, in both rulesets (Matrix pp.129-131): type and area of search, target number, time, hourly fees paid only when you click, and the GM's Wrong Party Test. Legwork's *Search the Matrix* is unchanged.
+- **Orthodox hosts can shut down** (Matrix p.112). Starting it rolls the countdown, you end each Combat Turn, deckers test Sensor in secret, everyone gets the final warning, and at the end each decker has a Dump button. Nothing is dumped until you click.
+- **Random paydata** (Matrix p.50): a button on an Orthodox host rolls its Paydata Points, file sizes and file defences, keeps the list, and works out what unsold points are still worth.
+- **Random security sheaves and Nasty Surprises** (Matrix pp.113-116) for an Orthodox host you already have, and a card to the GM whenever a decker's security tally passes a trigger step, offering the alert or the shutdown it names.
+- **Orthodox Matrix: the decker's interface** (Matrix pp.18-21). New ticks on the Matrix tab: pure DNI, reality filter (and "someone else's"), trodes, ICCM filter, no RAS override; all off unless you tick them or own a matching item. They change VR-Hot Initiative, the Hacking Pool (a running filter takes 1 off the MPCP) and black IC: ICCM gives a Body and a Willpower resistance test and −2 on the new jack-out test. ⚠ **A decker jacked in on VR now has +8 on physical actions and Perception** pre-filled in the roll windows (the book's RAS override); the target number is yours to change. Matrix Defragged is unchanged. **Restart Foundry.**
+- **Orthodox Matrix: worms** (Matrix pp.92-94). 🪱 Worms on the Matrix tab: plant one in a program or a host subsystem, check for them, remove them. The GM tries a worm on a deck and runs what it does (crashworm and the Glitch Table, dataworm, deathworm, spawnworm, ringworm, tapeworm); their cards are whispered, and nothing is recorded or changed until clicked. Writing worms is not built.
+- **Matrix contacts** (Matrix pp.126-129): the eight statted ones (Decker, Deckmeister, Info Broker, Otaku, Researcher, Security Sysop, Software Pirate, Telecommuting Wage Slave) are in *Mr. Johnson's Contacts*, folder **Matrix Contacts**. The 🔎 Legwork window gains a Matrix contact tick (Etiquette (Matrix)), the GM's Matrix social modifier, and a data haven tick (−2, Wrong Party +2D6).
 
 **Pictures**
 
 - **Drawn icons for cyberware, bioware, drugs, spells, drones, ammunition and weapon mounts**, and a picture for each shipped armour model. A picture you chose is kept.
 
-### Rules that changed
+### Fixes and rule changes
+
+Bugs marked ⚠ changed results in play, or need a look after the update.
+
+**Combat**
 
 - ⚠ **Machine pistols are fired with Pistols**, not Submachine Guns (SR3 p.86).
-- ⚠ **A specialisation bought with Karma or added on the sheet gives its dice** on guns, melee, throws, gunnery, driving, chases, wards, escapes and Sprint (SR3 pp.82, 245). Only the old single box was read.
-- ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
-- **Smart Shades count as smart goggles** (SR3 p.281).
-- **Orthodox Matrix: a tortoise user takes no dump shock or black IC damage** (SR3 p.208).
-- **The chase window has the whole Vehicle Points Table** (SR3 p.140): boats, Semiballistic (-25, apart from HSCT/Suborbital), small airplane, ultra-light, tracked vehicle, tractor trailer and train. A boat now starts as a small motorboat, not a car.
-- **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
-- **The Trace IC's location cycle now finds your Camo utility** (Matrix pp.70, 104): it had been looked up as "Carom", a misreading. A program named Carom still counts.
-- **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).
-- ⚠ **Slow (Orthodox) is a real Opposed Test** (SR3 p.222): the Slow Rating rolls against the Security Value and the Security Value against the Slow Rating, instead of both at the attack's target number.
+- ⚠ **Melee weapons keep their Reach.** Every release up to 0.9.1 set it to 0 when a weapon was picked up, drawn or put away. The migration puts the printed Reach back where it reads 0; a Reach you typed yourself is kept.
+- **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
 - ⚠ **AV rounds against people halve Ballistic armour**, as APDS rounds do (CC p.36); they only mattered against vehicles. AV rockets and grenade blasts are unchanged.
-- ⚠ **Matrix Defragged: only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30). Browse and Decrypt were being used as weapons, at Serious, and the pack's Attack program was never found. An Attack program that states no level asks for one (Light assumed); Nosebleed, Blackout, Killjoy and Black Hammer deal Biofeedback to the user. An attack program's window now starts at TN 4, not 6 (MDF p.26).
-- ⚠ **About 150 compendium figures now match the printed page.** Cyberdeck Response, Availability and memory (Matrix Defragged p.35), a dozen Rigger 3 vehicles and drones, Cannon Companion weapons and armour, Matrix components (p.169), Man & Machine implants (cost, Essence, Legality) and four MitS spells. Owned copies are corrected by the migration where they still hold the old figure; a number you typed yourself is kept. Check characters with a Brightlight eye (Essence .2, was .4) or a CyberSquirt (.4, was .3).
-- **Orthodox IC can carry the Matrix book's options** (Matrix pp.83-87): armor, shield, shift, expert offense and defense, cascading, trap and party cluster, set on the IC sheet. The attack windows show what each changes as named lines; cascading steps and traps are offered for the GM to click. Penetration, chaser and area utilities are ticks in the decker's attack window.
-- ⚠ **A vehicle has ten boxes of damage, whatever its Body** (SR3 p.145): Light at 1, Moderate at 3, Serious at 6, destroyed at 10. The sheet always drew ten, but hits stopped at twice the Body, so a small car could never be destroyed, and the modifiers for a big truck came far too late.
-- **A vehicle's gun remembers the rounds it fired this phase**, so a second burst carries the recoil of the first (SR3 p.153). The count is a box you can change in the Fire Mode & Recoil window.
-- **Drone Comprehension rolls the drone's Pilot Rating.** It offered one die for any drone.
+- ⚠ **Neuro-Stun gas does Stun damage** (SR3 p.250). The card said 6S Stun, but the test it opened put the boxes on the Physical track.
+- **Hollow point rounds** follow Cannon Companion p.38: +1 Power, +3 against an unarmoured target, and Ballistic and Impact armour added together against them. Clips already owned are updated; a gun already loaded with them needs one reload.
+- **Grenades and rockets are resisted on Impact armour** (SR3 p.119), not Ballistic: an armor jacket (5/3) now takes 3 off a blast, not 5.
+- **The 💥 Resist buttons from the sidebar Chunky Salsa calculator work**: their card had no Power or Damage Level.
+- **A charge stopped by Full Defense costs the charger** (CC p.86): a Quickness (5) Test or fall prone, as after any failed charge.
+- **One grenade or throwing knife can be thrown.** Bought singly or dragged from a compendium, it arrived with a quantity of 0 and the throw was refused. "10 Throwing Knifes" now arrive as ten.
+- **The turn order survives a change in mid-round.** Changing an initiative or adding a fighter used to give someone a second turn and lose someone else's.
+- **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
+- **End Combat waits for your answer.** Answering No used to refresh pools and clear stuns, aim and Spell Defense anyway, with the fight still running.
+- **Physical dice cancelled in melee, astral combat or a contested roll** give both sides their pool dice back, and the GM's *Resolve now* rolls it again.
+- **Buy ammo on a missile launcher** lists only the rounds that launcher fires. The Ballista, Arbelast, LAW and other special launchers were offered none; ordinary ones were offered rounds that do not fit.
+- **Firing a rocket or missile:** the card shows the launch exhaust, whether a designator is needed and whether the launcher is spent. Those lines never appeared, and a missile was called a rocket.
+- **Barrier Damage tool:** with a door wall selected it now knows it is a door, and says when it breaks open.
+- **The Armour menu on the Damage Resistance card moves its target number** (SR3 pp.113, 119).
+- **The GM's ranged TN window includes the range band.**
+- **Combat Pool dice left** are a bold badge in every roll dialog.
+
+**Magic**
+
+- ⚠ **Players can summon and dismiss spirits, and place wards.** On a player's own screen, Confirm did nothing; only a GM could finish it.
+- ⚠ **Spell Defense works.** The dice were spent and the caster's successes stood. In every release up to 0.9.1.
+- **Spell Defense, Reflecting and Dispelling take no more Spell Pool dice than Sorcery dice** (SR3 p.180, MitS p.78), as casting already did.
+- **An NPC's Spell Defense counts once** when its own token is on the scene; the target number rose by double.
+- **A player's banishing of an enemy spirit gives its result.** The result card never came.
+- **Banishing one of several copies of a spirit** banishes the one picked, not the sidebar's.
+- ⚠ **A materialized spirit attacks with its Reaction and its own Damage Code** (SR3 pp.264-267). It was sent to the Default table: Strength at +4, no Combat Pool, and a punch for Stun. Now an earth elemental hits for (Force + 4)S at +1 Reach. A spirit already summoned works at once; one you have given an Unarmed Combat skill uses that skill.
+- ⚠ **An initiate's Magic rises past 6** (MitS p.58). It was held at Essence, so each grade above it gave no Magic and an adept no Power Point. Each grade now sits on top of what Essence allows; check your initiates' Magic after updating.
+- **Magic lost to a spirit, a ward or a focus now counts.** Losing a banishing, or an attack on an astral barrier or focus, lowers the Magic Attribute itself: Spell Pool, Drain and adept caps follow (SR3 pp.176, 189). It no longer comes back when the fight ends: press **−N for now ↺** under Magic on the sheet once an hour has passed (Shift-click for all of it).
+- **Heal and Treat** drain at the patient's wound level (Resist Pain too); they always drained at Serious. Antidote, Cure Disease and Detox ask for the poison's or disease's level. The time to hold a permanent spell now follows its Drain Level, and is halved for Treat.
+- **A Sorcery specialisation bought or added on the sheet now counts** for spellcasting, Spell Defense, Dispelling and ritual sorcery; only the old single-specialisation box was read.
+- ⚠ **A magician adept can cast and conjure from the sheet** (MitS p.22). The Magic tab hid spells, foci, sustained spells and Conjuring from every adept; with Magical Power they now show below the powers. Shamanic or Hermetic can be picked for an adept, and starting Spell Points are 6 per level of Magical Power.
+- **A tie in astral combat goes to the attacker** at base damage, as in melee (SR3 pp.122, 174), instead of doing nothing.
+- **Astral combat: a weapon focus wielder may roll Sorcery instead of the weapon skill** (SR3 p.174), and a spirit in astral form rolls its Force instead of being asked to default.
+- **An active weapon focus in astral combat uses Charisma instead of Strength** (SR3 p.191): the card added both. A projecting character who has to default now defaults on Charisma (p.173).
 - ⚠ **Fashion drains +1(L)**, as printed (MitS p.147), not +1(M). Owned copies are corrected by the migration.
 - ⚠ **Personal Thermostat has range LOS**, as printed (TWL p.119), not Personal. Owned copies are corrected by the migration.
-- ⚠ **An initiate's Magic rises past 6** (MitS p.58). It was held at Essence, so each grade above it gave no Magic and an adept no Power Point. Each grade now sits on top of what Essence allows; check your initiates' Magic after updating.
-- **An NPC's Shielding and Spell Defense count once** when its own token is on the scene; the target number rose by double.
-- **End Combat waits for your answer.** Answering No used to refresh pools and clear stuns, aim and Spell Defense anyway, with the fight still running.
-- **An implant dropped straight into a cyberlimb or a cybereye costs its Essence.** Dragged from a compendium onto the limb's sheet, it was never recorded, so the character kept the Essence. Options that fit in an eye's free .5 still cost nothing (SR3 p.299). For characters built this way before, check Essence by hand.
-- ⚠ **Neuro-Stun gas does Stun damage** (SR3 p.250). The card said 6S Stun, but the test it opened put the boxes on the Physical track.
-- **💥 Collision reads the other vehicle.** Its soak dice are its own Body (they were always 4), its speed comes from the Chase Scene, and a vehicle can no longer be picked as its own target.
-- ⚠ **Cancel in the Select Target window cancels.** It attacked, or cast at, the first person on the list; so did Esc and ✕.
-- ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map. The pool window for dispelling has a Cancel too; its Esc and ✕ rolled the dispel.
-- ⚠ **A card button works again after Cancel.** Closing the window of a Knockdown Test, Spell Defense, aura reading, defaulted healing test, crash, driving or Matrix button left it dead. Closing *Full Defense Dodge* gave the dodge up; press *No dodge* for that.
-- **Magic lost to a spirit, a ward or a focus now counts.** Losing a banishing, or an attack on an astral barrier or focus, lowers the Magic Attribute itself: Spell Pool, Drain and adept caps follow (SR3 pp.176, 189). It no longer comes back when the fight ends: press **−N for now ↺** under Magic on the sheet once an hour has passed (Shift-click for all of it).
-- **Aptitude and Incompetence in Sorcery or Conjuring** now count on casting, dispelling, summoning, banishing and learning a spell (−1 or +1 to the target number).
-- **A haggle over price** says who won it plainly: “net 2 to the source”, not “net -2”; a tie is a tie.
-- **Drug, toxin and dump shock cards** say again which Edge or Flaw changed the dice (Resistance to Toxins, Natural Immunity, Spike Resistance); the dice were right. Weak Immune System reads −1, not “+-1”.
-- **Heal and Treat** drain at the patient's wound level (Resist Pain too); they always drained at Serious. Antidote, Cure Disease and Detox ask for the poison's or disease's level. The time to hold a permanent spell now follows its Drain Level, and is halved for Treat.
-- **Hollow point rounds** follow Cannon Companion p.38: +1 Power, +3 against an unarmoured target, and Ballistic and Impact armour added together against them. Clips already owned are updated; a gun already loaded with them needs one reload.
-- **An empty second gun** is no longer offered for *Fire both*, so it no longer costs the first shot +2 and its smartlink.
-- **An unlinked goon attacking a ward or focus** loses its own Magic, not every copy's.
-- **Physical dice cancelled in melee, astral combat or a contested roll** give both sides their pool dice back, and the GM's *Resolve now* rolls it again.
-- **Firing a vehicle's weapon** no longer raises an error when its Attack Options window opens. Esc in *Interception — Full Defense* stops the interception.
-- **Banishing one of several copies of a spirit** banishes the one picked, not the sidebar's.
-- **An area spell hits a goon in a car once.** One whose token stood in the area as well was listed twice, and resisted twice.
-- ⚠ **A resisted Petrify, Ignite or Transform keeps its Threshold** (half the target's Body). The result card had lost the spell's name, and with it that check and the spell's own line; it said only "The spell takes effect".
-- **A focus hurt by a spell gets its Force back in the next fight's first turn**, not when that fight reaches the round it was hit in.
-- **A failed spell says what raised its Drain** — a limit, Extended Sense, several spells at once. Only a successful one did.
-- **👁 Scan's red rings are for the character who looked.** Every other player saw them on their map too.
-- **Cancelling no longer uses up a card's button.** Closing the Flash-Pak list, or a crash passenger's seat-belt question, marked the step done, and it could never be answered.
-- **One grenade or throwing knife can be thrown.** Bought singly or dragged from a compendium, it arrived with a quantity of 0 and the throw was refused. "10 Throwing Knifes" now arrive as ten.
-- ⚠ **The character importer no longer counts weight twice.** Three 5 kg medkits weighed 45 kg on the Gear tab, and clips, grenades and bolts were the same. Throwing knives and shuriken also came in as arrows. Characters imported before this keep the old weights: import them again, or correct Weight on anything they carry several of.
-- **Cyberguns, a foot anchor, a shock hand and rigger modules built into a cyberlimb take their printed ECU** (M&M p.36). They read "ECU not known" and were left out of the limb's total.
-- **Spend Karma knows the Infirm Flaw** (SRComp p.20). It said "past max" only above the usual maximum; now each point of Infirm lowers it, as the ⚖ Edges/Flaws tab already said.
-- ⚠ **A magician adept can cast and conjure from the sheet** (MitS p.22). The Magic tab hid spells, foci, sustained spells and Conjuring from every adept; with Magical Power they now show below the powers. Shamanic or Hermetic can be picked for an adept, and starting Spell Points are 6 per level of Magical Power.
+- **Sacrificing asks for a combat spell's Damage Level**, which its Drain depends on. It always worked from Serious.
 - **The Resist Spell card says when a sustained spell's +2 is coming**; it is added at the roll, so leave the target number alone.
-- **The cast card names the foci and elemental** that added dice to a spell.
-- **Force an elemental spends on Aid Sorcery stays spent** (SR3 p.187). Asking it for another service used to refill it; now it is back at full Force only once it has vanished and been called again.
-- **An Interception uses the melee weapon in hand** (SR3 p.108), even when another is marked as the one you defend with.
-- **A Forged Credstick is paid half up front** (SR3 p.239): the Source-found card says so.
+- **Spell durations in plain words** on the cast card and the spell sheet: a Permanent spell must be held 5/10/15/20 turns by Drain Level (SR3 p.178), or it fades — a Heal dropped early heals nothing (SR3 pp.193-194).
+- **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
+
+**Vehicles, drones and chases**
+
+- ⚠ **A vehicle has ten boxes of damage, whatever its Body** (SR3 p.145): Light at 1, Moderate at 3, Serious at 6, destroyed at 10. The sheet always drew ten, but hits stopped at twice the Body, so a small car could never be destroyed, and the modifiers for a big truck came far too late.
+- **💥 Collision reads the other vehicle.** Its soak dice are its own Body (they were always 4), its speed comes from the Chase Scene, and a vehicle can no longer be picked as its own target.
+- ⚠ **Editing a motorcycle, helicopter, plane or ship no longer turns it into a car.** The migration gives book vehicles their type back.
+- **Missiles fired at a vehicle** use its real Signature as the target number. Every vehicle was read as Signature 0, so the target number was always 2.
+- **A vehicle's gun remembers the rounds it fired this phase**, so a second burst carries the recoil of the first (SR3 p.153). The count is a box you can change in the Fire Mode & Recoil window.
+- **Drone Comprehension rolls the drone's Pilot Rating.** It offered one die for any drone.
+- **Firing a vehicle's weapon** no longer raises an error when its Attack Options window opens. Esc in *Interception — Full Defense* stops the interception.
+- **The chase window has the whole Vehicle Points Table** (SR3 p.140): boats, Semiballistic (-25, apart from HSCT/Suborbital), small airplane, ultra-light, tracked vehicle, tractor trailer and train. A boat now starts as a small motorboat, not a car.
+- **Chase speeds read metres a turn**, not “km/ct”.
+- **Vehicle top views point the right way**, and are drawn to the vehicle's own proportions.
+
+**Matrix Defragged**
+
+- ⚠ **Matrix Defragged: only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30). Browse and Decrypt were being used as weapons, at Serious, and the pack's Attack program was never found. An Attack program that states no level asks for one (Light assumed); Nosebleed, Blackout, Killjoy and Black Hammer deal Biofeedback to the user. An attack program's window now starts at TN 4, not 6 (MDF p.26).
+- **Matrix Defragged IC and agents have ten Matrix damage boxes** (pp.12, 26), not twice their Rating, and their own damage now raises their cybercombat target number.
+- **Matrix Defragged agents attack with their own Attack utility**, never weaker than their (Rating)L (pp.36-37); an IC with no damage code uses its stat block. Both get the host's Threshold as Firewall when they have no deck.
+- **Matrix Defragged Tortoise mode adds +2** to matrix and cybercombat target numbers, log on and log off included (pp.10, 15).
+- **Matrix Defragged hacking rolls the Hacking skill**; a character without it gets the default window (Computer, p.11) instead of rolling Computer outright. Reboot Node rolls Hacking (p.19), and a host alert no longer raises Computer prompts (p.25).
+- **A Matrix Defragged Attack program that misses adds no Overwatch** (p.23). The IC defending against it uses its own target number and rolls sixes again (p.26), and the card says when the IC won.
+- **Generated Matrix Defragged IC attack at their own Rating**, not the pack's 6 (pp.40-44).
+- **An IC or agent put on a host takes its Security Tier**, so its Initiative dice (p.36); the sheet field can still be changed.
+
+**Orthodox Matrix**
+
+- ⚠ **Slow (Orthodox) is a real Opposed Test** (SR3 p.222): the Slow Rating rolls against the Security Value and the Security Value against the Slow Rating, instead of both at the attack's target number.
+- **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
+- **Orthodox Matrix: a tortoise user takes no dump shock or black IC damage** (SR3 p.208).
+- **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).
+- **Matrix tests roll Computer, not Computer B/R**, whichever comes first on the sheet.
+- **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).
+
+**Cyberware, drugs and healing**
+
+- **An implant dropped straight into a cyberlimb or a cybereye costs its Essence.** Dragged from a compendium onto the limb's sheet, it was never recorded, so the character kept the Essence. Options that fit in an eye's free .5 still cost nothing (SR3 p.299). For characters built this way before, check Essence by hand.
+- **An implant put in Storage does nothing** until it is taken out again.
+- **Improved Razors count as implant blades** (SR3 pp.121-122): matched pair, second weapon and the off-hand skill.
+- **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).
+- **Cyberguns, a foot anchor, a shock hand and rigger modules built into a cyberlimb take their printed ECU** (M&M p.36). They read "ECU not known" and were left out of the limb's total.
+- **Cyberlimb capacity reads the level of an older copy whose level is only in its name.**
+- **+Print Scanner, +Synthetic Fingerprint, +Built in Program and +External Program offer their Level again.**
+- **Bioware past 6 points of Bio Index can be damaged** (M&M p.128): it doubles up on the slots instead of dropping off the end.
+- **Cosmetic bioware rolls 1 Stress Test die, not 2** (M&M p.126). A grade written the book's way ("Alphaware") also rolls its own dice.
+- **An electrical hit on a character with no cyberware uses the ordinary Wound Effect Table** (M&M p.127): every effect had been ignored.
+- **A search lists cyber hands, feet, forearms and forelegs.**
+- **Healing rolls count specialisations** (SR3 p.82): First Aid on the Biotech test, Spellcasting on Heal, Treat and Stabilize. Spell Pool on Heal and Treat is held to the Sorcery dice (p.181).
+- **Patches against implants** (SR3 pp.129, 305): a blood filter now raises the trauma patch's target number, and an antidote patch's stabilization dice are reduced by dermal armor and lost entirely to a blood filter.
+- **Long Haul's dose card gave the wrong extension** (M&M p.120): a second dose keeps the user awake 1D6 ÷ 2 more days, not 1D6 × 2.
+
+**Gear, mods and the shop**
+
+- ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
+- **Smart Shades count as smart goggles** (SR3 p.281).
 - ⚠ **Prepacked clips lose 1 Concealability per 10 rounds over 10** (SR3 p.281 footnote): a 20-round clip is 1 worse than the 10-round clip, a 50-round clip 4 worse. 161 clips changed.
 - ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.
 - ⚠ **Northrup Wasp Load is 72** (R3 p.184), following the later book over SR3 p.311's 68.
+- **🔧 Buy modded offers only mods that fit**, and every level of a vehicle mod priced from the vehicle.
+- **Buying more of an owned rated item** opens at its rating's price (it asked ¥1,000 for a credstick [4]).
+- **Weapon accessories and vehicle mods** say what they do.
+- **Owned bioware named with its level gets its Legality Code**, including in worlds already updated.
+- **A haggle over price** says who won it plainly: “net 2 to the source”, not “net -2”; a tie is a tie.
 
-### Book pages on the sheets
+**Skills, windows and cards**
 
-- **Hover a rules button or heading to see its book and page** (TODO 438): attacks, tests, spells, Karma, vehicles, Matrix (the page of the ruleset you play) and more. Buttons that are not a printed rule show none.
+- ⚠ **A specialisation bought with Karma or added on the sheet gives its dice** on guns, melee, throws, gunnery, driving, chases, wards, escapes and Sprint (SR3 pp.82, 245). Only the old single box was read.
+- **The Roll Skill window works**: picking a specialisation or another skill now changes the dice.
+- ⚠ **A card button works again after Cancel.** Closing the window of a Knockdown Test, Spell Defense, aura reading, defaulted healing test, crash (the seat-belt question too), driving or Matrix button left it dead. Closing *Full Defense Dodge* gave the dodge up; press *No dodge* for that.
+- ⚠ **Cancel in the Select Target window cancels.** It attacked, or cast at, the first person on the list; so did Esc and ✕.
+- ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map. The pool window for dispelling has a Cancel too; its Esc and ✕ rolled the dispel.
+- **Cards meant for the GM alone are now the GM's alone.** A divination, the security sheaf's next step, Convergence and a few others could be read by the player whose click or roll caused them.
+- **The Condition Monitor no longer cuts off the buttons beside it** on a narrow sheet.
+- **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
 
 ### The character importer (Nullsheen)
 
@@ -138,8 +211,13 @@ A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a
 - **Money**: a new character arrives with what they had left, not their whole starting money plus the gear. The GM is told what was spent, any overspend, and the SR3 p.63 rule for leftover cash. Contacts are priced by the book (two Level 1 free, SR3 p.61), whatever the generator charged.
 - **Spells** get their real category: Fireball is Elemental (it was filed under Combat, so it had no dodge or soak card), Armor is Transformation. Characters already imported are corrected.
 - **Foci, a second copy of a weapon or armour, a month of lifestyle and the skill an Aptitude names** come across; they were dropped.
+- ⚠ **The character importer no longer counts weight twice.** Three 5 kg medkits weighed 45 kg on the Gear tab, and clips, grenades and bolts were the same. Throwing knives and shuriken also came in as arrows. Characters imported before this keep the old weights: import them again, or correct Weight on anything they carry several of.
+- **A specialised skill comes in 1 below the points bought**: 2 points give 1 (3) (SR3 p.57). It came in as 2 (4). Characters already imported are not changed.
+- **Imported implants get their full names.** The generator writes "Vehicle Ctrl Rig [2]"; it now comes in as Vehicle Control Rig [2], so the rules that look for it find it. Characters already imported are renamed by the world update.
+- **The Nullsheen import checks the character against the creation rules** (SR3 pp.54-63, MitS p.22, SRComp p.16). A card in chat, seen by the importer and the GM, lists what is over a limit or worth a look — priorities, points, specializations, Power and Spell Points, money, Edges and Flaws, tradition, language, guns without the skill and ammunition that fits nothing. Nothing is blocked and no number is changed. It is skipped for the budgets of a character already played.
+- **A gun or armour from the web designer keeps its model's picture**, even with a name of its own.
 
-### Compendium corrections (the 0.9.2 rules check)
+### Compendium corrections
 
 Every guide page was checked against the rulebooks; where the compendium disagreed with the printed table, it now follows the book. **The migration corrects owned copies only where they still hold the value we shipped** — anything a GM edited is left alone.
 
@@ -157,98 +235,14 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Smaller fixes**: Narcoject cites M&M pp.158 and 119; Nano Bioware Regenerator 10/2 weeks; Kid Stealth Legs from M&M p.155; three Matrix Defragged programs on p.31; three Target: Awakened Lands compounds gain their Vector.
 - **Dataline XMT Tap** is removed — it's a 2nd-edition item. Copies characters own are kept.
 - **Sample characters**: the Weapons Specialist's Walther carries its 15 EX explosive rounds only, plus corrections to the Valiant's ammunition, a Gambling skill and the AK-97.
-
-### At the table
-
-- **An implant put in Storage does nothing** until it is taken out again.
-- **The Roll Skill window works**: picking a specialisation or another skill now changes the dice.
-- **The Armour menu on the Damage Resistance card moves its target number** (SR3 pp.113, 119).
-- **🔧 Buy modded offers only mods that fit**, and every level of a vehicle mod priced from the vehicle.
-- **Chase speeds read metres a turn**, not “km/ct”.
-- **The Condition Monitor no longer cuts off the buttons beside it** on a narrow sheet.
-- **A gun or armour from the web designer keeps its model's picture**, even with a name of its own.
-- **Vehicle top views point the right way**, and are drawn to the vehicle's own proportions.
-
-- **Healing rolls count specialisations** (SR3 p.82): First Aid on the Biotech test, Spellcasting on Heal, Treat and Stabilize. Spell Pool on Heal and Treat is held to the Sorcery dice (p.181).
-- **Patches against implants** (SR3 pp.129, 305): a blood filter now raises the trauma patch's target number, and an antidote patch's stabilization dice are reduced by dermal armor and lost entirely to a blood filter.
-- **The 💥 Resist buttons from the sidebar Chunky Salsa calculator work**: their card had no Power or Damage Level.
-- **Grenades and rockets are resisted on Impact armour** (SR3 p.119), not Ballistic: an armor jacket (5/3) now takes 3 off a blast, not 5.
-- **An electrical hit on a character with no cyberware uses the ordinary Wound Effect Table** (M&M p.127): every effect had been ignored.
-- **Bioware past 6 points of Bio Index can be damaged** (M&M p.128): it doubles up on the slots instead of dropping off the end.
-- **Cosmetic bioware rolls 1 Stress Test die, not 2** (M&M p.126). A grade written the book's way ("Alphaware") also rolls its own dice.
-- **Long Haul's dose card gave the wrong extension** (M&M p.120): a second dose keeps the user awake 1D6 ÷ 2 more days, not 1D6 × 2.
-- **Shielding dice now help resist elemental spells too** (MitS p.79).
-- **Spell Defense, Shielding and Centering foci have their prices** (MitS p.169).
-- **Ritual sorcery**: all ones on the Sorcery Test now adds +2 to every Drain (SR3 p.182); the leader's Spell Pool on that test is capped at the Ritual Pool dice used, and a leader who used Spell Pool dice has none for Drain (MitS p.38); a spell with a "DL" Drain Code asks for its Damage Level.
-- **Spell Defense, Reflecting and Dispelling take no more Spell Pool dice than Sorcery dice** (SR3 p.180, MitS p.78), as casting already did.
-- **A Sorcery specialisation bought or added on the sheet now counts** for spellcasting, Spell Defense, Dispelling and ritual sorcery; only the old single-specialisation box was read.
-- **A tie in astral combat goes to the attacker** at base damage, as in melee (SR3 pp.122, 174), instead of doing nothing.
-- **Astral combat: a weapon focus wielder may roll Sorcery instead of the weapon skill** (SR3 p.174), and a spirit in astral form rolls its Force instead of being asked to default.
-- **An active weapon focus in astral combat uses Charisma instead of Strength** (SR3 p.191): the card added both. A projecting character who has to default now defaults on Charisma (p.173).
-- **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
-- **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).
-- **Improved Razors count as implant blades** (SR3 pp.121-122): matched pair, second weapon and the off-hand skill.
-- **A search lists cyber hands, feet, forearms and forelegs.**
-- **Cyberlimb capacity reads the level of an older copy whose level is only in its name.**
-- **Owned bioware named with its level gets its Legality Code**, including in worlds already updated.
-- **+Print Scanner, +Synthetic Fingerprint, +Built in Program and +External Program offer their Level again.**
-- **A specialised skill comes in 1 below the points bought**: 2 points give 1 (3) (SR3 p.57). It came in as 2 (4). Characters already imported are not changed.
-- **Imported implants get their full names.** The generator writes "Vehicle Ctrl Rig [2]"; it now comes in as Vehicle Control Rig [2], so the rules that look for it find it. Characters already imported are renamed by the world update.
-- **The Nullsheen import checks the character against the creation rules** (SR3 pp.54-63, MitS p.22, SRComp p.16). A card in chat, seen by the importer and the GM, lists what is over a limit or worth a look — priorities, points, specializations, Power and Spell Points, money, Edges and Flaws, tradition, language, guns without the skill and ammunition that fits nothing. Nothing is blocked and no number is changed. It is skipped for the budgets of a character already played.
-- **Matrix tests roll Computer, not Computer B/R**, whichever comes first on the sheet.
-- **Orthodox Matrix: worms** (Matrix pp.92-94). 🪱 Worms on the Matrix tab: plant one in a program or a host subsystem, check for them, remove them. The GM tries a worm on a deck and runs what it does (crashworm and the Glitch Table, dataworm, deathworm, spawnworm, ringworm, tapeworm); their cards are whispered, and nothing is recorded or changed until clicked. Writing worms is not built.
-- **Matrix contacts** (Matrix pp.126-129): the eight statted ones (Decker, Deckmeister, Info Broker, Otaku, Researcher, Security Sysop, Software Pirate, Telecommuting Wage Slave) are in *Mr. Johnson's Contacts*, folder **Matrix Contacts**. The 🔎 Legwork window gains a Matrix contact tick (Etiquette (Matrix)), the GM's Matrix social modifier, and a data haven tick (−2, Wrong Party +2D6).
-- **Stacked foci**: Spend Karma offers every unbonded purpose whatever the item is called, and a spell aimed at one names the Force it really resists with.
-- **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
-- **Physical dice can be your default.** A new per-player setting (System settings, *Physical dice*) has every roll ask for your successes; Shift-click any roll button to swap for that one roll. Off unless you turn it on. Cancelling the entry window cancels the roll and hands pool dice back. Open Tests and automatic side rolls are still rolled.
-- **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).
-- **🔎 Data search** on the Matrix tab, in both rulesets (Matrix pp.129-131): type and area of search, target number, time, hourly fees paid only when you click, and the GM's Wrong Party Test. Legwork's *Search the Matrix* is unchanged.
-- **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
-- **Orthodox hosts can shut down** (Matrix p.112). Starting it rolls the countdown, you end each Combat Turn, deckers test Sensor in secret, everyone gets the final warning, and at the end each decker has a Dump button. Nothing is dumped until you click.
-- **Random paydata** (Matrix p.50): a button on an Orthodox host rolls its Paydata Points, file sizes and file defences, keeps the list, and works out what unsold points are still worth.
-- **Random security sheaves and Nasty Surprises** (Matrix pp.113-116) for an Orthodox host you already have, and a card to the GM whenever a decker's security tally passes a trigger step, offering the alert or the shutdown it names.
-- **Orthodox Matrix: the decker's interface** (Matrix pp.18-21). New ticks on the Matrix tab: pure DNI, reality filter (and "someone else's"), trodes, ICCM filter, no RAS override; all off unless you tick them or own a matching item. They change VR-Hot Initiative, the Hacking Pool (a running filter takes 1 off the MPCP) and black IC: ICCM gives a Body and a Willpower resistance test and −2 on the new jack-out test. ⚠ **A decker jacked in on VR now has +8 on physical actions and Perception** pre-filled in the roll windows (the book's RAS override); the target number is yours to change. Matrix Defragged is unchanged. **Restart Foundry.**
-- **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
-  offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.
-- **Circles are drawn for their element.** Picking Fire, Water, Air or Earth in the draw window now draws that circle, not the plain
-  one. **Break** and **Not in use** in the GM's list change both the chalk and the glow of a circle together.
-- **Insect spirits.** A female Mantid keeps the insecticide vulnerability her own row prints (MitS p.137); before this she had
-  no weakness at all. The Centering window names a Mother's Drain target number at her raised Force (MitS p.132), as the Drain
-  card already did.
-- ⚠ **A materialized spirit attacks with its Reaction and its own Damage Code** (SR3 pp.264-267). It was sent to the Default table: Strength at +4, no Combat Pool, and a punch for Stun. Now an earth elemental hits for (Force + 4)S at +1 Reach. A spirit already summoned works at once; one you have given an Unarmed Combat skill uses that skill.
+- ⚠ **About 150 compendium figures now match the printed page.** Cyberdeck Response, Availability and memory (Matrix Defragged p.35), a dozen Rigger 3 vehicles and drones, Cannon Companion weapons and armour, Matrix components (p.169), Man & Machine implants (cost, Essence, Legality) and four MitS spells. Owned copies are corrected by the migration where they still hold the old figure; a number you typed yourself is kept. Check characters with a Brightlight eye (Essence .2, was .4) or a CyberSquirt (.4, was .3).
 - **The Corporate Security Guard contact has Willpower 3 and Charisma 2**, as printed (Mr. Johnson's Little Black Book p.38); they were swapped. Copies in a world are corrected by the migration.
 - **All 62 Little Black Book contacts were re-read against the printed pages** (pp.38-68). Attributes that were counted twice with their cyberware are right (Mercenary, Freedom Fighter, Cybersurgeon, Wiz Kid's Magic); pistol, SMG, shotgun, rifle, throwing and pole arm skills are now found by their weapons; missing skills, gear and the Muckraker's cyberears are added; the Triad Member's adept powers work; surveillance gear has ratings, a fire coat now gives its printed armour; the Ghoul has Essence 5 and no Karma Pool. Copies in a world are corrected by the migration where they were not edited.
-- **Buy ammo on a missile launcher** lists only the rounds that launcher fires. The Ballista, Arbelast, LAW and other special launchers were offered none; ordinary ones were offered rounds that do not fit.
-- **Firing a rocket or missile:** the card shows the launch exhaust, whether a designator is needed and whether the launcher is spent. Those lines never appeared, and a missile was called a rocket.
-- **Missiles fired at a vehicle** use its real Signature as the target number. Every vehicle was read as Signature 0, so the target number was always 2.
-- **Barrier Damage tool:** with a door wall selected it now knows it is a door, and says when it breaks open.
-- **Automatic statuses:** changing two things quickly, such as dropping one Invisibility and casting another, no longer leaves a token without the status it should have.
-- **Quickening:** the second Drain test is now Physical when the spell's Force is above the caster's Magic, like any other Drain.
-- **Anchoring foci:** turning an anchor off, or losing it in astral combat, now really empties it, so a reusable anchor must be linked again before it fires again; an anchor destroyed before it ever went off still leaves its owner the stored spell's Drain, and giving up on a failed link now owes both Drains.
-- **The ledger's ↺** on something paid in both Karma and nuyen, such as joining a magical group, now gives back the nuyen that was paid instead of restoring the old balance.
-- **Ritual sorcery:** a member who left the ritual and resisted Drain is no longer asked again at the end, and takes no share of the leftover dice; cancelling a step's window no longer kills its button; *Hold the spell* is offered only for a sustained spell, and its hours now show on the sustained list.
-- **The GM's ↺ in the ledger also works on nuyen** paid for metamagic instruction or a magical group's dues, not only on Good Karma. It gives back the amount, so anything earned or spent since stays.
-- **Cards meant for the GM alone are now the GM's alone.** A divination, the security sheaf's next step, Convergence and a few others could be read by the player whose click or roll caused them.
-- **See through masking opens on the character who is looking**, not the first name in the scene.
-- **Sacrificing asks for a combat spell's Damage Level**, which its Drain depends on. It always worked from Serious.
-- **The GM's spell window says when shielding is already in the target number.**
-- **A Move button on a host run says when the pathway is blocked**, not only its tooltip.
-- **A small ally spirit's formula shows target number 2**, never 0 or 1.
-- **Sparky's Killjoy and Ripper's Nosebleed buttons open on that attack.** On a host run the dialog opened on the ordinary attack.
-- **Dual nature and astral sight no longer black out the map.** The astral view sees at unlimited range, and the token's own sight comes back when it leaves astral (sonar too).
-- **Spell durations in plain words** on the cast card and the spell sheet: a Permanent spell must be held 5/10/15/20 turns by Drain Level (SR3 p.178), or it fades — a Heal dropped early heals nothing (SR3 pp.193-194).
-- **Combat Pool dice left** are a bold badge in every roll dialog.
-- **The GM's ranged TN window includes the range band.**
-- **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
-- **Buying more of an owned rated item** opens at its rating's price (it asked ¥1,000 for a credstick [4]).
-- **Weapon accessories and vehicle mods** say what they do.
-- **Matrix Defragged IC and agents have ten Matrix damage boxes** (pp.12, 26), not twice their Rating, and their own damage now raises their cybercombat target number.
-- **Matrix Defragged agents attack with their own Attack utility**, never weaker than their (Rating)L (pp.36-37); an IC with no damage code uses its stat block. Both get the host's Threshold as Firewall when they have no deck.
-- **Matrix Defragged Tortoise mode adds +2** to matrix and cybercombat target numbers, log on and log off included (pp.10, 15).
-- **Matrix Defragged hacking rolls the Hacking skill**; a character without it gets the default window (Computer, p.11) instead of rolling Computer outright. Reboot Node rolls Hacking (p.19), and a host alert no longer raises Computer prompts (p.25).
-- **A Matrix Defragged Attack program that misses adds no Overwatch** (p.23). The IC defending against it uses its own target number and rolls sixes again (p.26), and the card says when the IC won.
-- **Generated Matrix Defragged IC attack at their own Rating**, not the pack's 6 (pp.40-44).
-- **An IC or agent put on a host takes its Security Tier**, so its Initiative dice (p.36); the sheet field can still be changed.
+- **Spell Defense, Shielding and Centering foci have their prices** (MitS p.169).
+
+### Book pages on the sheets
+
+- **Hover a rules button or heading to see its book and page** : attacks, tests, spells, Karma, vehicles, Matrix (the page of the ruleset you play) and more. Buttons that are not a printed rule show none.
 
 ### Guides
 

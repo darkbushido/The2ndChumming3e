@@ -7,7 +7,6 @@ Only things the maintainer has to do, look at or decide. Everything else is a te
 
 - [ ] **Read the rules check** — `audit/rules-check-0.10.0.md`. The release waits for it. *Only you: the record is committed once you have read it.*
 - [ ] **Update the server**, by December 30: a fresh backup, then Node 24.22.3 or later, then Foundry 14.371. *Only you: it is your server.*
-- [ ] **Close Foundry when asked**, for a few minutes, so the updated compendium packs can be installed. *Only you: nobody else quits your Foundry.*
 - [ ] **Go or no-go**, December 30, with 0.9.1 as the fallback. Then the version bump, the tag and the push. *Only you: each waits for your yes.*
 
 ## On your real world, after the update
