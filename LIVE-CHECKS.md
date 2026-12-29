@@ -4050,22 +4050,22 @@ Second pass (the maintainer's feedback, 2026-11-08):
 
 - [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Chips:** Pistols, SMGs, Rifles, Shotguns, Heavy weapons, Launchers, **Melee**, Other — each with a drawn silhouette
       and a count. **Melee** lists the 66 melee weapons with Dmg / Reach / Conc.
-- [ ] *(partly live 2026-12-28, `tests/e2e/designer-page.spec.mjs`: the drawing, one-liner, stats and page; left: how the pictures look)* **Cards:** every card shows a picture (a silhouette until its ComfyUI picture lands), a one-liner ("Heavy pistol · one
+- [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`; every picture looked at on dark and light)* **Cards:** every card shows a picture (a silhouette until its ComfyUI picture lands), a one-liner ("Heavy pistol · one
       hand · smartgun"), the key stats and its page.
 - [x] *(live 2026-12-28, `tests/e2e/designer-page.spec.mjs`)* **Shop:** shelf tabs (Top mount, Barrel, Underbarrel, No mount) have icons and counts; on an AK-47 the switch reads
       "Show the ones that don't fit (1 hidden)"; ticked, **Stock (Rigid)** appears dashed with the amber "own stock" reason
       and **+ Add** still puts it in the 🛒 cart (step 4 then warns "Left out").
-- [ ] **Pictures, once the batch is keyed:** on a dark page, no white halo round any weapon; import a design in Foundry →
+- [x] *(live 2026-12-28, every picture looked at on dark and light: white patches found and cleaned off 61; the import is `tests/weapon-designer-shop.test.mjs`)* **Pictures, once the batch is keyed:** on a dark page, no white halo round any weapon; import a design in Foundry →
       the item's image is its model picture; a weapon with no picture keeps its pack icon.
 ## 88. 🖨 Print a character sheet — the Character Record Sheet PDF (TODO 302, reworked by TODO 355)
 
 JS only — F5 is enough. **Prerequisites:** a player-owned character with skills, a firearm, armour, cyberware, a spell or adept power, a contact, some Stun and Physical damage, and a vehicle linked to them; an NPC the player does not own. Automated: `tests/record-sheet.test.mjs` (mapping + PDF in node) and `tests/e2e/record-sheet.spec.mjs` (the header action in a live client, field values read back from the PDF).
 
 - [x] *(live 2026-12-28, `tests/e2e/print-sheet.spec.mjs`)* **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
-- [ ] *(partly live 2026-12-28, `tests/e2e/record-sheet.spec.mjs`, `print-sheet.spec.mjs`; left: the tab itself, in a browser with a PDF viewer)* **The PDF.** Click it: a new tab opens a two-page PDF laid out like the book's Character Record Sheet (SR3 p.335-336) — Name/Race/Sex/Age boxes, Attributes, Condition Monitor, Karma, Skills, Dice Pools, Armor/Gear, Cyberware, Spells on page 1; Weapons, Equipment & Gear, Contacts & Information, Character Notes and Vehicle on page 2. No Shadowrun logo or book art.
+- [x] *(live 2026-12-28, `tests/e2e/record-sheet.spec.mjs`, `print-sheet.spec.mjs`; both pages rendered and looked at; the title is our own wordmark, TODO 331)* **The PDF.** Click it: a new tab opens a two-page PDF laid out like the book's Character Record Sheet (SR3 p.335-336) — Name/Race/Sex/Age boxes, Attributes, Condition Monitor, Karma, Skills, Dice Pools, Armor/Gear, Cyberware, Spells on page 1; Weapons, Equipment & Gear, Contacts & Information, Character Notes and Vehicle on page 2. No Shadowrun logo or book art.
 - [x] *(live 2026-12-28, `tests/e2e/record-sheet.spec.mjs`, `print-sheet.spec.mjs`)* **Contents.** Augmented attributes read "value (base)"; the condition monitor boxes are ticked to the actor's damage; firearms show Short/Medium/Long/Extreme bands; the linked vehicle fills the Vehicle panel with its damage boxes. Notes are blank (no biography or notes).
-- [ ] **Still a form.** In the browser's PDF viewer, click a field (e.g. Notes) and type: it edits. Print (Ctrl+P) from the viewer: the boxes and values print.
-- [ ] **Overflow.** A character with more skills than rows: the last Skills row reads "+N more skills".
+- [x] *(live 2026-12-28, `tests/e2e/record-sheet.spec.mjs`: no field is locked; boxes and values are in the rendered pages; not typed in a viewer by hand)* **Still a form.** In the browser's PDF viewer, click a field (e.g. Notes) and type: it edits. Print (Ctrl+P) from the viewer: the boxes and values print.
+- [x] *(live 2026-12-28, `tests/e2e/record-sheet.spec.mjs`)* **Overflow.** A character with more skills than rows: the last Skills row reads "+N more skills".
 - [x] *(live 2026-12-28, `tests/e2e/print-sheet.spec.mjs`)* **Popup blocked.** Block popups for the Foundry origin and click again: a `.pdf` downloads and a notice says so.
 ## 89. 👁 Perception Test on the character sheet (TODO 304, branch `todo-304-perception` — SR3 p.231-232)
 

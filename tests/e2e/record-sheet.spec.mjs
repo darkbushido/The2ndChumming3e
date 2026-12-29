@@ -8,6 +8,7 @@
  * `window.open` is stubbed to capture the blob URL, the bytes are fetched back and read with the same
  * vendored pdf-lib, so the assertions are on the filled PDF itself.
  */
+import { writeFileSync } from 'node:fs';
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors } from './foundry.mjs';
 
@@ -90,5 +91,32 @@ test.describe('Character Record Sheet PDF', () => {
     expect(f['armor.1.rating']).toBe('5/3');
     expect(f['contact.1']).toContain('Fixer Joe');
     expect(f['vehicle.type']).toBe('__TEST Record Bike (bike)');
+  });
+
+  test('a crowded character: the last rows count the rest, and every field can still be typed in', async ({ janitor }, info) => {
+    const gm = janitor.page;
+    const res = await gm.evaluate(async n => {
+      const actor = game.actors.getName(n);
+      const many = (k, f) => Array.from({ length: k }, (_, i) => f(i + 1));
+      await actor.createEmbeddedDocuments('Item', [
+        ...many(45, i => ({ name: `Skill number ${i}`, type: 'skill', system: { rating: 1 + (i % 6), skillType: 'active', linkedAttribute: 'quickness' } })),
+        ...many(20, i => ({ name: `Spare gun ${i}`, type: 'firearm', system: { damage: '9M', mode: 'SA', category: 'HPist', ammunition: '15(c)' } })),
+        ...many(60, i => ({ name: `Piece of gear ${i}`, type: 'gear', system: {} })),
+        ...many(20, i => ({ name: `Friend ${i}`, type: 'contact', system: { archetype: 'Fixer', level: 1 } })),
+      ]);
+      let url = null; const open = window.open; window.open = u => { url = u; return {}; };
+      try { await actor.sheet.constructor._onRecordSheet.call(actor.sheet); } finally { window.open = open; }
+      const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+      const PDFLib = await import(`/systems/${game.system.id}/scripts/lib/pdf-lib/pdf-lib.min.mjs`);
+      const all = (await PDFLib.PDFDocument.load(bytes)).getForm().getFields();
+      return { bytes: Array.from(bytes), locked: all.filter(f => f.isReadOnly()).map(f => f.getName()), count: all.length,
+        more: all.filter(f => f instanceof PDFLib.PDFTextField).map(f => f.getText() ?? '').filter(t => /^\+\d+ more /.test(t)) };
+    }, SUBJECT);
+    // Kept with the run's results, to look at: `test-results/…/crowded.pdf`.
+    writeFileSync(info.outputPath('crowded.pdf'), Buffer.from(res.bytes));
+    if (process.env.E2E_KEEP_PDF) writeFileSync(process.env.E2E_KEEP_PDF, Buffer.from(res.bytes));
+    expect(res.count).toBeGreaterThan(100);
+    expect(res.locked, 'still a form').toEqual([]);
+    for (const what of ['skills', 'weapons', 'items', 'contacts']) expect(res.more.join(' | ')).toMatch(new RegExp(`\\+\\d+ more ${what}`));
   });
 });
