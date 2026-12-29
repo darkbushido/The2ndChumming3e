@@ -16,13 +16,14 @@ const attributes = { body: { base: 5 }, quickness: { base: 6 }, strength: { base
 
 test.describe('side mounts, broken guns and gunsmithing', () => {
   test.describe.configure({ timeout: 150_000 });
-  let created = [], id = {}, gm, page, p3, was;
+  let created = [], id = {}, gm, page, p3, was, marks = [];
   test.beforeEach(async ({ janitor, player2, player3 }) => {
     gm = janitor.page; page = player2.page; p3 = player3.page; for (const p of [gm, page, p3]) p.setDefaultTimeout(12_000);
-    await closeDialogs(page, p3, gm); await clearChatAll(gm); await sweepTestActors(gm); created = []; id = {};
+    await closeDialogs(page, p3, gm); await clearChatAll(gm); await sweepTestActors(gm); created = []; id = {}; marks = await gm.evaluate(() => canvas.scene.regions.map(r => r.id));
     was = await gm.evaluate(async s => { const w = [game.settings.get(s, 'gmApprovesTN'), game.settings.get(s, 'trackAmmo')]; await game.settings.set(s, 'gmApprovesTN', 'off'); await game.settings.set(s, 'trackAmmo', false); return w; }, SYSTEM);
   });
   test.afterEach(async () => {
+    await gm.evaluate(had => canvas.scene.deleteEmbeddedDocuments('Region', canvas.scene.regions.filter(r => !had.includes(r.id)).map(r => r.id)), marks);   // the blast marker it left
     await dice(null); await closeDialogs(page, p3, gm); await gm.evaluate(async ({ s, w }) => { await game.settings.set(s, 'gmApprovesTN', w[0]); await game.settings.set(s, 'trackAmmo', w[1]); }, { s: SYSTEM, w: was });
     await deleteActors(gm, created); await sweepTestActors(gm); await clearChatAll(gm);
   });

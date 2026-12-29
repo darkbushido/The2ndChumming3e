@@ -595,7 +595,7 @@ Then open the same dialog **twice at once** where that is possible — both copi
 - [ ] Browse Orthodox Cyberdecks, Browse Orthodox Programs (Orthodox ruleset). *(Browse Skills 419 → 4 on "pistol", the compendium picker 132 → 18 on "ares" ✓ 2026-09-13)*
 - [x] Drone Comprehension: the TN readout follows TN. 2026-09-13.
 - [x] Chunky Salsa (the canvas draws), Barrier Damage, Falling Damage, Escape Artist (each readout recomputes). 2026-09-13.
-- [ ] MIJI Infiltration allocation counter; IVIS split counter. *(IVIS setup TN readout ✓ 2026-09-13)*
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* MIJI Infiltration allocation counter; IVIS split counter. *(IVIS setup TN readout ✓ 2026-09-13)*
 
 ---
 
@@ -1169,7 +1169,7 @@ card pre-filled **TN 7** (3 + 4, said on the card); dropping all cleared the sta
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Player-seat: a player sees 🔒 and 🎲 Keep enabled for their own caster, disabled on someone else's.
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`, the melee window; 2026-12-25, `tests/e2e/burst-soak.spec.mjs`, the dodge prompt and the soak card)* Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the card shows Force with a 🔒 note, the roll adds the +2)* A target sustaining one spell resists a combat spell → the resist card's TN is Force **+2** (the maintainer's ruling, 2026-09-14).
-- [ ] *(partly live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`: the MIJI corner; left: cybercombat and the other EW tests)* A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the notification, not the Magic tab's amber line)* Sustain more than the Sorcery rating → an amber warning on the Magic tab and a notification; nothing is refused.
 
 ---
@@ -2477,7 +2477,7 @@ assertions, through the real registry and settle handler) + the `next-step-befor
 card with a 💥, Flux untouched; the click exploded the 6 to 10, then the result card posted below it
 (Flux 20 → 19, restored after). A MIJI pair at TN 8 — the ⏳ card and a 💥 card for the intruder only;
 the click (6 → 7), then the MIJI result once, below it.
-- [ ] Infiltration with a rigger at TN 7+ (Protocol below the target's Deck): the allocation dialog opens only after the last 💥.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* Infiltration with a rigger at TN 7+ (Protocol below the target's Deck): the allocation dialog opens only after the last 💥.
 - [x] *(live 2026-12-28, `tests/e2e/old-copies-and-aircraft.spec.mjs`)* Chase Scene: roll Driver Points until a 6 comes up → the card offers 💥, the chase shows the points only after the last wave, and another player's copy of the card shows the button disabled.
 
 **Found during the live check — old 💥 buttons re-roll after a reload.** The one-shot guard
@@ -5464,7 +5464,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Type a Distance below the cruiser's Acceleration Rating (e.g. 5 with Acceleration 10): its bar turns red and says "in ramming reach"; equal to the Acceleration it does not.
 - [x] Type a negative Distance (-50): that vehicle jumps to the front, gets the 👑, and reads "50 m ahead". Put another vehicle at -50 too: "Side by side at the front" and no crown.
 - [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; the lane's class, words and bar; not the ring's colour by eye)* Damage a vehicle (Light, then Serious): its token ring turns amber then red, the label shows in its row and the small bar fills.
-- [ ] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; not the scrolling)* The strip is above the participant cards, scrolls if there are many vehicles, and nothing in it rolls, posts to chat or changes a distance.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* The strip is above the participant cards, scrolls if there are many vehicles, and nothing in it rolls, posts to chat or changes a distance.
 
 ## 219. 📤 Nullsheen export: vehicles, the Karma log and every Magic Type (TODO 303 rulings, 2026-12-21 — JS only, **reload all clients**; a character with a Magic attribute, a Karma ledger from a real award and a nuyen purchase, a linked car, a motorcycle and a drone; join as the owning player, then the GM)
 
@@ -5548,7 +5548,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 228. 🚗 Vehicles face the way they drive (2026-12-23; 171 top views turned round, art only, **reload all clients**)
 
-- [ ] *(partly live 2026-12-28, `tests/e2e/looks-and-lists.spec.mjs`: a car, a helicopter and a jet; left: a truck and a tank)* Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
 - [x] *(live 2026-12-28, `tests/e2e/throws-rigs-roads.spec.mjs`)* With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.
 
 ## 229. 🛑 Interception, the light and the offer to run (2026-12-23; JS only, **reload all clients**; GM, two fighters on a scene)
@@ -5565,9 +5565,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 ## 231. 🌀 A player's result on someone else's actor (found 2026-12-23; JS only, **reload all clients, the GM's first**; a player who owns neither the spirit, the host nor the vehicle)
 - [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`)* **Banishing:** a player's mage banishes an enemy elemental in the tracker. The result card appears and the spirit's Force drops. Before the fix the roll ended with no result.
 - [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`; the hits were given, not rolled)* **Insect spirit** (true-form, Force 6): the dialog says TN 12. Losing by 2 leaves it at Force **5**, not 10 (MitS p.128).
-- [ ] *(connect and disconnect live 2026-12-23, `tests/e2e/matrix-connect.spec.mjs`; Overwatch and a mark were written from code, not by a hack roll)* **Matrix (Defragged):** a player's decker connects to a GM-owned host and is listed in its users; disconnecting takes them off. A failed hack raises the host's Overwatch.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* *(connect and disconnect live 2026-12-23, `tests/e2e/matrix-connect.spec.mjs`; Overwatch and a mark were written from code, not by a hack roll)* **Matrix (Defragged):** a player's decker connects to a GM-owned host and is listed in its users; disconnecting takes them off. A failed hack raises the host's Overwatch.
 - [x] *(live 2026-12-23, `tests/e2e/miji.spec.mjs`)* **MIJI:** a player's rigger infiltrates an enemy vehicle's network: the breach is written on the enemy vehicle and the card appears.
-- [ ] *(rolled dice seen live 2026-12-23, `tests/e2e/magic.spec.mjs`; typed hits not yet)* **Spell Defense counts** (🔴 it spent the dice and never reduced a spell, in every release up to 0.9.1): a mage declares dice covering a friend; an enemy casts at the friend. The mage rolls: the card says "caster successes 8 → 5", the next card offers the dice left, *Proceed* gives the friend their Spell Resistance button. Type the hits instead of rolling (physical dice): the same.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* *(rolled dice seen live 2026-12-23, `tests/e2e/magic.spec.mjs`; typed hits not yet)* **Spell Defense counts** (🔴 it spent the dice and never reduced a spell, in every release up to 0.9.1): a mage declares dice covering a friend; an enemy casts at the friend. The mage rolls: the card says "caster successes 8 → 5", the next card offers the dice left, *Proceed* gives the friend their Spell Resistance button. Type the hits instead of rolling (physical dice): the same.
 - [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`)* **Reflecting** (MitS p.78, a mage who knows it): the roll's card says *reflecting hits*; beating the caster's successes offers *throw it back*.
 
 ## 232. ⚔ A melee weapon keeps its Reach (found 2026-12-23; **full Foundry restart** — the item model and a 0.10.0 migration)
@@ -5680,7 +5680,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-27, `tests/e2e/new-in-0100.spec.mjs`)* With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
 - [x] *(live 2026-12-28, `tests/e2e/walls-dice-and-contacts.spec.mjs`)* Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
 - [x] *(live 2026-12-28, `tests/e2e/cancel-cards.spec.mjs`)* Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
-- [ ] *(partly live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`: melee; left: astral, a Matrix test)* Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
+- [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
 - [x] *(live 2026-12-28, `tests/e2e/surprise-and-typed-melee.spec.mjs`)* A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
 - [x] *(live 2026-12-28, `tests/e2e/new-in-0100-rest.spec.mjs`)* Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
 
