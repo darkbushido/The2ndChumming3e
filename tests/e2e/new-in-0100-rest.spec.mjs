@@ -117,7 +117,7 @@ test.describe('the rest of 0.10.0', () => {
         decks: it('Sony').map(d => [d.system.attributes.firewall.base, d.system.attributes.response.base]).sort((x, y) => x[1] - y[1]), hands: it('Flex')[0].system.cost, night: [it('Nightvision')[0].system.target, it('Nightvision')[0].system.drain] };
     });
     created.push(...r.ids);
-    expect(r.now).toEqual([5, 7]); expect(r.ff).toEqual([5, 7]); expect(r.sv).toEqual(['Pistols', 2]); expect(r.kept[1], 'raised by the GM').toBe(4);
+    expect(r.now).toEqual([5, 7]); expect(r.ff).toEqual([5, 7]); expect(r.sv).toEqual(['Pistols', 2]); expect(r.kept, 'raised by the GM: the name put right, the rating kept').toEqual(['Pistols', 4]);
     expect(r.decks).toEqual([[0, 1], [0, 9]]); expect(r.hands).toBe(8000); expect(r.night).toEqual(['6(V)', '+1(L)']); expect(r.again).toBe(0);
   });
 
@@ -141,7 +141,7 @@ test.describe('the rest of 0.10.0', () => {
     });
     created.push(...r.ids); console.log('ZTOK', JSON.stringify(r));
     expect([r.clean, r.planted]).toEqual([0, 1]); expect(r.held).toEqual([1, 1]); expect(r.before.map(x => x[0])).toEqual(['Pistol', 'Pistol', 'Pistol']);
-    expect(r.sidebar).toEqual(['Pistols', 2]); expect(r.after[0]).toEqual(['Pistols', 2]); expect(r.after[1]).toEqual(['Pistols', 2]); expect(r.after[2][1], 'raised by the GM on the token').toBe(5);
+    expect(r.sidebar).toEqual(['Pistols', 2]); expect(r.after[0]).toEqual(['Pistols', 2]); expect(r.after[1]).toEqual(['Pistols', 2]); expect(r.after[2], 'raised by the GM on the token: the name put right, the rating kept').toEqual(['Pistols', 5]);
     expect(r.mystic).toEqual([0, 0]); expect(r.again, 'a second run writes nothing').toBe(0);
   });
 
@@ -155,6 +155,16 @@ test.describe('the rest of 0.10.0', () => {
     const c = lastCard(gm, /Test Pistol/), seen = [];
     await expect.poll(async () => { if (await c.count()) return true; const d = gm.locator('.application.dialog, dialog[open]').last(); if (await d.count()) { seen.push(flat(await d.locator('.window-title').innerText().catch(() => ''))); await press(d.locator('footer button').first()).catch(() => {}); } return false; }, { timeout: 30_000 }).toBe(true);
     const said = flat(await c.innerText()); expect(seen.join()).not.toMatch(/Default/i); expect(said).toMatch(/Pistols/);
+  });
+
+  test('a contact whose old "Pistol" the GM had raised fires with it after the update: no defaulting window', async ({ janitor }) => {
+    const gm = janitor.page; await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM); await make(gm, { name: HERO, x: 1500, y: 1500 });
+    const v = await createTestActor(gm, { name: '__TEST Old Vendor', type: 'npc', x: 1600, y: 1500, items: [{ name: 'Pistol', type: 'skill', system: { rating: 4, linkedAttribute: 'quickness' } }, { name: 'Test Pistol', type: 'firearm', system: { damage: '9M', category: 'HPist', mode: 'SS', ammunition: '15(c)', loadedAmmoType: 'regular', loadedRounds: 15 } }] }); created.push(v.id);
+    await gm.evaluate(async i => { const a = game.actors.get(i); await a.items.getName('Test Pistol').update({ 'system.ready': true });
+      await a.update({ name: 'Street Vendor' }); await game.sr3e.SR3EMigrations.force(); await a.update({ name: '__TEST Old Vendor' }); }, v.id);
+    await fireAndForget(gm, `await game.actors.get('${v.id}').items.getName('Test Pistol').rollWeapon();`); await selectTarget(gm, HERO); const c = lastCard(gm, /Test Pistol/), seen = [];
+    await expect.poll(async () => { if (await c.count()) return true; const d = gm.locator('.application.dialog, dialog[open]').last(); if (await d.count()) { seen.push(flat(await d.innerText().catch(() => '')).slice(0, 160)); await press(d.locator('footer button').first()).catch(() => {}); } return false; }, { timeout: 30_000 }).toBe(true);
+    console.log('ZOLDPISTOL', JSON.stringify([...new Set(seen)]), flat(await c.innerText()).slice(0, 300)); expect(seen.join()).not.toMatch(/Default/i); expect(flat(await c.innerText())).toMatch(/Pistols/);
   });
 
   test('a generated Defragged host at System Rating 4: its IC hit at their own Rating (MDF pp.40-44)', async ({ janitor }) => {

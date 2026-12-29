@@ -1811,6 +1811,12 @@ export const MUTANTS = [
   },
 
   {
+    id: 'dim-lamp-bright-at-its-centre', suite: 'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'lightBand',
+    was: 'a target carrying a dim-only light, or standing on one, read as brightly lit, so no Partial Light was offered (found live 2026-12-28)',
+    impl: (d, { bright = 0, dim = 0 } = {}) => (d <= bright ? 2 : d <= dim ? 1 : 0),
+  },
+  {
     id: 'ruler-setting-throws', suite: 'move-budget',
     source: { file: 'scripts/SR3EMoveRuler.js', to: 't.renderFlags.set({ refreshRuler: true })', from: 't.ruler?.refresh?.()' },
     was: 'switching the movement ruler setting raised an error on every client with a token on screen',
@@ -12482,6 +12488,12 @@ MUTANTS.push(
     was: 'A correction matched by name alone would rewrite a skill the GM had raised',
     module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'itemUpdate',
     impl: (item, rule) => (item.name === rule.name && item.type === rule.type ? { ...rule.set } : null),
+  },
+  {
+    id: 'contacts-raised-skill-keeps-the-old-name', suite: 'johnson-corrections',
+    was: 'A contact whose "Pistol" the GM had raised kept that name, so its pistol found no Pistols skill and defaulted to Quickness (found 2026-12-28)',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'itemUpdate',
+    impl: (item, rule) => (item.name === rule.name && item.type === rule.type && item.system?.rating === rule.when?.['system.rating'] ? { ...rule.set } : null),
   },
   {
     id:     'book-numbers-overwrites-a-typed-figure',

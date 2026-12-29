@@ -190,13 +190,15 @@ test.describe('movement (TODO 390 / 429)', () => {
       await canvas.animatePan({ x: t.center.x + 500, y: t.center.y + 100, scale: 0.6, duration: 0 });
       canvas.tokens.activate();
       // What Foundry asks our ruler for while the mouse moves, by the distance it asks about.
-      const P = Object.getPrototypeOf(t.ruler), seg = P._getSegmentStyle, lab = P._getWaypointLabelContext;
-      window.__ruler = { seg: {}, lab: {} };
+      const P = Object.getPrototypeOf(t.ruler), seg = P._getSegmentStyle, lab = P._getWaypointLabelContext, sq = P._getGridHighlightStyle, dot = P._getWaypointStyle;
+      window.__ruler = { seg: {}, lab: {}, sq: {}, dot: {} };
+      P._getGridHighlightStyle = function (w, o) { const s = sq.call(this, w, o); if (s?.alpha > 0) window.__ruler.sq[Math.round(w.measurement?.distance ?? 0)] = Number(s.color); return s; };
+      P._getWaypointStyle = function (w) { const s = dot.call(this, w); if (s?.radius > 0) window.__ruler.dot[Math.round(w.measurement?.distance ?? 0)] = Number(s.color); return s; };
       P._getSegmentStyle = function (w) { const s = seg.call(this, w); window.__ruler.seg[Math.round(w.measurement?.distance ?? 0)] = Number(s?.color); return s; };
       P._getWaypointLabelContext = function (w, st) { const c = lab.call(this, w, st); if (c) window.__ruler.lab[Math.round(w.measurement?.distance ?? 0)] = `${c.cost?.total ?? c.distance?.total} ${c.cost?.units ?? c.units}`; return c; };
       const MIM = foundry.canvas.interaction.MouseInteractionManager, press = MIM.LONG_PRESS_DURATION_MS;
       MIM.LONG_PRESS_DURATION_MS = 60_000;      // a button held still for half a second pings the map and ends the drag
-      window.__rulerBack = () => { MIM.LONG_PRESS_DURATION_MS = press; P._getSegmentStyle = seg; P._getWaypointLabelContext = lab; };
+      window.__rulerBack = () => { MIM.LONG_PRESS_DURATION_MS = press; P._getSegmentStyle = seg; P._getWaypointLabelContext = lab; P._getGridHighlightStyle = sq; P._getWaypointStyle = dot; };
       const c = canvas.clientCoordinatesFromCanvas(t.center);
       return { x: c.x, y: c.y, m: 50 * 0.6 };
     }, { SCENE, n: name });
@@ -214,7 +216,8 @@ test.describe('movement (TODO 390 / 429)', () => {
     const seen = rates => page.evaluate(async r => {
       const { MoveBudget } = await import('/systems/The2ndChumming3e/scripts/data/move-budget.mjs');
       const name = { [MoveBudget.colour(1, r)]: 'green', [MoveBudget.colour(r.walk + 1, r)]: 'yellow', [MoveBudget.colour(r.run + 1, r)]: 'red' };
-      return { seg: Object.fromEntries(Object.entries(window.__ruler.seg).map(([d, c]) => [d, name[c] ?? c])), lab: window.__ruler.lab };
+      const named = o => Object.fromEntries(Object.entries(o).map(([d, c]) => [d, name[c] ?? c]));
+      return { seg: named(window.__ruler.seg), sq: named(window.__ruler.sq), dot: named(window.__ruler.dot), lab: window.__ruler.lab };
     }, rates);
     return { drag, seen };
   }
@@ -227,7 +230,9 @@ test.describe('movement (TODO 390 / 429)', () => {
       await drag(0, [1, 2, 4, 10, 25, 10]);
       const got = await seen({ walk: 6, run: 18 });
       expect([got.seg[4], got.seg[10], got.seg[25]], JSON.stringify(got.seg)).toEqual(['green', 'yellow', 'red']);
-      expect(got.lab[10]).toMatch(/^10 m \/ walk 6 · run 18/);
+      console.log('ZRULER', JSON.stringify([got.sq, got.dot]));
+      for (const k of ['sq', 'dot']) expect([got[k][4], got[k][10], got[k][25]], `${k} ${JSON.stringify(got[k])}`).toEqual(['green', 'yellow', 'red']);
+      expect(got.lab[4]).toMatch(/^4 m \/ walk 6 · run 18/); expect(got.lab[10]).toMatch(/^10 m \/ walk 6 · run 18/);
       // Nothing was declared: past the walk, running is offered, and taken here.
       const SWITCH = /switch to running/i;
       await titled(page, SWITCH).waitFor({ state: 'visible', timeout: 15_000 });

@@ -89,7 +89,9 @@ export async function run(t) {
   const vendor = list => actor('Street Vendor', 'EWjdPB35st93LwNI', {}, list);
   const pistol = (rating, n = 'Pistol') => ({ id: 'p', type: 'skill', name: n, system: { rating } });
   t.eq('Pistol → Pistols', J.plan(vendor([pistol(2)])).updates, [{ _id: 'p', name: 'Pistols', 'system.skillName': 'Pistols' }]);
-  t.is('a raised skill is kept', J.plan(vendor([pistol(3)])), null);
+  const up = J.plan(vendor([pistol(3)]))?.updates ?? [];
+  t.eq('a raised skill gets the name its gun looks for, and nothing else: the rating stays', up, [{ _id: 'p', name: 'Pistols', 'system.skillName': 'Pistols' }]);
+  t.is('…not when a Pistols is already there', J.plan(vendor([pistol(3), { ...pistol(4, 'Pistols'), id: 'q' }])), null);
   t.is('not beside a Pistols the GM added', J.plan(vendor([pistol(2), { ...pistol(4, 'Pistols'), id: 'q' }])), null);
 
   const ghoul = (lost, karmaPool = 1) => actor('Ghoul (Human Ghoul)', 'ZAYOZptSrv7kUZ1e',

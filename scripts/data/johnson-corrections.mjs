@@ -7,7 +7,8 @@
  *  · `attrs`  — the pack held the bracketed (augmented) figure as the base while the ware adds the bonus again. `needs` is
  *               the bonus the actor's own cyberware / bioware must still give, else the base is left (it is then right).
  *  · `items`  — `{ name, type, when, set, spec }`: the item of that exact name and type, only while every `when` field
- *               still holds the shipped value.
+ *               still holds the shipped value. A skill whose rating the GM changed gets the new NAME only: a gun looks its
+ *               skill up by name, so a raised "Pistol" was left defaulting to Quickness (found 2026-12-28).
  *  · `remove` — `{ name, type, when }`: same test.
  *  · `add`    — `[type, name]`: only when the contact has nothing of that type and name.
  *
@@ -174,10 +175,12 @@ export const JohnsonCorrections = {
 
   /** The change to one item, or null. */
   itemUpdate(item, rule, list, actor) {
-    if (!matches(item, rule)) return null;
+    const renameOnly = !matches(item, rule) && rule.type === 'skill' && !!rule.set?.name && matches(item, { ...rule, when: {} });
+    if (!renameOnly && !matches(item, rule)) return null;
     if (rule.magicWas && actor?.system?.attributes?.magic?.base !== rule.magicWas) return null;
     const to = rule.set?.name;
     if (to && to !== item.name && list.some(i => i.type === item.type && lower(i.name) === lower(to))) return null;
+    if (renameOnly) return to !== item.name ? { name: to, 'system.skillName': to } : null;
     const set = { ...rule.set };
     if (rule.spec) {
       const specs = [...(item.system?.specialisations ?? [])].map(s => ({ name: s.name, level: s.level }));

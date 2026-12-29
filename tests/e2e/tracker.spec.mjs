@@ -2,7 +2,7 @@
  * The tracker's turn order on three screens: every round through, an initiative changed mid-round and a latecomer — LIVE-CHECKS.md §227, §235.
  */
 import { test, expect } from './fixtures.mjs';
-import { createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
+import { createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs, skipMovementPrompt } from './foundry.mjs';
 
 const NAMES = ['__TEST Track Ann', '__TEST Track Bob', '__TEST Track Cy'];
 
@@ -55,6 +55,30 @@ test.describe('the tracker keeps its place', () => {
       await expect.poll(() => janitor.page.evaluate(id => game.combats.get(id).round, combatId), { timeout: 20_000 }).toBe(r + 1);
       await closeDialogs(...pages);
     }
+  });
+
+  test('ten rounds with the movement prompts coming up, Next Turn and Next Round mixed: every screen lights whose action it is', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, pages = [gm, player2.page, player3.page]; let asked = 0;
+    const PROMPT = p => p.locator('.application.dialog, dialog[open]').filter({ has: p.locator('.window-title', { hasText: /Movement this Combat Turn/ }) });
+    try {
+      for (const p of pages) await skipMovementPrompt(p, false);
+      const round = () => gm.evaluate(id => game.combats.get(id).round, combatId), acts = [], due = {};
+      const queue = () => gm.evaluate(id => { const c = game.combats.get(id); return c.flags.The2ndChumming3e.queue.map(s => `${c.combatants.get(s.id).name.slice(13)}${s.pass}`); }, combatId);
+      for (let guard = 0; guard < 70 && await round() <= 10; guard++) {
+        const r = await round(), i = await gm.evaluate(id => game.combats.get(id).flags.The2ndChumming3e.queueIndex, combatId);
+        await gm.waitForTimeout(350); due[r] ??= await queue();   // rolled afresh each round
+        // The row is right while the prompt is up, and after it is answered.
+        const who = await agree(pages); let open = 0;
+        for (const p of pages) if (await PROMPT(p).count()) { open++; asked++; await PROMPT(p).first().locator('button[data-action="walk"], button[data-action="skip"]').first().evaluate(b => b.click()); }
+        if (open) expect(await agree(pages), 'answering moves nothing').toBe(who);
+        acts.push(`${r}:${who}`);
+        if (r % 3 === 0 && i === 2) await gm.evaluate(id => game.combats.get(id).nextRound(), combatId); else await next(gm);
+      }
+      console.log('ZTEN', asked, acts.join(' ')); expect(await round()).toBe(11);
+      expect(new Set(acts).size, 'no slot twice').toBe(acts.length);
+      for (let r = 1; r <= 10; r++) expect(acts.filter(a => a.startsWith(`${r}:`)).map(a => a.split(':')[1]), `round ${r}`).toEqual(r % 3 === 0 ? due[r].slice(0, 3) : due[r]);
+      expect(asked, 'the prompts did come up').toBeGreaterThan(10);
+    } finally { for (const p of pages) await skipMovementPrompt(p); }
   });
 
   test('a score raised mid-round, and a latecomer: nobody acts twice and nobody is skipped', async ({ janitor, player2, player3 }) => {

@@ -467,7 +467,7 @@ Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait 
 - [x] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender. · agent (mcp-api + Player2, Browser pane), 2026-12-04
 - [x] The contact shows the face and new name to its player; clicking the face opens the NPC only for those who may see it. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (Player2 sees face + name, no 🎲; the click only names the NPC — no permission)
 - [x] A contact whose picture someone chose keeps it (the name still changes only if "Show on the contact" is ticked). · agent (mcp-api + Player2, Browser pane), 2026-12-04
-- [ ] No portrait module active: no grid, the note says so, names still work, the NPC keeps the archetype's picture.
+- [x] *(live 2026-12-28, `tests/e2e/dark-smoke-and-faces.spec.mjs`)* No portrait module active: no grid, the note says so, names still work, the NPC keeps the archetype's picture.
 
 **Fixes from play, 2026-10-25** (`claude/fix-meet-the-contact-1bc711`; packs need `npm run packs:install`, Foundry closed):
 - [x] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker". · agent (mcp-api + Player2, Browser pane), 2026-12-04
@@ -592,7 +592,7 @@ Then open the same dialog **twice at once** where that is possible — both copi
 - [x] Called shot: "Specific sub-target" shows the sub-target row. 2026-09-13.
 - [x] Fire Mode: FA shows its section; the recoil preview follows rounds and compensation. 2026-09-13.
 - [x] *(live 2026-12-28, `tests/e2e/astral-pool-and-objects.spec.mjs`)* Ward attack: the window asks who attacks and their weapon focus's Force (the Sorcery / Spirit row this box named went with TODO 428, SR3 p.176).
-- [ ] Browse Orthodox Cyberdecks, Browse Orthodox Programs (Orthodox ruleset). *(Browse Skills 419 → 4 on "pistol", the compendium picker 132 → 18 on "ares" ✓ 2026-09-13)*
+- [x] *(live 2026-12-28, `tests/e2e/orthodox-last.spec.mjs`)* Browse Orthodox Cyberdecks, Browse Orthodox Programs (Orthodox ruleset). *(Browse Skills 419 → 4 on "pistol", the compendium picker 132 → 18 on "ares" ✓ 2026-09-13)*
 - [x] Drone Comprehension: the TN readout follows TN. 2026-09-13.
 - [x] Chunky Salsa (the canvas draws), Barrier Damage, Falling Damage, Escape Artist (each readout recomputes). 2026-09-13.
 - [x] *(live 2026-12-28, `tests/e2e/ew-and-typed-odds.spec.mjs`)* MIJI Infiltration allocation counter; IVIS split counter. *(IVIS setup TN readout ✓ 2026-09-13)*
@@ -4311,7 +4311,7 @@ Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all tick
 - [x] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
 - [x] *(live 2026-12-28, `tests/e2e/sheet-and-window-odds.spec.mjs`)* Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
 - [x] Ultrasound or astral attacker: **Normal** with the amber "no column … GM's call" note.
-- [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
+- [x] *(live 2026-12-28, `tests/e2e/dark-smoke-and-faces.spec.mjs`)* Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
 - [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
 - [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
 ## 109. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed) — ✅ walked live 2026-12-03 on 36c239d9 + primary-drone 5815af5a (coordinator, mcp-api GM; all 9 steps)
@@ -5304,7 +5304,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`)* The GM seeing the NPC's first activation gets the same dialog for an NPC (and a player's character prompts the **player**, not the GM).
 - [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; choosing from the menu 2026-12-25)* Combat tracker row: a small **Move…** select on rows you own (none on others'); choosing Walking sets the sheet's Movement field. Re-render the tracker twice (next turn): still one select per row.
 - [x] *(live 2026-12-23 and -25, `tests/e2e/movement.spec.mjs`)* Token HUD (token in combat): a running-man button; click opens the same dialog. Not shown for tokens out of combat or for vehicles.
-- [ ] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`, a real mouse drag: the line at 4, 10 and 25 m, the 10 m label, the drop; the grid squares and dot not checked)* **Drag the token** 4 m: the ruler line, the grid squares and the waypoint dot are **green**; the label reads "4 m / walk 6 · run 18". Drag 10 m: green to 6 m, then **yellow**. Drag 25 m: yellow to 18 m, then **red**. The drop is never refused.
+- [x] *(live 2026-12-28, `tests/e2e/movement.spec.mjs`)* **Drag the token** 4 m: the ruler line, the grid squares and the waypoint dot are **green**; the label reads "4 m / walk 6 · run 18". Drag 10 m: green to 6 m, then **yellow**. Drag 25 m: yellow to 18 m, then **red**. The drop is never refused.
 - [x] *(live 2026-12-23 and -25, `tests/e2e/movement.spec.mjs`)* **Whole-round budget:** declare Walking. Move 4 m and release; at the next activation (pass 2) drag 4 m more: the ruler is green to 6 m **total** (2 m left) and yellow after — the 4 m already moved counts. The first move's history is still there (not cleared by the turn change).
 - [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; accepting not driven)* While declared **Walking**, release a move that ends past 6 m: a dialog "Switch to running?" appears. **Leave it** keeps Walking and nothing else happens; repeat past 6 m next move: it does not nag again this round. Accepting switches the sheet to Running (+4 on tests).
 - [x] *(live 2026-12-25, `tests/e2e/movement.spec.mjs`)* Declared **Running**: moving 10 m offers nothing; moving 25 m offers nothing (red ruler only).
@@ -5542,7 +5542,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 227. 🎯 The tracker stays on the right fighter (found by simulated play 2026-12-23; JS only, **reload all clients**; GM and two players in a started combat, the movement ruler on)
 
-- [ ] *(live 2026-12-23, `tests/e2e/tracker.spec.mjs`: four rounds on three screens, the movement prompts skipped)* Click through ten rounds, *Next Turn* and *Next Round*, with the movement prompts coming up: the highlighted row is always the fighter whose action it is, on every client.
+- [x] *(live 2026-12-28, `tests/e2e/tracker.spec.mjs`)* Click through ten rounds, *Next Turn* and *Next Round*, with the movement prompts coming up: the highlighted row is always the fighter whose action it is, on every client.
 - [x] *(live 2026-12-28, `tests/e2e/rounds-rigs-and-contacts.spec.mjs`)* A spell or shot straight after a new round fills that fighter's action pips.
 - [x] *(live 2026-12-23, `tests/e2e/tracker.spec.mjs`; the score set from code)* Edit an initiative score in the tracker mid-round: the rows re-sort and the same fighter stays highlighted.
 
@@ -5749,7 +5749,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* With nothing ticked, Initiative is as before (7 + 2D6) and the Interface row is all unticked.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-last.spec.mjs`)* Tick Pure DNI: 10 + 3D6; add Reality filter: 12 + 4D6 and the Hacking Pool figured on MPCP 5; each effect is a line on the Initiative card.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-last.spec.mjs`)* Trodes alone: 3 + 2D6. A tick survives closing and reopening the sheet; unticking a pre-ticked item stays unticked.
-- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-last.spec.mjs`: an attribute roll, Stealth, Computer, a shot and a melee exchange, a throw's figure; left: a throw's own window)* Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
+- [x] *(live 2026-12-28, `tests/e2e/orthodox-last.spec.mjs`)* Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* 👁 Perception shows the RAS box ticked, +8; unticking takes it off.
 - [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* No RAS override ticked: +4 on a Computer roll and on the System Test TN, +8 Perception. Log off: all of it goes away.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* With ICCM ticked, a black IC hit offers two resistance buttons (Body and Willpower) and ⏏ Jack out: TN = IC Rating − 2, +2 more with the icon down; a fail offers it again.

@@ -540,9 +540,8 @@ export class SR3ESenses {
       if (!src?.active || src.object?.document?.hidden) continue;
       if (src === global || src.constructor?.sourceType === 'GlobalLight' || src.sourceId === 'globalLight') { best = 2; break; }
       if (src.shape && !src.shape.contains(point.x, point.y)) continue;
-      const d = Math.hypot(point.x - src.x, point.y - src.y);
-      if (d <= (Number(src.data?.bright) || 0)) { best = 2; break; }
-      if (d <= (Number(src.data?.dim) || 0)) best = 1;
+      best = Math.max(best, TokenSenses.lightBand(Math.hypot(point.x - src.x, point.y - src.y), src.data));
+      if (best === 2) break;
     }
     return ['dark', 'dim', 'bright'][best];
   }

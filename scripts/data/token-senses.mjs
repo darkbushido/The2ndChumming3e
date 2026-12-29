@@ -413,8 +413,18 @@ export function senseGlow(viewerMode, target = {}, ultrasoundRange = ULTRASOUND_
   return null;
 }
 
+/**
+ * The band of one light a point stands in: 2 bright, 1 dim, 0 neither. `dist`, `bright` and `dim` in the same unit. A light with
+ * no bright ring is not bright at its own centre, where the distance is 0 (someone carrying a dim-only lamp; found 2026-12-28).
+ */
+export function lightBand(dist, { bright = 0, dim = 0 } = {}) {
+  const d = Number(dist) || 0, b = Number(bright) || 0, m = Number(dim) || 0;
+  if (b > 0 && d <= b) return 2;
+  return m > 0 && d <= m ? 1 : 0;
+}
+
 export const TokenSenses = {
-  senseGlow, GLOW_COLORS,
+  senseGlow, lightBand, GLOW_COLORS,
   VISION, DETECTION, ULTRASOUND_RANGE, THERMOSENSE_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate, SENSE_TINT,
   isVisionGear, isWornGear, mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, dualTickUpdate, astralModeFromStatus, tileAura, astralAccess, paletteEntries, paletteClick,

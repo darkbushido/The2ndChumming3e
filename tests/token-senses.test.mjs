@@ -272,4 +272,11 @@ export async function run(t) {
   t.ok('sense glows shine harder than core detection glows (brighter auras, 2026-12-01)',
     /GLOW_STRENGTH = \{ outer: ([4-9]|\d\d), inner: ([4-9]|\d\d) \}/.test(src) && /outerStrength: GLOW_STRENGTH\.outer, innerStrength: GLOW_STRENGTH\.inner/.test(src));
   t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
+
+  // The light on a target (SR3 p.112's rows are offered from it): bright, dim, neither.
+  const lamp = { bright: 200, dim: 600 };
+  t.eq('bright to its edge, dim to its edge, then dark', [0, 200, 201, 600, 601].map(d => TS.lightBand(d, lamp)), [2, 2, 1, 1, 0]);
+  t.eq('a lamp with no bright ring is dim even at its own centre', [0, 300, 601].map(d => TS.lightBand(d, { bright: 0, dim: 600 })), [1, 1, 0]);
+  t.is('no light at all is dark', TS.lightBand(0, {}), 0);
+  t.ok('the map is read through it', /TokenSenses\.lightBand\(Math\.hypot/.test(src));
 }
