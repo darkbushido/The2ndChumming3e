@@ -2,7 +2,7 @@
 
 What changed, for the people running games with it. Newest first.
 
-## 0.10.0 — DRAFT (not yet dated)
+## 0.10.0 — 2026-12-29
 
 _0.9.2 was never released; its changes ship here._
 
