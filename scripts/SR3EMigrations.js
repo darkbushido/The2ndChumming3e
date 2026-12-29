@@ -25,6 +25,7 @@
  *    guarantee — a half-finished run leaves the stamp unchanged and the next load repeats it.
  */
 
+import { PackRepair } from './data/pack-repair.mjs';
 import { JohnsonGearFixes } from './data/johnson-gear-fixes.mjs';
 import { SRCG_BONUSES } from './data/srcg-bonuses.js';
 import { expandCyberwareName } from './data/cyberware-names.js';
@@ -1620,7 +1621,7 @@ export const SR3EMigrations = {
     const entries = [];
     for (const pack of game.packs) {
       if (pack.documentName !== 'Actor' || pack.metadata?.packageName !== SYSTEM) continue;
-      const index = await pack.getIndex({ fields: ['system.vehicleType', 'system.bookPage'] });
+      const index = PackRepair.usable(await pack.getIndex({ fields: ['system.vehicleType', 'system.bookPage'] }));
       for (const e of index) {
         if (e.type === 'vehicle') entries.push({ uuid: e.uuid, name: e.name, bookPage: e.system?.bookPage, type: e.system?.vehicleType });
       }

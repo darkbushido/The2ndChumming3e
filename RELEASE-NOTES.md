@@ -208,6 +208,7 @@ Bugs marked ⚠ changed results in play, or need a look after the update.
 - ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map. The pool window for dispelling has a Cancel too; its Esc and ✕ rolled the dispel.
 - **Cards meant for the GM alone are now the GM's alone.** A divination, the security sheaf's next step, Convergence and a few others could be read by the player whose click or roll caused them.
 - **The Condition Monitor no longer cuts off the buttons beside it** on a narrow sheet.
+- **An item opened from a compendium is no longer listed twice** in 🛒 Buy gear, the modded-weapon quote, the Vehicle Designer and the other pickers.
 - **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
 
 ### The character importer (Nullsheen)
@@ -236,7 +237,6 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Prices the book prints as a formula work themselves out.** One by Rating is a Level you pick; one by Mp or by another item's price is a box on the item's sheet and in 🛒 Buy gear.
 - **Armour ratings can be fractions** (CC pp.45-46): the pieces of one outfit add up, then round down.
 - **About 90 more figures in the packs match the printed tables.**
-- **Cyber hand razors, blades and spurs** show 0¥ as weapons because the price is on the cyberware item (SR3 p.302).
 - **Smaller fixes**: Narcoject cites M&M pp.158 and 119; Nano Bioware Regenerator 10/2 weeks; Kid Stealth Legs from M&M p.155; three Matrix Defragged programs on p.31; three Target: Awakened Lands compounds gain their Vector.
 - **Dataline XMT Tap** is removed — it's a 2nd-edition item. Copies characters own are kept.
 - **Sample characters**: the Weapons Specialist's Walther carries its 15 EX explosive rounds only, plus corrections to the Valiant's ammunition, a Gambling skill and the AK-97.

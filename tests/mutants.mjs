@@ -1506,6 +1506,13 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'picker-lists-the-id-less-copy',
+    suite:  'pack-repair',
+    module: '../scripts/data/pack-repair.mjs', klass: 'PackRepair', method: 'usable',
+    was:    'an item opened from a compendium was listed twice in the shop and the pickers, and the copy led nowhere (2026-12-29)',
+    impl:   index => [...index ?? []],
+  },
+  {
     id:     'pack-repair-removes-without-a-twin',
     suite:  'pack-repair',
     module: '../scripts/data/pack-repair.mjs', klass: 'PackRepair', method: 'plan',

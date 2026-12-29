@@ -12,6 +12,7 @@
  * Both rulesets: the world's `matrixRuleset` decides which fields the dialog shows and which actor fields are written
  * (Defragged: rating, tier, Memory; Orthodox: security code and value, the five subsystems — SR3 p.205).
  */
+import { PackRepair } from './data/pack-repair.mjs';
 import * as G from './data/matrix-generator.mjs';
 import { defaultTopology } from './sheets/SR3EHostSheet.js';
 import { actorRef } from './data/actor-ref.mjs';
@@ -159,7 +160,7 @@ export class SR3EMatrixGenerator {
     const pack = game.packs.get(IC_PACK);
     let data = null;
     if (pack) {
-      const index = await pack.getIndex();
+      const index = PackRepair.usable(await pack.getIndex());
       const entry = index.find(i => i.name === p.name);
       const doc = entry ? await pack.getDocument(entry._id) : null;
       if (doc) { data = doc.toObject(); delete data._id; delete data._stats; }   // _stats.compendiumSource would flag it a template

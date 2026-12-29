@@ -1,3 +1,4 @@
+import { PackRepair } from './data/pack-repair.mjs';
 import { Purchasing } from './data/purchasing.mjs';
 import { GearSearch } from './data/gear-search.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
@@ -88,7 +89,7 @@ export const SR3EPurchase = {
     for (const pack of SR3EPurchase.gearPacks()) {
       try {
         const idx = await pack.getIndex({ fields: GearSearch.INDEX_FIELDS });
-        for (const row of idx) out.push(GearSearch.fromIndex(row, pack, { bookAllowed: SR3EPurchase.bookAllowed }));
+        for (const row of PackRepair.usable(idx)) out.push(GearSearch.fromIndex(row, pack, { bookAllowed: SR3EPurchase.bookAllowed }));
       } catch (err) { console.warn(`SR3E | Could not index pack ${pack.collection}:`, err); }
     }
     return out.filter(e => GearSearch.isBuyable(e.type, SR3EPurchase.BUYABLE));

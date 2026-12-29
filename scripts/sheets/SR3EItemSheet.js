@@ -1,3 +1,4 @@
+import { PackRepair } from '../data/pack-repair.mjs';
 import { SkillRules } from '../data/skill-rules.mjs';
 import {
   SR3E,
@@ -1914,10 +1915,9 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     // otherwise a book hidden from the sidebar would still offer its gear here.
     const packItems = [];
     for (const pack of game.sr3e.SR3EItem._packsForType(type)) {
-      await pack.getIndex();
-      for (const entry of pack.index) {
+      for (const entry of PackRepair.usable(await pack.getIndex())) {
         // A broken `_id: null` record (TODO 145) is a duplicate with no uuid — listing it showed every such item twice.
-        if (!entry._id || !entry.uuid) continue;
+        if (!entry.uuid) continue;
         packItems.push({ uuid: entry.uuid, name: entry.name });
       }
     }

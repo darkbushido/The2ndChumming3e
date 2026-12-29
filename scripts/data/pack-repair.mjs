@@ -23,6 +23,15 @@ export const PackRepair = {
   },
 
   /**
+   * The rows of a pack index a picker may list. ⚠ Opening an entry whose id is not 16 letters and digits (`sr3e-melee-0020`)
+   * makes Foundry add a second row for it with `_id: null` and no uuid, for the rest of the session (14.371,
+   * `CompendiumCollection#set` → `indexDocument`; seen live 2026-12-29). Listing it shows the item twice, and the copy leads nowhere.
+   */
+  usable(index) {
+    return [...index ?? []].filter(e => !PackRepair.isBroken(e));
+  },
+
+  /**
    * @param {Iterable<{_id:any,name:string,type:string}>} entries a pack's index entries
    * @returns {{broken:object[], removable:object[], kept:object[]}}
    */

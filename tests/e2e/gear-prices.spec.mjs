@@ -81,6 +81,16 @@ test.describe('💴 prices by formula and corrected gear (§264)', () => {
     expect(seen.round).toBe(2.5);
   });
 
+  test('an entry opened from the compendium is still listed once in the shop', async ({ janitor }) => {
+    const r = await janitor.page.evaluate(async () => {
+      const p = game.packs.get('The2ndChumming3e.sr3e-cc-melee'), row = [...p.index].find(e => e._id && e.name === 'Katar');
+      await p.getDocument(row._id);
+      const { SR3EPurchase } = await import('/systems/The2ndChumming3e/scripts/SR3EPurchase.js');
+      return (await SR3EPurchase.loadGearIndex()).filter(e => e.name === 'Katar').map(e => e.uuid);
+    });
+    expect(r).toHaveLength(1); expect(r[0]).toContain('sr3e-cc-melee');
+  });
+
   test('worn: the Dallas pieces add up as one outfit, and heavy security armor weighs 13 + Body', async ({ janitor }) => {
     const gm = janitor.page; await make(gm, { attributes: { body: { base: 6, value: 6 } } });
     const cc = ['sr3e-cc-armor'], sr = ['sr3e-sr3-armor'];

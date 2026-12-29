@@ -20,6 +20,7 @@
  * with a tooltip; once-per-vehicle mods can't be added twice; rated mods show their maximum level; the cart says why it warns.
  * Warn, never refuse: an over-maximum or an unpriced mod is a warning, and Create still works.
  */
+import { PackRepair } from './data/pack-repair.mjs';
 import { VehicleDesign } from './data/vehicle-design.mjs';
 import { VehicleDesignActor, FLAG, SOURCE_FLAG, TOW_FLAG, MAX_TRAILERS } from './data/vehicle-design-actor.mjs';
 import { tokenImage } from './data/designer-art.mjs';
@@ -79,7 +80,7 @@ export class SR3EVehicleDesigner extends foundry.applications.api.ApplicationV2 
       // Only books the GM has turned on are offered (the maintainer, 2026-11-09: "they shouldnt be there if i cant view the
       // book"); every copy is still kept so a saved design finds its mods.
       const allowed = game.sr3e?.SR3ESourceBooks?.packAllowed(pack) ?? true;
-      for (const e of idx) if (e.type === 'vehiclemod') out.push({ ...e, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}`, allowed });
+      for (const e of PackRepair.usable(idx)) if (e.type === 'vehiclemod') out.push({ ...e, uuid: e.uuid ?? `Compendium.${pack.collection}.Item.${e._id}`, allowed });
     }
     // One entry per name — the same mod in two books' packs is offered once (VehicleDesignActor.pickList).
     this._modAll = out;   // every copy, so a design saved before the de-duplication still finds its uuid

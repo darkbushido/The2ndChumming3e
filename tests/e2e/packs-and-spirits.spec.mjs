@@ -26,7 +26,7 @@ test.describe('compendiums and spirits', () => {
   });
   const make = async (gm, o = {}) => { const a = await createTestActor(gm, { name: HERO, ownerUserName: null, system: { attributes }, ...o }); created.push(a.id); return a.id; };
   /** Pack entries by name, as `[system, name]`. */
-  const read = (gm, want) => gm.evaluate(async want => { const out = {}; for (const [k, [pack, name]] of Object.entries(want)) { const p = game.packs.get(pack), hits = [...p.index].filter(e => e.name === name); out[k] = await Promise.all(hits.map(async e => (await p.getDocument(e._id)).toObject().system)); } return out; }, want);
+  const read = (gm, want) => gm.evaluate(async want => { const out = {}; for (const [k, [pack, name]] of Object.entries(want)) { const p = game.packs.get(pack), hits = [...p.index].filter(e => e._id && e.name === name); out[k] = await Promise.all(hits.map(async e => (await p.getDocument(e._id)).toObject().system)); } return out; }, want);
   /** Copy a pack entry onto an actor the way a drop does. */
   const drop = (gm, id, pack, name) => gm.evaluate(async ({ id, pack, name }) => { const p = game.packs.get(pack), e = [...p.index].find(x => x.name === name); if (!e) throw new Error(`${pack} has no ${name}`); const a = game.actors.get(id), s = a.sheet; await s.render({ force: true });
     await s._onDropDocument({ target: s.element, preventDefault() {} }, await p.getDocument(e._id)); const i = a.items.contents.at(-1); return [i.id, i.name, i.system.rating ?? null]; }, { id, pack, name });

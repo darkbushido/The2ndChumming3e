@@ -35,6 +35,14 @@ export async function run(t) {
   const r = PackRepair.plan([good, sameNameOtherType]);
   t.is('the same name of a different type is not a twin', r.removable.length, 0);
 
+  t.eq('a picker lists the real row and not its id-less copy', PackRepair.usable([good, bad]).map(e => e._id), [good._id]);
+  t.is('…and a missing index is empty', PackRepair.usable(null).length, 0);
+  // Every reader of a pack index goes through it: opening an old-id entry adds an id-less copy for the session.
+  for (const f of ['SR3EPurchase.js', 'SR3EModdedBuy.js', 'SR3EVehicleDesigner.js', 'SR3EMatrixGenerator.js', 'SR3EMigrations.js', 'sheets/SR3EActorSheet.js', 'sheets/SR3EItemSheet.js']) {
+    const src = read(`scripts/${f}`), reads = (src.match(/\.getIndex\(/g) ?? []).length, used = (src.match(/PackRepair\.usable\(/g) ?? []).length;
+    t.ok(`${f} reads no index without PackRepair.usable`, reads > 0 && used >= reads);
+  }
+
   t.is('a clean pack has nothing to do', PackRepair.plan([good, { _id: 'b', name: 'y', type: 'armor' }]).broken.length, 0);
   t.is('an empty or missing index is fine', PackRepair.plan(undefined).broken.length, 0);
   t.is('two broken entries, one twinned: only that one goes', PackRepair.plan([good, bad, orphan]).removable.length, 1);

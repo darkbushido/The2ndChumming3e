@@ -1,3 +1,4 @@
+import { PackRepair } from './data/pack-repair.mjs';
 import { ModdedBuy } from './data/modded-buy.mjs';
 import { GearSearch } from './data/gear-search.mjs';
 import { ModRatings } from './data/mod-ratings.mjs';
@@ -28,7 +29,7 @@ export const SR3EModdedBuy = {
       if (!(game.sr3e?.SR3ESourceBooks?.packAllowed(pack) ?? true)) continue;
       try {
         const idx = await pack.getIndex({ fields: ['type', 'system.cost', 'system.availability'] });
-        for (const row of idx) if (row.type === 'vehicle') out.push({ name: row.name, type: 'vehicle', uuid: row.uuid ?? `Compendium.${pack.collection}.Actor.${row._id}`, cost: row.system?.cost ?? 0, availability: row.system?.availability ?? '', packLabel: pack.metadata?.label ?? '' });
+        for (const row of PackRepair.usable(idx)) if (row.type === 'vehicle') out.push({ name: row.name, type: 'vehicle', uuid: row.uuid ?? `Compendium.${pack.collection}.Actor.${row._id}`, cost: row.system?.cost ?? 0, availability: row.system?.availability ?? '', packLabel: pack.metadata?.label ?? '' });
       } catch (err) { console.warn(`SR3E | Could not index pack ${pack.collection}:`, err); }
     }
     return out;
