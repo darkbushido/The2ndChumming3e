@@ -184,15 +184,16 @@ export const WARE_FORMULA_NOTES = {
   'Builtin Device': '<p><strong>Price:</strong> by formula — four times the normal price of the device built in (SR3 p.303). Availability, Street Index and Legality are the device\'s and vary. Type the device\'s price in the box above Cost and this price follows.</p>',
 };
 
-/** The cyber-melee weapons priced on the matching cyberware item (SR3 p.302), so a purchase is not charged twice. */
-export const CYBER_MELEE_NOTE = '<p><strong>Price:</strong> not charged on this weapon — its cost is on the matching cyberware item (SR3 p.302), so do not pay for it twice.</p>';
-export const CYBER_MELEE = ['H.Razor', 'Hand Razors', 'Razors(CYB)  1', 'Hand Blade', 'Spur'];
+/** The cyber-melee weapons carry their implant's printed price (SR3 p.302; M&M pp.17, 32, 42-43) — the maintainer, 2026-12-29, over the 0.9.2 ruling of 0¥. */
+export const CYBER_MELEE_NOTE = '<p><strong>Price:</strong> the implant\'s printed price. Buy it as the implant, which brings this weapon entry with it.</p>';
+export const CYBER_MELEE = ['H.Razor', 'Hand Razors', 'Razors(CYB)  1', 'Hand Blade', 'Spur', 'Fangs', 'Horn Implants', 'Oral Dart', 'Oral Gun', 'Oral Slasher',
+  'Retract. Climbing Claws', 'Shock Hand', 'Venom Sack'];
 
 /** The Ranger-X Bow's book row (Cannon Companion p.13): the per-STR documents are that formula worked out at each STR Min. */
 export const RANGER_NOTE = '<p><strong>Book row</strong> (CC p.13): STR Min 2+, damage (STR Min + 4)M, price 120¥ × STR Min. This document is the bow at the STR Min shown; its damage and price are that formula worked out.</p>';
 
-/** The Matrix Defragged Attack program's multiplier is not a single number (MDF p.30). */
-export const ATTACK_NOTE = '<p><strong>Multiplier:</strong> it varies with the overload — ×2 Light, ×3 Moderate, ×4 Severe, ×5 Deadly (Matrix Defragged p.30); the 0 stored here is a placeholder.</p>';
+/** An owned Attack that states no version (MDF p.30): what the multiplier is. The compendium lists the eight versions instead of one Attack at 0. */
+export const ATTACK_NOTE = '<p><strong>Multiplier:</strong> it varies with the overload — ×2 Light, ×3 Moderate, ×4 Severe, ×5 Deadly (Matrix Defragged p.30); the compendium has each version as its own program.</p>';
 
 const CYBERLIMB_LEGAL = [
   ['Retractable Climbing Claws (Cyberlimb)', '3-N', '6P-N'], ['Retractable Climbing Claws(CYB) 1', 'Legal', '6P-N'],

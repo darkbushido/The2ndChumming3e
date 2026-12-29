@@ -14,8 +14,37 @@ export const name = 'book-numbers-0-10-0';
 
 const PACKS = new URL('../packs-src/', import.meta.url);
 
+/** Two documents of one name, the plain implant and the retractable one, told apart by category: [pack, name, plain, retractable]. */
+const PAIRS = [
+  ['sr3e-mm-melee', 'Fangs', [5000, '4/48hrs'], [8000, '5/48hrs']],
+  ['sr3e-mm-melee', 'Horn Implants', [12000, '4/48hrs'], [16000, '5/48hrs']],
+  ['sr3e-sr3-melee', 'Spur', [7000, '3/72hrs'], [11500, '5/72hrs']],
+  ['sr3e-sr3-melee', 'Hand Blade', [7500, '6/5days'], [10000, '6/5days']],
+];
+
 /** What the printed page says, one line per document: [pack, name, { field under system: value }]. */
 const PRINTED = [
+  // SR3 pp.278-279: the gun's own row, over the Firing Mode Table
+  ['sr3e-sr3-firearms', 'Ares Viper Slivergun', { 'mode': 'SA/BF' }],
+  ['sr3e-sr3-firearms', 'AK-97 SMG/Carbine', { 'mode': 'SA/BF/FA' }],
+  ['sr3e-sr3-firearms', 'Heckler & Koch HK227', { 'mode': 'SA/BF/FA' }],
+  ['sr3e-sr3-firearms', 'Ingram Smartgun Mod. 20t', { 'mode': 'BF/FA' }],
+  ['sr3e-sr3-firearms', 'Uzi III', { 'mode': 'BF' }],
+  ['sr3e-sr3-firearms', 'Ingram Valiant', { 'mode': 'BF/FA' }],
+  ['sr3e-sr3-firearms', 'Defiance Super Shock', { 'mode': 'SA' }],
+  ['sr3e-cc-ammunition', 'Flare Rnds (1)', { 'cost': 2.5 }],   // a tenth of the box of ten, CC pp.38-39
+  ['sr3e-cc-ammunition', 'Glazer Rnds (1)', { 'cost': 7.5 }],   // a tenth of the box of ten, CC pp.38-39
+  ['sr3e-cc-ammunition', 'Stun Rnds (1)', { 'cost': 2.5 }],   // a tenth of the box of ten, CC pp.38-39
+  // Cyber-melee weapons carry the implant's printed price (SR3 p.302; M&M pp.17, 32, 42-43). The same-named pairs are checked below.
+  ['sr3e-mm-melee', 'Oral Dart', { 'cost': 3600, 'availability': '6/1wk', 'streetIndex': '2' }],
+  ['sr3e-mm-melee', 'Oral Gun', { 'cost': 5600, 'availability': '6/72hrs', 'streetIndex': '3' }],
+  ['sr3e-mm-melee', 'Oral Slasher', { 'cost': 10500, 'availability': '8/1wk', 'streetIndex': '2.5' }],
+  ['sr3e-mm-melee', 'Retract. Climbing Claws', { 'cost': 10000, 'availability': '5/72hrs', 'streetIndex': '1.5' }],
+  ['sr3e-mm-melee', 'Shock Hand', { 'cost': 1300, 'availability': '6/4days', 'streetIndex': '2' }],
+  ['sr3e-mm-melee', 'Venom Sack', { 'cost': 500, 'availability': '4/48hrs', 'streetIndex': '2' }],
+  ['sr3e-sr3-melee', 'Hand Razors', { 'cost': 4500, 'availability': '3/72hrs', 'streetIndex': '1' }],
+  ['sr3e-sr3-melee', 'H.Razor', { 'cost': 9000, 'availability': '5/72hrs', 'streetIndex': '1' }],
+  ['sr3e-sr3-melee', 'Razors(CYB)  1', { 'cost': 8500, 'availability': '6/72hrs', 'streetIndex': '1' }],
   // Matrix Defragged v2 p.35
   ['sr3e-mdf-cyberdecks', 'Fuchi CDT-1000', { 'attributes.memory.total': 1500 }],
   ['sr3e-mdf-cyberdecks', 'Allegiance Alpha', { 'attributes.response.value': 0 }],
@@ -347,7 +376,7 @@ export async function run(t) {
     return old.system.description === d.system.description || fixDoc(old)?.['system.description'] !== d.system.description || fixDoc(d) !== null;
   }).map(r => r.name), []);
   const renamed = new Set(renames.map(r => r.name));
-  t.eq('every row has a pinned figure', ROWS.filter(r => !PAGE_ROWS.includes(r) && !renamed.has(r.name) && !PRINTED.some(([, n, w]) => n === r.name && (r.field.replace(/\.base$/, '.value') in w || r.field in w))).map(r => `${r.name}.${r.field}`), []);
+  t.eq('every row has a pinned figure', ROWS.filter(r => !PAGE_ROWS.includes(r) && !renamed.has(r.name) && !PAIRS.some(([, n]) => n === r.name) && !PRINTED.some(([, n, w]) => n === r.name && (r.field.replace(/\.base$/, '.value') in w || r.field in w))).map(r => `${r.name}.${r.field}`), []);
 
   // Text: rebuilt where it is still the pack's own, kept where it was edited.
   const deck = load('sr3e-mdf-cyberdecks', 'Sony CTY-360');
@@ -366,6 +395,22 @@ export async function run(t) {
   const oldSquirt = oldCopy(squirt);
   oldSquirt.system.description = WareDescriptions.noteFor(oldSquirt);
   t.is('an implant note quoting Essence is rebuilt', fixDoc(oldSquirt)['system.description'], WareDescriptions.noteFor(squirt));
+
+  // The cyber-melee pairs: each copy gets its own version's price, and a price the GM typed stays.
+  for (const [pack, nm, plain, retract] of PAIRS) {
+    const docs = readdirSync(new URL(`${pack}/`, PACKS)).map(f => JSON.parse(readFileSync(new URL(`${pack}/${f}`, PACKS), 'utf8')).doc).filter(d => d?.name === nm);
+    const at = cat => docs.filter(d => d.system.category === cat).map(d => [d.system.cost, d.system.availability]);
+    t.eq(`${nm}: the plain and the retractable price`, [at('CYB'), at('other')], [[plain], [retract]]);
+    if (nm === 'Hand Blade') continue;   // both shipped copies were `other`: an owned one does not say which it is
+    for (const [category, [cost, availability]] of [['CYB', plain], ['other', retract]]) {
+      const own = { name: nm, type: 'melee', system: { category, cost: 0, availability: '', streetIndex: '1', bookPage: docs[0].system.bookPage } };
+      const fix = fixDoc(own);
+      t.eq(`${nm} (${category}): an owned copy at 0 gets it`, [fix?.['system.cost'], fix?.['system.availability']], [cost, availability]);
+      t.ok(`${nm} (${category}): a typed price stays`, !('system.cost' in (fixDoc({ ...own, system: { ...own.system, cost: 42 } }) ?? {})));
+    }
+  }
+  t.eq('an owned Uzi III the old table made SA/BF fires BF again', fixDoc({ name: 'Uzi III', type: 'firearm', system: { mode: 'SA/BF', bookPage: 'sr3.278' } }), { 'system.mode': 'BF' });
+  t.is('…and a mode the GM typed stays', fixDoc({ name: 'Uzi III', type: 'firearm', system: { mode: 'SS', bookPage: 'sr3.278' } }), null);
 
   // Pins: another page, another type and a rated copy's name.
   const gps = { name: 'Internal GPS', type: 'cyberware', system: { availability: '6/8 days', bookPage: 'mm.17' } };

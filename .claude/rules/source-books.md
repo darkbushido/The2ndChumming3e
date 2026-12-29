@@ -127,3 +127,15 @@ is generated: the Miscellaneous Component Table (Matrix p.169, **with** a Legali
 (`retagMatrixComponents`; the cyberware rows sharing the page — hand blade, razors, spur — stay out).
 Keep the three Matrix sources distinct: **`sr3`** = core Ch. 8 (ODM-\* rawdata), **`mat`** = this sourcebook,
 **`matrix-defragged`** = the community ruleset (MDF-\* rawdata).
+
+### Where our figures differ from the book, and why — rulings 2026-12-29
+**An enabled expansion overrides the core rulebook** (the maintainer): Rigger Adaptation stays Rigger 3's 2,800¥, not SR3's figure. Within one book, **a
+gun's own table row beats a general table**: firing modes come from the Firearms tables (SR3 pp.277-279), not the Firing Mode Table (SR3 p.117).
+
+| Item | Ours | The book | Why ours stands |
+|---|---|---|---|
+| Chain, Chainsaw | 10¥, 2/6 hrs, 5 kg; 500¥, 3/6 hrs, 4 kg | CC p.11 prints only Reach and Damage: they are improvised weapons, not shop gear | a blank would sell at 0¥ with no Availability and weigh nothing |
+| Stock (rigid) | Rating 1 | CC p.35's table has a dash in the Rating column | the text (CC p.34) gives a stock 1 point of recoil compensation; Rating is where the system reads that point |
+
+Changed to the book the same day: cyber-melee weapons carry their implant's price; Restricted credstick gear says Restricted; Defragged Attack is
+eight programs (MDF p.30); a single Flare, Glazer or Stun round is a tenth of the box of ten, fractions kept (CC pp.38-39).

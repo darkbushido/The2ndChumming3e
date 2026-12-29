@@ -16,7 +16,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | 9mm Flechette SMG | SMG | 6 | 30(c) | SA/BF | 6M(f) | 3 | 6/4days | 2,000¥ | TSS p.7 | A submachine gun: a burst-fire weapon for close quarters. |
 | AK-47 | AsRf | 4 | 30(c) | SA/BF/FA | 9M | 6 | 24/14days | 900¥ | TSS p.3 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | AK-97 | AsRf | 3 | 38(c) | SA/BF/FA | 8M | 4.5 | 3/36hrs | 700¥ | SR3 p.278 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
-| AK-97 SMG/Carbine | SMG | 4 | 30(c) | SA/BF | 6M | 4 | 5/3days | 800¥ | SR3 p.278 | The SMG/carbine AK-97: a folding stock gives RC 1. |
+| AK-97 SMG/Carbine | SMG | 4 | 30(c) | SA/BF/FA | 6M | 4 | 5/3days | 800¥ | SR3 p.278 | The SMG/carbine AK-97: a folding stock gives RC 1. |
 | AK-98 | AsRf | 2 | 38(c) | SA/BF/FA | 8M | 6 | 8/4days | 2,500¥ | SR3 p.278 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | Arbelast II MAW | MisLn | - | 1 | SS | (As Arbelast II MAW Rocket) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
 | Ares Alpha | AsRf | 2 | 42(c) | SA/BF/FA | 8M | 5.25 | 8/48hrs | 2,000¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
@@ -40,7 +40,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Ares Tommy Gun | SMG | 2 | 60(c) | BF/FA | 7M | 5.5 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
 | Ares Tommy Gun Heavy | SMG | - | 160(c) | BF/FA | 7M | 6.4 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
 | Ares Tommy Gun Lite | SMG | 2 | 15(c) | BF/FA | 7M | 4.6 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
-| Ares Viper Slivergun | HPist | 6 | 30(c) | SA | 9S(f) | 2 | 3/48hrs | 600¥ | SR3 p.278 | A flechette pistol at heavy-pistol range with a built-in silencer. |
+| Ares Viper Slivergun | HPist | 6 | 30(c) | SA/BF | 9S(f) | 2 | 3/48hrs | 600¥ | SR3 p.278 | A flechette pistol at heavy-pistol range with a built-in silencer. |
 | ArmTech MGL-12 | GrLn | 3 | 12(c) | SA | (Grenade) | 5 | 6/36hrs | 2,200¥ | CC p.26 | A grenade launcher: fires a grenade, which scatters and blasts an area. |
 | ArmTech MGL-6 | GrLn | 6 | 6(c) | SA | (Grenade) | 2.5 | 6/36hrs | 1,600¥ | CC p.26 | A grenade launcher: fires a grenade, which scatters and blasts an area. |
 | Aztechnology Lasher | MisLn | 4/- | 1(b) | SS | (As Rocket/Missle) | 3 | 12/2wks | 4,000¥ | CC p.27 | A missile launcher: fires a missile that blasts an area. |
@@ -69,7 +69,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Colt M24A3 Water Carbine | SMG | 5 | 30(c) | SA/BF | 6M | 3.5 | 5/48hrs | 1,000¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
 | Colt Manhunter | HPist | 5 | 16(c) | SA | 9M | 2.5 | 4/24hrs | 425¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | DB45-A Double Barrel | SMG | 4 | 50(c) | SA/BF | 7M | 3.5 | 5/72hrs | 1,500¥ | TSS p.7 | A submachine gun: a burst-fire weapon for close quarters. |
-| Defiance Super Shock | Tasr | 4 | 4(m) | SS | 10S Stun | 2 | 5/24hrs | 1,000¥ | SR3 p.278 | A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. |
+| Defiance Super Shock | Tasr | 4 | 4(m) | SA | 10S Stun | 2 | 5/24hrs | 1,000¥ | SR3 p.278 | A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. |
 | Defiance T-250 | ShtG | 4 | 5(m) | SA | 10S | 3 | 3/24hrs | 500¥ | SR3 p.278 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Eichiro Hatamoto II | HPist | 6 | 1(m) | SS | 8S | 2.5 | 12/7days | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | Enfield AS7 | ShtG | 3 | 10(c) | SA/BF | 8S | 4 | 8/8days | 1,000¥ | SR3 p.278 | A shotgun: shot loads that spread and lose Power with range (choke). |
@@ -92,14 +92,14 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | HK G38 LMG | LMG | - | 30(c) | BF/FA | 8M | 4 | 12/1wk | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
 | Hammerli Model 610S | HPist | 4 | 6(c) | SA | 6L | 2.5 | 8/24hrs | 1,300¥ | CC p.18 | A heavy pistol: hard-hitting, harder to hide. |
 | Heckler & Koch G12A3z | AsRf | 2 | 32(c) | SA/BF/FA | 8M | 5.25 | 8/4days | 2,200¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
-| Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
+| Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF/FA | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
 | Heckler & Koch HK227-S | SMG | 5 | 28(c) | SA/BF | 7M | 3 | 10/7days | 1,200¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
 | Heckler & Koch MP-5 TX | SMG | 5 | 20(c) | SA/BF/FA | 6M | 3.25 | 5/36hrs | 850¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
 | IWS Multi-Launcher | MisLn | - | 4(b) | SS | (Missile) | 8 | 12/14days | 8,000¥ | SR3 p.279 | A break-open reusable launcher holding 4 missiles; collapsible, with no backblast. |
-| Ingram Smartgun Mod. 20t | SMG | 5 | 32(c) | SA/BF | 7M | 3 | 4/24hrs | 950¥ | SR3 p.278 | Has an integral smartlink, a folding stock (1) and a gas vent 2. |
+| Ingram Smartgun Mod. 20t | SMG | 5 | 32(c) | BF/FA | 7M | 3 | 4/24hrs | 950¥ | SR3 p.278 | Has an integral smartlink, a folding stock (1) and a gas vent 2. |
 | Ingram SuperMach 100 Ext | SMG | 4 | 60(c) | SA/BF/FA | 6L | 3.25 | 9/48hrs | 875¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
 | Ingram SuperMach 100 Std | SMG | 5 | 40(c) | SA/BF/FA | 6L | 3 | 9/48hrs | 850¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
-| Ingram Valiant | LMG | - | belt/50(c) | FA | 7S | 9 | 6/5days | 1,500¥ | SR3 p.279 | An LMG whose hip brace (1) and gas vent 2 give RC 3. |
+| Ingram Valiant | LMG | - | belt/50(c) | BF/FA | 7S | 9 | 6/5days | 1,500¥ | SR3 p.279 | An LMG whose hip brace (1) and gas vent 2 give RC 3. |
 | Ingram Warrior-10 | SMG | 4 | 30(c) | SA/BF | 7M | 3 | 3/24hrs | 650¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
 | Jupiter Taser Club | Tasr | 4 | -/1 | -/SS | 10S stun/8S stun | 3 | 12/14days | 1,800¥ | SOTA 2064 p.98 | A stun baton with a built-in one-shot taser for a ranged zap. |
 | Jupiter Taser Club | Tasr | 4 | -/1 | -/SS | 10S stun/8S stun | 3 | 12/14days | 1,800¥ | SOTA 2064 p.98 | A stun baton with a built-in one-shot taser for a ranged zap. |
@@ -163,7 +163,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Tiffani Self-Defender | HOPist | 8 | 4(c) | SS | 4L | .5 | 2/12hrs | 450¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
 | US M79 | GrLn | 4 | 1 | SS | (Grenade) | 3.4 | 48/72hrs | 1,250¥ | TSS p.3 | A grenade launcher: fires a grenade, which scatters and blasts an area. |
 | Ultimax MMG | MMG | - | 40(c)/Belt | FA | 9S | 12 | 14/14days | 2,500¥ | SR3 p.279 | A belt-fed Singaporean MMG on a tripod or gyro mount, RC 6 once set up. |
-| Uzi III | SMG | 5 | 24(c) | SA/BF | 6M | 2 | 4/24hrs | 600¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
+| Uzi III | SMG | 5 | 24(c) | BF | 6M | 2 | 4/24hrs | 600¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
 | VC Boxlock Hammerless | ShtG | 6 | 2(b) | SS | 12S | 3.6 | 24/48hrs | 700¥ | TSS p.3 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Vehement A-V Full Auto | AsRf | 2 | 8(c) | SA/BF/FA | 8S | 6 | 12/7days | 8,500¥ | TSS p.6 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | Vehement A-V Standard | AsRf | 2 | 8(c) | SA/BF | 8S | 6 | 12/7days | 8,000¥ | TSS p.6 | An assault rifle: the standard burst/full-auto military and corporate long arm. |

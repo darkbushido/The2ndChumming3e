@@ -17,6 +17,7 @@
  * need no Foundry.
  */
 import { VehicleTypes } from './vehicle-types.mjs';
+import { CYBER_MELEE } from './book-corrections-092.mjs';
 import { ALIASES } from './nullsheen-edges.mjs';
 import { NullsheenMagic, NullsheenVehicles, NullsheenLog } from './nullsheen-map.mjs';
 
@@ -65,6 +66,11 @@ const str = v => (v == null ? '' : String(v));
 const txt = v => String(Math.round(num(v) * 1000) / 1000);
 
 export const NullsheenExport = {
+  /** The attack entry of an implant: armed from it (its flag), or one of the compendium's cyber-melee weapons. */
+  isImplantWeapon(item) {
+    return !!item?.flags?.The2ndChumming3e?.cyberwareId || (item?.type === 'melee' && (item.system?.category === 'CYB' || CYBER_MELEE.includes(item.name)));
+  },
+
   ATTR_CODES, KNOWLEDGE_PREFIXES,
 
   /** The importer wraps notes in one `<p>`; take that wrapper off again. Anything richer is kept as written. */
@@ -219,7 +225,7 @@ export const NullsheenExport = {
    */
   ammoRow(item) {
     const s = item?.system ?? {};
-    const base = { Availability: str(s.availability), Cost: String(int(s.cost)), 'Street Index': str(s.streetIndex), BookPage: str(s.bookPage) };
+    const base = { Availability: str(s.availability), Cost: String(num(s.cost)), 'Street Index': str(s.streetIndex), BookPage: str(s.bookPage) };
     if (s.countedIn === 'reloads') {
       const reloads = Math.max(1, int(s.reloads, 1));
       return { Name: item.name, Concealability: str(s.concealability), Damage: str(s.damage) || '-',
@@ -240,7 +246,8 @@ export const NullsheenExport = {
     const s = item?.system ?? {};
     return { Name: item.name, Type: 'melee', Category: str(s.category), Concealability: str(s.concealability),
       Reach: int(s.reach), Damage: str(s.damage), Weight: txt(s.weight), Availability: str(s.availability),
-      Cost: String(int(s.cost)), 'Street Index': str(s.streetIndex), BookPage: str(s.bookPage) };
+      // The generator prices the implant and leaves its weapon row at 0; both would count twice in the money check.
+      Cost: String(NullsheenExport.isImplantWeapon(item) ? 0 : int(s.cost)), 'Street Index': str(s.streetIndex), BookPage: str(s.bookPage) };
   },
 
   /** Cyberware: graded Essence and cost, exactly as the generator writes them (the importer records the base). */

@@ -110,17 +110,19 @@ export const CyberWeapons = {
     if (!damage) return null;
     const name  = CyberWeapons.weaponName(cyberware.name) || cyberware.name;
     const flags = { The2ndChumming3e: { [FLAG]: cyberware.id ?? cyberware._id ?? null } };
+    // The printed price sits on the weapon too (the maintainer, 2026-12-29); nothing is charged for arming it.
+    const price = { cost: Number(sys.cost) || 0, availability: String(sys.availability ?? ''), streetIndex: String(sys.streetIndex || 1) };
     const gun   = CyberWeapons.gunCode(cyberware.name);
     if (gun) {
       const g = CYBERGUNS[gun];
       return { name, type: 'firearm', flags, system: {
         category: gun, damage, mode: g.mode, ammunition: g.ammunition, concealability: g.concealability,
-        hands: 0, ready: true, bookPage: sys.bookPage || g.bookPage,
+        hands: 0, ready: true, bookPage: sys.bookPage || g.bookPage, ...price,
       } };
     }
     return { name, type: 'melee', flags, system: {
       category: 'CYB', skill: 'Unarmed Combat', attribute: 'strength', damage,
-      reach: CyberWeapons.reach(sys.description), hands: 0, ready: true, bookPage: sys.bookPage ?? '',
+      reach: CyberWeapons.reach(sys.description), hands: 0, ready: true, bookPage: sys.bookPage ?? '', ...price,
     } };
   },
 

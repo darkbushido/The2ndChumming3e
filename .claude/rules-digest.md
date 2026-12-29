@@ -23,7 +23,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `portraits.md` 9fca86734575
 - `ranged-combat.md` b35edb1d64dd
 - `release-and-process.md` 0d9e9521c16a
-- `source-books.md` c18952291565
+- `source-books.md` 595dfe5c497f
 
 ## adept-powers
 - **Geasa on powers, magician adepts — TODO 380** — MITS p.33, MITS p.24, MITS p.60, MITS p.22 — scripts/data/adept-geasa.mjs, scripts/data/geas-surrender.mjs, scripts/data/magical-power.mjs
@@ -214,3 +214,4 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Default-book gear — tools/build-default-gear.mjs  (TODO 91/92)** — SR3 p.281 — tools/build-default-gear.mjs, rawdata/SRCG-*-Gear.json
 - **The archive — archive/non-sr3-content/** — *(no citation: not audited)* — tools/archive-fan-content.mjs, sr3e-sr2-firearms.json, tests/fan-content.test.mjs
 - **The Matrix sourcebook (mat) — a default book since 2026-10-27** — MAT p.22-27, MAT p.52-103, MAT p.167-169, MAT p.169 — tools/build-default-gear.mjs
+- **Where our figures differ from the book, and why — rulings 2026-12-29** — SR3 p.277-279, SR3 p.117, CC p.11, CC p.35, CC p.34, MDF p.30, CC p.38-39

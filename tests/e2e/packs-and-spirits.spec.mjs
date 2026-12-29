@@ -89,7 +89,7 @@ test.describe('compendiums and spirits', () => {
     const missing = Object.entries(r).filter(([, l]) => !l.length).map(([k]) => k); expect(missing, 'found in its pack').toEqual([]);
     const one = k => r[k][0]; console.log('ZVEH', JSON.stringify([one('cessna').attributes, one('cessna').stallSpeed, one('wk2').cargo, one('sub').attributes]).slice(0, 900), 'ZGYRO', JSON.stringify(r.gyro.map(x => x.rating)));
     expect([one('sap').damage, String(one('whip').reach), one('glove').damage, one('axe').category, one('point').category, one('point').concealability, String(one('point').reach)]).toEqual(['(STR+2)M Stun', '2', '(STR-1)M Stun', 'POL', 'POL', '12', '0']);
-    expect(r.bows.map(b => b.damage)).toEqual(expect.arrayContaining(['4M', '5M'])); expect(one('xbow').damage).toBe('6S'); expect(one('uzi').mode).toBe('SA/BF');
+    expect(r.bows.map(b => b.damage)).toEqual(expect.arrayContaining(['4M', '5M'])); expect(one('xbow').damage).toBe('6S'); expect([one('uzi').mode, one('hk').mode, one('valiant').mode]).toEqual(['BF', 'SA/BF/FA', 'BF/FA']);
     expect(['hk', 'ingram', 'sm3', 'har', 'valiant'].map(k => Number(one(k).recoilMod)), 'the bracketed Recoil Compensation').toEqual([2, 2, 2, 2, 3]);
     expect([one('surv').cost, one('dal').cost, one('cargo').availability, one('seats').availability, one('seats').cost]).toEqual([8125, 16000, '3/72 hrs', '3/72 hrs', 57000]);
     expect([one('low'), one('therm')].map(x => [x.cost, x.concealability, x.bookPage, /Top/i.test(x.description)])).toEqual([[1500, '(-2)', 'sr3.282', true], [1500, '(-2)', 'sr3.282', true]]); expect(Number(one('gyro').rating), 'one entry, whose Level picks the other').toBe(5); expect(new Set(r.gyro.map(x => x.category))).toEqual(new Set(['Firearms Accessories']));

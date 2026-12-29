@@ -40,6 +40,7 @@ import { VehicleMods } from '../data/vehicle-mods.mjs';
 import { ShockCharges } from '../data/shock-charges.mjs';
 import { keepValueOption } from '../data/select-keep.mjs';
 import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
+import { Purchasing } from '../data/purchasing.mjs';
 
 /** Where a spell's fetish or exclusive limit was taken · SR3 p.180 (TODO 223). Blank = the spell has no such limit. */
 const SPELL_LIMIT_SIDES = [
@@ -1110,7 +1111,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Weight (kg)', 'weight', s.weight, 'number', 'min="0" step="0.1"')}
           ${this._f('Availability', 'availability', s.availability)}${this._legalityField(s)}
           ${this._formulaField()}
-          ${this._f('Cost (¥)', 'cost', s.cost, 'number')}
+          ${this._f('Cost (¥)', 'cost', s.cost, 'number', 'min="0" step="any"')}
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
           ${this._bookPageField(s)}
         </div>
@@ -1511,7 +1512,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Quantity', 'quantity', s.quantity, 'number', 'min="0"')}
           ${this._f('Concealability', 'concealability', s.concealability)}
           ${this._formulaField()}
-          ${this._f('Cost (¥)', 'cost', s.cost, 'number')}
+          ${this._f(Purchasing.restricted(s) ? 'Cost (¥) — Restricted in the book' : 'Cost (¥)', 'cost', s.cost, 'number')}
           ${this._f('Weight (kg)', 'weight', s.weight, 'number', 'min="0" step="0.1"')}
           ${this._f('Availability', 'availability', s.availability)}${this._legalityField(s)}
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}

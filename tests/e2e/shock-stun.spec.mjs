@@ -144,6 +144,11 @@ test.describe('shock weapons', () => {
     await gm.evaluate(n => game.actors.getName(n).markStunned(3), DEF);
     await fireAndForget(p2, `await game.actors.getName(${JSON.stringify(ATK)}).items.getName('Defiance Super Shock').rollWeapon();`);
     await selectTarget(p2, DEF);
+    // It fires semi-automatic (SR3 p.277), so the fire mode is asked.
+    const fm = p2.locator('.application.dialog').filter({ has: p2.locator('input[name="sr-fire-mode"]') }).first();
+    await fm.waitFor({ state: 'visible', timeout: 30_000 });
+    expect(await fm.locator('input[name="sr-fire-mode"]').evaluateAll(r => r.map(x => x.value))).toEqual(['SA']);
+    await fm.locator('footer button').first().click();
     const g = titled(gm, /^GM — /);
     await g.waitFor({ timeout: 30_000 });
     await g.locator('#sr-gm-tn').fill('2');

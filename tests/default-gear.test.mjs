@@ -78,7 +78,9 @@ export async function run(t) {
   t.is('a price by formula is 0, not the first number in it', formula.system.cost, 0);
   t.ok('…with the formula kept for the GM', /RatingX1000/.test(formula.system.description));
   const half = docFor({ Name: 'Flare Rnds (1)', Cost: '2.5', BookPage: 'cc.39' }, 'Ammunition', 'SR3');
-  t.is('cost is an INTEGER field — 2.5¥ rounds rather than failing validation', Number.isInteger(half.system.cost), true);
+  t.is('a round keeps its 2.5¥ (CC p.39)', half.system.cost, 2.5);
+  const ammoModel = readFileSync(new URL('../scripts/data/ItemDataModels.js', import.meta.url), 'utf8').split('class AmmunitionData')[1].split('\nexport class')[0];
+  t.ok('…and the ammunition model takes a fraction', /cost:\s+new NumberField\(\{ initial: 0, min: 0 \}\)/.test(ammoModel));
   t.ok('…and the book\'s 2.5¥ is kept in the notes', /2\.5¥/.test(half.system.notes));
   const gear = r => docFor({ Name: 'Bug Scanner', Cost: '500', BookPage: 'sr3.290', ...r }, 'Surveillance and Security', 'SR3');
   t.is('gear takes the Rating column', gear({ Rating: '4' }).system.rating, 4);

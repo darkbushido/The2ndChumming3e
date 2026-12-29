@@ -30,4 +30,4 @@ Every piece of gear in the system's compendium packs, one page per family — it
 | [Cyberdecks (Orthodox Matrix)](decks-orthodox/) | 8 |
 | [Programs (Orthodox Matrix)](programs-orthodox/) | 22 |
 | [Cyberdecks (Matrix Defragged)](decks-defragged/) | 39 |
-| [Programs (Matrix Defragged)](programs-defragged/) | 30 |
+| [Programs (Matrix Defragged)](programs-defragged/) | 37 |

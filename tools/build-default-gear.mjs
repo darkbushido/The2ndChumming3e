@@ -201,7 +201,7 @@ function rowDoc(row, category, edition) {
     _id: idFor(`${GENERATOR}|${book}|${type}|${normName(name)}`), name: BOOK_RENAMES[name] ?? name, type, img: null,
     effects: [], folder: null, flags: { The2ndChumming3e: { generatedBy: GENERATOR, upstreamCategory: category } },
   };
-  // `cost` is an INTEGER field on every item type — a fractional book price (".5") would fail
+  // `cost` is an INTEGER field on every item type but ammunition — a fractional book price (".5") would fail
   // validation on import, so it is rounded and the book's figure kept in the notes.
   // A price by formula ("Rating×200", "25000+(Rating×5000)") has no single number: cost 0, formula in the notes.
   const byFormula = /rating/i.test(String(row.Cost ?? ''));
@@ -278,7 +278,7 @@ function rowDoc(row, category, edition) {
     // the stock weigh the same with one round left. The generator lists it per round already; a row that
     // names its count ("10 Bolts", "Belt (100)") lists the package, so that is divided down.
     weight: Math.round(cellNumber(row.Weight) / (count ? rounds : 1) * 100000) / 100000,
-    cost: perRound ? Math.round(rawCost * rounds) : cost, ...common,
+    cost: perRound ? Math.round(rawCost * rounds) : rawCost, ...common,   // ammunition keeps a fraction: one round of a 25¥ box of ten is 2.5¥
     notes: `${perRound ? `<p>A box of ${rounds}. The generator lists these per round (${row.Cost}¥ each); the book prices ammunition per 10 shots.</p>` : ''}`
       + costNote
       + `${ammoType ? '' : '<p>Not one of the types this system models, or a combination of them — its rules are the GM\'s.</p>'}`

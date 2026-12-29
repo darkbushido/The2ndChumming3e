@@ -1221,8 +1221,10 @@ ruling beside what the book prints (book, page, the difference), and the maintai
 - **Where the rulings are:** `audit/maintainer-rulings-2026-11.md`; the 0.9.2 rulings in `audit/rules-check-0.9.2.md` and
   `scripts/data/book-corrections-092.mjs`; "ruled" and "the maintainer" in `.claude/rules/` and the code comments; the rows the 0.10.0 ledger
   calls `diverges` with a ruling in the note (`audit/rules-ledger-0.10.0.json`).
-- **Known in the gear:** the Firing Mode Table rows (about 17), cyber-melee weapons at 0¥ (about 17), Gas Vent I at 250¥, per-round prices
-  rounded to whole nuyen, the Defragged Attack multiplier.
+- **Known in the gear:** Gas Vent I at 250¥; an underbarrel grenade launcher (the Vehicle Rigger's, SR3 p.329) is a line of text, not an item.
+- **Settled 2026-12-29:** a gun's own row beats the Firing Mode Table; cyber-melee weapons carry the implant's price; single rounds are a tenth of
+  the box; Defragged Attack is eight programs; an enabled expansion overrides the core book (Rigger Adaptation stays 2,800¥); Chain and Chainsaw keep
+  our prices and the rigid stock its Rating 1 (why: `.claude/rules/source-books.md`, *Where our figures differ from the book*).
 - **Already changed on a second look:** imaging scopes and the Rangefinder are top mount only (SR3 p.280, CC p.33; were top or under).
   Machine pistols are fired with Pistols, not Submachine Guns (SR3 p.86; the two sample characters who carry one have only Pistols, SR3 p.326 and LBB p.44).
 

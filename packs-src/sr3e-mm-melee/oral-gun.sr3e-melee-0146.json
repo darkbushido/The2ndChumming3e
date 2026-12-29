@@ -12,15 +12,15 @@
       "reach": "0",
       "damage": "4L",
       "weight": "",
-      "availability": "",
-      "cost": 0,
-      "streetIndex": "1",
+      "availability": "6/72hrs",
+      "cost": 5600,
+      "streetIndex": "3",
       "legal": true,
       "bookPage": "mm.17",
       "notes": "",
       "hands": 0,
       "legality": "6P-Q",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M p.17): A hold-out pistol built into the mouth: 4 shots, Oral Gun skill. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage 4L; Reach 0; Concealability 9.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M p.17): A hold-out pistol built into the mouth: 4 shots, Oral Gun skill. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage 4L; Reach 0; Concealability 9.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div><p><strong>Price:</strong> the implant's printed price. Buy it as the implant, which brings this weapon entry with it.</p>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg"

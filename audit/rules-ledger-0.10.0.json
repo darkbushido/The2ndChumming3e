@@ -1,6 +1,6 @@
 {
   "version": "0.10.0",
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "entries": [
     {
       "id": "gear-designer.md#1",
@@ -22318,9 +22318,9 @@
         389,
         389
       ],
-      "hash": "cd5b5a6e2c",
-      "text": "| Flare Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 3¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |",
-      "verdict": "diverges",
+      "hash": "00fdcc5ba0",
+      "text": "| Flare Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 2.5¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -22344,7 +22344,7 @@
         {
           "file": "packs-src/sr3e-cc-ammunition/flare-rnds-1.aa4c76d6ddfdfc88.json",
           "line": 26,
-          "snippet": "\"cost\": 3,"
+          "snippet": "\"cost\": 2.5,"
         },
         {
           "file": "packs-src/sr3e-cc-ammunition/flare-rnds-1.aa4c76d6ddfdfc88.json",
@@ -22357,7 +22357,7 @@
           "snippet": "\"bookPage\": \"cc.39\","
         }
       ],
-      "note": "Cost: the book prices 25 per 10 (2.5 each), pack 3. The book prices 25¥ per 10; the per-round price is the system's own division (2.5 rounded up)."
+      "note": "The book prices the box of ten; a single round is a tenth of it."
     },
     {
       "id": "gear/ammunition.md#379",
@@ -22667,9 +22667,9 @@
         396,
         396
       ],
-      "hash": "4077dfb7eb",
-      "text": "| Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 8¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |",
-      "verdict": "diverges",
+      "hash": "878b09c7ed",
+      "text": "| Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 7.5¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -22693,7 +22693,7 @@
         {
           "file": "packs-src/sr3e-cc-ammunition/glazer-rnds-1.134e0793ba20db31.json",
           "line": 26,
-          "snippet": "\"cost\": 8,"
+          "snippet": "\"cost\": 7.5,"
         },
         {
           "file": "packs-src/sr3e-cc-ammunition/glazer-rnds-1.134e0793ba20db31.json",
@@ -22706,7 +22706,7 @@
           "snippet": "\"bookPage\": \"cc.38\","
         }
       ],
-      "note": "Cost: the book prices 75 per 10 (7.5 each), pack 8. The book prices 75¥ per 10; the per-round price is the system's own division (7.5 rounded up)."
+      "note": "The book prices the box of ten; a single round is a tenth of it."
     },
     {
       "id": "gear/ammunition.md#386",
@@ -24405,9 +24405,9 @@
         430,
         430
       ],
-      "hash": "d70c4abbf5",
-      "text": "| Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 3¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |",
-      "verdict": "diverges",
+      "hash": "52ad6e1b29",
+      "text": "| Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 2.5¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -24431,7 +24431,7 @@
         {
           "file": "packs-src/sr3e-cc-ammunition/stun-rnds-1.e894bb5259cbf3a8.json",
           "line": 26,
-          "snippet": "\"cost\": 3,"
+          "snippet": "\"cost\": 2.5,"
         },
         {
           "file": "packs-src/sr3e-cc-ammunition/stun-rnds-1.e894bb5259cbf3a8.json",
@@ -24444,7 +24444,7 @@
           "snippet": "\"bookPage\": \"cc.39\","
         }
       ],
-      "note": "Cost: the book prices 25 per 10 (2.5 each), pack 3. The book prices 25¥ per 10; the per-round price is the system's own division (2.5 rounded up)."
+      "note": "The book prices the box of ten; a single round is a tenth of it."
     },
     {
       "id": "gear/ammunition.md#420",
@@ -62254,9 +62254,9 @@
         19,
         19
       ],
-      "hash": "0b60766ea4",
-      "text": "| AK-97 SMG/Carbine | SMG | 4 | 30(c) | SA/BF | 6M | 4 | 5/3days | 800¥ | SR3 p.278 | The SMG/carbine AK-97: a folding stock gives RC 1. |",
-      "verdict": "diverges",
+      "hash": "a627a094d5",
+      "text": "| AK-97 SMG/Carbine | SMG | 4 | 30(c) | SA/BF/FA | 6M | 4 | 5/3days | 800¥ | SR3 p.278 | The SMG/carbine AK-97: a folding stock gives RC 1. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -62279,7 +62279,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ak-97-smg-carbine.sr3e-firearm-0656.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ak-97-smg-carbine.sr3e-firearm-0656.json",
@@ -62312,7 +62312,7 @@
           "snippet": "\"bookPage\": \"sr3.278\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Mode: book SA/BF/FA, pack SA/BF. Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#9",
@@ -63460,9 +63460,9 @@
         43,
         43
       ],
-      "hash": "d57bb18480",
-      "text": "| Ares Viper Slivergun | HPist | 6 | 30(c) | SA | 9S(f) | 2 | 3/48hrs | 600¥ | SR3 p.278 | A flechette pistol at heavy-pistol range with a built-in silencer. |",
-      "verdict": "diverges",
+      "hash": "88e6f7037d",
+      "text": "| Ares Viper Slivergun | HPist | 6 | 30(c) | SA/BF | 9S(f) | 2 | 3/48hrs | 600¥ | SR3 p.278 | A flechette pistol at heavy-pistol range with a built-in silencer. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -63485,7 +63485,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ares-viper-slivergun.sr3e-firearm-0077.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA\","
+          "snippet": "\"mode\": \"SA/BF\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ares-viper-slivergun.sr3e-firearm-0077.json",
@@ -63518,7 +63518,7 @@
           "snippet": "\"bookPage\": \"sr3.278\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Mode: book SA/BF, pack SA. Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#33",
@@ -65015,9 +65015,9 @@
         72,
         72
       ],
-      "hash": "affe1c3905",
-      "text": "| Defiance Super Shock | Tasr | 4 | 4(m) | SS | 10S Stun | 2 | 5/24hrs | 1,000¥ | SR3 p.278 | A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. |",
-      "verdict": "diverges",
+      "hash": "4f09c0f478",
+      "text": "| Defiance Super Shock | Tasr | 4 | 4(m) | SA | 10S Stun | 2 | 5/24hrs | 1,000¥ | SR3 p.278 | A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -65040,7 +65040,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/defiance-super-shock.sr3e-firearm-0642.json",
           "line": 14,
-          "snippet": "\"mode\": \"SS\","
+          "snippet": "\"mode\": \"SA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/defiance-super-shock.sr3e-firearm-0642.json",
@@ -65073,7 +65073,7 @@
           "snippet": "\"bookPage\": \"sr3.278\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Mode: book SA, pack SS. Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#62",
@@ -66208,9 +66208,9 @@
         95,
         95
       ],
-      "hash": "80d680e183",
-      "text": "| Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |",
-      "verdict": "diverges",
+      "hash": "1fe3aa74bf",
+      "text": "| Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF/FA | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -66233,7 +66233,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/heckler-koch-hk227.sr3e-firearm-0683.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/heckler-koch-hk227.sr3e-firearm-0683.json",
@@ -66266,7 +66266,7 @@
           "snippet": "\"bookPage\": \"sr3.278\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Mode: book SA/BF/FA, pack SA/BF. Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#85",
@@ -66472,9 +66472,9 @@
         99,
         99
       ],
-      "hash": "e5e1545061",
-      "text": "| Ingram Smartgun Mod. 20t | SMG | 5 | 32(c) | SA/BF | 7M | 3 | 4/24hrs | 950¥ | SR3 p.278 | Has an integral smartlink, a folding stock (1) and a gas vent 2. |",
-      "verdict": "diverges",
+      "hash": "7b1aabefa3",
+      "text": "| Ingram Smartgun Mod. 20t | SMG | 5 | 32(c) | BF/FA | 7M | 3 | 4/24hrs | 950¥ | SR3 p.278 | Has an integral smartlink, a folding stock (1) and a gas vent 2. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -66497,7 +66497,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
@@ -66530,7 +66530,7 @@
           "snippet": "\"bookPage\": \"sr3.278\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Book name is 'Ingram Smartgun'. Mode: book BF/FA, pack SA/BF. Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#89",
@@ -66665,9 +66665,9 @@
         102,
         102
       ],
-      "hash": "d5150ffe7e",
-      "text": "| Ingram Valiant | LMG | - | belt/50(c) | FA | 7S | 9 | 6/5days | 1,500¥ | SR3 p.279 | An LMG whose hip brace (1) and gas vent 2 give RC 3. |",
-      "verdict": "diverges",
+      "hash": "50f36f5245",
+      "text": "| Ingram Valiant | LMG | - | belt/50(c) | BF/FA | 7S | 9 | 6/5days | 1,500¥ | SR3 p.279 | An LMG whose hip brace (1) and gas vent 2 give RC 3. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -66690,7 +66690,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
@@ -66723,7 +66723,7 @@
           "snippet": "\"bookPage\": \"sr3.279\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Mode: book BF/FA, pack FA. Ammo is printed '50 (c)/Belt' in the book and 'belt/50(c)' in the pack (same). Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#92",
@@ -69604,9 +69604,9 @@
         166,
         166
       ],
-      "hash": "2ba881fafa",
-      "text": "| Uzi III | SMG | 5 | 24(c) | SA/BF | 6M | 2 | 4/24hrs | 600¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |",
-      "verdict": "diverges",
+      "hash": "46f0018505",
+      "text": "| Uzi III | SMG | 5 | 24(c) | BF | 6M | 2 | 4/24hrs | 600¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -69629,7 +69629,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/uzi-iii.sr3e-firearm-0704.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"BF\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/uzi-iii.sr3e-firearm-0704.json",
@@ -69662,7 +69662,7 @@
           "snippet": "\"bookPage\": \"sr3.278\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Mode: book BF, pack SA/BF. Other columns agree."
+      "note": "The gun's own table row, over the general Firing Mode Table (the maintainer, 2026-12-29)."
     },
     {
       "id": "gear/firearms.md#156",
@@ -71949,9 +71949,9 @@
         72,
         72
       ],
-      "hash": "a5d9dd6894",
-      "text": "| Credstick Reader Rating 6+ | Miscellaneous Components | 6 |  | 0 | Restricted | 0¥ | Matrix p.169 |  |",
-      "verdict": "diverges",
+      "hash": "6737792e0e",
+      "text": "| Credstick Reader Rating 6+ | Miscellaneous Components | 6 |  | 0 | Restricted | Restricted | Matrix p.169 |  |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Matrix.pdf",
@@ -71965,9 +71965,14 @@
           "file": "packs-src/sr3e-mat-gear/credstick-reader-rating-6.7eff505cc275b752.json",
           "line": 21,
           "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "scripts/data/purchasing.mjs",
+          "line": 84,
+          "snippet": "restricted(system)"
         }
       ],
-      "note": "Credstick Reader Rating 6+: cost and availability both \"Restricted\"; pack stores cost 0."
+      "note": "The book prints Restricted for price and Availability; the sheet, the shop and this table say Restricted (Purchasing.restricted)."
     },
     {
       "id": "gear/general-gear.md#62",
@@ -76388,9 +76393,9 @@
         220,
         220
       ],
-      "hash": "ccfd5b90aa",
-      "text": "| SIN CredStick Checker Rating 6-7 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |",
-      "verdict": "diverges",
+      "hash": "1a22fd5fce",
+      "text": "| SIN CredStick Checker Rating 6-7 | Stuff With Ratings |  | - | 1 | Restricted | Restricted | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -76404,9 +76409,14 @@
           "file": "packs-src/sr3e-sr3-gear/sin-credstick-checker-rating-6-7.06470d77bc999d45.json",
           "line": 21,
           "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "scripts/data/purchasing.mjs",
+          "line": 84,
+          "snippet": "restricted(system)"
         }
       ],
-      "note": "Rating 6-7 / 8-9 readers: cost and availability are both printed \"Restricted\"; the pack stores cost 0, which the guide shows as 0. The OCR table lines drift one row against the price/availability columns; values read from the page image."
+      "note": "The book prints Restricted for price and Availability; the sheet, the shop and this table say Restricted (Purchasing.restricted)."
     },
     {
       "id": "gear/general-gear.md#210",
@@ -76415,9 +76425,9 @@
         221,
         221
       ],
-      "hash": "90ff57737b",
-      "text": "| SIN CredStick Checker Rating 8-9 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |",
-      "verdict": "diverges",
+      "hash": "c194c5cf1f",
+      "text": "| SIN CredStick Checker Rating 8-9 | Stuff With Ratings |  | - | 1 | Restricted | Restricted | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -76431,9 +76441,14 @@
           "file": "packs-src/sr3e-sr3-gear/sin-credstick-checker-rating-8-9.737e1487ed921b81.json",
           "line": 21,
           "snippet": "\"cost\": 0,"
+        },
+        {
+          "file": "scripts/data/purchasing.mjs",
+          "line": 84,
+          "snippet": "restricted(system)"
         }
       ],
-      "note": "Rating 6-7 / 8-9 readers: cost and availability are both printed \"Restricted\"; the pack stores cost 0, which the guide shows as 0. The OCR table lines drift one row against the price/availability columns; values read from the page image."
+      "note": "The book prints Restricted for price and Availability; the sheet, the shop and this table say Restricted (Purchasing.restricted)."
     },
     {
       "id": "gear/general-gear.md#211",
@@ -79429,8 +79444,8 @@
         33,
         33
       ],
-      "hash": "8ff1f08b60",
-      "text": "| [Programs (Matrix Defragged)](programs-defragged/) | 30 |",
+      "hash": "b6b576a63e",
+      "text": "| [Programs (Matrix Defragged)](programs-defragged/) | 37 |",
       "verdict": "no-rule-claim",
       "reason": "Navigation link and a count of the system's own pack entries for that page; not a book rule."
     },
@@ -80456,7 +80471,7 @@
           "snippet": "\"bookPage\": \"cc.11\","
         }
       ],
-      "note": "Damage (STR)S and Reach 1 as printed. The book prints no weight, availability, cost or Concealability for it; the pack carries 5, 2/6hrs, 10¥, 10."
+      "note": "Damage (STR)S and Reach 1 as printed. The book prints no weight, availability, cost or Concealability for it; the pack carries 5, 2/6hrs, 10¥, 10. Kept by the maintainer (2026-12-29): the book treats it as an improvised weapon, not shop gear, and a blank would sell at 0¥ and weigh nothing."
     },
     {
       "id": "gear/melee.md#11",
@@ -80514,7 +80529,7 @@
           "snippet": "\"bookPage\": \"cc.11\","
         }
       ],
-      "note": "Damage (STR+2)M and Reach 1 as printed. The book prints no weight, availability or cost for it; the pack carries 4, 3/6hrs, 500¥."
+      "note": "Damage (STR+2)M and Reach 1 as printed. The book prints no weight, availability or cost for it; the pack carries 4, 3/6hrs, 500¥. Kept by the maintainer (2026-12-29): the book treats it as an improvised weapon, not shop gear, and a blank would sell at 0¥ and weigh nothing."
     },
     {
       "id": "gear/melee.md#12",
@@ -80922,9 +80937,9 @@
         30,
         30
       ],
-      "hash": "2917a840a4",
-      "text": "| Fangs | CYB | 5 | -1 | (STR+1)L |  |  | 0¥ | M&M p.43 | Implanted fangs for biting; −1 Reach, and an extendable version hides better. |",
-      "verdict": "diverges",
+      "hash": "735985d406",
+      "text": "| Fangs | CYB | 5 | -1 | (STR+1)L |  | 4/48hrs | 5,000¥ | M&M p.43 | Implanted fangs for biting; −1 Reach, and an extendable version hides better. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -80957,12 +80972,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/fangs.sr3e-melee-0119.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"4/48hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/fangs.sr3e-melee-0119.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 5000,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/fangs.sr3e-melee-0119.json",
@@ -80970,7 +80985,7 @@
           "snippet": "\"bookPage\": \"mm.43\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Cost: book 5,000 yen (Essence .1, 4/48 hrs), pack 0 yen with availability and weight blank (the price sits on the cyberware item). Conceal 5, Reach -1 (text: Fang attacks suffer a -1 Reach modifier) and (STR + 1)L agree."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#20",
@@ -80979,9 +80994,9 @@
         31,
         31
       ],
-      "hash": "9eca513755",
-      "text": "| Fangs | other | 9 | -1 | (STR+1)L |  |  | 0¥ | M&M p.43 | Implanted fangs for biting; −1 Reach, and an extendable version hides better. |",
-      "verdict": "diverges",
+      "hash": "14b12b08b9",
+      "text": "| Fangs | other | 9 | -1 | (STR+1)L |  | 5/48hrs | 8,000¥ | M&M p.43 | Implanted fangs for biting; −1 Reach, and an extendable version hides better. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -81014,12 +81029,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/fangs.sr3e-melee-0120.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"5/48hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/fangs.sr3e-melee-0120.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 8000,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/fangs.sr3e-melee-0120.json",
@@ -81027,7 +81042,7 @@
           "snippet": "\"bookPage\": \"mm.43\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Cost: book 8,000 yen (Essence .15, 5/48 hrs), pack 0 yen with availability and weight blank. Conceal 9, Reach -1 (text) and (STR + 1)L agree."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#21",
@@ -81103,9 +81118,9 @@
         33,
         33
       ],
-      "hash": "cee4328314",
-      "text": "| H.Razor | other |  | 0 | (STR)L |  |  | 0¥ | SR3 p.302 | A melee weapon. |",
-      "verdict": "diverges",
+      "hash": "fc2ec89847",
+      "text": "| H.Razor | other |  | 0 | (STR)L |  | 5/72hrs | 9,000¥ | SR3 p.302 | A melee weapon. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -81138,12 +81153,12 @@
         {
           "file": "packs-src/sr3e-sr3-melee/h-razor.sr3e-melee-0132.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"5/72hrs\","
         },
         {
           "file": "packs-src/sr3e-sr3-melee/h-razor.sr3e-melee-0132.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 9000,"
         },
         {
           "file": "packs-src/sr3e-sr3-melee/h-razor.sr3e-melee-0132.json",
@@ -81151,7 +81166,7 @@
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Hand Razors 4,500 yen, Essence .1, 3/72 hrs) but stores Cost 0 yen. Reach 0 and (STR)L agree with the Cyberware Weapons table on p.122, where this row actually sits."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#23",
@@ -81160,9 +81175,9 @@
         34,
         34
       ],
-      "hash": "fed2156c2c",
-      "text": "| Hand Blade | other |  | 0 | (STR+3)L |  |  | 0¥ | SR3 p.302 | A blade implanted in the side of the hand; retractable versions are common. |",
-      "verdict": "diverges",
+      "hash": "68f2555093",
+      "text": "| Hand Blade | CYB |  | 0 | (STR+3)L |  | 6/5days | 7,500¥ | SR3 p.302 | A blade implanted in the side of the hand; retractable versions are common. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -81195,12 +81210,12 @@
         {
           "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"6/5days\","
         },
         {
           "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 7500,"
         },
         {
           "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
@@ -81208,7 +81223,7 @@
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Retractable Hand Blade 10,000 yen, 6/5 days) but stores Cost 0 yen, availability blank. Reach 0 and (STR + 3)L agree with the Cyberware Weapons table on p.122."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#24",
@@ -81217,9 +81232,9 @@
         35,
         35
       ],
-      "hash": "fed2156c2c",
-      "text": "| Hand Blade | other |  | 0 | (STR+3)L |  |  | 0¥ | SR3 p.302 | A blade implanted in the side of the hand; retractable versions are common. |",
-      "verdict": "diverges",
+      "hash": "4b8a726899",
+      "text": "| Hand Blade | other |  | 0 | (STR+3)L |  | 6/5days | 10,000¥ | SR3 p.302 | A blade implanted in the side of the hand; retractable versions are common. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -81230,42 +81245,42 @@
       ],
       "code": [
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 11,
           "snippet": "\"concealability\": \"\","
         },
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 12,
           "snippet": "\"reach\": \"0\","
         },
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 13,
           "snippet": "\"damage\": \"(STR+3)L\","
         },
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 14,
           "snippet": "\"weight\": \"\","
         },
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"6/5days\","
         },
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 10000,"
         },
         {
-          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0129.json",
+          "file": "packs-src/sr3e-sr3-melee/hand-blade.sr3e-melee-0130.json",
           "line": 19,
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Retractable Hand Blade 10,000 yen, 6/5 days) but stores Cost 0 yen, availability blank. Reach 0 and (STR + 3)L agree with the Cyberware Weapons table on p.122."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#25",
@@ -81274,9 +81289,9 @@
         36,
         36
       ],
-      "hash": "3cbb9d835f",
-      "text": "| Hand Razors | CYB |  | 0 | (STR)L |  |  | 0¥ | SR3 p.302 | Blades replacing the fingernails; the improved version hits harder, and a retractable set hides under the nail. |",
-      "verdict": "diverges",
+      "hash": "a42e6ab639",
+      "text": "| Hand Razors | CYB |  | 0 | (STR)L |  | 3/72hrs | 4,500¥ | SR3 p.302 | Blades replacing the fingernails; the improved version hits harder, and a retractable set hides under the nail. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -81309,12 +81324,12 @@
         {
           "file": "packs-src/sr3e-sr3-melee/hand-razors.sr3e-melee-0131.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"3/72hrs\","
         },
         {
           "file": "packs-src/sr3e-sr3-melee/hand-razors.sr3e-melee-0131.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 4500,"
         },
         {
           "file": "packs-src/sr3e-sr3-melee/hand-razors.sr3e-melee-0131.json",
@@ -81322,7 +81337,7 @@
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Hand Razors 4,500 yen, 3/72 hrs) but stores Cost 0 yen. Reach 0 and (STR)L agree with the Cyberware Weapons table on p.122."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#26",
@@ -81446,9 +81461,9 @@
         39,
         39
       ],
-      "hash": "b911c2f3c7",
-      "text": "| Horn Implants | CYB | - | -1 | (STR)M |  |  | 0¥ | M&M p.43 | Implanted horns for butting; −1 Reach, and a retractable version hides better. |",
-      "verdict": "diverges",
+      "hash": "861474f68b",
+      "text": "| Horn Implants | CYB | - | -1 | (STR)M |  | 4/48hrs | 12,000¥ | M&M p.43 | Implanted horns for butting; −1 Reach, and a retractable version hides better. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -81481,12 +81496,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/horn-implants.sr3e-melee-0139.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"4/48hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/horn-implants.sr3e-melee-0139.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 12000,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/horn-implants.sr3e-melee-0139.json",
@@ -81494,7 +81509,7 @@
           "snippet": "\"bookPage\": \"mm.43\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Cost: book 12,000 yen (Essence .1, 4/48 hrs), pack 0 yen with availability blank. Conceal -, Reach -1 (text: Horn attacks suffer a -1 Reach penalty) and (STR)M agree."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#29",
@@ -81503,9 +81518,9 @@
         40,
         40
       ],
-      "hash": "3325b4d759",
-      "text": "| Horn Implants | other | 8 | -1 | (STR)M |  |  | 0¥ | M&M p.43 | Implanted horns for butting; −1 Reach, and a retractable version hides better. |",
-      "verdict": "diverges",
+      "hash": "b426546378",
+      "text": "| Horn Implants | other | 8 | -1 | (STR)M |  | 5/48hrs | 16,000¥ | M&M p.43 | Implanted horns for butting; −1 Reach, and a retractable version hides better. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -81538,12 +81553,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/horn-implants.sr3e-melee-0140.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"5/48hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/horn-implants.sr3e-melee-0140.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 16000,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/horn-implants.sr3e-melee-0140.json",
@@ -81551,7 +81566,7 @@
           "snippet": "\"bookPage\": \"mm.43\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Cost: book 16,000 yen (Essence .25, 5/48 hrs), pack 0 yen with availability blank. Conceal 8, Reach -1 (text) and (STR)M agree."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#30",
@@ -82362,9 +82377,9 @@
         55,
         55
       ],
-      "hash": "408c050426",
-      "text": "| Oral Dart | CYB | 10 | 0 | Special |  |  | 0¥ | M&M p.17 | Toxin darts in the roof of the mouth at hold-out range, fired with Oral Gun skill; reloading is a Biotech (4) job taking 10 turns. |",
-      "verdict": "diverges",
+      "hash": "1f199025b6",
+      "text": "| Oral Dart | CYB | 10 | 0 | Special |  | 6/1wk | 3,600¥ | M&M p.17 | Toxin darts in the roof of the mouth at hold-out range, fired with Oral Gun skill; reloading is a Biotech (4) job taking 10 turns. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -82397,12 +82412,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/oral-dart.sr3e-melee-0145.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"6/1wk\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/oral-dart.sr3e-melee-0145.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 3600,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/oral-dart.sr3e-melee-0145.json",
@@ -82410,7 +82425,7 @@
           "snippet": "\"bookPage\": \"mm.17\","
         }
       ],
-      "note": "Damage and Concealability as printed. The price is 0¥ on the weapon by ruling (0.9.2: the implant carries it); the book prints 3,600¥."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#45",
@@ -82419,9 +82434,9 @@
         56,
         56
       ],
-      "hash": "4afadee3ad",
-      "text": "| Oral Gun | CYB | 9 | 0 | 4L |  |  | 0¥ | M&M p.17 | A hold-out pistol built into the mouth: 4 shots, Oral Gun skill. |",
-      "verdict": "diverges",
+      "hash": "477ff7c800",
+      "text": "| Oral Gun | CYB | 9 | 0 | 4L |  | 6/72hrs | 5,600¥ | M&M p.17 | A hold-out pistol built into the mouth: 4 shots, Oral Gun skill. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -82454,12 +82469,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/oral-gun.sr3e-melee-0146.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"6/72hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/oral-gun.sr3e-melee-0146.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 5600,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/oral-gun.sr3e-melee-0146.json",
@@ -82467,7 +82482,7 @@
           "snippet": "\"bookPage\": \"mm.17\","
         }
       ],
-      "note": "Damage and Concealability as printed. The price is 0¥ on the weapon by ruling (0.9.2: the implant carries it); the book prints 5,600¥."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#46",
@@ -82476,9 +82491,9 @@
         57,
         57
       ],
-      "hash": "6303abe847",
-      "text": "| Oral Slasher | CYB | 10 | 0 | 6M |  |  | 0¥ | M&M p.17 | An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip. |",
-      "verdict": "diverges",
+      "hash": "e3b29ce2a7",
+      "text": "| Oral Slasher | CYB | 10 | 0 | 6M |  | 8/1wk | 10,500¥ | M&M p.17 | An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -82511,12 +82526,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/oral-slasher.sr3e-melee-0147.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"8/1wk\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/oral-slasher.sr3e-melee-0147.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 10500,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/oral-slasher.sr3e-melee-0147.json",
@@ -82524,7 +82539,7 @@
           "snippet": "\"bookPage\": \"mm.17\","
         }
       ],
-      "note": "Damage and Concealability as printed. The price is 0¥ on the weapon by ruling (0.9.2: the implant carries it); the book prints 10,500¥."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#47",
@@ -82659,9 +82674,9 @@
         61,
         61
       ],
-      "hash": "4a0a44b4f7",
-      "text": "| Razors(CYB) 1 | CYB |  | 0 | (STR+2)L |  |  | 0¥ | SR3 p.302 | A cyber-implant weapon: part of the body, cannot be dropped or disarmed. |",
-      "verdict": "diverges",
+      "hash": "0cf056bdd4",
+      "text": "| Razors(CYB) 1 | CYB |  | 0 | (STR+2)L |  | 6/72hrs | 8,500¥ | SR3 p.302 | A cyber-implant weapon: part of the body, cannot be dropped or disarmed. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -82694,12 +82709,12 @@
         {
           "file": "packs-src/sr3e-sr3-melee/razors-cyb-1.sr3e-melee-0133.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"6/72hrs\","
         },
         {
           "file": "packs-src/sr3e-sr3-melee/razors-cyb-1.sr3e-melee-0133.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 8500,"
         },
         {
           "file": "packs-src/sr3e-sr3-melee/razors-cyb-1.sr3e-melee-0133.json",
@@ -82707,7 +82722,7 @@
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Improved Razors +8,500 yen, 6/72 hrs) but stores Cost 0 yen. Reach 0 and (STR + 2)L agree with the Cyberware Weapons table on p.122; the book name is Improved Hand Razors."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#51",
@@ -82716,9 +82731,9 @@
         62,
         62
       ],
-      "hash": "dcefc34331",
-      "text": "| Retract. Climbing Claws | CYB |  | 0 | (STR-1)L |  |  | 0¥ | M&M p.32 | Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack. |",
-      "verdict": "diverges",
+      "hash": "4f6c464e9b",
+      "text": "| Retract. Climbing Claws | CYB |  | 0 | (STR-1)L |  | 5/72hrs | 10,000¥ | M&M p.32 | Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -82751,12 +82766,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/retract-climbing-claws.sr3e-melee-0150.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"5/72hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/retract-climbing-claws.sr3e-melee-0150.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 10000,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/retract-climbing-claws.sr3e-melee-0150.json",
@@ -82764,7 +82779,7 @@
           "snippet": "\"bookPage\": \"mm.32\","
         }
       ],
-      "note": "Page and damage as printed. The price is 0¥ on the weapon by ruling (0.9.2: the implant carries it); the book prints 10,000¥."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#52",
@@ -82959,9 +82974,9 @@
         66,
         66
       ],
-      "hash": "acf9d1aa62",
-      "text": "| Shock Hand | CYB | 5 | 0 | 8S Stun |  |  | 0¥ | M&M p.43 | Palm or knuckle pads doing 8S Stun; they recharge after 12 uses. |",
-      "verdict": "diverges",
+      "hash": "b6a1d6bfd2",
+      "text": "| Shock Hand | CYB | 5 | 0 | 8S Stun |  | 6/4days | 1,300¥ | M&M p.43 | Palm or knuckle pads doing 8S Stun; they recharge after 12 uses. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -82994,12 +83009,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/shock-hand.sr3e-melee-0153.json",
           "line": 16,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"6/4days\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/shock-hand.sr3e-melee-0153.json",
           "line": 17,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 1300,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/shock-hand.sr3e-melee-0153.json",
@@ -83007,7 +83022,7 @@
           "snippet": "\"bookPage\": \"mm.43\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Cost: book 1,300 yen (Essence .25, 6/4 days), pack 0 yen with availability blank. Conceal 5 and 8S Stun agree."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#56",
@@ -83130,9 +83145,9 @@
         69,
         69
       ],
-      "hash": "b069413733",
-      "text": "| Spur | CYB |  | 0 | (STR)M |  |  | 0¥ | SR3 p.302 | A bone-anchored blade, or three small ones on the back of the hand. |",
-      "verdict": "diverges",
+      "hash": "1883ec6283",
+      "text": "| Spur | CYB |  | 0 | (STR)M |  | 3/72hrs | 7,000¥ | SR3 p.302 | A bone-anchored blade, or three small ones on the back of the hand. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -83165,12 +83180,12 @@
         {
           "file": "packs-src/sr3e-sr3-melee/spur.sr3e-melee-0155.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"3/72hrs\","
         },
         {
           "file": "packs-src/sr3e-sr3-melee/spur.sr3e-melee-0155.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 7000,"
         },
         {
           "file": "packs-src/sr3e-sr3-melee/spur.sr3e-melee-0155.json",
@@ -83178,7 +83193,7 @@
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Spur 7,000 yen, 3/72 hrs) but stores Cost 0 yen. Reach 0 and (STR)M agree with the Cyberware Weapons table on p.122."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#59",
@@ -83187,9 +83202,9 @@
         70,
         70
       ],
-      "hash": "5282e53dd1",
-      "text": "| Spur | other |  | 0 | (STR)M |  |  | 0¥ | SR3 p.302 | A bone-anchored blade, or three small ones on the back of the hand. |",
-      "verdict": "diverges",
+      "hash": "08eff7cd82",
+      "text": "| Spur | other |  | 0 | (STR)M |  | 5/72hrs | 11,500¥ | SR3 p.302 | A bone-anchored blade, or three small ones on the back of the hand. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -83222,12 +83237,12 @@
         {
           "file": "packs-src/sr3e-sr3-melee/spur.sr3e-melee-0156.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"5/72hrs\","
         },
         {
           "file": "packs-src/sr3e-sr3-melee/spur.sr3e-melee-0156.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 11500,"
         },
         {
           "file": "packs-src/sr3e-sr3-melee/spur.sr3e-melee-0156.json",
@@ -83235,7 +83250,7 @@
           "snippet": "\"bookPage\": \"sr3.302\","
         }
       ],
-      "note": "Pack cites p.302 (Bodyware table: Retractable Spur 11,500 yen, 5/72 hrs) but stores Cost 0 yen. Reach 0 and (STR)M agree with the Cyberware Weapons table on p.122."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). SR3 p.302 prices, read from the page image; reach and damage SR3 p.122."
     },
     {
       "id": "gear/melee.md#60",
@@ -83654,9 +83669,9 @@
         78,
         78
       ],
-      "hash": "4280324de0",
-      "text": "| Venom Sack | CYB |  | 0 |  |  |  | 0¥ | M&M p.42 | A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). |",
-      "verdict": "diverges",
+      "hash": "0a72514f6c",
+      "text": "| Venom Sack | CYB |  | 0 |  |  | 4/48hrs | 500¥ | M&M p.42 | A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -83689,12 +83704,12 @@
         {
           "file": "packs-src/sr3e-mm-melee/venom-sack.sr3e-melee-0164.json",
           "line": 15,
-          "snippet": "\"availability\": \"\","
+          "snippet": "\"availability\": \"4/48hrs\","
         },
         {
           "file": "packs-src/sr3e-mm-melee/venom-sack.sr3e-melee-0164.json",
           "line": 16,
-          "snippet": "\"cost\": 0,"
+          "snippet": "\"cost\": 500,"
         },
         {
           "file": "packs-src/sr3e-mm-melee/venom-sack.sr3e-melee-0164.json",
@@ -83702,7 +83717,7 @@
           "snippet": "\"bookPage\": \"mm.42\","
         }
       ],
-      "note": "No damage, as printed. The price is 0¥ on the weapon by ruling (0.9.2: the implant carries it); the book prints 500¥."
+      "note": "The weapon carries its implant's printed price, Availability and Street Index (the maintainer, 2026-12-29). Prices read from the page."
     },
     {
       "id": "gear/melee.md#68",
@@ -83916,8 +83931,8 @@
         12,
         12
       ],
-      "hash": "79d0010ff1",
-      "text": "Programs (Matrix Defragged) in the system's compendium packs. 30 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.",
+      "hash": "ede8b42a9e",
+      "text": "Programs (Matrix Defragged) in the system's compendium packs. 37 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.",
       "verdict": "no-rule-claim",
       "reason": "Intro prose describing the catalogue; states no rule."
     },
@@ -84024,9 +84039,9 @@
         18,
         18
       ],
-      "hash": "d35e631631",
-      "text": "| Attack | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 0. |",
-      "verdict": "diverges",
+      "hash": "4c0350d587",
+      "text": "| Attack — Black Hammer | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 20. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
@@ -84037,27 +84052,27 @@
       ],
       "code": [
         {
-          "file": "packs-src/sr3e-mdf-programs/attack.sr3e-prog-0004.json",
+          "file": "packs-src/sr3e-mdf-programs/attack-black-hammer.sr3e-prog-0037.json",
           "line": 14,
-          "snippet": "\"multiplier\": 0,"
+          "snippet": "\"multiplier\": 20,"
         },
         {
-          "file": "packs-src/sr3e-mdf-programs/attack.sr3e-prog-0004.json",
+          "file": "packs-src/sr3e-mdf-programs/attack-black-hammer.sr3e-prog-0037.json",
           "line": 19,
           "snippet": "\"bookPage\": \"matrix-defragged.30\""
         },
         {
-          "file": "packs-src/sr3e-mdf-programs/attack.sr3e-prog-0004.json",
+          "file": "packs-src/sr3e-mdf-programs/attack-black-hammer.sr3e-prog-0037.json",
           "line": 15,
           "snippet": "\"degradable\": false,"
         },
         {
-          "file": "packs-src/sr3e-mdf-programs/attack.sr3e-prog-0004.json",
+          "file": "packs-src/sr3e-mdf-programs/attack-black-hammer.sr3e-prog-0037.json",
           "line": 18,
           "snippet": "\"effect\": \"Damage\","
         }
       ],
-      "note": "Guide/pack differs from the book: the guide row (from the pack) gives multiplier 0 and Rating/Size 0, but the book gives no single multiplier: Multiplier \"Varies\", x2/x3/x4/x5 for Light/Moderate/Severe/Deadly Overload (MDF p.30). MDF printed p.30 = PDF p.30. Multiplier varies, not Degradable, category Combat checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
     },
     {
       "id": "gear/programs-defragged.md#8",
@@ -84065,6 +84080,300 @@
       "lines": [
         19,
         19
+      ],
+      "hash": "49728c6615",
+      "text": "| Attack — Blackout | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 10. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-blackout.sr3e-prog-0035.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 10,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-blackout.sr3e-prog-0035.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-blackout.sr3e-prog-0035.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-blackout.sr3e-prog-0035.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#9",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        20,
+        20
+      ],
+      "hash": "aff279a384",
+      "text": "| Attack — Deadly Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 5. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-deadly-overload.sr3e-prog-0033.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 5,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-deadly-overload.sr3e-prog-0033.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-deadly-overload.sr3e-prog-0033.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-deadly-overload.sr3e-prog-0033.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#10",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        21,
+        21
+      ],
+      "hash": "e4fb3ee65c",
+      "text": "| Attack — Killjoy | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 15. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-killjoy.sr3e-prog-0036.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 15,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-killjoy.sr3e-prog-0036.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-killjoy.sr3e-prog-0036.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-killjoy.sr3e-prog-0036.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#11",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        22,
+        22
+      ],
+      "hash": "4b164370fb",
+      "text": "| Attack — Light Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 2. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-light-overload.sr3e-prog-0004.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 2,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-light-overload.sr3e-prog-0004.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-light-overload.sr3e-prog-0004.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-light-overload.sr3e-prog-0004.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#12",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        23,
+        23
+      ],
+      "hash": "328821b2b2",
+      "text": "| Attack — Moderate Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 3. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-moderate-overload.sr3e-prog-0031.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 3,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-moderate-overload.sr3e-prog-0031.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-moderate-overload.sr3e-prog-0031.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-moderate-overload.sr3e-prog-0031.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#13",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        24,
+        24
+      ],
+      "hash": "943643c092",
+      "text": "| Attack — Nosebleed | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 5. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-nosebleed.sr3e-prog-0034.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 5,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-nosebleed.sr3e-prog-0034.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-nosebleed.sr3e-prog-0034.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-nosebleed.sr3e-prog-0034.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#14",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        25,
+        25
+      ],
+      "hash": "c03d14b4f4",
+      "text": "| Attack — Severe Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 4. |",
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - The Matrix Defragged v2.pdf",
+          "pdfPage": 30,
+          "printedPage": 30,
+          "quote": "Combat � Multiplier Varies � Operational Attack programs are Operational combat programs designed to inflict"
+        }
+      ],
+      "code": [
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-severe-overload.sr3e-prog-0032.json",
+          "line": 14,
+          "snippet": "\"multiplier\": 4,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-severe-overload.sr3e-prog-0032.json",
+          "line": 19,
+          "snippet": "\"bookPage\": \"matrix-defragged.30\""
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-severe-overload.sr3e-prog-0032.json",
+          "line": 15,
+          "snippet": "\"degradable\": false,"
+        },
+        {
+          "file": "packs-src/sr3e-mdf-programs/attack-severe-overload.sr3e-prog-0032.json",
+          "line": 18,
+          "snippet": "\"effect\": \"Damage\","
+        }
+      ],
+      "note": "One program per printed version, at its printed multiplier (MDF p.30); read from the page as well as the OCR text."
+    },
+    {
+      "id": "gear/programs-defragged.md#15",
+      "file": "gear/programs-defragged.md",
+      "lines": [
+        26,
+        26
       ],
       "hash": "2f0e54a049",
       "text": "| Baby Monitor | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Information, used with the \"Scrub Datastream\" prompt, multiplier 3, degradable. |",
@@ -84102,11 +84411,11 @@
       "note": "MDF printed p.30 = PDF p.30. Multiplier 3, Degradable, category Operational checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#9",
+      "id": "gear/programs-defragged.md#16",
       "file": "gear/programs-defragged.md",
       "lines": [
-        20,
-        20
+        27,
+        27
       ],
       "hash": "1b0ca24ab6",
       "text": "| Biofeedback Filtering | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Damage Soak, used with the \"Attack an Icon (Defense)\" prompt, multiplier 3, degradable. |",
@@ -84144,11 +84453,11 @@
       "note": "MDF printed p.30 = PDF p.30. Multiplier 3, Degradable, category Operational checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#10",
+      "id": "gear/programs-defragged.md#17",
       "file": "gear/programs-defragged.md",
       "lines": [
-        21,
-        21
+        28,
+        28
       ],
       "hash": "1c3c941528",
       "text": "| Browse | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Index Data Store, Index Subscribed Devices, Index Users and Scheduling\" prompt, multiplier 1. |",
@@ -84186,11 +84495,11 @@
       "note": "MDF printed p.30 = PDF p.30. Multiplier 1, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#11",
+      "id": "gear/programs-defragged.md#18",
       "file": "gear/programs-defragged.md",
       "lines": [
-        22,
-        22
+        29,
+        29
       ],
       "hash": "89c26b8ad8",
       "text": "| Decrypt | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Crack Protections (Encryption)\" prompt, multiplier 4. |",
@@ -84228,11 +84537,11 @@
       "note": "MDF printed p.30 = PDF p.30. Multiplier 4, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#12",
+      "id": "gear/programs-defragged.md#19",
       "file": "gear/programs-defragged.md",
       "lines": [
-        23,
-        23
+        30,
+        30
       ],
       "hash": "501c7ceb4d",
       "text": "| Dewormer |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: Purge IC, multiplier 3. |",
@@ -84270,11 +84579,11 @@
       "note": "MDF printed p.29 = PDF p.29. Multiplier 3, not Degradable checked against the entry; the prompt and effect in the guide summary agree with the entry text. Protocol/passcode entry: the Multiplier is printed as \"x3\". Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#13",
+      "id": "gear/programs-defragged.md#20",
       "file": "gear/programs-defragged.md",
       "lines": [
-        24,
-        24
+        31,
+        31
       ],
       "hash": "006114a9db",
       "text": "| Encrypt | Operational | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the \"Configure Protections\" prompt, multiplier 3. |",
@@ -84312,11 +84621,11 @@
       "note": "The program entry (name, Multiplier, Degradable) is on MDF p.31 (printed = PDF); the pack Book column now cites p.31. Multiplier, Degradable and category checked against the entry; Rating and Size (Mp) 0 are template placeholders (Size = Rating^2 x multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#14",
+      "id": "gear/programs-defragged.md#21",
       "file": "gear/programs-defragged.md",
       "lines": [
-        25,
-        25
+        32,
+        32
       ],
       "hash": "45dbc5c695",
       "text": "| Evasion | Operational | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Operational program, effect: Stealth, used with the \"Toggle Visibility\" prompt, multiplier 4, degradable. |",
@@ -84354,11 +84663,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 4, Degradable, category Operational checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#15",
+      "id": "gear/programs-defragged.md#22",
       "file": "gear/programs-defragged.md",
       "lines": [
-        26,
-        26
+        33,
+        33
       ],
       "hash": "eb6a64ebd3",
       "text": "| Exploit | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Access Node\" prompt, multiplier 5, degradable. |",
@@ -84396,11 +84705,11 @@
       "note": "The program entry (name, Multiplier, Degradable) is on MDF p.31 (printed = PDF); the pack Book column now cites p.31. Multiplier, Degradable and category checked against the entry; Rating and Size (Mp) 0 are template placeholders (Size = Rating^2 x multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#16",
+      "id": "gear/programs-defragged.md#23",
       "file": "gear/programs-defragged.md",
       "lines": [
-        27,
-        27
+        34,
+        34
       ],
       "hash": "961f08c08f",
       "text": "| Jackpot | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Siphon Paydata\" prompt, multiplier 5, degradable. |",
@@ -84438,11 +84747,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 5, Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#17",
+      "id": "gear/programs-defragged.md#24",
       "file": "gear/programs-defragged.md",
       "lines": [
-        28,
-        28
+        35,
+        35
       ],
       "hash": "ccbd2db565",
       "text": "| Jamboree | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Jam Signal\" prompt, multiplier 1. |",
@@ -84480,11 +84789,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 1, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#18",
+      "id": "gear/programs-defragged.md#25",
       "file": "gear/programs-defragged.md",
       "lines": [
-        29,
-        29
+        36,
+        36
       ],
       "hash": "d99737ef7b",
       "text": "| Kill Switch | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Crack Protections (Databomb)\" prompt, multiplier 5. |",
@@ -84522,11 +84831,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 5, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#19",
+      "id": "gear/programs-defragged.md#26",
       "file": "gear/programs-defragged.md",
       "lines": [
-        30,
-        30
+        37,
+        37
       ],
       "hash": "ff1e5893d8",
       "text": "| Lock-On | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction + Link-Lock, used with the \"Trace Signal\" prompt, multiplier 6. |",
@@ -84564,11 +84873,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 6, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#20",
+      "id": "gear/programs-defragged.md#27",
       "file": "gear/programs-defragged.md",
       "lines": [
-        31,
-        31
+        38,
+        38
       ],
       "hash": "3f668ead15",
       "text": "| Medic | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Repair an Icon\" prompt, multiplier 4, degradable. |",
@@ -84606,11 +84915,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 4, Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#21",
+      "id": "gear/programs-defragged.md#28",
       "file": "gear/programs-defragged.md",
       "lines": [
-        32,
-        32
+        39,
+        39
       ],
       "hash": "38834ff4fa",
       "text": "| Mirrors | Defensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Defensive program, effect: TN Reduction, used with the \"Defense vs System Sweep / Authenticate\" prompt, multiplier 4, degradable. |",
@@ -84648,11 +84957,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 4, Degradable, category Defensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. The book gives Mirrors no program category (the entry reads \"Degradable · Multiplier 4\"); the pack's Defensive is not stated by the book. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#22",
+      "id": "gear/programs-defragged.md#29",
       "file": "gear/programs-defragged.md",
       "lines": [
-        33,
-        33
+        40,
+        40
       ],
       "hash": "bfb7c684b6",
       "text": "| Nexus |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: TN Reduction, multiplier 4. |",
@@ -84690,11 +84999,11 @@
       "note": "MDF printed p.29 = PDF p.29. Multiplier 4, not Degradable checked against the entry; the prompt and effect in the guide summary agree with the entry text. Protocol/passcode entry: the Multiplier is printed as \"x4\". Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#23",
+      "id": "gear/programs-defragged.md#30",
       "file": "gear/programs-defragged.md",
       "lines": [
-        34,
-        34
+        41,
+        41
       ],
       "hash": "2d07b61039",
       "text": "| Passcode |  | Passcode | 1 | 0 | Matrix Defragged p.28 | A Matrix Defragged program — multiplier 1. |",
@@ -84732,11 +85041,11 @@
       "note": "MDF printed p.28 = PDF p.28. Multiplier 1, not Degradable checked against the entry; the prompt and effect in the guide summary agree with the entry text. Protocol/passcode entry: the Multiplier is printed as \"x1\". Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#24",
+      "id": "gear/programs-defragged.md#31",
       "file": "gear/programs-defragged.md",
       "lines": [
-        35,
-        35
+        42,
+        42
       ],
       "hash": "00e7efed53",
       "text": "| Read/Write | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Access Datafile, Duplicate/Download Datafile, Edit/Upload Datafile\" prompt, multiplier 2. |",
@@ -84774,11 +85083,11 @@
       "note": "MDF printed p.31 = PDF p.31. Multiplier 2, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#25",
+      "id": "gear/programs-defragged.md#32",
       "file": "gear/programs-defragged.md",
       "lines": [
-        36,
-        36
+        43,
+        43
       ],
       "hash": "15a3f321a1",
       "text": "| Redirect | Defensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Defensive program, effect: TN Increase (Enemy), used with the \"Defense vs Trace Signal\" prompt, multiplier 5, degradable. |",
@@ -84816,11 +85125,11 @@
       "note": "The program entry (name, Multiplier, Degradable) is on MDF p.31 (printed = PDF); the pack Book column now cites p.31. Multiplier, Degradable and category checked against the entry; Rating and Size (Mp) 0 are template placeholders (Size = Rating^2 x multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#26",
+      "id": "gear/programs-defragged.md#33",
       "file": "gear/programs-defragged.md",
       "lines": [
-        37,
-        37
+        44,
+        44
       ],
       "hash": "65cd05e274",
       "text": "| Saboteur | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the \"Configure Protections\" prompt, multiplier 4. |",
@@ -84858,11 +85167,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 4, not Degradable, category Operational checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#27",
+      "id": "gear/programs-defragged.md#34",
       "file": "gear/programs-defragged.md",
       "lines": [
-        38,
-        38
+        45,
+        45
       ],
       "hash": "f18cc3a5d6",
       "text": "| Shadownet |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: Delay Convergence, multiplier 5. |",
@@ -84900,11 +85209,11 @@
       "note": "MDF printed p.29 = PDF p.29. Multiplier 5, not Degradable checked against the entry; the prompt and effect in the guide summary agree with the entry text. Protocol/passcode entry: the Multiplier is printed as \"x5\". Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#28",
+      "id": "gear/programs-defragged.md#35",
       "file": "gear/programs-defragged.md",
       "lines": [
-        39,
-        39
+        46,
+        46
       ],
       "hash": "dbe5d240bb",
       "text": "| Shield | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Hardware Protection, used with the \"Defense vs IC Special Abilities\" prompt, multiplier 3, degradable. |",
@@ -84942,11 +85251,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 3, Degradable, category Operational checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#29",
+      "id": "gear/programs-defragged.md#36",
       "file": "gear/programs-defragged.md",
       "lines": [
-        40,
-        40
+        47,
+        47
       ],
       "hash": "b48c2b074b",
       "text": "| Signal Booster | Offensive | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Send Transmission\" prompt, multiplier 1. |",
@@ -84984,11 +85293,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 1, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#30",
+      "id": "gear/programs-defragged.md#37",
       "file": "gear/programs-defragged.md",
       "lines": [
-        41,
-        41
+        48,
+        48
       ],
       "hash": "a1a13f65bd",
       "text": "| Sleaze | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Barrier Bypass, used with the \"Movement\" prompt, multiplier 4, degradable. |",
@@ -85026,11 +85335,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 4, Degradable, category Operational checked against the entry; the prompt and effect in the guide summary agree with the entry text. The book does not name a prompt for Sleaze (it passes barriers); the pack's \"Movement\" prompt is the system's wording. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#31",
+      "id": "gear/programs-defragged.md#38",
       "file": "gear/programs-defragged.md",
       "lines": [
-        42,
-        42
+        49,
+        49
       ],
       "hash": "3ce1076055",
       "text": "| Slow | Combat | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Combat program, effect: Initiative Reduction, used with the \"Attack an Icon\" prompt, multiplier 4. |",
@@ -85068,11 +85377,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 4, not Degradable, category Combat checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#32",
+      "id": "gear/programs-defragged.md#39",
       "file": "gear/programs-defragged.md",
       "lines": [
-        43,
-        43
+        50,
+        50
       ],
       "hash": "e45d4d962b",
       "text": "| Smoke Screen | Defensive | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Defensive program, effect: TN Increase (Enemy), used with the \"Defense vs Search and Render\" prompt, multiplier 4, degradable. |",
@@ -85110,11 +85419,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 4, Degradable, category Defensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#33",
+      "id": "gear/programs-defragged.md#40",
       "file": "gear/programs-defragged.md",
       "lines": [
-        44,
-        44
+        51,
+        51
       ],
       "hash": "c7d27f62a5",
       "text": "| Snoop | Offensive | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the \"Tap Datastream, Spoof Datastream\" prompt, multiplier 3. |",
@@ -85152,11 +85461,11 @@
       "note": "MDF printed p.32 = PDF p.32. Multiplier 3, not Degradable, category Offensive checked against the entry; the prompt and effect in the guide summary agree with the entry text. Rating and Size (Mp) 0 are template placeholders (Size = Rating² × multiplier, MDF p.33)."
     },
     {
-      "id": "gear/programs-defragged.md#34",
+      "id": "gear/programs-defragged.md#41",
       "file": "gear/programs-defragged.md",
       "lines": [
-        45,
-        45
+        52,
+        52
       ],
       "hash": "6ad84fa098",
       "text": "| Suppression | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Overwatch Prevention, used with the \"Attack an Icon (On Crash)\" prompt, multiplier 5, degradable. |",
@@ -117294,7 +117603,7 @@
           "snippet": "\"bookPage\": \"cc.35\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Rating: book a dash, pack 1. Conceal -1, weight .5, 2/24 hrs and 200 yen agree."
+      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Rating: book a dash, pack 1. Conceal -1, weight .5, 2/24 hrs and 200 yen agree. Kept by the maintainer (2026-12-29): the table has a dash, but the text (CC p.34) gives a stock 1 point of recoil compensation, and Rating is where the system reads it."
     },
     {
       "id": "gear/weapon-mods.md#65",
@@ -157945,7 +158254,7 @@
       ],
       "code": [
         {
-          "file": "packs-src/sr3e-mdf-programs/attack.sr3e-prog-0004.json",
+          "file": "packs-src/sr3e-mdf-programs/attack-light-overload.sr3e-prog-0004.json",
           "line": 11,
           "snippet": "\"category\": \"Combat\","
         }
@@ -191365,10 +191674,10 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/defiance-super-shock.sr3e-firearm-0642.json",
           "line": 14,
-          "snippet": "\"mode\": \"SS\","
+          "snippet": "\"mode\": \"SA\","
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The book prints different modes for some individual weapons in the Firearms tables (see the weapon rows), so the book disagrees with itself; the code follows the table."
+      "note": "The general table as printed. The Firearms tables print other modes for some guns, and the gun's own row wins (the maintainer, 2026-12-29, reversing 0.7.0), so a gun can offer more or fewer modes than this row."
     },
     {
       "id": "rules/weapons.md#81",
@@ -191398,15 +191707,15 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ruger-super-warhawk.sr3e-firearm-0133.json",
           "line": 14,
-          "snippet": "\"mode\": \"SS\""
+          "snippet": "\"mode\": \"SS\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ares-viper-slivergun.sr3e-firearm-0077.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA\","
+          "snippet": "\"mode\": \"SA/BF\","
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The book prints different modes for some individual weapons in the Firearms tables (see the weapon rows), so the book disagrees with itself; the code follows the table."
+      "note": "The general table as printed. The Firearms tables print other modes for some guns, and the gun's own row wins (the maintainer, 2026-12-29, reversing 0.7.0), so a gun can offer more or fewer modes than this row."
     },
     {
       "id": "rules/weapons.md#82",
@@ -191436,20 +191745,20 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ak-97-smg-carbine.sr3e-firearm-0656.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/heckler-koch-hk227.sr3e-firearm-0683.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"BF/FA\","
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The book prints different modes for some individual weapons in the Firearms tables (see the weapon rows), so the book disagrees with itself; the code follows the table."
+      "note": "The general table as printed. The Firearms tables print other modes for some guns, and the gun's own row wins (the maintainer, 2026-12-29, reversing 0.7.0), so a gun can offer more or fewer modes than this row."
     },
     {
       "id": "rules/weapons.md#83",
@@ -191598,20 +191907,20 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/rpk-hmg.sr3e-firearm-1156.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\""
+          "snippet": "\"mode\": \"FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ultimax-mmg.sr3e-firearm-1147.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\""
+          "snippet": "\"mode\": \"FA\","
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The book prints different modes for some individual weapons in the Firearms tables (see the weapon rows), so the book disagrees with itself; the code follows the table."
+      "note": "The general table as printed. The Firearms tables print other modes for some guns, and the gun's own row wins (the maintainer, 2026-12-29, reversing 0.7.0), so a gun can offer more or fewer modes than this row."
     },
     {
       "id": "rules/weapons.md#88",
@@ -194428,7 +194737,7 @@
       ],
       "hash": "973473e9aa",
       "text": "| Ares Viper Slivergun | 6 | 30 (c) | SA/BF | 9S(f) | — | 600¥ | 6P-E |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -194457,7 +194766,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ares-viper-slivergun.sr3e-firearm-0077.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA\","
+          "snippet": "\"mode\": \"SA/BF\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ares-viper-slivergun.sr3e-firearm-0077.json",
@@ -194470,7 +194779,7 @@
           "snippet": "\"cost\": 600,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints SA/BF for the Ares Viper Slivergun (pack SA); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#170",
@@ -194652,7 +194961,7 @@
       ],
       "hash": "dc1ffcc8ad",
       "text": "| Defiance Super Shock | 4 | 4 (m) | SA | 10S Stun | — | 1,000¥ | 6P-E |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -194681,7 +194990,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/defiance-super-shock.sr3e-firearm-0642.json",
           "line": 14,
-          "snippet": "\"mode\": \"SS\","
+          "snippet": "\"mode\": \"SA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/defiance-super-shock.sr3e-firearm-0642.json",
@@ -194694,7 +195003,7 @@
           "snippet": "\"cost\": 1000,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints SA for the Defiance Super Shock (pack SS, the Taser mode); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#175",
@@ -194717,7 +195026,7 @@
       ],
       "hash": "947d823c18",
       "text": "| AK-97 SMG/Carbine | 4 | 30 (c) | SA/BF/FA | 6M | (1) | 800¥ | 4-G |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -194746,7 +195055,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ak-97-smg-carbine.sr3e-firearm-0656.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ak-97-smg-carbine.sr3e-firearm-0656.json",
@@ -194759,7 +195068,7 @@
           "snippet": "\"cost\": 800,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints SA/BF/FA for the AK-97 SMG/Carbine (pack SA/BF); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#177",
@@ -194770,7 +195079,7 @@
       ],
       "hash": "fd9a00c67a",
       "text": "| Heckler & Koch HK227 | 4 | 28 (c) | SA/BF/FA | 7M | 2(3) | 1,500¥ | 4-G |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -194799,7 +195108,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/heckler-koch-hk227.sr3e-firearm-0683.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/heckler-koch-hk227.sr3e-firearm-0683.json",
@@ -194812,7 +195121,7 @@
           "snippet": "\"cost\": 1500,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints SA/BF/FA for the HK227 (pack SA/BF); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#178",
@@ -194876,7 +195185,7 @@
       ],
       "hash": "3a67635741",
       "text": "| Ingram Smartgun | 5 | 32 (c) | BF/FA | 7M | 2(3) | 950¥ | 4-G |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -194905,7 +195214,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
@@ -194918,7 +195227,7 @@
           "snippet": "\"cost\": 950,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints BF/FA for the Ingram Smartgun (pack SA/BF); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#180",
@@ -194929,7 +195238,7 @@
       ],
       "hash": "a940a0b18c",
       "text": "| Uzi III | 5 | 24 (c) | BF | 6M | (1) | 600¥ | 4-G |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -194958,7 +195267,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/uzi-iii.sr3e-firearm-0704.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"BF\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/uzi-iii.sr3e-firearm-0704.json",
@@ -194971,7 +195280,7 @@
           "snippet": "\"cost\": 600,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints BF for the Uzi III (pack SA/BF); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#181",
@@ -195713,7 +196022,7 @@
       ],
       "hash": "4303390f5d",
       "text": "| Ingram Valiant LMG | 50 (c)/Belt | BF/FA | 7S | 3 | 1,500¥ | 1-H |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -195731,7 +196040,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
@@ -195744,7 +196053,7 @@
           "snippet": "\"cost\": 1500,"
         }
       ],
-      "note": "The maintainer ruled (0.7.0, 05768a3a) that the Firing Mode Table (p.117) wins over the Firearms tables, so the pack now carries the table's mode. The Firearms table (p.278-279) row prints BF/FA for the Ingram Valiant LMG (pack FA); the pack now carries the Firing Mode Table's mode, so it differs from this weapon row."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "rules/weapons.md#202",
@@ -199975,7 +200284,7 @@
       ],
       "hash": "854867e1ea",
       "text": "- **Weapons / armor:** Ares Antioch Grenade Launcher [SS, as grenade] (smartlinked) with 10 Offensive HE Mini-grenades [10S], Range 5-50, 51-100, 101-150, 151-300; Ingram Valiant LMG [BF/FA, 7S] (smartlinked) with 200 standard rounds, 100 EX explosive rounds [9S] and Deluxe Gyro Mount, Range 0-75, 76-200, 201-400, 401-800; Beretta Model 101T [SA, 6L] (smartlinked) with 50 rounds, Range 0-5, 6-15, 16-30, 31-50; FN HAR [SA/BF/FA, 8M] (smartlinked) with 100 rounds, Range 0-50, 51-150, 151-350, 351-550; Titanium Bone Lacing [15M Stun] Unarmed Combat; Armor Vest with Plates [4/3]; Camouflage Suit [5/3]; Titanium Bone Lacing [1/1]",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -200023,7 +200332,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "tools/data/core-archetypes.mjs",
@@ -200041,7 +200350,7 @@
           "snippet": "ar('Armor Vest with Plates')"
         }
       ],
-      "note": "Fixed since the last check: Valiant now carries 200 standard + 100 EX rounds and the Gyro Mount (Deluxe) as printed. Still differs: the sheet and the SR3 weapons table (p.279) print the Ingram Valiant as BF/FA, 7S; the pack item it resolves to has mode \"FA\" only. Grenade launcher, Beretta, FN HAR, bone lacing and armour match."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "sample-characters.md#102",
@@ -201108,7 +201417,7 @@
       ],
       "hash": "c9a7df109b",
       "text": "- **Weapons / armor:** Ares Predator [SA, 9M] (smartlinked) with 300 standard rounds, 100 EX explosive rounds [11M], and Silencer, Range 0-5, 6-20, 21-40, 41-60; Colt American L36 [SA, 6L] (smartlinked) with 150 rounds and concealable holster, Range 0-5, 6-15, 16-30, 31-50; Ingram Smartgun [BF/FA, 7M] (smartlinked) with 200 standard rounds and 50 gel rounds each, Range 0-10, 11-40, 41-80, 81-150; Retractable Spurs [7M]; Survival Knife [9L]; Sword [9M]; Armor Jacket [5/3]",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -201160,7 +201469,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\""
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "tools/data/core-archetypes.mjs",
@@ -201173,7 +201482,7 @@
           "snippet": "ar('Armor Jacket')"
         }
       ],
-      "note": "Ingram Smartgun: the sheet prints [BF/FA, 7M]; the Ingram Smartgun Mod. 20t item the data resolves to has mode \"SA/BF\" (packs-src file line 14). Damage 7M, the Ares Predator, the Colt, the knife and sword ((STR+2)L / (STR+2)M = 9L / 9M at the augmented Strength 7) and the armour match."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "sample-characters.md#137",
@@ -202748,7 +203057,7 @@
           "snippet": "ar('Secure Ultra-Vest', { d: 'dwarf-modified' })"
         }
       ],
-      "note": "The ten mini-grenades are on the actor since 9c032505. The underbarrel launcher itself is still only the \"Also carried\" line: no pack holds such an item."
+      "note": "The ten mini-grenades are on the actor since 9c032505. The underbarrel launcher itself is still only the \"Also carried\" line: SR3 p.279 describes the Ares Antioch as the launcher commonly mounted there, and it is not on this actor. To be revisited (the maintainer, 2026-12-29)."
     },
     {
       "id": "sample-characters.md#188",
@@ -203070,7 +203379,7 @@
       ],
       "hash": "0609b58fdc",
       "text": "- **Weapons / armor:** AK-97 SMG [SA/BF/FA, 6M] (smartlinked) with sound suppresser, 50 rounds, and 50 gel rounds; Ingram Smartgun [BF/FA, 7M] with 50 rounds, Range 0-10, 11-40, 41-80, 81-150; Ares Predator [SA, 9M] (smartlinked) with 50 rounds, 20 explosive rounds [10M]; Ruger Super Warhawk [SS, 10M] (smartlinked) with 50 rounds, 50 gel rounds, Range 0-5, 6-20, 21-40, 41-60; Fichetti Security 500a [SA, 6L] (smartlinked) with 50 rounds, concealable holster, Range 0-5, 6-15, 16-30, 31-50; Ingram Valiant LMG [BF/FA, 7S] (smartlinked) with 100 rounds, Range 0-75, 76-200, 201-400, 401-800; Heavy Crossbow with 50 bolts [6S], Range 0-25, 26-75, 76-200, 201-300; Katana [8M]; 10 Shuriken [5L]; Survival Knife [7L]; Armor Jacket [5/3]; Camouflage Suit [5/3]; Riot Shield [Ballistic, 3/1]",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -203154,7 +203463,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ak-97-smg-carbine.sr3e-firearm-0656.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"SA/BF/FA\","
         },
         {
           "file": "tools/data/core-archetypes.mjs",
@@ -203164,7 +203473,7 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-smartgun-mod-20t.sr3e-firearm-0688.json",
           "line": 14,
-          "snippet": "\"mode\": \"SA/BF\","
+          "snippet": "\"mode\": \"BF/FA\","
         },
         {
           "file": "tools/data/core-archetypes.mjs",
@@ -203174,10 +203483,10 @@
         {
           "file": "packs-src/sr3e-sr3-firearms/ingram-valiant.sr3e-firearm-1134.json",
           "line": 14,
-          "snippet": "\"mode\": \"FA\","
+          "snippet": "\"mode\": \"BF/FA\","
         }
       ],
-      "note": "Fixed since the last check: the data now uses AK-97 SMG/Carbine (6M) and the Smartgun carries no smartlink. Still differs in firing modes: sheet and SR3 weapons table print AK-97 SMG/Carbine SA/BF/FA (pack item SA/BF), Ingram Smartgun BF/FA (pack SA/BF), Ingram Valiant BF/FA (pack FA). Everything else on the line matches."
+      "note": "Firing modes as printed since 2026-12-29: the gun's own row wins over the general Firing Mode Table."
     },
     {
       "id": "sample-characters.md#199",
@@ -210609,7 +210918,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 107,
+          "line": 113,
           "snippet": "parseAvailability(code) {"
         }
       ]
@@ -210672,7 +210981,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 111,
+          "line": 117,
           "snippet": "const m = raw.match(/^\\s*(\\d+(?:\\.\\d+)?)\\s*\\/\\s*(\\d+(?:\\.\\d+)?)\\s*(hrs?|hours?|days?|months?|weeks?)?/i);"
         }
       ]
@@ -210698,7 +211007,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 150,
+          "line": 156,
           "snippet": "askingPrice(cost, streetIndex, { metatype = '' } = {}) {"
         }
       ]
@@ -210724,7 +211033,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 151,
+          "line": 157,
           "snippet": "const base = num(cost) * (num(streetIndex) || 1);"
         }
       ]
@@ -210878,7 +211187,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 144,
+          "line": 150,
           "snippet": "const time = num(baseTime) / s;"
         }
       ]
@@ -210936,7 +211245,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 146,
+          "line": 152,
           "snippet": "return { time, halfway: time / 2, found: true };"
         },
         {
@@ -211026,12 +211335,12 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 133,
+          "line": 139,
           "snippet": "baseTime:    num(avail?.time) + capped * REDUCTION.daysPerPoint,"
         },
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 131,
+          "line": 137,
           "snippet": "streetIndex: si(num(streetIndex) + capped * REDUCTION.streetIndexPerPoint),"
         }
       ]
@@ -211063,12 +211372,12 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 133,
+          "line": 139,
           "snippet": "baseTime:    num(avail?.time) + capped * REDUCTION.daysPerPoint,"
         },
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 131,
+          "line": 137,
           "snippet": "streetIndex: si(num(streetIndex) + capped * REDUCTION.streetIndexPerPoint),"
         }
       ]
@@ -211118,7 +211427,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 144,
+          "line": 150,
           "snippet": "const time = num(baseTime) / s;"
         }
       ]
@@ -211144,7 +211453,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 151,
+          "line": 157,
           "snippet": "const base = num(cost) * (num(streetIndex) || 1);"
         }
       ]
@@ -213261,7 +213570,7 @@
         },
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 162,
+          "line": 168,
           "snippet": "storePrice(cost, { metatype = '' } = {}) {"
         }
       ]
@@ -213589,7 +213898,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 143,
+          "line": 149,
           "snippet": "if (s <= 0) return { time: null, halfway: null, found: false };"
         }
       ]
@@ -213621,12 +213930,12 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 144,
+          "line": 150,
           "snippet": "const time = num(baseTime) / s;"
         },
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 146,
+          "line": 152,
           "snippet": "return { time, halfway: time / 2, found: true };"
         }
       ]
@@ -213658,7 +213967,7 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 151,
+          "line": 157,
           "snippet": "const base = num(cost) * (num(streetIndex) || 1);"
         },
         {
@@ -213745,12 +214054,12 @@
       "code": [
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 162,
+          "line": 168,
           "snippet": "storePrice(cost, { metatype = '' } = {}) {"
         },
         {
           "file": "scripts/data/purchasing.mjs",
-          "line": 151,
+          "line": 157,
           "snippet": "const base = num(cost) * (num(streetIndex) || 1);"
         }
       ]

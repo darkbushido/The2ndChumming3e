@@ -386,14 +386,14 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | Duel Charge Round B | (Special) | 3 | rounds | 5 | 18/3wks | 500¥ | CC p.43 | The "Dual-Charge" round: two grenade types in one, any two except solar. |
 | EX Explosive Rnds | (see rules) | 8 | rounds | 0.075 | 6/72hrs | 100¥ | SR3 p.281 · Fields of Fire p.51 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | Explosive Rnds | (see rules) | 8 | rounds | 0.075 | 3/36hrs | 50¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
-| Flare Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 3¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| Flare Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 2.5¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
 | Flare Rnds (10) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 25¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
 | Flash-Pak (A) | (Special) | 12 | rounds | 0.2 | 3/36hrs | 250¥ | SR3 p.283 | A blinding flash round: +4 to the target numbers of anyone facing it (+2 with flare compensation). |
 | Flash-Pak (N) | (Special) | 12 | rounds | 0.2 | 3/36hrs | 250¥ | SR3 p.283 | A blinding flash round: +4 to the target numbers of anyone facing it (+2 with flare compensation). |
 | Flechette Rnds | (see rules) | 8 | rounds | 0.05 | 3/36hrs | 100¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | Gas Mini-grenade (Neuro-Stun VIII) | Special | 8 | rounds | 0.1 | 10/4 days | 120¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
 | Gel Rnds | (see rules) | 8 | rounds | 0.025 | 4/48hrs | 30¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
-| Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 8¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 7.5¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
 | Glazer Rnds (10) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 75¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
 | Great Dragon ATGM Missile | 20D |  | rounds | 3 | 8/48 hrs | 1,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Gyrojet Rockets (Plus) (10) | (See Rules) | 8 | rounds | 0.2 | 14/3wks | 120¥ | CC p.40 | 6 mm rockets for a gyrojet pistol, exploding on impact with the pistol's Damage Code. |
@@ -427,7 +427,7 @@ Ammunition in the system's compendium packs. 426 entries, generated from the pac
 | Solar Mortar Round B | (Special) | 3 | rounds | 3.5 | 18/2wks | 200¥ | CC p.43 | A mortar flare: +8 to vision target numbers at impact (−1 per 5 m), and it cancels darkness modifiers to 40 m for about 5 minutes. |
 | Speargun Spears | (As Weapon) | 3 | rounds | 1 | 2/24hrs | 50¥ | CC p.40 | Metal javelins with a line ring for retrieval; also good against Awakened sea creatures. |
 | Splash Mortar Round B | (Special) | 3 | rounds | 5 | 18/1wk | 300¥ | CC p.43 | A mortar round that sprays 3 L of chemical (30 doses) over 10 m; the chemical is bought separately. |
-| Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 3¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
+| Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 2.5¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
 | Stun Rnds (10) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 25¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
 | Taser Darts | special | 3 | rounds | 0.05 | 6/36hrs | 5¥ | SR3 p.281 | Replacement darts for a taser (a dart on a 15 m wire). |
 | Tracer Rnds (10) | (see rules) | 8 | rounds | 0.05 | 3/24hrs | 75¥ | SR3 p.281 | Tracer rounds go one in three in a full-auto-only weapon's clip. |

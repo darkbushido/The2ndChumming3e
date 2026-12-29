@@ -69,7 +69,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Credstick Reader | Miscellaneous Components | 1 |  | 0 | Always | 12,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 2-3 | Miscellaneous Components |  |  | 0 | Always | 60,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 4-5 | Miscellaneous Components |  |  | 0 | Always | 100,000¥ | Matrix p.169 |  |
-| Credstick Reader Rating 6+ | Miscellaneous Components | 6 |  | 0 | Restricted | 0¥ | Matrix p.169 |  |
+| Credstick Reader Rating 6+ | Miscellaneous Components | 6 |  | 0 | Restricted | Restricted | Matrix p.169 |  |
 | Credstick Slot | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
 | Current Hit Baseline ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
 | Current Hit Baseline Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 150¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
@@ -217,8 +217,8 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | SIN CredStick Checker | Stuff With Ratings | 1 | - | 1 | Always | 12,000¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
 | SIN CredStick Checker Rating 2-3 | Stuff With Ratings |  | - | 1 | Always | 45,000¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
 | SIN CredStick Checker Rating 4-5 | Stuff With Ratings |  | - | 1 | Always | 100,000¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
-| SIN CredStick Checker Rating 6-7 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
-| SIN CredStick Checker Rating 8-9 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| SIN CredStick Checker Rating 6-7 | Stuff With Ratings |  | - | 1 | Restricted | Restricted | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| SIN CredStick Checker Rating 8-9 | Stuff With Ratings |  | - | 1 | Restricted | Restricted | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
 | Satellite Dish - Fixed Base | Surveillance and Security |  | - | 60 | 5/1wk | 900¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Satellite Dish - Lge. Portable | Surveillance and Security |  | - | 8 | 6/48hrs | 1,200¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Satellite Dish - Std. Portable | Surveillance and Security |  | - | 5 | 5/48hrs | 800¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |

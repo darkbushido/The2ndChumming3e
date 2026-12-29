@@ -80,6 +80,12 @@ const money = n => Math.round(num(n));
 const si = n => Math.round(num(n) * 10) / 10;
 
 export const Purchasing = {
+  /** The book prints "Restricted" instead of a price (credstick readers 6+, SR3 p.287, Matrix p.169): the GM names one. */
+  restricted(system) { return /^\s*restricted\s*$/i.test(String(system?.availability ?? '')) && !(Number(system?.cost) > 0); },
+
+  /** An item's price as text: "1,500¥", or "Restricted" where the book names none. */
+  priceText(system) { return Purchasing.restricted(system) ? 'Restricted' : `${(Number(system?.cost) || 0).toLocaleString('en-US')}¥`; },
+
   PAGE, REDUCTION, NEGOTIATION_STEP, RACIAL_SURCHARGE, SOURCE_AFFINITY, PAID_IN_ADVANCE,
 
   /**

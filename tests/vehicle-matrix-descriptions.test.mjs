@@ -37,7 +37,7 @@ export async function run(t) {
   const orthoProg = noteOf(all, 'sr3e-sr3-odm-programs');
   const mdfProg = noteOf(all, 'sr3e-mdf-programs');
   t.ok('Orthodox programs size by SR3 p.223, never MDF p.33', orthoProg.length === 22 && orthoProg.every(n => /SR3 p\.223/.test(n) && !/MDF p\.33/.test(n)));
-  t.ok('Defragged programs size by MDF p.33, never SR3 p.223', mdfProg.length === 30 && mdfProg.every(n => /MDF p\.33/.test(n) && !/SR3 p\.223/.test(n)));
+  t.ok('Defragged programs size by MDF p.33, never SR3 p.223', mdfProg.length === 37 && mdfProg.every(n => /MDF p\.33/.test(n) && !/SR3 p\.223/.test(n)));
 
   // The note carries each vehicle's own stats (a non-vacuous fixture: Handling 5, Armor 10, SR3 p.310).
   const city = all.find(({ d }) => d.name === 'Ares Citymaster');

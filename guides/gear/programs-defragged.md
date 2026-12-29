@@ -9,13 +9,20 @@ nav_order: 19
 # Programs (Matrix Defragged)
 {: .no_toc }
 
-Programs (Matrix Defragged) in the system's compendium packs. 30 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+Programs (Matrix Defragged) in the system's compendium packs. 37 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Category | Type | Rating | Size (Mp) | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Analyze | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Search and Render" prompt, multiplier 3. |
 | Armor | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Damage Soak, used with the "Attack an Icon (Defense)" prompt, multiplier 3, degradable. |
-| Attack | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 0. |
+| Attack — Black Hammer | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 20. |
+| Attack — Blackout | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 10. |
+| Attack — Deadly Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 5. |
+| Attack — Killjoy | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 15. |
+| Attack — Light Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 2. |
+| Attack — Moderate Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 3. |
+| Attack — Nosebleed | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 5. |
+| Attack — Severe Overload | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 4. |
 | Baby Monitor | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Information, used with the "Scrub Datastream" prompt, multiplier 3, degradable. |
 | Biofeedback Filtering | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Damage Soak, used with the "Attack an Icon (Defense)" prompt, multiplier 3, degradable. |
 | Browse | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Index Data Store, Index Subscribed Devices, Index Users and Scheduling" prompt, multiplier 1. |

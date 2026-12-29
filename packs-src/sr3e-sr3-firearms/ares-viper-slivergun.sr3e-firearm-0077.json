@@ -11,7 +11,7 @@
       "attribute": "quickness",
       "concealability": "6",
       "ammunition": "30(c)",
-      "mode": "SA",
+      "mode": "SA/BF",
       "damage": "9S(f)",
       "flechette": true,
       "weight": "2",
@@ -49,7 +49,7 @@
           }
         }
       ],
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A flechette pistol at heavy-pistol range with a built-in silencer. A heavy pistol: hard-hitting, harder to hide. Damage 9S(f); fires semi-automatic; holds 30(c); Concealability 6. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A flechette pistol at heavy-pistol range with a built-in silencer. A heavy pistol: hard-hitting, harder to hide. Damage 9S(f); fires semi-automatic, burst fire; holds 30(c); Concealability 6. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

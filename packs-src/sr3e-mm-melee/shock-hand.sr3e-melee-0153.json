@@ -13,15 +13,15 @@
       "damage": "8S Stun",
       "shock": true,
       "weight": "",
-      "availability": "",
-      "cost": 0,
-      "streetIndex": "1",
+      "availability": "6/4days",
+      "cost": 1300,
+      "streetIndex": "2",
       "legal": true,
       "bookPage": "mm.43",
       "notes": "",
       "hands": 0,
       "legality": "4P-Q",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M pp.42-43): Palm or knuckle pads doing 8S Stun; they recharge after 12 uses. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage 8S Stun; Reach 0; Concealability 5. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: a hit stuns the target. Charges: it holds 12 uses; the card offers to spend one on a hit and warns when it is spent. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M pp.42-43): Palm or knuckle pads doing 8S Stun; they recharge after 12 uses. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage 8S Stun; Reach 0; Concealability 5. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: a hit stuns the target. Charges: it holds 12 uses; the card offers to spend one on a hit and warns when it is spent. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div><p><strong>Price:</strong> the implant's printed price. Buy it as the implant, which brings this weapon entry with it.</p>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg"

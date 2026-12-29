@@ -774,7 +774,7 @@
         "attribute": "quickness",
         "concealability": "-",
         "ammunition": "belt/50(c)",
-        "mode": "FA",
+        "mode": "BF/FA",
         "damage": "7S",
         "weight": "9",
         "availability": "6/5days",

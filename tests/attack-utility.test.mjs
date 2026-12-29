@@ -2,7 +2,7 @@
  * Attack utilities · MDF pp.29-30: only they do damage, at the Damage Level they were bought at. Overload L x2, M x3,
  * S x4, D x5; Biofeedback Nosebleed L x5, Blackout M x10, Killjoy S x15, Black Hammer D x20.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 const { AttackUtility } = await import('../scripts/data/attack-utility.mjs');
 
 export const name = 'attack-utility';
@@ -17,7 +17,10 @@ export async function run(t) {
   t.eq('x5 is Deadly Overload or Nosebleed: the name decides', [code(prog('Attack', 5)), code(prog('Attack: Nosebleed', 5))], ['D', 'L bio']);
   t.eq('x10, x15, x20 on an Attack item are Biofeedback', [10, 15, 20].map(m => code(prog('Attack', m))), ['M bio', 'S bio', 'D bio']);
   t.eq('a level in the name wins: Severe is Serious', [code(prog('Attack (Severe)', 2)), code(prog('Attack-6M')), code(prog('Deadly Attack'))], ['S', 'M', 'D']);
-  t.is('the shipped Attack item (multiplier 0) states no level: Light assumed, to be asked', code(prog('Attack', 0)), 'L ?');
+  t.eq('the eight in the compendium read as their own level (MDF p.30)', readdirSync(new URL('../packs-src/sr3e-mdf-programs/', import.meta.url)).filter(f => f.startsWith('attack-'))
+    .map(f => JSON.parse(readFileSync(new URL(`../packs-src/sr3e-mdf-programs/${f}`, import.meta.url), 'utf8')).doc)
+    .map(d => `${d.system.multiplier} ${code({ ...d, id: d._id })}`).sort((x, y) => parseInt(x) - parseInt(y) || (x < y ? -1 : 1)), ['2 L', '3 M', '4 S', '5 D', '5 L bio', '10 M bio', '15 S bio', '20 D bio']);
+  t.is('an unlevelled Attack item (multiplier 0, as shipped before 0.10.0) states no level: Light assumed, to be asked', code(prog('Attack', 0)), 'L ?');
   t.eq('Browse, Decrypt, Exploit, Slow and Armor do no damage', ['Browse', 'Decrypt', 'Exploit', 'Slow', 'Armor'].map(n => AttackUtility.read(prog(n, 4, 6, { category: 'Offensive' }))), [null, null, null, null, null]);
 
   const items = [prog('Browse', 1, 9, { category: 'Offensive' }), prog('Attack', 3, 4), prog('Attack', 4, 6, { currentRating: 2 })];

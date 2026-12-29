@@ -280,7 +280,7 @@ function _gearItems(gear, weapons = []) {
           damage:         _str(g.Damage),
           weight:         byHand ? _each(g.Weight, reload.roundsPerReload) : _num(g.Weight),   // of one reload, or one loose round
           availability:   _str(g.Availability),
-          cost:           _int(g.Cost),
+          cost:           _num(g.Cost),
           streetIndex:    _str(g['Street Index']),
           bookPage:       _str(g.BookPage),
         },
@@ -338,7 +338,7 @@ function _gearItems(gear, weapons = []) {
             rounds,
             weight:         _each(g.Weight, countM ? _int(countM[1]) : 1),   // of one bolt or arrow
             availability:   _str(g.Availability),
-            cost:           _int(g.Cost),
+            cost:           _num(g.Cost),
             streetIndex:    _str(g['Street Index']),
             bookPage:       _str(g.BookPage),
           },

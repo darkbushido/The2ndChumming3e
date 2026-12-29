@@ -148,6 +148,14 @@ export async function run(t) {
   const card = readFileSync(new URL('../scripts/SR3EPurchase.js', import.meta.url), 'utf8');
   t.ok('the source-found card shows the up-front share', card.includes('Purchasing.advanceDue(lines, siOf)') && card.includes('paid up front'));
 
+  /* ── "Restricted" for a price (credstick readers 6+, SR3 p.287, Matrix p.169) ── */
+  t.is('Restricted with no price', P.restricted({ availability: 'Restricted', cost: 0 }), true);
+  t.is('a price the GM set is a price', P.restricted({ availability: 'Restricted', cost: 9000 }), false);
+  t.is('free gear is not restricted', P.restricted({ availability: 'Always', cost: 0 }), false);
+  t.eq('the price as text', [P.priceText({ availability: 'Restricted', cost: 0 }), P.priceText({ availability: '4/48hrs', cost: 1500 }), P.priceText({ cost: 2.5 }), P.priceText({})],
+    ['Restricted', '1,500¥', '2.5¥', '0¥']);
+  t.is('ten single rounds at 2.5¥ cost the box\'s 25¥', P.storePrice(2.5 * 10).total, 25);
+
   /* ── Display ──────────────────────────────────────────────────────────────── */
   t.is('19 days reads plainly', P.formatTime(19, 'day'), '19 days');
   t.is('…and a half day is kept', P.formatTime(9.5, 'day'), '9.5 days');

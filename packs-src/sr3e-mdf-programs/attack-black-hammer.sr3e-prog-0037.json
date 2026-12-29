@@ -1,0 +1,24 @@
+{
+  "_key": "!items!sr3e-prog-0037",
+  "doc": {
+    "_id": "sr3e-prog-0037",
+    "name": "Attack — Black Hammer",
+    "type": "program",
+    "img": "systems/The2ndChumming3e/styles/icons/matrix/friendly/program-attack.svg",
+    "system": {
+      "name": "Attack — Black Hammer",
+      "type": "Program",
+      "category": "Combat",
+      "rating": 0,
+      "sizeMp": 0,
+      "multiplier": 20,
+      "degradable": false,
+      "description": "<p>Operational combat program that inflicts Deadly Biofeedback on another icon's user. Its multiplier is ×20.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.30): A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 20. The text above says what it does.</p><p><strong>In this system:</strong> Automated: Matrix Defragged only. Its size in Mp is Rating² × its multiplier (Program Size Table, MDF p.33). By hand: applying its effect to the prompt it names — the GM and decker add the TN change, soak or other result.</p></div>",
+      "associatedPrompt": "Attack an Icon",
+      "effect": "Damage",
+      "bookPage": "matrix-defragged.30"
+    },
+    "effects": []
+  },
+  "embedded": {}
+}

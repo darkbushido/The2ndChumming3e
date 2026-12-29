@@ -86,15 +86,6 @@ export const ITEM_CORRECTIONS = [
   { type: 'spell', name: 'Detect Magic', fixes: [{ path: 'system.target', from: '6(4)', to: 'DT' }] },
   { type: 'spell', name: 'Fling', fixes: [{ path: 'system.target', from: '4(RC)', to: 'See text' }] },
 
-  /* ── Firing modes · the Firing Mode Table, SR3 p.117, wins over the Firearms table ── */
-  { type: 'firearm', name: 'Defiance Super Shock', fixes: [{ path: 'system.mode', from: 'SA', to: 'SS' }] },
-  { type: 'firearm', name: 'Ares Viper Slivergun', fixes: [{ path: 'system.mode', from: 'SA/BF', to: 'SA' }] },
-  { type: 'firearm', name: 'AK-97 SMG/Carbine', fixes: [{ path: 'system.mode', from: 'SA/BF/FA', to: 'SA/BF' }] },
-  { type: 'firearm', name: 'Heckler & Koch HK227', fixes: [{ path: 'system.mode', from: 'SA/BF/FA', to: 'SA/BF' }] },
-  { type: 'firearm', name: 'Ingram Smartgun Mod. 20t', fixes: [{ path: 'system.mode', from: 'BF/FA', to: 'SA/BF' }] },
-  { type: 'firearm', name: 'Uzi III', fixes: [{ path: 'system.mode', from: 'BF', to: 'SA/BF' }] },
-  { type: 'firearm', name: 'Ingram Valiant', fixes: [{ path: 'system.mode', from: 'BF/FA', to: 'FA' }] },
-
   /* ── Firearm Recoil Compensation · the Firearms tables RC column, SR3 pp.278-279 ────────────────
    * `system.recoilMod` is the weapon's own RC, ADDED to the shooter's (SR3EItem.recoilTN totalComp); the
    * "(1RC)" text in `accessories` is never parsed, so it is not double counted. The figure stored is the one

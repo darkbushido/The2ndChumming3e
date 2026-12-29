@@ -31,7 +31,7 @@ function linkedWeapon(page, implantId) {
     const w = game.actors.getName(n)?.items.find(i => i.flags?.The2ndChumming3e?.cyberwareId === implantId);
     return w ? { type: w.type, name: w.name, category: w.system.category, damage: w.system.damage,
       mode: w.system.mode ?? null, ammunition: w.system.ammunition ?? null, ready: w.system.ready,
-      hands: w.system.hands } : null;
+      hands: w.system.hands, cost: w.system.cost, availability: w.system.availability } : null;
   }, { n: OWNER, implantId });
 }
 
@@ -55,7 +55,8 @@ test.describe('cyber weapons (TODO 151)', () => {
 
     await expect.poll(() => linkedWeapon(player2.page, implant), { timeout: 20_000 }).not.toBeNull();
     const w = await linkedWeapon(player2.page, implant);
-    expect(w).toMatchObject({ type: 'melee', name: 'Spur', category: 'CYB', damage: '(STR)M', ready: true, hands: 0 });
+    expect(w).toMatchObject({ type: 'melee', name: 'Spur', category: 'CYB', damage: '(STR)M', ready: true, hands: 0, cost: 7000 });
+    expect(w.availability, 'the implant\'s Availability (SR3 p.302)').toMatch(/^3\/72/);
 
     // The owning player's melee pool can be built from it — the attack flow's first step.
     const pool = await player2.page.evaluate(({ n, implant }) => {

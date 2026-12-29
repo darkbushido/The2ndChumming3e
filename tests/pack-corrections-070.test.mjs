@@ -65,16 +65,16 @@ export async function run(t) {
   t.is('Detect Magic: Target is the Detection table token DT, as the other Detection spells', sys('sr3e-sr3-spells', 'sr3e-spell-0033').target, 'DT');
   t.is('Fling: Target "See text" (SR3 p.197)', sys('sr3e-sr3-spells', 'sr3e-spell-0182').target, 'See text');
 
-  // The Firing Mode Table (SR3 p.117) wins over the Firearms tables.
+  // Each gun fires as its own row prints (SR3 pp.278-279); the general Firing Mode Table (p.117) does not overrule it (the maintainer, 2026-12-29).
   const fm = {
-    'sr3e-firearm-0642': ['Taser', 'SS'],
-    'sr3e-firearm-0077': ['Ares Viper Slivergun (heavy pistol: SS or SA)', 'SA'],
-    'sr3e-firearm-0656': ['AK-97 SMG/Carbine (SMG: SA and BF)', 'SA/BF'],
-    'sr3e-firearm-0683': ['HK227', 'SA/BF'],
+    'sr3e-firearm-0642': ['Defiance Super Shock', 'SA'],
+    'sr3e-firearm-0077': ['Ares Viper Slivergun', 'SA/BF'],
+    'sr3e-firearm-0656': ['AK-97 SMG/Carbine', 'SA/BF/FA'],
+    'sr3e-firearm-0683': ['HK227', 'SA/BF/FA'],
     'sr3e-firearm-0684': ['HK227-S', 'SA/BF'],
-    'sr3e-firearm-0688': ['Ingram Smartgun', 'SA/BF'],
-    'sr3e-firearm-0704': ['Uzi III', 'SA/BF'],
-    'sr3e-firearm-1134': ['Ingram Valiant (LMG: full-auto)', 'FA'],
+    'sr3e-firearm-0688': ['Ingram Smartgun', 'BF/FA'],
+    'sr3e-firearm-0704': ['Uzi III', 'BF'],
+    'sr3e-firearm-1134': ['Ingram Valiant', 'BF/FA'],
     'sr3e-firearm-1147': ['Ultimax MMG', 'FA'],
     'sr3e-firearm-1156': ['RPK HMG', 'FA'],
   };
@@ -221,17 +221,7 @@ export async function run(t) {
   t.eq('Fling 4(RC) → See text', fx(it('spell', 'Fling', { target: '4(RC)' })), { 'system.target': 'See text' });
   t.is('…an edited Fling target stays', fx(it('spell', 'Fling', { target: '6' })), null);
 
-  const modes = [
-    ['Defiance Super Shock', 'SA', 'SS'], ['Ares Viper Slivergun', 'SA/BF', 'SA'], ['AK-97 SMG/Carbine', 'SA/BF/FA', 'SA/BF'],
-    ['Heckler & Koch HK227', 'SA/BF/FA', 'SA/BF'], ['Ingram Smartgun Mod. 20t', 'BF/FA', 'SA/BF'], ['Uzi III', 'BF', 'SA/BF'],
-    ['Ingram Valiant', 'BF/FA', 'FA'],
-  ];
-  for (const [n, from, to] of modes) {
-    t.eq(`${n}: ${from} → ${to}`, fx(it('firearm', n, { mode: from, shock: true })), { 'system.mode': to });
-    t.is(`${n}: a mode the GM changed (SS/BF) stays`, fx(it('firearm', n, { mode: 'XX', shock: true })), null);
-    t.is(`${n}: already ${to} → nothing`, fx(it('firearm', n, { mode: to, shock: true })), null);
-  }
-  t.is('an item that is not a firearm with a firearm\'s name is skipped', fx(it('gear', 'Uzi III', { mode: 'BF' })), null);
+  t.is('a firing mode is not touched here any more (BookNumbers0100 restores the printed ones)', fx(it('firearm', 'Uzi III', { mode: 'BF' })), null);
 
   // Recoil Compensation: only a copy still at the shipped 0/blank, and only the SR3 core item.
   const rcFix = (name, rm, page = 'sr3.278', extra = {}) => fx(it('firearm', name, { recoilMod: rm, recoilModIntegral: 99, mode: 'zz', bookPage: page, ...extra }));   // 99: the bracketed RC is already filled, so these assert the plain RC alone
@@ -242,8 +232,7 @@ export async function run(t) {
     t.is(`${n}: already correct -> nothing`, rcFix(n, v, page), null);
     t.is(`${n}: a same-named item from another book is left alone`, rcFix(n, 0, 'cc.99'), null);
   }
-  t.eq('a weapon owing both fixes gets both (Valiant mode + RC)', fx(it('firearm', 'Ingram Valiant', { mode: 'BF/FA', recoilMod: 0, bookPage: 'sr3.279' })),
-    { 'system.mode': 'FA', 'system.recoilMod': 3 });
+  t.eq('the Valiant\'s RC is filled and its printed BF/FA left', fx(it('firearm', 'Ingram Valiant', { mode: 'BF/FA', recoilMod: 0, bookPage: 'sr3.279' })), { 'system.recoilMod': 3 });
   t.eq('FN HAR: RC 2 and the stock RC removed from the text',
     rcFix('FN HAR', 0, 'sr3.278', { accessories: 'Laser Sight, Gas Vent II(2RC), Fold Stock(1RC)' }),
     { 'system.recoilMod': 2, 'system.accessories': 'Laser Sight, Gas Vent II(2RC)' });

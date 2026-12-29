@@ -162,6 +162,7 @@ export const GearSearch = {
       legality: entry?.legality ?? Legality.of(entry),
       rating: entry?.rating ?? null,
       always: !!avail.always,
+      restricted: !!entry?.restricted || Purchasing.restricted({ availability: availStr, cost: entry?.cost ?? entry?.system?.cost }),
       unknown: !!avail.unknown && !avail.always,
     };
   },

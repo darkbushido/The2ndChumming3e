@@ -199,7 +199,9 @@ export const SR3EPurchase = {
     const supplies = H.MEDKIT_SUPPLIES;
     const suppliesAvail = Purchasing.parseAvailability(supplies.availability);
 
-    const availNote = (always, unknown) => (always ? '<strong>This item is "Always" available — no test needed.</strong>'
+    const availNote = (always, unknown, restricted) => (restricted
+      ? '<strong style="color:var(--sr-amber)">The book prints Restricted for the price and the Availability — the GM sets both.</strong>'
+      : always ? '<strong>This item is "Always" available — no test needed.</strong>'
       : unknown ? '<strong style="color:var(--sr-amber)">This item has no Availability code — the GM sets one.</strong>' : '');
 
     // The cart (TODO 285): lines added with ➕, each { name, cost (of ONE), quantity, index, tn, time, unit, … }.
@@ -245,7 +247,7 @@ export const SR3EPurchase = {
         <div id="sr-buy-legal-note" style="font-size:11px;color:var(--sr-muted);margin-bottom:6px"></div>
         <p class="sr-buy-contact-only" style="font-size:11px;color:var(--sr-muted);margin:0 0 6px">
           An <strong>Etiquette Test</strong> against the item's Availability finds a source (SR3 p.272).
-          Successes divide the base time. <span id="sr-buy-avail-note">${availNote(avail.always, avail.unknown && !avail.always)}</span>
+          Successes divide the base time. <span id="sr-buy-avail-note">${availNote(avail.always, avail.unknown && !avail.always, !levelEntry && Purchasing.restricted(item?.system))}</span>
         </p>
         ${empty.length ? `<p style="font-size:11px;color:var(--sr-amber);margin:0 0 6px">
           🧰 Out of supplies: ${empty.map(i => esc(i.name)).join(', ')}.
@@ -474,7 +476,7 @@ export const SR3EPurchase = {
           set('#sr-buy-name', f.name); set('#sr-buy-tn', f.tn); set('#sr-buy-time', f.time);
           set('#sr-buy-unit', f.unit); set('#sr-buy-cost', f.cost); set('#sr-buy-index', f.index);
           const note = el.querySelector('#sr-buy-avail-note');
-          if (note) note.innerHTML = availNote(f.always, f.unknown);
+          if (note) note.innerHTML = availNote(f.always, f.unknown, f.restricted);
           sync();   // re-reads the contact's affinity for the new type
         };
         const search = el.querySelector('#sr-buy-search');
@@ -548,7 +550,7 @@ export const SR3EPurchase = {
           set('#sr-buy-cost', f.cost); set('#sr-buy-index', f.index);
           if (legalIn && f.legality) legalIn.value = f.legality;   // a level can carry its own code
           const note = el.querySelector('#sr-buy-avail-note');
-          if (note) note.innerHTML = availNote(f.always, f.unknown);
+          if (note) note.innerHTML = availNote(f.always, f.unknown, f.restricted);
           sync();
           viReprice();
         });

@@ -86,6 +86,7 @@ Bugs marked ⚠ changed results in play, or need a look after the update.
 
 **Combat**
 
+- ⚠ **Seven guns fire as their own row in the book prints** (SR3 pp.277-279), not as the general Firing Mode Table says: Defiance Super Shock SA, Ares Viper Slivergun SA/BF, AK-97 SMG/Carbine and HK227 SA/BF/FA, Ingram Smartgun and Ingram Valiant BF/FA, Uzi III BF.
 - ⚠ **Machine pistols are fired with Pistols**, not Submachine Guns (SR3 p.86).
 - ⚠ **Melee weapons keep their Reach.** Every release up to 0.9.1 set it to 0 when a weapon was picked up, drawn or put away. The migration puts the printed Reach back where it reads 0; a Reach you typed yourself is kept.
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
@@ -146,6 +147,7 @@ Bugs marked ⚠ changed results in play, or need a look after the update.
 
 **Matrix Defragged**
 
+- **The Attack program is now eight programs**, one for each version at its printed multiplier (MDF p.30): Light, Moderate, Severe and Deadly Overload, Nosebleed, Blackout, Killjoy and Black Hammer.
 - ⚠ **Matrix Defragged: only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30). Browse and Decrypt were being used as weapons, at Serious, and the pack's Attack program was never found. An Attack program that states no level asks for one (Light assumed); Nosebleed, Blackout, Killjoy and Black Hammer deal Biofeedback to the user. An attack program's window now starts at TN 4, not 6 (MDF p.26).
 - **Matrix Defragged IC and agents have ten Matrix damage boxes** (pp.12, 26), not twice their Rating, and their own damage now raises their cybercombat target number.
 - **Matrix Defragged agents attack with their own Attack utility**, never weaker than their (Rating)L (pp.36-37); an IC with no damage code uses its stat block. Both get the host's Threshold as Firewall when they have no deck.
@@ -183,6 +185,9 @@ Bugs marked ⚠ changed results in play, or need a look after the update.
 
 **Gear, mods and the shop**
 
+- ⚠ **Cyberweapons show their price in the weapons list** (SR3 p.302; M&M pp.17, 32, 42-43). They stood at 0¥. Buy the implant: its weapon comes with it, and nothing is charged twice.
+- **Credstick readers of Rating 6 and up say Restricted** (SR3 p.287, Matrix p.169) instead of 0¥; the GM sets the price.
+- **A single Flare, Glazer or Stun round costs a tenth of its box of ten** (CC pp.38-39): 2.5¥, 7.5¥ and 2.5¥, not rounded up.
 - ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
 - **Smart Shades count as smart goggles** (SR3 p.281).
 - ⚠ **Prepacked clips lose 1 Concealability per 10 rounds over 10** (SR3 p.281 footnote): a 20-round clip is 1 worse than the 10-round clip, a 50-round clip 4 worse. 161 clips changed.

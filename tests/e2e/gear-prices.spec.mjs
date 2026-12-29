@@ -58,9 +58,27 @@ test.describe('💴 prices by formula and corrected gear (§264)', () => {
     await level('4');
     expect([await value('#sr-buy-cost'), await value('#sr-buy-tn'), await value('#sr-buy-time')]).toEqual(['4000', '6', '72']);
 
+    await pick('Credstick Reader', /Rating 6\+/);
+    expect(await d.locator('#sr-buy-avail-note').innerText()).toMatch(/prints Restricted/);
+
     await pick('Tracker Rnds', /Tracker Rnds \(Standard\)/);
     await level('3');
     expect(await value('#sr-buy-cost')).toBe('900');
+  });
+
+  test('a Restricted reader says so in the shop, on its sheet and in the gear list, never 0¥; a single round keeps its half nuyen (Matrix p.169, CC p.39)', async ({ janitor }) => {
+    const gm = janitor.page; await make(gm);
+    const [reader, round] = await give(gm, [[['sr3e-mat-gear'], 'Credstick Reader Rating 6+'], [['sr3e-cc-ammunition'], 'Stun Rnds (1)']]);
+    const seen = await gm.evaluate(async ({ n, reader, round }) => {
+      const a = game.actors.getName(n), i = a.items.get(reader);
+      await i.sheet.render({ force: true }); await a.sheet.render({ force: true });
+      const flat = e => (e?.textContent ?? '').replace(/\s+/g, ' ');
+      const out = { sheet: flat(i.sheet.element), row: flat(a.sheet.element.querySelector(`.item-row[data-item-id="${reader}"]`)), round: a.items.get(round).system.cost };
+      await i.sheet.close(); await a.sheet.close(); return out;
+    }, { n: NAME, reader, round });
+    expect(seen.sheet).toContain('Restricted in the book');
+    expect(seen.row).toContain('Restricted'); expect(seen.row).not.toContain('0¥');
+    expect(seen.round).toBe(2.5);
   });
 
   test('worn: the Dallas pieces add up as one outfit, and heavy security armor weighs 13 + Body', async ({ janitor }) => {

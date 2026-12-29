@@ -57,6 +57,7 @@ import { WuFa } from '../data/wu-fa.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpiritAttack } from '../data/spirit-attack.mjs';
 import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
+import { Purchasing } from '../data/purchasing.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -3053,7 +3054,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ? `<i class="fas ${g.getFlag('The2ndChumming3e', 'worn') ? 'fa-glasses' : 'fa-eye-slash'}" data-action="wearGear" data-item-id="${g.id}"
               style="cursor:pointer;${g.getFlag('The2ndChumming3e', 'worn') ? 'color:var(--sr-accent)' : 'color:var(--sr-dim)'}"
               title="${g.getFlag('The2ndChumming3e', 'worn') ? 'Worn — its vision applies to the token. Click to take off.' : 'Not worn — wear it for its vision on the token (TODO 299).'}"></i> ` : ''}×${g.system.quantity ?? 1}</span>
-        <span class="item-cell">${g.system.cost ?? 0}¥</span>
+        <span class="item-cell">${Purchasing.priceText(g.system)}</span>
         <span class="item-cell col-xs">${g.system.weight ?? 0}</span>
         ${this._itemControls(g.id, false, 'rollWeapon', false)}
       </div>`).join('') : '<p class="empty-list">No gear.</p>';

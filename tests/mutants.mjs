@@ -12511,6 +12511,27 @@ MUTANTS.push(
     impl: (item, rule) => (item.name === rule.name && item.type === rule.type && item.system?.rating === rule.when?.['system.rating'] ? { ...rule.set } : null),
   },
   {
+    id:     'implant-weapon-has-no-price',
+    suite:  'cyber-weapons',
+    module: '../scripts/data/cyber-weapons.mjs', klass: 'CyberWeapons', method: 'weaponData', needsOriginal: '__origPriced',
+    was:    'a cyberweapon in the weapons list showed 0¥ (the maintainer, 2026-12-29: the cost belongs on the weapon)',
+    impl(c) { const w = this.__origPriced(c); if (w) { delete w.system.cost; delete w.system.availability; } return w; },
+  },
+  {
+    id:     'restricted-shown-as-free',
+    suite:  'purchasing',
+    module: '../scripts/data/purchasing.mjs', klass: 'Purchasing', method: 'restricted',
+    was:    'a credstick reader of Rating 6+ was offered at 0¥ where the book prints Restricted (Matrix p.169)',
+    impl:   () => false,
+  },
+  {
+    id:     'retractable-priced-as-the-plain-one',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc', needsOriginal: '__origGate',
+    was:    'two weapons share a name (Spur, plain and retractable): matching on the name alone gives both one price (SR3 p.302)',
+    impl(doc) { return this.__origGate(doc?.type === 'melee' ? { ...doc, system: { ...doc.system, category: 'CYB' } } : doc); },
+  },
+  {
     id:     'book-numbers-overwrites-a-typed-figure',
     suite:  'book-numbers',
     module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc',

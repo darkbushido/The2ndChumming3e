@@ -167,10 +167,10 @@ export async function run(t) {
   const gm = BookCorrections092.fixItem({ name: 'Builtin Device', type: 'cyberware', system: { description: 'my own text' } });
   t.eq('a note is appended after a GM\'s own text, never replacing it', gm?.['system.description'], `my own text${WARE_FORMULA_NOTES['Builtin Device']}`);
   t.eq('a note already there is not added again (idempotent)', BookCorrections092.fixItem({ name: 'Builtin Device', type: 'cyberware', system: { description: gm?.['system.description'] ?? '' } }), null);
-  // Cyber-melee weapons: cost stays 0, the note says the price is on the cyberware item.
+  // Cyber-melee weapons carry the implant's price (the maintainer, 2026-12-29), and say to buy the implant.
   for (const n of CYBER_MELEE) {
     const d = find('melee', n);
-    t.ok(`${n}: Cost 0 and the "priced on the cyberware item" note`, d.length > 0 && d.every(x => x.system.cost === 0 && x.system.description.includes(CYBER_MELEE_NOTE)));
+    t.ok(`${n}: priced, with the note`, d.length > 0 && d.every(x => x.system.cost > 0 && x.system.availability && x.system.description.includes(CYBER_MELEE_NOTE)));
   }
   // Cyberlimb mods to the M&M table.
   const want = [['CyGun Dartgun(CYB)', 'streetIndex', 2], ['CyGun Dartgun(CYB) (Cyberlimb)', 'streetIndex', 2], ['CyGun Taser(Tasr)(CYB) (Cyberlimb)', 'streetIndex', 1.5],
@@ -220,7 +220,10 @@ export async function run(t) {
       BookCorrections092.fixItem({ name: 'Ranger-X Bow', type: 'projectile', system: { strMin: 2, damage: '6M', cost: 240, concealability: '2', availability: '5/36hrs', description: '' } })?.['system.strMin']], [3, undefined]);
   // Matrix Defragged programs and Target: Awakened Lands compounds.
   t.eq('MDF Encrypt, Exploit, Redirect are on p.31', ['Encrypt', 'Exploit', 'Redirect'].map(n => sys('program', n).find(x => /^matrix-defragged/.test(x.bookPage))?.bookPage), Array(3).fill('matrix-defragged.31'));
-  t.ok('MDF Attack says its multiplier varies', sys('program', 'Attack').find(x => x.bookPage === 'matrix-defragged.30').description.includes(ATTACK_NOTE));
+  t.eq('MDF Attack is eight programs, each at its printed multiplier (p.30)',
+    docs.filter(d => d.type === 'program' && /^Attack — /.test(d.name)).map(d => `${d.name.slice(9)} ${d.system.multiplier}`).sort(),
+    ['Black Hammer 20', 'Blackout 10', 'Deadly Overload 5', 'Killjoy 15', 'Light Overload 2', 'Moderate Overload 3', 'Nosebleed 5', 'Severe Overload 4']);
+  t.eq('an owned unlevelled Attack still learns that its multiplier varies', BookCorrections092.fixItem({ name: 'Attack', type: 'program', system: { bookPage: 'matrix-defragged.30', description: 'x' } }), { 'system.description': `x${ATTACK_NOTE}` });
   t.eq('an Orthodox program of the same name is left alone', BookCorrections092.fixItem({ name: 'Attack', type: 'program', system: { bookPage: 'sr3.220', description: '<p>x</p>' } }), null);
   t.eq('TAL vectors', ['Altyerre', 'Kuman-Nhepa', "Wudu'aku"].map(n => sys('drug', n)[0].vector), ['Contact', 'Ingestion', 'Ingestion']);
   t.eq('a blank TAL vector is filled; a GM\'s is left', [BookCorrections092.fixItem({ name: 'Altyerre', type: 'drug', system: { vector: '' } }), BookCorrections092.fixItem({ name: 'Altyerre', type: 'drug', system: { vector: 'Injection' } })],

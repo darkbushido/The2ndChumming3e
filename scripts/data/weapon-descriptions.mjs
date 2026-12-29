@@ -164,8 +164,8 @@ function vehicleWeaponText(it) {
 const BUILDERS = { firearm: firearmText, melee: meleeText, projectile: projectileText, ammunition: ammoText, vehicleweapon: vehicleWeaponText };
 
 /**
- * A paragraph after the note, by `type|name` (0.9.2 rules-check rulings): the cyber-melee weapons are priced on their
- * cyberware item (SR3 p.302), and the Ranger-X Bow's documents are the book row (CC p.13) worked out per STR Min.
+ * A paragraph after the note, by `type|name` (0.9.2 rules-check rulings): the cyber-melee weapons carry their
+ * implant's price (SR3 p.302), and the Ranger-X Bow's documents are the book row (CC p.13) worked out per STR Min.
  * `noteFor` appends it, so the pack text, the blank-fill migration and the staleness test all agree on it.
  */
 export const WEAPON_EXTRA = {

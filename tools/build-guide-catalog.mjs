@@ -17,6 +17,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, statSy
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BookPage } from '../scripts/data/book-page.mjs';
+import { Purchasing } from '../scripts/data/purchasing.mjs';
 import { SPELL_TEXT } from '../scripts/data/spell-text.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,7 +108,7 @@ const nuyen = v => (v === '' || v === null || v === undefined ? '' : (typeof v =
 const attr = k => d => d.system?.attributes?.[k]?.value ?? '';
 const S = k => d => d.system?.[k];
 const avail = ['Avail', S('availability')];
-const cost = ['Cost', d => nuyen(d.system?.cost)];
+const cost = ['Cost', d => (Purchasing.restricted(d.system) ? 'Restricted' : nuyen(d.system?.cost))];
 const book = ['Book', d => BookPage.format(d.system?.bookPage)];
 
 /* ── Pages ──────────────────────────────────────────────────────────────────────────────────────── */

@@ -310,6 +310,11 @@ export async function run(t) {
   t.ok('the importer reads them guarded with ?.', /game\.sr3e\.NullsheenMagic\?\./.test(imp) && /game\.sr3e\.NullsheenLog\?\./.test(imp) && /game\.sr3e\.NullsheenVehicles\?\./.test(imp));
   t.ok('the importer never writes the non-type "Full"', !/magicType\s*=\s*'Full'/.test(imp));
   t.ok('the sheet passes the linked vehicles the user can see', /NullsheenVehicles\?\.linked\(game\.actors[^]*?OBSERVER[^]*?NullsheenExport\.build\(actor, \{[^}]*vehicles/.test(sheet));
+  // The generator prices the implant and leaves its weapon row at 0: a priced row would count the money twice.
+  const spurRow = extra => NullsheenExport.meleeRow({ name: 'Spur', type: 'melee', system: { category: 'other', cost: 11500 }, ...extra }).Cost;
+  t.eq('an implant\'s weapon exports at 0; a katana at its price', [spurRow({}), spurRow({ name: 'My claws', flags: { The2ndChumming3e: { cyberwareId: 'x' } } }), spurRow({ name: 'Katana' })], ['0', '0', '11500']);
+  t.is('a single round keeps its half nuyen', NullsheenExport.ammoRow({ name: 'Stun Rnds (1)', type: 'ammunition', system: { countedIn: 'rounds', cost: 2.5 } }).Cost, '2.5');
+
   t.ok('header control sits beside Print, owner-gated', /_getHeaderControls\(\)[^]*?isOwner[^]*?action: 'recordSheet'[^]*?action: 'exportNullsheen'/.test(sheet));
   t.ok('action wired', /exportNullsheen:\s+SR3EActorSheet\._onExportNullsheen/.test(sheet));
   t.ok('the handler re-checks ownership and downloads <name>.json',

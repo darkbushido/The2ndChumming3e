@@ -291,7 +291,7 @@ export class AmmunitionData extends foundry.abstract.TypeDataModel {
       weight:         new NumberField({ initial: 0, min: 0 }),
       availability:   new StringField({ initial: '' }),
       legality:       new StringField({ initial: '' }),   // as printed: "Legal", "6P-V", "As Weapon" · SR3 p.273 (2026-10-25)
-      cost:           new NumberField({ integer: true, initial: 0, min: 0 }),
+      cost:           new NumberField({ initial: 0, min: 0 }),   // not whole: a single round of a 25¥ box of ten is 2.5¥ (CC pp.38-39)
       streetIndex:    new StringField({ initial: '' }),
       bookPage:       new StringField({ initial: '' }),
       notes:          new HTMLField({ initial: '', required: false }),

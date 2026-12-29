@@ -39,6 +39,9 @@ export async function run(t) {
   t.is('…linked back to the implant', w?.flags.The2ndChumming3e[FLAG], spur.id);
   t.is('…using no hands (it is the body\'s own)', w?.system.hands, 0);
 
+  const dear = CyberWeapons.weaponData({ ...spur, system: { ...spur.system, cost: 7000, availability: '3/72hrs', streetIndex: 1 } });
+  t.eq('…carrying the implant\'s price', [dear.system.cost, dear.system.availability, dear.system.streetIndex], [7000, '3/72hrs', '1']);
+
   const heavy = CyberWeapons.weaponData(implant('CyGun Heavy(HPist)(CYB)', '9M', { system: { cyberwareCategory: 'Cyberweapons', description: '9M', bookPage: 'mm.41' } }));
   t.is('a cybergun becomes a FIREARM', heavy?.type, 'firearm');
   t.is('…in its gun category (Heavy Pistol → Pistols skill)', heavy?.system.category, 'HPist');
