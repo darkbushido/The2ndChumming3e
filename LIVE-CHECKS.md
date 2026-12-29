@@ -5701,46 +5701,46 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* On an Orthodox host sheet, the Shutdown alert button opens the countdown window with rolled, editable turns (Security Value ÷ 2 dice, added) and a final warning of 1-3. Cancel starts nothing.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Start: a GM-only card shows the turns left and **End of a Combat Turn**; the host sheet shows the same under Host Shutdown. A player sees neither.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* With a player's decker logged on, ending a turn rolls their Sensor in secret on the GM card; on a success, **Tell** whispers that player that a shutdown is running, without the number.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: no Sensor test rolled after the warning)* At the warning turn the player is told how many turns remain. No more tests are rolled.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* At the warning turn the player is told how many turns remain. No more tests are rolled.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* After the last turn the GM card lists each decker on the host; **Dump** posts the dump shock card (Willpower, Stun, Power = Security Value) and logs them off.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the new-round reminder)* Clicking an older turn card after a newer one only warns. A new combat round while a shutdown runs reminds the GM.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Clicking an older turn card after a newer one only warns. A new combat round while a shutdown runs reminds the GM.
 
 Paydata (Matrix p.50):
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: **Re-roll**)* **💰 Paydata…** on the host sheet rolls points, a file size for each and its defence by the host's Security Code. **Re-roll** changes them; **Keep on this host** brings the same list back next time.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* **💰 Paydata…** on the host sheet rolls points, a file size for each and its defence by the host's Security Code. **Re-roll** changes them; **Keep on this host** brings the same list back next time.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Typing Days unsold lowers the points still worth selling by 1 a day, at 5,000¥ each. Enter in a box does not close the window.
 
 Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: **Add after**, and Cancel)* **🎲 Random sheaf…** on a host with steps offers **Add after** and **Replace**, rows editable, ending in Shutdown. The chosen rows show in the Security Sheaf table; Cancel changes nothing.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* **🎲 Random sheaf…** on a host with steps offers **Add after** and **Replace**, rows editable, ending in Shutdown. The chosen rows show in the Security Sheaf table; Cancel changes nothing.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* **☠ Nasty Surprise** shows one result; **Add to host Notes** appends it on the Notes tab.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: a rise from a System Test, not a typed one)* With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* A Passive Alert step's button sets the alert on the host and the decker's Matrix tab, and the next System Test window shows the +2. A Shutdown step's button opens the countdown.
-- [ ] An unlinked NPC decker's token passing a step also prompts.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* An unlinked NPC decker's token passing a step also prompts.
 
 ## 247. 🔎 Data search (Matrix pp.129-131, TODO 441; JS only, **reload all clients**)
 *Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): the window, the wrong area hidden, too many searches, the card, paying once and only by the owner, the GM's button. Orthodox world only. Not covered: a 💥 on a detailed search, the wrong-party roll itself, the private card.*
 Rules, card and fees are unit-tested (`data-search`); this is what only a client shows. Run it in each ruleset.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the Defragged tab)* Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Dice start from Computer (Search Operations); the TN line follows every tick. Switching to *One database*
       hides the general rows; picking a sample database fills its modifier.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* More searches than half Intelligence: an amber warning, and it still rolls.
-- [ ] A detailed search (TN 8): a 💥 card appears on a 6 and the result waits for the last explosion.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* A detailed search (TN 8): a 💥 card appears on a 6 and the result waits for the last explosion.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* The card shows the time in hours or days and one row per way of spending extra successes, with fees.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* 💴 (owner): pick the split, the amount follows, Cancel leaves the button; Pay takes the nuyen once, with a
       ledger line, and the button is dead on the GM's client too. Another player's button is greyed.
-- [ ] 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
-- [ ] *Result card to the GM and me only* hides the card from other players.
+- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`: 3D6 and a data haven's 5D6 vs 6, whispered; left: one database's 1D6 and the low profile's TN 10, which are unit tests)* 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* *Result card to the GM and me only* hides the card from other players.
 
 ## 248. 🛡 Orthodox IC options — armor, shield, shift, expert, cascading, trap, party cluster (Matrix pp.83-87, TODO 441; data model, **restart Foundry, then reload all clients**; Orthodox world)
 *Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): armor, shield with Penetration and Chaser, a party cluster with Area, expert offense in the IC's window, and a trap sprung from a full monitor. Not covered: shift, expert defense, cascading, the sheet's ticks.*
 Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it, a decker logged on with an Attack utility.
-- [ ] The IC sheet's **IC Options** section keeps each tick and number after closing and reopening. Shield with Shift, and both expert ratings at once, show a ⚠ and are not refused.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: **Area** at −4)* Armor: the decker's ⚔ Cybercombat card says *Armor −2 Power*; a Power 6 attack gives the IC's corner TN 4. With **Area** ticked in the dialog it is −4.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the shift option)* Shield: the dialog's TN is 2 higher with a named line; **Penetration** takes it off, **Chaser** makes it +4. Shift the other way round. Changing target refills the TN.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the resist dice, and expert defense)* Expert offense 2: the IC attack window pre-fills 8 dice and the IC resists with 4 in the decker's card. Expert defense 2 is the reverse.
-- [ ] Cascading: an IC attack with no successes offers **attack dice +0 → +1** (GM only; greyed for the player); a hit fully resisted offers **Rating +1**. After the click the next attack window shows the raised dice / Power. On a Green host the offer stops at +2. The sheet's numbers can be cleared.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* The IC sheet's **IC Options** section keeps each tick and number after closing and reopening. Shield with Shift, and both expert ratings at once, show a ⚠ and are not refused.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Armor: the decker's ⚔ Cybercombat card says *Armor −2 Power*; a Power 6 attack gives the IC's corner TN 4. With **Area** ticked in the dialog it is −4.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Shield: the dialog's TN is 2 higher with a named line; **Penetration** takes it off, **Chaser** makes it +4. Shift the other way round. Changing target refills the TN.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Expert offense 2: the IC attack window pre-fills 8 dice and the IC resists with 4 in the decker's card. Expert defense 2 is the reverse.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Cascading: an IC attack with no successes offers **attack dice +0 → +1** (GM only; greyed for the player); a hit fully resisted offers **Rating +1**. After the click the next attack window shows the raised dice / Power. On a Green host the offer stops at +2. The sheet's numbers can be cleared.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Trap: **Link IC** adds a second IC. Crash the first (assign boxes from the decker's hit): the GM alone gets the 🪤 card; its button deploys the linked IC on the host. Filling the monitor by hand on the sheet offers it too.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Party cluster of 3: the IC attack window's TN is 2 higher with a named line; the decker's TN to hit it is 3 higher, not with **Area**.
-- [ ] A Defragged world's IC sheet is unchanged.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* A Defragged world's IC sheet is unchanged.
 
 ## 249. 🧠 Orthodox decker interface: pure DNI, reality filter, trodes, ICCM, RAS (Matrix pp.18-21, TODO 441; Orthodox world, data model, **restart Foundry, then reload all clients**)
 *Seen live 2026-12-27 (`E2E_ORTHODOX=1`, `tests/e2e/orthodox-extras.spec.mjs`): the four Initiative figures; the RAS figures (not in each roll window); the ICCM filter's two buttons and the jack-out test, greyed for another player.*
@@ -5749,12 +5749,12 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* With nothing ticked, Initiative is as before (7 + 2D6) and the Interface row is all unticked.
 - [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: each effect as a line on the card)* Tick Pure DNI: 10 + 3D6; add Reality filter: 12 + 4D6 and the Hacking Pool figured on MPCP 5; each effect is a line on the Initiative card.
 - [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: a tick surviving the sheet closing)* Trodes alone: 3 + 2D6. A tick survives closing and reopening the sheet; unticking a pre-ticked item stays unticked.
-- [ ] Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the ticked box in the Perception window (the figure is read))* 👁 Perception shows the RAS box ticked, +8; unticking takes it off.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the System Test, and logging off)* No RAS override ticked: +4 on a Computer roll and on the System Test TN, +8 Perception. Log off: all of it goes away.
+- [ ] *(partly live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`: Stealth, Computer, a shot and a melee exchange, a throw's figure; left: the attribute roll window, a throw's own window)* Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* 👁 Perception shows the RAS box ticked, +8; unticking takes it off.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* No RAS override ticked: +4 on a Computer roll and on the System Test TN, +8 Perception. Log off: all of it goes away.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* With ICCM ticked, a black IC hit offers two resistance buttons (Body and Willpower) and ⏏ Jack out: TN = IC Rating − 2, +2 more with the icon down; a fail offers it again.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* The decker's player can press ⏏ Jack out and another player cannot.
-- [ ] A Matrix Defragged world shows none of this.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* A Matrix Defragged world shows none of this.
 
 ## 250. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
 *Seen live 2026-12-28 (`tests/e2e/new-in-0100-rest.spec.mjs`): a Street Vendor firing with Pistols 2 and no defaulting window; an old Freedom Fighter and two old Street Vendors through the update, the raised skill keeping its 4. Not covered: the Triad Member's staff and old copy, the Ghoul, the Firefighter's coat, unlinked tokens.*
@@ -5792,11 +5792,11 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* The Matrix tab has 🪱 Worms; a Defragged world has none. The player sees only Plant, Check and Remove; the GM sees the three GM entries too.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Plant, a program of rating 4 with a rating 4 worm: Computer dice at TN 6, the note says 4 successes; the card says whether it took.
-- [ ] Plant in a subsystem: the System Test opens with *Infect* and utility 4; on a win the GM is whispered *Record it on the host*. The next System Test on that subsystem whispers the worm's try.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Plant in a subsystem: the System Test opens with *Infect* and utility 4; on a win the GM is whispered *Record it on the host*. The next System Test on that subsystem whispers the worm's try.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* GM, *A worm tries this deck*: dice = rating, TN 6, 3 successes needed; the card is whispered and the player sees no worm name. *Record it* puts it on the tab for the GM only.
-- [ ] *(partly live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`; left: the System Test, the maneuver and the resistance corner)* Deathworm 4 recorded: System Test, Cybercombat, maneuver and the resistance corner are at +2.
-- [ ] Crashworm on Attack: success offers the Glitch Table; a crash result's click marks the program crashed (↻ Reload).
-- [ ] Spawnworm: Drain picks the highest program; it shows −N 🪱 on the sheet; Next Combat Turn keeps eating it, marks it crashed at 0 and moves on.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Deathworm 4 recorded: System Test, Cybercombat, maneuver and the resistance corner are at +2.
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Crashworm on Attack: success offers the Glitch Table; a crash result's click marks the program crashed (↻ Reload).
+- [x] *(live 2026-12-28, E2E_ORTHODOX=1, `tests/e2e/orthodox-odds.spec.mjs`)* Spawnworm: Drain picks the highest program; it shows −N 🪱 on the sheet; Next Combat Turn keeps eating it, marks it crashed at 0 and moves on.
 - [x] *(live 2026-12-27, E2E_ORTHODOX=1, `tests/e2e/orthodox-extras.spec.mjs`)* Remove, MPCP: TN 6 + rating − Disinfect; the success card's click takes the record off. A player cannot press another decker's buttons.
 
 ## 258. 📋 The Nullsheen import checks the character against the creation rules (TODO 437; JS, **reload all clients**; a world whose importer macro is current)
