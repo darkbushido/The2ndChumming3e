@@ -1221,7 +1221,7 @@ ruling beside what the book prints (book, page, the difference), and the maintai
 - **Where the rulings are:** `audit/maintainer-rulings-2026-11.md`; the 0.9.2 rulings in `audit/rules-check-0.9.2.md` and
   `scripts/data/book-corrections-092.mjs`; "ruled" and "the maintainer" in `.claude/rules/` and the code comments; the rows the 0.10.0 ledger
   calls `diverges` with a ruling in the note (`audit/rules-ledger-0.10.0.json`).
-- **Known in the gear:** Gas Vent I at 250¥; an underbarrel grenade launcher (the Vehicle Rigger's, SR3 p.329) is a line of text, not an item.
+- **Known in the gear:** Gas Vent I at 250¥; the Vehicle Rigger's unnamed underbarrel launcher (SR3 p.329) is an Ares Antioch, a separate weapon and not an accessory (2026-12-29).
 - **Settled 2026-12-29:** a gun's own row beats the Firing Mode Table; cyber-melee weapons carry the implant's price; single rounds are a tenth of
   the box; Defragged Attack is eight programs; an enabled expansion overrides the core book (Rigger Adaptation stays 2,800¥); Chain and Chainsaw keep
   our prices and the rigid stock its Rating 1 (why: `.claude/rules/source-books.md`, *Where our figures differ from the book*).

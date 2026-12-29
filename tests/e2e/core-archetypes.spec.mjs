@@ -127,7 +127,9 @@ test.describe('core sample characters (TODO 274)', () => {
 
   test('Riggers: Essence', async ({ janitor }) => {
     expect((await read(janitor.page, 'Drone Rigger')).essence).toBe(1.43);
-    expect((await read(janitor.page, 'Vehicle Rigger')).essence).toBe(0.44);
+    const rigger = await read(janitor.page, 'Vehicle Rigger');
+    expect(rigger.essence).toBe(0.44);
+    expect(rigger.firearms.find(f => /Antioch/.test(f.name))?.rounds, 'the launcher of SR3 p.329, loaded').toBe(6);
   });
 
   // TESTING §75 (TODO 334): rigged Reaction = Reaction + 2 × VCR, which is also the Control Pool (SR3 p.44).

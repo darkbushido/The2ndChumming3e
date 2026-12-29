@@ -190,6 +190,7 @@ Bugs marked ⚠ changed results in play, or need a look after the update.
 - **A single Flare, Glazer or Stun round costs a tenth of its box of ten** (CC pp.38-39): 2.5¥, 7.5¥ and 2.5¥, not rounded up.
 - ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
 - **The rangefinder and the standard quick-draw holster weigh 1** (CC p.33), not 0.1.
+- **The sample Vehicle Rigger has a grenade launcher** (SR3 pp.279, 329): a loaded Ares Antioch, where the sheet only mentioned one.
 - **Smart Shades count as smart goggles** (SR3 p.281).
 - ⚠ **Prepacked clips lose 1 Concealability per 10 rounds over 10** (SR3 p.281 footnote): a 20-round clip is 1 worse than the 10-round clip, a 50-round clip 4 worse. 161 clips changed.
 - ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.

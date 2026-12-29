@@ -78,6 +78,14 @@ export async function run(t) {
   t.is('sixteen characters — the book prints sixteen (SR3 p.64)', docs.length, 16);
   t.eq('…and exactly the book\'s', BOOK.map(b => b.name).sort(), [...byName.keys()].sort());
 
+  // SR3 p.329 prints the Vehicle Rigger an underbarrel launcher and ten mini-grenades; it was a line of text until 2026-12-29.
+  for (const who of ['The Mercenary', 'Vehicle Rigger']) {
+    const items = Object.values(byName.get(who)?.embedded ?? {});
+    const gun = items.find(i => i.type === 'firearm' && i.system.category === 'GrLn'), load = items.find(i => i._id === gun?.system.equippedAmmoId);
+    t.is(`${who} has a grenade launcher loaded from their own mini-grenades`, load?.name, 'Offensive HE Mini-grenade');
+    t.is('…ten of them, loaded and carried', (gun?.system.loadedRounds ?? 0) + (load?.system.rounds ?? 0), 10);
+  }
+
   for (const b of BOOK) {
     const g = byName.get(b.name);
     if (!g) { t.ok(`${b.name} exists`, false); continue; }

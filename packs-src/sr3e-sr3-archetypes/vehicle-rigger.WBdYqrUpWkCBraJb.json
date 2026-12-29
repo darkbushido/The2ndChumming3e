@@ -9,7 +9,7 @@
       "karma": 0,
       "totalKarma": 0,
       "karmaPool": 1,
-      "notes": "<p>Shadowrun, Third Edition, p.79 (record sheet p.329). Stats as printed; the book's race, not converted.</p><p>Priorities: Race D, Attributes C, Skills B, Resources A. Resources 1,000,000¥ (spent in creation).</p><p>Starting nuyen: 0¥ + (3D6 × 100¥). Lifestyle: 2 Middle Lifestyles (2 months each).</p><p>Contacts:</p><ul><li>Seattle DMV Worker (Level 1)</li><li>Fixer (Level 1)</li><li>Technician (Level 2)</li></ul><p>Also carried: Underbarrel Grenade Launcher (for the 10 Offensive HE Mini-Grenades [10S]).</p><p>Record-sheet notes:</p><ul><li>Natural thermographic vision</li><li>+2 Body dice for resisting Diseases and Toxins</li></ul>",
+      "notes": "<p>Shadowrun, Third Edition, p.79 (record sheet p.329). Stats as printed; the book's race, not converted.</p><p>Priorities: Race D, Attributes C, Skills B, Resources A. Resources 1,000,000¥ (spent in creation).</p><p>Starting nuyen: 0¥ + (3D6 × 100¥). Lifestyle: 2 Middle Lifestyles (2 months each).</p><p>Contacts:</p><ul><li>Seattle DMV Worker (Level 1)</li><li>Fixer (Level 1)</li><li>Technician (Level 2)</li></ul><p>Record-sheet notes:</p><ul><li>Natural thermographic vision</li><li>+2 Body dice for resisting Diseases and Toxins</li></ul>",
       "attributes": {
         "body": {
           "base": 4,
@@ -288,7 +288,8 @@
       "7528ZYktUq7dWXvn",
       "tIAcQ71gQ9EqhyUj",
       "W0tlmGrFeUfZawAu",
-      "dEPxuu19ZkuchMzF"
+      "p50hDbw5KB2BaW3o",
+      "eu6j8ITtZpQAZSoG"
     ],
     "effects": [],
     "folder": "c34592825d58b994",
@@ -1155,8 +1156,8 @@
         "lastModifiedBy": null
       }
     },
-    "!actors.items!WBdYqrUpWkCBraJb.dEPxuu19ZkuchMzF": {
-      "_id": "dEPxuu19ZkuchMzF",
+    "!actors.items!WBdYqrUpWkCBraJb.eu6j8ITtZpQAZSoG": {
+      "_id": "eu6j8ITtZpQAZSoG",
       "name": "Offensive HE Mini-grenade",
       "type": "ammunition",
       "img": "systems/The2ndChumming3e/styles/icons/ammo-minigrenade.svg",
@@ -1167,7 +1168,7 @@
         "loadMechanism": "m",
         "countedIn": "rounds",
         "gunClass": "GrLn",
-        "rounds": 10,
+        "rounds": 4,
         "reloads": 0,
         "roundsPerReload": 0,
         "weight": 0.1,
@@ -1462,6 +1463,56 @@
       "flags": {},
       "_stats": {
         "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!WBdYqrUpWkCBraJb.p50hDbw5KB2BaW3o": {
+      "_id": "p50hDbw5KB2BaW3o",
+      "name": "Ares Antioch",
+      "type": "firearm",
+      "img": "systems/The2ndChumming3e/styles/icons/firearm-grenade-launcher.svg",
+      "system": {
+        "category": "GrLn",
+        "skill": "Grenade Launchers",
+        "attribute": "quickness",
+        "concealability": "6(-3)",
+        "ammunition": "6(m)",
+        "mode": "SS",
+        "damage": "(Grenade)",
+        "weight": "+2",
+        "availability": "8/4days",
+        "cost": 1700,
+        "streetIndex": "3",
+        "accessories": "Standalone or Acc for Gun",
+        "bookPage": "sr3.279",
+        "notes": "<p>the Underbarrel Grenade Launcher of SR3 p.329, with 10 Offensive HE Mini-Grenades [10S]</p>",
+        "isAoE": true,
+        "hands": 2,
+        "smartgun": false,
+        "laserSight": false,
+        "legality": "1-K",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): A mini-grenade launcher, standalone or permanently under another barrel (Concealability −3 in that case). A grenade launcher: fires a grenade, which scatters and blasts an area. Damage (Grenade); fires single-shot; holds 6(m); Concealability 6(-3). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Grenade Launchers). It is an area attack: the blast scatters first, then everyone in the circle defends. Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
+        "ready": true,
+        "loadedAmmoType": "regular",
+        "loadedRounds": 6,
+        "installed": [],
+        "equippedAmmoId": "eu6j8ITtZpQAZSoG"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-firearms.Item.sr3e-firearm-1178",
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",

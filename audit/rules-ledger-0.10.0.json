@@ -203005,7 +203005,7 @@
         {
           "file": "tools/data/core-archetypes.mjs",
           "line": 452,
-          "snippet": "am('Offensive HE Mini-grenade', { rounds: 10 })"
+          "snippet": "minis: { n: 'Offensive HE Mini-grenade', q: 10 }"
         }
       ],
       "note": "Corrected in 9c032505. The data now carries the kit and the shop."
@@ -203019,7 +203019,7 @@
       ],
       "hash": "f024b55be1",
       "text": "- **Weapons / armor:** Enfield Shotgun [SA/BF, 8S] with Gas Vent 3, 50 rounds (smartlinked, dwarf-modified), Range 0-10, 11-20, 21-50, 51-100; Underbarrel Grenade Launcher with 10 Offensive HE Mini-Grenades [10S], Range 5-50, 51-100, 101-150, 151-300; Secure Ultra-Vest [3/2] (dwarf-modified)",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -203049,7 +203049,7 @@
         {
           "file": "tools/data/core-archetypes.mjs",
           "line": 452,
-          "snippet": "extras: ['Underbarrel Grenade Launcher"
+          "snippet": "fw('Ares Antioch', { rounds: 0, d: 'the Underbarrel Grenade Launcher of SR3 p.329"
         },
         {
           "file": "tools/data/core-archetypes.mjs",
@@ -203057,7 +203057,7 @@
           "snippet": "ar('Secure Ultra-Vest', { d: 'dwarf-modified' })"
         }
       ],
-      "note": "The ten mini-grenades are on the actor since 9c032505. The underbarrel launcher itself is still only the \"Also carried\" line: SR3 p.279 describes the Ares Antioch as the launcher commonly mounted there, and it is not on this actor. To be revisited (the maintainer, 2026-12-29)."
+      "note": "The sheet names no model. Ours is the Ares Antioch, the core book's only grenade launcher and the one SR3 p.279 calls commonly used underbarrel, chosen by the maintainer 2026-12-29; it is a separate weapon on the actor, loaded from the ten mini-grenades."
     },
     {
       "id": "sample-characters.md#188",
@@ -203360,12 +203360,12 @@
       "code": [
         {
           "file": "tools/data/core-archetypes.mjs",
-          "line": 483,
+          "line": 489,
           "snippet": "th('Concussion Grenade', { q: 5 }), ge('Pistol Tools Kit')"
         },
         {
           "file": "tools/data/core-archetypes.mjs",
-          "line": 484,
+          "line": 490,
           "snippet": "th('Offensive HE Grenade', { q: 5 }), th('Smoke (IR) Grenade', { q: 5 })"
         }
       ]

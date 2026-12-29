@@ -449,9 +449,11 @@ export const CORE_ARCHETYPES = [
       ge('Micro Flare', { q: 4, d: 'with Launcher' }), ge('Nav-Dat GPS'),
       ge('Northrup Wasp Rotorcraft', { d: 'rigged, remote controllable, with AK-97 assault rifle (smartlinked, 100 rounds)' }),
       ge('Remote Control Deck', { r: 4 }), ge('Scanner', { r: 5 }), ge('Vehicle Shop', { d: 'dwarf-modified' }),
-      ge('Vehicle Tools Kit', { d: 'dwarf-modified' }), am('Offensive HE Mini-grenade', { rounds: 10 }),
+      ge('Vehicle Tools Kit', { d: 'dwarf-modified' }),
+      // The sheet prints "Underbarrel Grenade Launcher" and no model; the Antioch is the core book's only one, "commonly used as an
+      // underbarrel addition" (SR3 p.279). The maintainer, 2026-12-29.
+      fw('Ares Antioch', { rounds: 0, d: 'the Underbarrel Grenade Launcher of SR3 p.329, with 10 Offensive HE Mini-Grenades [10S]', minis: { n: 'Offensive HE Mini-grenade', q: 10 } }),
     ],
-    extras: ['Underbarrel Grenade Launcher (for the 10 Offensive HE Mini-Grenades [10S])'],
     notes: ['Natural thermographic vision', '+2 Body dice for resisting Diseases and Toxins'],
   },
   {
