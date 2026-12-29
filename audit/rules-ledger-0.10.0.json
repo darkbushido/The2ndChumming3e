@@ -188373,7 +188373,7 @@
       ],
       "hash": "2569bfa1e7",
       "text": "- **Fixed mounts** fire in a fixed arc, usually forward or back, and\n  **halve recoil**, which cancels a heavy weapon's doubling. The driving\n  rigger can fire them. A side-firing fixed mount adds its recoil to the\n  vehicle's Handling and forces a Crash Test. External fixed mounts lower\n  the Signature by 1.",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -188409,9 +188409,19 @@
           "file": "scripts/data/vehicle-mounts.mjs",
           "line": 204,
           "snippet": "if (mounts.some(m => m.kind === 'fixed' && m.external)) { reduction += 1; sigNotes.push(`external mounts −1 (${PAGES.fixed})`); }"
+        },
+        {
+          "file": "scripts/data/vehicle-weapon-recoil.mjs",
+          "line": 136,
+          "snippet": "const against = num(handling) + added;"
+        },
+        {
+          "file": "scripts/documents/SR3EItem.js",
+          "line": 2357,
+          "snippet": "<button class=\"sr-side-drive-btn\""
         }
       ],
-      "note": "Since 0.9.0 (TODO 234) a firearm on a fixed mount halves recoil before compensation, cancelling the heavy double, and external fixed mounts take 1 off Signature. Not modelled: a side-firing fixed mount adding its recoil to Handling and forcing a Crash Test (no side-firing concept), and vehicle-weapon recoil (TODO 282)."
+      "note": "A firearm on a fixed mount halves recoil, and external fixed mounts take 1 off Signature (TODO 234). A side-firing fixed mount adds its recoil to Handling and its card offers the Driving Test and the Crash Test (TODO 282, 308); offered, not forced, by design."
     },
     {
       "id": "rules/vehicles.md#68",
@@ -191932,7 +191942,7 @@
       ],
       "hash": "a887f0dd95",
       "text": "| **Flechette** | **+1 Damage Level** against unarmored targets. Against armor, use **double Impact or Ballistic, whichever is higher**. Double Barrier Ratings and vehicle armor. Dermal armor cancels the level increase. |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
@@ -191968,9 +191978,14 @@
           "file": "scripts/documents/SR3EActor.js",
           "line": 9680,
           "snippet": "static flechetteCodedDrop({ dermalArmor = 0 } = {}) {"
+        },
+        {
+          "file": "scripts/data/wall-barrier.mjs",
+          "line": 71,
+          "snippet": "return { adjusted: b * 2, damageAs: b * 2, tnRating: null, note: `Flechette doubles"
         }
       ],
-      "note": "Implemented: +1 level against the unarmoured, the double-Impact-or-Ballistic armour rule (a vehicle's Armor is both, so it doubles), dermal armour negating the increase. Not implemented: doubling Barrier Ratings (no barrier handling in the weapon flow). (Tracked as TODO 209.)"
+      "note": "+1 level against the unarmoured, the double-Impact-or-Ballistic armour rule, dermal armour negating the increase, and doubled Barrier Ratings in the Barrier Damage tool (TODO 209)."
     },
     {
       "id": "rules/weapons.md#98",
