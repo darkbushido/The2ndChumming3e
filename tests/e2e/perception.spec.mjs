@@ -137,7 +137,7 @@ test.describe('👁 Perception Test (TODO 304)', () => {
       await clickNewestChatButton(page, '.sr-explode-btn');
       await page.waitForTimeout(1000);
     }
-    await expect(page.locator('#chat .chat-message').last()).toContainText(/Nothing|Something is there|detail|notices/i);
+    await expect(page.locator('#chat .chat-message').last()).toContainText(/Nothing|Something is (definitely )?there|detail|notices/i);
     const after = await page.evaluate(n => JSON.stringify(game.actors.getName(n).system.toObject()), ELF);
     expect(after).toBe(before);
   });

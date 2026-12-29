@@ -473,6 +473,10 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     await answerDialog(player2.page, /Cast Manabolt/i, /^next$/i);
     await selectTarget(player2.page, MARK);
     await answerDialog(player2.page, /willing targets\?/i, /^cast$/i);
+    // TN 2: six dice at the Willpower's 5 fail the cast about one run in eleven, and a failed cast has nothing to resist.
+    const spellTN = dlg(janitor.page, /^GM — /).locator('#sr-gm-tn');
+    await spellTN.waitFor({ timeout: 30_000 });
+    await spellTN.fill('2');
     await answerDialog(janitor.page, /^GM — /, /set target number/i, 30_000);
     await answerDialog(player2.page, /Spell Pool/i, /confirm/i);
     await expect.poll(async () => (await ledger(janitor.page, combatId)).complex, { timeout: 25_000 }).toBe(1).catch(async e => {

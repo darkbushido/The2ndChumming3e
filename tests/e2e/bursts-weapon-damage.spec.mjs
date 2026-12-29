@@ -162,7 +162,7 @@ test.describe('bursts and broken guns', () => {
       await fire(gm, page, await open(page, HK), 'SA', { tn: 2, called: what });
       return page.locator(`${CHAT_LOG} .sr-weapon-damage-btn`);
     };
-    let btn = await shot('their gun');
+    const btn = await shot('their gun');
     await expect(btn.last()).toBeDisabled();
     const mine = gm.locator(`${CHAT_LOG} .sr-weapon-damage-btn`).last();
     await expect(mine).toBeEnabled();
@@ -172,7 +172,10 @@ test.describe('bursts and broken guns', () => {
     expect([flat(await w.locator('#wd-actor').innerText()), await w.locator('#wd-power').inputValue(), flat(await w.locator('#wd-weapon').innerText())]).toEqual([expect.stringContaining(DEF), '7', 'Ares Predator']);
     await w.getByRole('button', { name: /cancel/i }).click();
     await expect(mine, 'Cancel hands it back').toBeEnabled({ timeout: 10_000 });
-    btn = await shot('tires');
-    await expect(btn).toHaveCount(0);
+    await shot('tires');
+    // Its own card: a card deleted while it was being drawn can stay in a player's log (seen in a full run, 2026-12-29).
+    const card = page.locator(`${CHAT_LOG} .message`).filter({ hasText: /Called Shot: tires/ }).last();
+    await card.waitFor({ state: 'attached' });
+    await expect(card.locator('.sr-weapon-damage-btn')).toHaveCount(0);
   });
 });

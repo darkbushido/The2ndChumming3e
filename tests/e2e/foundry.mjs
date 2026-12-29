@@ -146,6 +146,8 @@ export async function fireAndForget(page, fnBody) {
  * nowhere near the cause.
  */
 export async function selectTarget(page, actorName) {
+  // A token exists before this client has drawn it, and the attack reads the drawn ones (distance, who was hit).
+  await page.waitForFunction(() => !canvas.scene || (canvas.ready && canvas.scene.tokens.every(t => t.object)), null, { timeout: 15_000 }).catch(() => {});
   const dialog = page.locator('.application.dialog, dialog[open]')
     .filter({ has: page.locator('.window-title', { hasText: /Select Target/i }) }).first();
   await dialog.waitFor({ state: 'visible', timeout: 20_000 });
@@ -453,7 +455,7 @@ export async function createTestActor(gmPage, {
       const [placed] = await game.scenes.active.createEmbeddedDocuments('Token', [proto.toObject()]);
       tokenId = placed?.id ?? null;
       // The document exists before the canvas has drawn it; a slow machine is not a missing token.
-      for (let i = 0; i < 100 && tokenId && !actor.getActiveTokens().length; i++) await new Promise(r => setTimeout(r, 50));
+      for (let i = 0; i < 200 && tokenId && !(canvas.ready && actor.getActiveTokens().length); i++) await new Promise(r => setTimeout(r, 50));
     }
 
     return {
@@ -537,6 +539,9 @@ export async function deleteActors(gmPage, ids) {
 export async function sweepTestActors(gmPage, prefix = '__TEST') {
   const res = await gmPage.evaluate(async p => {
     if (!game.user.isGM) return { error: `${game.user.name} is not a GM — cannot sweep.` };
+    // A sheet an earlier test left open covers the map, and a click meant for it lands on the sheet (full run, 2026-12-29).
+    for (const app of [...foundry.applications.instances.values()])
+      if (app instanceof foundry.applications.api.DocumentSheetV2 && app.rendered && app.hasFrame) await app.close({ animate: false, submitted: true }).catch(() => {});
     // Ours by name, or a spirit a test actor summoned: "Fire Elemental F4 [__TEST Circle Mage]".
     const ours = n => (n ?? '').startsWith(p) || (n ?? '').includes(`[${p}`);
     const dead = game.combats.filter(c => (c.started || c.combatants.size)

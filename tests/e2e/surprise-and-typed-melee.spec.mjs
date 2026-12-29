@@ -72,7 +72,7 @@ test.describe('surprise and cancelled melee', () => {
     await fight(hero, pal, [5, 1]);
     /** Attack; the dodge window's text on Player3's screen, then the resistance card's. */
     const attack = async (start, label) => {
-      await page.evaluate(() => { globalThis.__w ??= game.sr3e.SR3EActor.prototype._rollWave; const w = globalThis.__w; game.sr3e.SR3EActor.prototype._rollWave = function (...a) { const r = Math.random; Math.random = () => 0.75; try { return w.apply(this, a); } finally { Math.random = r; } }; });
+      await page.evaluate(() => { globalThis.__trueWave ??= game.sr3e.SR3EActor.prototype._rollWave; const w = globalThis.__trueWave; game.sr3e.SR3EActor.prototype._rollWave = function (...a) { const r = Math.random; Math.random = () => 0.75; try { return w.apply(this, a); } finally { Math.random = r; } }; });
       await fireAndForget(page, start); await selectTarget(page, PAL); const dodge = box(p3, /Declare Response/); const titles = [];
       await expect.poll(async () => { if (await dodge.count()) return true; const d = page.locator('.application.dialog'); if (await d.count()) { titles.push(flat(await d.last().locator('.window-title').innerText().catch(() => ''))); await press(d.last().locator('footer button').first()).catch(() => {}); }
         await page.evaluate(() => document.querySelector('#chat .sr-dodge-btn:not([disabled]), #chat .sr-spell-resist-btn:not([disabled])')?.click()).catch(() => {}); return false; }, { intervals: [600], timeout: 40_000 }).toBe(true).catch(async e => { console.log('ZSTUCK', label, titles.join(' > '), flat(await page.locator(CHAT_LOG).evaluate(x => x.textContent)).slice(-600)); throw e; });
