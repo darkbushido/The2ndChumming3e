@@ -152,6 +152,27 @@ const ownSettings = page => page.evaluate(async () => {
   if (game.settings.get('The2ndChumming3e', 'gmApprovesTN') !== 'always') await game.settings.set('The2ndChumming3e', 'gmApprovesTN', 'always');
 });
 
+/** The clients this worker has joined. They outlive a test, so what one test leaves in a page meets the next. */
+const joined = new Set();
+
+/**
+ * What a test may count on in a client it did not join itself: no listener left on the notifications, and a map on screen.
+ *
+ * ⚠ Both were hidden for as long as something failed, because Playwright starts fresh browsers after a failure. The first
+ * run with nothing failing before them lost two tests (2026-12-29): one spec's `delete ui.notifications.warn` had taken an
+ * earlier spec's listener with it but left the "already listening" flag, and a page reload had dropped the hook that brings
+ * the map back when the scene on screen is deleted.
+ */
+const freshPage = async page => {
+  if (page.isClosed()) return;
+  await page.waitForFunction(() => globalThis.game?.ready && !canvas.loading, null, { timeout: 30_000 }).catch(() => {});
+  await page.evaluate(async () => {
+    for (const k of ['info', 'warn', 'error']) delete ui.notifications[k];   // back to the class's own
+    for (const flag of ['__w', '__wo', '__warned', '__spied', '__sr3eNotes', '__sr3eWarnOrig']) delete window[flag];
+    if (!canvas.scene) await game.scenes.active?.view();
+  });
+};
+
 /** Build a worker-scoped fixture that joins as `userName`; `arrange` runs once, after the join. */
 function clientFixture(userName, arrange = null) {
   return [async ({ browser }, use) => {
@@ -160,8 +181,10 @@ function clientFixture(userName, arrange = null) {
     await assertActiveGMIsFresh(client.page);
     try {
       if (arrange) await arrange(client.page);
+      joined.add(client.page);
       await use(client);
     } finally {
+      joined.delete(client.page);
       // Always release the Foundry session, however the test ended.
       await client.context.close().catch(() => {});
     }
@@ -169,6 +192,11 @@ function clientFixture(userName, arrange = null) {
 }
 
 export const test = base.extend({
+  freshPages: [async ({}, use) => {   // Playwright reads the fixture names from the pattern
+    await Promise.all([...joined].map(freshPage));
+    await use();
+  }, { auto: true }],
+
   player2: clientFixture('Player2'),
   player3: clientFixture('Player3'),
 
