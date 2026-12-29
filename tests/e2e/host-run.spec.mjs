@@ -119,8 +119,13 @@ test.describe('the Defragged host', () => {
 
     // The Sheaf: what a phase past costs the IC's Initiative, editable; then the IC joins with it.
     await gm.evaluate(async i => { const h = game.actors.get(i.host), s = foundry.utils.deepClone(h.system.triggerSteps); s[0].ic = [{ actorId: i.Looper, name: '__TEST Looper' }]; await h.update({ 'system.triggerSteps': s, 'system.overwatchCurrent': 0 }); }, id); await clearChatAll(gm);
-    await gm.evaluate(i => game.sr3e.SR3EActor._incrementOverwatch(i.host, i.hot), id); const off = last(gm, '.sheaf-ic-offset'); await off.waitFor({ state: 'attached' }); expect(await off.inputValue()).toMatch(/^-?\d+$/); console.log('OFFSET', await off.inputValue()); await off.evaluate(e => { e.value = '-5'; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
+    await gm.evaluate(i => game.sr3e.SR3EActor._incrementOverwatch(i.host, i.hot), id); const off = last(gm, '.sheaf-ic-offset'); await off.waitFor({ state: 'attached' });
+    // One decision across its three buttons: one row in ⏳, and none once it is made.
+    const steps = () => gm.evaluate(() => { const l = [...document.querySelectorAll('.sr3e-open-steps')].map(p => [...p.querySelectorAll('li')].filter(x => /Security Sheaf/.test(x.textContent)).length); return Math.max(0, ...l); });
+    await gm.evaluate(() => ui.combat.render({ force: true })); await expect.poll(steps, { timeout: 15_000 }).toBe(1);
+    expect(await off.inputValue()).toMatch(/^-?\d+$/); console.log('OFFSET', await off.inputValue()); await off.evaluate(e => { e.value = '-5'; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
     await press(last(gm, '.sheaf-activate-btn[data-choice="public"]')); await expect.poll(() => gm.evaluate(i => Number.isFinite(game.combat.combatants.find(c => c.actorId === i.Looper)?.initiative), id), { timeout: 20_000 }).toBe(true); const said = Number((await chat(gm)).match(/Looper 6 base.*?Score: (\d+)/)[1]); expect(await gm.evaluate(i => game.combat.combatants.find(c => c.actorId === i.Looper).initiative, id), 'the typed offset, off the roll').toBe(Math.max(1, said - 5));
+    await expect.poll(steps, { timeout: 15_000 }).toBe(0);
 
     await clearChatAll(gm); const n = await gm.evaluate(() => game.combat.combatants.size); await press(gm.locator('[data-action="endHostRun"]').first()); await expect(gm.locator('[data-action="startHostRun"]').first()).toBeVisible(); await gm.evaluate(() => game.combat.nextTurn()); await gm.waitForTimeout(1500); expect(await gm.locator(`${CHAT_LOG} .sr-hostrun-card`).count()).toBe(0); expect(await gm.evaluate(() => game.combat.combatants.size)).toBe(n); expect(await on()).toEqual([id.host, true]);
   });

@@ -110,6 +110,23 @@ test.describe('metamagic at the table', () => {
     await clearChatAll(gm); w = await init(page, id, 'divine', /Divining/); await go(w); t = await card(gm, /divines \(TN/); console.log('DIVINE', t); expect(t).toMatch(/4 dice:/); await page.waitForTimeout(600); expect(await chat(page), 'the GM\'s alone').not.toMatch(/divines \(TN/);
   });
 
+  test('Sacrificing: Physical Drain above Magic, and what learning it warns of (MitS pp.133-134)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page, id = await magician(gm);
+    let w = await init(page, id, 'sacrifice', /Sacrificing/); await w.locator('#sr-sc-spell').selectOption({ label: 'Manabolt' }); await w.locator('#sr-sc-force').fill('9'); await w.locator('#sr-sc-boxes').fill('2'); await go(w);
+    expect(await card(page, /sacrifices for Manabolt/)).toMatch(/Resist Drain as Force 7/); await button(page, '.sr-sacrifice-btn');
+    const d = await card(page, /Resist Drain\s+Drain:/); console.log('ZPHYS', d); expect(d, 'Force 7 is above Magic 6').toMatch(/Drain: S Phys/i);
+
+    await page.evaluate(i => game.actors.get(i).update({ 'system.metamagic': game.actors.get(i).system.metamagic.filter(m => !/sacrific/i.test(JSON.stringify(m))) }), id);
+    const NEVER = /a self-initiate can never learn Sacrificing/, GROUP = /cannot be learned without a group that knows it/;
+    for (const [teacher, group, yes, no] of [['spirit', false, NEVER, GROUP], ['quest', false, NEVER, GROUP], ['teacher', false, GROUP, NEVER], ['teacher', true, null, /Sacrificing/]]) {
+      w = await init(page, id, 'tests', /./); await w.locator('#it-test').selectOption('learn'); await w.locator('#it-tech').selectOption('sacrificing');
+      const opts = await w.locator('#it-teacher option').evaluateAll(o => o.map(x => x.value)); await w.locator('#it-teacher').selectOption(opts.includes(teacher) ? teacher : opts.find(o => !['spirit', 'quest'].includes(o)));
+      await w.locator('#it-group').evaluate((e, v) => { e.checked = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, group);
+      await spy(page); await clearChatAll(gm); await go(w, 'ok'); await page.locator(`${CHAT_LOG} .message`).first().waitFor({ state: 'attached' }); const said = await spy(page); console.log('ZLEARN', teacher, group, said);
+      if (yes) expect(said).toMatch(yes); expect(said).not.toMatch(no);
+    }
+  });
+
   test('shielding: declared for a friend, a spell at them is harder (MitS p.79)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page; const id = await make(gm, { name: MAGE, system: { magicType: 'Full Magician', initiateGrade: 2, metamagic: tech('shielding') }, items: [sk('Sorcery', 6)] });
     const foe = await make(gm, { name: FOE, type: 'npc', ownerUserName: null, x: 1700, items: [sk('Sorcery', 6), { name: 'Manabolt', type: 'spell', system: { category: 'Combat', type: 'Mana', target: 'W', drain: '(DL+1)', range: 'LOS', duration: 'Instant', force: 4 } }] });

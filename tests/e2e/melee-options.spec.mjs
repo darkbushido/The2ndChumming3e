@@ -361,6 +361,11 @@ test.describe('melee declarations', () => {
     await w.locator('#gmm-vis-cond').selectOption('Full Darkness');
     await expect.poll(async () => (await tns())[1], 'the passer fights in the dark').toBeGreaterThan(light);
     expect((await tns())[0]).toBe(4);
+    // Friends on either side move the passer's number, never the interceptor's.
+    const dark = (await tns())[1]; const [was] = await tns(); expect(was).toBe(4);
+    await w.locator('#gmm-friends').fill('3'); await expect.poll(async () => (await tns())[1], 'three friends more against the passer').toBe(dark + 3); expect((await tns())[0], 'not the interceptor\'s').toBe(4);
+    await w.locator('#gmm-friends').fill('-3'); await expect.poll(async () => (await tns())[1]).toBeLessThan(dark + 3); expect((await tns())[0]).toBe(4);
+    await w.locator('#gmm-friends').fill('0');
     for (const [mode, tn] of [['walk', 5], ['run', 8]]) { await w.locator('#gmm-move-atk').selectOption(mode); await expect.poll(async () => (await tns())[0], mode).toBe(tn); }
     await w.locator('#gmm-move-atk').selectOption('');
     await w.getByRole('button', { name: /set target number/i }).click();

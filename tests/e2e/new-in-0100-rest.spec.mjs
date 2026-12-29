@@ -121,6 +121,30 @@ test.describe('the rest of 0.10.0', () => {
     expect(r.decks).toEqual([[0, 1], [0, 9]]); expect(r.hands).toBe(8000); expect(r.night).toEqual(['6(V)', '+1(L)']); expect(r.again).toBe(0);
   });
 
+  test('old contacts on the map: an unlinked token, one with its own copy of the skill, and the Triad Member\'s stray Mystic Armor (LBB pp.52, 54)', async ({ janitor }) => {
+    const gm = janitor.page;
+    const r = await gm.evaluate(async () => {
+      const pack = game.packs.get('The2ndChumming3e.sr3e-mr-johnsons-contacts');
+      const load = async n => { const o = (await pack.getDocument([...pack.index].find(e => e.name === n)._id)).toObject(); const id = o._id; delete o._id; o._stats = { compendiumSource: `Compendium.${pack.collection}.Actor.${id}` }; return Actor.create(o); };
+      const sv = await load('Street Vendor'), tm = await load('Triad Member'), pist = a => a.items.find(i => i.type === 'skill' && /^Pistol/.test(i.name)), mystic = a => a.items.filter(i => i.type === 'skill' && i.name === 'Mystic Armor').length;
+      const clean = mystic(tm);
+      await pist(sv).update({ name: 'Pistol' }); await tm.createEmbeddedDocuments('Item', [{ name: 'Mystic Armor', type: 'skill', system: { rating: 3 } }]); const planted = mystic(tm);
+      const place = async (a, x) => canvas.scene.createEmbeddedDocuments('Token', [{ ...(await a.getTokenDocument({ x, y: 1500, actorLink: false })).toObject() }]).then(t => t[0]);
+      const plain = await place(sv, 1300), own = await place(sv, 1500), raised = await place(sv, 1700), triad = await place(tm, 1900);
+      // Its own copy, written on the token: the same old name; and one whose rating the GM raised there.
+      await pist(own.actor).update({ img: 'icons/svg/sun.svg' }); await pist(raised.actor).update({ 'system.rating': 5 });
+      const held = [own, raised].map(t => t.delta._source.items.length);
+      const read = () => [plain, own, raised].map(t => [pist(t.actor).name, pist(t.actor).system.rating]);
+      const before = read(); await game.sr3e.SR3EMigrations.force(); const after = read(), again = await game.sr3e.SR3EMigrations.force();
+      const out = { ids: [sv.id, tm.id], clean, planted, held, before, after, again, sidebar: [pist(sv).name, pist(sv).system.rating], mystic: [mystic(tm), mystic(triad.actor)] };
+      await canvas.scene.deleteEmbeddedDocuments('Token', [plain, own, raised, triad].map(t => t.id)); return out;
+    });
+    created.push(...r.ids); console.log('ZTOK', JSON.stringify(r));
+    expect([r.clean, r.planted]).toEqual([0, 1]); expect(r.held).toEqual([1, 1]); expect(r.before.map(x => x[0])).toEqual(['Pistol', 'Pistol', 'Pistol']);
+    expect(r.sidebar).toEqual(['Pistols', 2]); expect(r.after[0]).toEqual(['Pistols', 2]); expect(r.after[1]).toEqual(['Pistols', 2]); expect(r.after[2][1], 'raised by the GM on the token').toBe(5);
+    expect(r.mystic).toEqual([0, 0]); expect(r.again, 'a second run writes nothing').toBe(0);
+  });
+
   test('a contact fires with the printed skill: no defaulting window (LBB p.52)', async ({ janitor }) => {
     const gm = janitor.page; await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM);
     await make(gm, { name: HERO, x: 1500, y: 1500 });

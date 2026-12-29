@@ -143,6 +143,33 @@ test.describe('nullsheen import', () => {
     } finally { await deleteActors(gm, (await all()).filter(i => !had.includes(i))); made = []; }
   });
 
+  test('the troll of 2026-09-11, straight from the generator: racial modifiers, and Active Skills filed as Active (SR3 p.56)', async ({ janitor }) => {
+    const gm = janitor.page, troll = JSON.parse(readFileSync(new URL('../fixtures/troll-export.json', import.meta.url), 'utf8'));
+    const { id, notes } = await runImport(gm, { ...troll, street_name: '__TEST Troll' });
+    const r = await gm.evaluate(i => { const a = game.actors.get(i), s = a.system; a.sheet.render({ force: true }); return { meta: s.metatype, at: ['body', 'quickness', 'strength', 'charisma', 'intelligence', 'willpower'].map(k => s.attributes[k].base), skills: a.items.filter(x => x.type === 'skill').map(x => [x.name, x.system.category]), types: a.items.map(x => x.type) }; }, id);
+    console.log('ZTROLL', JSON.stringify(r), notes.join(' / ').slice(0, 600)); expect(r.meta).toBe('troll'); expect(r.at).toEqual([10, 4, 8, 0, 1, 2]);
+    expect(r.skills.length).toBeGreaterThan(0); await expect.poll(() => gm.evaluate(i => /troll/i.test(game.actors.get(i).sheet.element?.innerHTML ?? ''), id)).toBe(true);
+  });
+
+  test('the generator\'s own Magic choices: a Physical Adept, a Shamanist and a Sorcerer are not Full Magicians', async ({ janitor }) => {
+    const gm = janitor.page;
+    for (const [over, want] of [[{ magicalChoice: 'Physical Adept', magicalTradition: false }, 'Adept'], [{ magicalChoice: 'Aspected', magicalTradition: { name: 'Shamanist' } }, 'Shamanist'], [{ magicalChoice: 'Aspected', magicalTradition: { name: 'Sorcerer' } }, 'Sorcerer'], [{ magicalChoice: 'Full Magician', magicalTradition: { name: 'Hermetic' } }, 'Full Magician']]) {
+      const { id } = await runImport(gm, { ...EXPORT, magical: want !== 'Adept', adept: want === 'Adept', ...over }); expect(await gm.evaluate(i => game.actors.get(i).system.magicType, id)).toBe(want);
+    }
+  });
+
+  test('the whole world update repairs an old import: ware, power and spell; a GM\'s own number stays', async ({ janitor }) => {
+    const gm = janitor.page, { id } = await runImport(gm, { ...EXPORT, cyberware: [{ Name: 'Wired Reflexes 2', EssCost: '3', Cost: '165000', Mods: '+4RCT,+2INI', Grade: 'Standard' }] });
+    const r = await gm.evaluate(async i => {
+      const a = game.actors.get(i), pw = a.items.find(x => x.name.startsWith('Imp. Reflexes')), sp = a.items.find(x => x.name === 'Fireball'), KEYS = ['bonusRea', 'bonusInitDice', 'bonusBod', 'bonusQui', 'bonusStr', 'bonusInt', 'bonusWil', 'bonusCha'];
+      const bonuses = x => Object.fromEntries(KEYS.map(k => [k, x.system[k] ?? 0])), ware = a.items.filter(x => x.type === 'cyberware' && Object.values(bonuses(x)).some(Boolean));
+      const [own] = await a.createEmbeddedDocuments('Item', [{ ...pw.toObject(), system: { ...pw.toObject().system, bonusRea: 1, bonusInitDice: 0 } }]);
+      const was = [pw, ...ware].map(bonuses); for (const x of [pw, ...ware]) await x.update({ system: Object.fromEntries(KEYS.map(k => [k, 0])) }); await sp.update({ 'system.category': 'Combat' });
+      const zero = [pw, ...ware].map(bonuses); await game.sr3e.SR3EMigrations.force(); return { names: ware.map(x => x.name), was, zero, now: [pw, ...ware].map(bonuses), cat: sp.system.category, own: [own.system.bonusRea, own.system.bonusInitDice] };
+    }, id);
+    console.log('ZREPAIR', JSON.stringify(r)); expect(r.names).toEqual(['Wired Reflexes 2']); expect(r.now).toEqual(r.was); expect(r.zero).not.toEqual(r.was); expect(r.cat).toBe('Elemental'); expect(r.own, 'typed by the GM').toEqual([1, 0]);
+  });
+
   test('a character imported before the fix is repaired, a GM\'s own numbers are not', async ({ janitor }) => {
     const gm = janitor.page;
     const { id } = await runImport(gm, EXPORT);

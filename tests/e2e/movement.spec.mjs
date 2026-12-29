@@ -321,6 +321,25 @@ test.describe('movement (TODO 390 / 429)', () => {
     await titled(p2, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(p2, PROMPT, 'skip');
   });
 
+  test('"Switch to running?" declined, then reloaded: not offered again this Combat Turn, offered afresh the next (TODO 429)', async ({ janitor, player2 }) => {
+    const page = janitor.page, p2 = player2.page, SWITCH = /switch to running/i;
+    await page.evaluate(n => game.scenes.getName(n).update({ 'ownership.default': 2 }), SCENE);
+    const was = await p2.evaluate(() => canvas.scene?.id ?? null);
+    const view = async () => { await p2.evaluate(n => game.scenes.getName(n).view(), SCENE); await p2.waitForFunction(n => canvas.ready && canvas.scene?.name === n, SCENE); };
+    await view(); await start(page);
+    await titled(p2, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(p2, PROMPT, 'walk'); await expect.poll(() => mode(page)).toBe('walk');
+    await step(p2, 8); await titled(p2, SWITCH).waitFor({ state: 'visible', timeout: 15_000 }); await press(p2, SWITCH, 'no'); await p2.waitForTimeout(800);
+    await p2.reload({ waitUntil: 'domcontentloaded' }); await p2.waitForFunction(() => globalThis.game?.ready === true && canvas?.ready, null, { timeout: 90_000 }); await skipMovementPrompt(p2, false);
+    await view(); await step(p2, 2); await p2.waitForTimeout(2000);
+    expect(await titled(p2, SWITCH).count(), 'declined, and the reload does not forget it').toBe(0); expect(await mode(page)).toBe('walk');
+
+    await page.evaluate(id => game.combats.get(id).nextRound(), combatId);
+    if (await acting(page) !== RUNNER) { await page.waitForTimeout(700); if (await titled(page, PROMPT).count()) await press(page, PROMPT, 'skip'); await next(page); }
+    await titled(p2, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(p2, PROMPT, 'walk'); await expect.poll(() => mode(page)).toBe('walk');
+    await step(p2, 8); await titled(p2, SWITCH).waitFor({ state: 'visible', timeout: 15_000 }); await press(p2, SWITCH, 'no');
+    if (was) await p2.evaluate(i => game.scenes.get(i)?.view(), was);
+  });
+
   test('plain before the fight and with the setting off; a scene in feet reads in metres (TODO 429)', async ({ janitor, player2 }) => {
     const page = janitor.page;
     let g = await grab(page, RUNNER);

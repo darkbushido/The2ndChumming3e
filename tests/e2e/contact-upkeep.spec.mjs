@@ -102,6 +102,44 @@ test.describe('keeping contacts', () => {
     expect(await seen()).toEqual([true, true, true]);
   });
 
+  test('the Configure Source Books window\'s own tick: off hides the book\'s packs in the sidebar and the upkeep; on brings both back', async ({ janitor }) => {
+    const gm = janitor.page, was = await gm.evaluate(() => foundry.utils.deepClone(game.settings.get('The2ndChumming3e', 'allowedBooks')));
+    const tick = async (code, on) => {
+      await gm.evaluate(() => new (game.settings.menus.get('The2ndChumming3e.allowedBooksMenu').type)().render({ force: true }));
+      const w = gm.locator('#sr3e-source-books'), box = w.locator(`input[data-book="${code}"]`); await box.waitFor();
+      const row = flat(await box.evaluate(e => (e.closest('label') ?? e.parentElement).innerText)), had = await box.isChecked();
+      await box.evaluate((e, v) => { if (e.checked !== v) e.click(); }, on); await w.locator('[data-action="save"]').evaluate(e => e.click()); await w.waitFor({ state: 'detached' }).catch(() => gm.evaluate(() => foundry.applications.instances.get('sr3e-source-books')?.close()));
+      return { row, had };
+    };
+    // What the sidebar shows of a book's packs, and what one contact and the Contacts tab show.
+    const seen = book => gm.evaluate(async ({ n, book }) => { await ui.compendium.render({ force: true }); await new Promise(r => setTimeout(r, 600));
+      const mine = game.packs.filter(p => p.metadata.flags?.The2ndChumming3e?.book === book && game.sr3e.SR3ESourceBooks.rulesetAllows(p)).map(p => p.collection);
+      const shown = mine.filter(c => { const li = ui.compendium.element.querySelector(`[data-pack="${c}"]`); return li && !li.hidden && li.style.display !== 'none'; });
+      const a = game.actors.getName(n), s = a.sheet, i = a.items.getName('Bo Two'); s._activeTab = 'contacts'; await s.render({ force: true }); await i.sheet.render({ force: true }); await new Promise(r => setTimeout(r, 400));
+      const out = { packs: mine.length, shown: shown.length, upkeep: !!i.sheet.element.querySelector('.sr-contact-companion')?.textContent.trim(), enemies: !!s.element.querySelector('.sr-enemies') }; await i.sheet.close(); return out; }, { n: ONE, book });
+    try {
+      const cc = await seen('cc'); expect(cc.packs).toBeGreaterThan(0); expect(cc.shown).toBe(cc.packs);
+      const t = await tick('cc', false); console.log('ZBOOK', JSON.stringify([cc, t])); expect(t.row).toMatch(/Cannon Companion/i);
+      expect((await seen('cc')).shown, 'hidden in the sidebar').toBe(0); await tick('cc', true); expect((await seen('cc')).shown).toBe(cc.packs);
+      const c = await tick('comp', false); expect(c.row).toMatch(/Shadowrun Companion/i); expect(c.had, 'ticked to begin with').toBe(true);
+      const off = await seen('comp'); console.log('ZCOMP', JSON.stringify(off)); expect(off).toMatchObject({ shown: 0, upkeep: false, enemies: false });
+      await tick('comp', true); expect(await seen('comp')).toMatchObject({ upkeep: true, enemies: true });
+    } finally { await gm.evaluate(w => game.settings.set('The2ndChumming3e', 'allowedBooks', w), was); }
+  });
+
+  test('the world clock past New Year with the year half-paid: the sheet and the Contacts tab both say it, nothing drops by itself (SRComp p.60)', async ({ janitor }) => {
+    const gm = janitor.page, t0 = await gm.evaluate(() => game.time.worldTime);
+    const tab = () => gm.evaluate(async n => { const s = game.actors.getName(n).sheet; s._activeTab = 'contacts'; await s.render({ force: true }); return s.element.innerText.replace(/\s+/g, ' ').match(/Upkeep \d{4}: .{0,160}/)?.[0] ?? ''; }, ONE);
+    await gm.evaluate(async ({ n, t }) => { const i = game.actors.getName(n).items.getName('Bo Two'); await i.update({ 'system.upkeepYear': (await import('/systems/The2ndChumming3e/scripts/data/companion-contacts.mjs')).ContactUpkeep.status(i.system, t).year, 'system.upkeepPaid': 1500 }); }, { n: ONE, t: t0 });
+    expect(await block(gm, 'Bo Two')).not.toMatch(/⚠/); expect(await tab()).not.toMatch(/Bo Two lapsed/);
+    try {
+      await gm.evaluate(() => game.time.advance(86400 * 400)); await expect.poll(() => gm.evaluate(() => game.time.worldTime)).toBe(t0 + 86400 * 400);
+      const b = await block(gm, 'Bo Two'), c = await tab(); console.log('ZCLOCK', b.slice(0, 260), '//', c);
+      expect(b).toMatch(/⚠.*may/i); expect(c).toMatch(/⚠ Bo Two lapsed/); expect((await state(gm)).bo, 'nothing by itself').toBe(2);
+    } finally { await closeDialogs(gm); await gm.evaluate(t => game.time.advance(t - game.time.worldTime), t0); }
+    expect(await gm.evaluate(() => game.time.worldTime)).toBe(t0);
+  });
+
   test('Legwork: specialisations, a fixer\'s two, the ear to the ground, Shadowland, abroad and spilled beans (SR3 pp.253-256; SRComp pp.62-68)', async ({ janitor }) => {
     const gm = janitor.page;
     await gm.evaluate(n => game.actors.getName(n).items.getName('Etiquette').update({ 'system.specialisations': [{ name: 'Matrix', level: 1 }, { name: 'Street', level: 2 }, { name: 'Corporate', level: 1 }] }), ONE);
