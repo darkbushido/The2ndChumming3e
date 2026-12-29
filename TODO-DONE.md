@@ -455,6 +455,74 @@ Covered by `tests/essence.test.mjs` (20 assertions on the pure derivation, inclu
 bioware is excluded and that floating-point costs round cleanly) and `tests/e2e/essence.spec.mjs`
 (the ratchet, the remove-then-reinstall case, and the manual control).
 
+## 7. ✅ Expand test coverage for combat, initiative and pools (5517ec23)
+
+**Group:** 🔧 Tooling & infrastructure · **Systems:** e2e, ranged
+
+**Audit 2026-12-02:** The ranged e2e now exists (`tests/e2e/ranged.spec.mjs`, 8409e75f) but never exercises recoil: fire mode → recoil → dodge → soak is still uncovered end to end.
+**Closed 2026-12-28:** `tests/e2e/burst-soak.spec.mjs` plays a burst with its recoil, the dodge and the soak across two clients; `bursts-weapon-damage`, `two-guns` and
+`gunfight-rules` cover recoil and Full Defense.
+
+Existing: `tests/{combat-rules,damage-codes,initiative,skill-bonus,source-books,targeting}.test.mjs`,
+run via `tests/run.mjs` with the `tests/helpers/foundry.mjs` stub. Read before adding.
+
+Gaps — every one was a real defect the audit found by hand and no test caught:
+
+- **Pool refresh at the round boundary.** Combat/Spell/Astral/Hacking were refreshed only in
+  `endCombat`, staying spent across rounds. Fixed `30bab18`.
+- **Recoil reset at all three phase boundaries** (pass, new round, end of combat). Fixed `802c99b`.
+- **Full Defense ending at a turn boundary** rather than at end of combat. Fixed `30bab18`.
+- **Combat Pool derivation** — ⌊(QUI+INT+WIL)/2⌋, wound mod folded in, available = derived −
+  spent floored at 0, spending accumulates rather than overwrites.
+- **Spell Pool** ⌊(INT+WIL+MAG)/3⌋ and null-for-non-Awakened.
+
+Common thread: state that used to reset because every round called `endCombat()`, orphaned
+when rounds became continuous. `audit/combat-audit.md:338-356` lists the full eight-item
+reset block; `tempMagicLoss` is the one whose correct lifetime was never established.
+
+### ✅ The e2e layer now exists — 16 unit suites (~380 assertions) + 12 Playwright tests
+
+`npm run test:e2e` drives two real clients plus a GM. It covers what unit tests structurally
+**cannot**: behaviour that only exists when two people look at the same card. Every one of the
+defects in [#24](#24)'s table was invisible to a fully green `npm test`.
+
+Three harness facts worth knowing before writing another spec — each cost a wrong diagnosis:
+
+- **Foundry serves from its data directory, not the repo.** `scripts/` `styles/` `lang/` are
+  NTFS junctions back to the checkout; the preflight byte-compares what is served and refuses
+  to run on drift. A whole run once passed against the *previous session's* code.
+- **A stale GM CLIENT breaks GM-routed fixes invisibly.** Every authoritative write runs on
+  `game.users.activeGM` — usually a human tab open for hours, already holding the old module.
+  The caller just sees a number that stays 0. `game.sr3e.loadedAt` + the `sr3e.debug.loadedAt`
+  query let the preflight name whose tab to reload. The janitor is an *assistant* GM and so is
+  **not** `activeGM`: with the Gamemaster logged in, writes land in their browser.
+- **Specs must ARRANGE determinism, not tolerate randomness.** The spellcasting spec depended
+  on a cast succeeding — 6 Sorcery dice at TN 5 fail outright ~9% of the time, and a failed
+  cast posts no resist button, so it died on a missing selector about one run in twelve. It had
+  been reported green repeatedly before the full suite happened to lose the coin toss.
+
+**Closed 2026-09-21 for the unit half — `tests/pools.test.mjs`.** Of the gaps listed above, the
+pool derivations and the reset boundaries were covered; what was NOT covered, anywhere, was
+**`endCombat` itself**. `tests/initiative.test.mjs` pins `_endOfTurnReset` and `startCombat`, and
+nothing pinned the two clears that belong to the end of a FIGHT rather than a turn: Spell Defense,
+and **`tempMagicLoss` — the flag this entry calls "the one whose correct lifetime was never
+established"**. It is established now, and verified by deleting the clear and watching the suite
+fail. The new suite also pins ⌊(QUI+INT+WIL)/2⌋ and ⌊(INT+WIL+MAG)/3⌋ directly (they were asserted
+only incidentally, inside an adept-power test), the floor at 0 on a spent pool, and Spell Pool
+being **null** rather than 0 for a mundane.
+
+⚠ It also asserts the two end-of-fight clears are **NOT** in the per-turn reset. Moving
+`clearSpellDefense` there would look like tidying and would erase a mage's declaration the moment
+the round ticked over — Spell Defense is committed for a whole Combat Turn.
+
+### Still open: the ranged flow end-to-end
+
+⚠ No e2e coverage for **fire mode → recoil → dodge → soak**, the most-played path in the system and
+the one with the most moving parts. It is e2e rather than unit work because the dodge declaration
+and the soak card live on a different client from the attack. Left open deliberately: writing that
+spec needs a running Foundry to verify against, and a spec that has never been run green is worse
+than no spec.
+
 ## 8. ✅ Ship cyberware/bioware with their bonuses pre-filled — **DONE 2026-08-21**
 
 **Plumbing is complete; only structured data is missing.**
@@ -1525,7 +1593,7 @@ A makes dodging look better than it is at parity, B makes it look worse than it 
    on it so the player can see they were credited.
 3. Correct CLAUDE.md's ranged-combat flow, steps 11–12.
 4. Add tests — this is pure arithmetic with no Foundry dependency, so it belongs in `tests/`
-   alongside the damage-code parsers ([#7](TODO.md#7-expand-test-coverage-for-combat-initiative-and-pools)).
+   alongside the damage-code parsers ([#7](#7-expand-test-coverage-for-combat-initiative-and-pools)).
 
 ## 27. ✅ Audit every chat-card button for who may click it — **one left, by design**
 
@@ -9856,6 +9924,36 @@ refreshed it, still built "[N]" names with 0¥ implants). Not ours: Foundry 14.3
 null on any item created from a compendium (a plain firearm too), so step 7's link check only proves the migration's
 repoint of an existing dead link.
 
+## 262. ✅ Meet the contact — a name and a face for a Little Black Book archetype — **requested 2026-10-24** (db2cfcf3)
+
+**Group:** ✨ Features & UI · **Systems:** art
+
+**Audit 2026-12-02:** Built (db2cfcf3; fixes from play 546c109c). Every live check is done (LIVE-CHECKS.md, *Meet the contact*).
+
+The maintainer wants the 62 Mr. Johnson's Little Black Book archetypes ([#83](TODO.md#83)) turned into people: a
+real-world name with a chance of a street name, and a portrait from his private portrait module. Decisions, 2026-10-24:
+**the GM creates, players see the result on their contact**; **names: real-world plus a chance of a street name**;
+archetypes with no matching portrait job **fall back to the nearest one for now** and switch when the portraits exist;
+**the book's metatype is an example, not a rule** — the GM can change it in the dialog (stats stay the book's; warn).
+
+⚠ **The system must work with no portrait module and never names one.** Any active module whose manifest carries
+`flags.The2ndChumming3e.portraits = { index, schema: 1 }` is a source (`scripts/data/portraits.mjs`; contract in
+`.claude/rules/portraits.md`). No module → names still work, the face grid is hidden.
+
+⚠ **Offer, never apply.** Nothing assigns a portrait on its own; a picture someone chose is never replaced.
+
+**Built (branch `feature/meet-the-contact`):**
+- `scripts/data/portraits.mjs` — discovery, index validation, best-match-first candidates (exact → variant → any
+  metatype → same group → same metatype), gender text, stock-picture test. Pure.
+- `scripts/data/names.mjs` — heritage-matched real-world names (first and last from the same sub-pool), elven given
+  names for some elves, street names by job group. Pure, seedable.
+- `tests/portraits.test.mjs`.
+- `scripts/SR3EMeetContact.js` — the dialog (DialogV2.wait, wired per dialog) and the only writes: the NPC through
+  `sr3e.actor.create`, whose new `set` is a whitelist (img, token art, metatype, gender, ethnicity); then the contact's
+  `npcUuid`, name and — only when stock — picture. 🎲 on the Contacts tab (GM only), the face on the row for everyone.
+- `contact.npcUuid` — new field: **full Foundry restart**.
+- Live check: LIVE-CHECKS.md, *Meet the contact*.
+
 ## 263. ✅ Mods that attach to armour and change its numbers — **requested 2026-09-28** · built in TODO 276 `acd88d20`
 
 **Request (maintainer):** *"we need some way of attaching mods to an armor that changes the armors
@@ -10112,7 +10210,7 @@ anywhere. To settle with the maintainer:
   Connection (how much the contact can find out) is a different question the book answers with the contact's
   archetype and the GM's judgement *(p.255, Appropriate Contact Restrictions)*.
 - **Not every contact is an actor.** Most are bare items with no stats; only those linked to a Little Black Book
-  archetype (`archetypeUuid`, [#83](TODO.md#83)) or met as an NPC (`npcUuid`, [#262](TODO.md#262)) have Charisma,
+  archetype (`archetypeUuid`, [#83](TODO.md#83)) or met as an NPC (`npcUuid`, [#262](#262)) have Charisma,
   Intelligence and Etiquette. The legwork fee *(C × I × 50 ÷ successes, p.254)* and the contact's own
   ear-to-the-ground Etiquette Test need them — so the GM types them for a bare contact. Whether contacts should
   always carry (or point at) stats may need to change.
@@ -11074,11 +11172,30 @@ Found while TODO 300's weapon art was checked against the Cannon Companion. In `
 value), `tests/weapon-category-fixes.test.mjs`, mutants `street-sweeper-filed-as-taser` /
 `ballista-filed-as-blowgun`, TESTING §71.
 
+## 302. ✅ 🖨 Print a character sheet — **requested 2026-11-17** (58513992)
+
+**Group:** ✨ Features & UI · **Systems:** tooling
+
+**Audit 2026-12-02:** Built (58513992), reworked by [#355](TODO.md#355). Every live check is done (LIVE-CHECKS.md §88).
+
+The maintainer: *"we may want the ability to export character sheets."* Settled in a grilling session
+(2026-11-17): a **printable sheet**, not a data format — Foundry's core *Export Data* / *Import Data* on
+the actor's sidebar menu already round-trips the whole actor as JSON.
+- A **🖨 Print sheet** control in the actor sheet's window header, for **owners** (players their PCs,
+  the GM everyone). Opens the sheet in a new window with the browser's print dialog (paper or Save as
+  PDF); a blocked popup downloads the `.html` instead.
+- Our own compact two-column layout (not the book's sheet art), flowing onto further pages.
+- Contents: attributes (augmented value with base), derived stats and pools, condition tracks, Karma
+  **totals only**, nuyen and reputation, magic, skills by type with specialisations, weapons, armour,
+  cyber/bioware, gear, spells, adept powers, contacts, and a stat block per **linked vehicle/drone** the
+  user can see. No Karma ledger, biography or notes.
+- Pure module `scripts/data/print-sheet.mjs`; `tests/print-sheet.test.mjs`; LIVE-CHECKS.md §71.
+
 ## 303. ✅ Export a character to Nullsheen JSON — **requested 2026-11-17** (6c543df0)
 
 **Group:** ✨ Features & UI · **Systems:** tooling
 
-Split from [#302](TODO.md#302). Today the Nullsheen importer (`scripts/macros/import-sr3-character.js`) is
+Split from [#302](#302). Today the Nullsheen importer (`scripts/macros/import-sr3-character.js`) is
 one-way and keeps no copy of the pasted JSON. Nullsheen publishes no schema, so an export means
 inverting the importer's mappings and testing by round-tripping a real Nullsheen file through both.
 Foundry-side state (wounds, ledger, edited items, mods) has no obvious home there — decide what is

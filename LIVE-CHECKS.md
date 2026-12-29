@@ -420,13 +420,13 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 
 ---
 
-## Armour pictures — TODO 306 — needs a live pass
+## Armour pictures — TODO 306
 
-All 103 shipped models have a picture (batch of 2026-12-07):
-1. Web designer (`npm run designer:build` or the built page) → 🛡 Armour: a pictured model's card shows its picture on
-   the dark card with no white halo; a GM's own armour keeps its icon or emoji. The pinned bar shows the same picture.
-2. Foundry: import that armour design (renamed, with a mod) onto a character — the item's image is
-   `systems/The2ndChumming3e/styles/armor/<slug>.webp`, not the pack icon, and it shows on the sheet's gear row.
+All 103 shipped models have a picture (batch of 2026-12-07).
+- [x] *(live 2026-12-28, `tests/e2e/designer-armor.spec.mjs`; every picture looked at on a dark ground)* Web designer → 🛡 Armour: every card shows its
+  picture, with no white halo; the pinned bar shows the same one.
+- [x] *(live 2026-12-28, the same spec)* Foundry: an armour design imported under a new name, with a mod, keeps its model's picture on the item and
+  its own sheet. The character sheet's rows show no picture for any item.
 
 ## Insect spirits — TODO 312 (branch `claude/insect-spirits-d6ed61`) — needs a live pass
 - [x] *(live 2026-12-25, `tests/e2e/insect-spirits.spec.mjs`)* Give a shaman the **Wasp** totem (Magic tab) and Conjuring ≥ 4. Summon → the dialog lists *Insect Spirits (true-form)*. Pick **Wasp Spirit — Female**, Force 4, Summon: Conjuring card (TN 4) and Drain card post. Confirm → NPC **Wasp Spirit — Female F4**: Body 5, Quickness 8, Strength 8, Cha/Int/Wil/Ess/Mag 4, Reaction 8; powers Enhanced Senses (Smell), Materialization, Paralyzing Touch, Venom + the two weaknesses; image is the neon insect icon (MitS p.137). An **Ant soldier** F4 reads B5 Q8 S8 R8 (MitS p.136).

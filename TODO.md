@@ -29,22 +29,22 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
-**From 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](TODO-DONE.md#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) · [#127](TODO-DONE.md#127) are done (#49's live pass is [#376](TODO-DONE.md#376)). Still open: [#7](#7) — the
+**From 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](TODO-DONE.md#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) · [#127](TODO-DONE.md#127) are done (#49's live pass is [#376](TODO-DONE.md#376)). Still open: [#7](TODO-DONE.md#7) — the
 ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**35 open.** 408 done — see [TODO-DONE.md](TODO-DONE.md).
+**32 open.** 411 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[442](#442) Magic after Essence loss: a point per point lost, or a cap? |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[441](#441) Orthodox Matrix: what upstream built in December 2026 |
-| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules |
+| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](TODO-DONE.md#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules |
 | 🧪 Live checks | [337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
-| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[327](#327) Import one real generator export per metatype |
+| 🔧 Tooling & infrastructure | [121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[327](#327) Import one real generator export per metatype |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[443](#443) Go over every ruling the maintainer has made and compare each one with the book |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
@@ -125,12 +125,12 @@ agents and IC constructs (88-92); program plans and programming (76-81); Ultravi
 surprises (113-116); data searches and Matrix contacts (126-131). First list what ours already has of each, then build from the PDFs, a piece at a time.
 
 **Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112), random paydata (p.50), random sheaves and Nasty Surprises for an existing host (pp.113-116) and the GM prompt when a tally passes a trigger step; LIVE-CHECKS.md §246. Not built: Ultraviolet hosts, grid sheaves, and everything else on the list above that is the decker side.
-**Built so far:** data searches (MTX pp.129-131) — 🔎 Data search on the Matrix tab, both rulesets (TESTING §247, not yet seen live). The rest, Matrix contacts included, is open.
+**Built so far:** data searches (MTX pp.129-131) — 🔎 Data search on the Matrix tab, both rulesets (seen live, LIVE-CHECKS.md §247). The rest, Matrix contacts included, is open.
 **Built so far:** the IC options (MTX pp.83-87: armor, shield, shift, expert offense and defense, cascading, trap, party cluster; `data/orthodox-ic-options.mjs`), live check TESTING 248.
 **Built so far:** the decker interface: pure DNI, reality filter, trodes, ICCM and the RAS override, Orthodox only
 (`data/orthodox-asist.mjs`, TESTING §249). The rest of this item is still open.
-**Built so far:** Matrix contacts (pp.126-129): the eight statted contacts and the Legwork window's Matrix modifiers (`data/matrix-contacts.mjs`, TESTING §252, not yet seen live).
-**Built so far:** worms (pp.92-94), Orthodox only: plant, infect, check, remove and each kind's effect (`data/orthodox-worms.mjs`, TESTING §252, not yet seen live); writing worms is not built.
+**Built so far:** Matrix contacts (pp.126-129): the eight statted contacts and the Legwork window's Matrix modifiers (`data/matrix-contacts.mjs`, seen live, LIVE-CHECKS.md §252).
+**Built so far:** worms (pp.92-94), Orthodox only: plant, infect, check, remove and each kind's effect (`data/orthodox-worms.mjs`, live checks in LIVE-CHECKS.md); writing worms is not built.
 
 ### ✨ Features & UI
 
@@ -164,36 +164,6 @@ matters there too.
 
 <a id="106"></a>
 
-## 262. Meet the contact — a name and a face for a Little Black Book archetype — **requested 2026-10-24**
-
-**Group:** ✨ Features & UI · **Systems:** art
-
-**Audit 2026-12-02:** Built (db2cfcf3; fixes from play 546c109c). Live check left: TESTING "Meet the contact".
-
-The maintainer wants the 62 Mr. Johnson's Little Black Book archetypes ([#83](#83)) turned into people: a
-real-world name with a chance of a street name, and a portrait from his private portrait module. Decisions, 2026-10-24:
-**the GM creates, players see the result on their contact**; **names: real-world plus a chance of a street name**;
-archetypes with no matching portrait job **fall back to the nearest one for now** and switch when the portraits exist;
-**the book's metatype is an example, not a rule** — the GM can change it in the dialog (stats stay the book's; warn).
-
-⚠ **The system must work with no portrait module and never names one.** Any active module whose manifest carries
-`flags.The2ndChumming3e.portraits = { index, schema: 1 }` is a source (`scripts/data/portraits.mjs`; contract in
-`.claude/rules/portraits.md`). No module → names still work, the face grid is hidden.
-
-⚠ **Offer, never apply.** Nothing assigns a portrait on its own; a picture someone chose is never replaced.
-
-**Built (branch `feature/meet-the-contact`):**
-- `scripts/data/portraits.mjs` — discovery, index validation, best-match-first candidates (exact → variant → any
-  metatype → same group → same metatype), gender text, stock-picture test. Pure.
-- `scripts/data/names.mjs` — heritage-matched real-world names (first and last from the same sub-pool), elven given
-  names for some elves, street names by job group. Pure, seedable.
-- `tests/portraits.test.mjs`.
-- `scripts/SR3EMeetContact.js` — the dialog (DialogV2.wait, wired per dialog) and the only writes: the NPC through
-  `sr3e.actor.create`, whose new `set` is a whitelist (img, token art, metatype, gender, ethnicity); then the contact's
-  `npcUuid`, name and — only when stock — picture. 🎲 on the Contacts tab (GM only), the face on the row for everyone.
-- `contact.npcUuid` — new field: **full Foundry restart**.
-- Live check: LIVE-CHECKS.md, *Meet the contact*.
-
 ## 300. Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)
 
 **Group:** ✨ Features & UI · **Systems:** gear, art
@@ -207,26 +177,7 @@ maintainer's ComfyUI (`tools/weapon-art-prompts.mjs` → `tools/key-art.py` → 
 Tests: `tests/weapon-designer-shop.test.mjs`; live: LIVE-CHECKS.md §87.
 - [ ] Run the ComfyUI batch and key it (the maintainer's GPU).
 
-## 302. 🖨 Print a character sheet — **requested 2026-11-17**
-
-**Group:** ✨ Features & UI · **Systems:** tooling
-
-**Audit 2026-12-02:** Built (58513992). Live check left: TESTING §88.
-
-The maintainer: *"we may want the ability to export character sheets."* Settled in a grilling session
-(2026-11-17): a **printable sheet**, not a data format — Foundry's core *Export Data* / *Import Data* on
-the actor's sidebar menu already round-trips the whole actor as JSON.
-- A **🖨 Print sheet** control in the actor sheet's window header, for **owners** (players their PCs,
-  the GM everyone). Opens the sheet in a new window with the browser's print dialog (paper or Save as
-  PDF); a blocked popup downloads the `.html` instead.
-- Our own compact two-column layout (not the book's sheet art), flowing onto further pages.
-- Contents: attributes (augmented value with base), derived stats and pools, condition tracks, Karma
-  **totals only**, nuyen and reputation, magic, skills by type with specialisations, weapons, armour,
-  cyber/bioware, gear, spells, adept powers, contacts, and a stat block per **linked vehicle/drone** the
-  user can see. No Karma ledger, biography or notes.
-- Pure module `scripts/data/print-sheet.mjs`; `tests/print-sheet.test.mjs`; LIVE-CHECKS.md §71.
-
-## 355. 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302)) — **requested 2026-12-03**
+## 355. 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](TODO-DONE.md#302)) — **requested 2026-12-03**
 
 **Group:** ✨ Features & UI · **Systems:** tooling
 
@@ -239,7 +190,7 @@ a blocked popup downloads it.
 - **Copyright — the maintainer chose option (b), 2026-12-03:** our own vector drawing of the sheet's panels and rows only. No
   logo, art, book font or extracted page, and no bring-your-own-PDF path.
 - Tests: `tests/record-sheet.test.mjs`, 3 mutants, `tests/e2e/record-sheet.spec.mjs`, TESTING §88.
-- Open: the live run of the e2e spec and §88.
+- The live run is done (LIVE-CHECKS.md §88). **Left:** the maintainer prints one on paper (TESTING.md).
 
 <a id="359"></a>
 
@@ -284,11 +235,10 @@ from each generator method and a real magician adept and aspected magician (§25
 
 **Group:** 🧪 Live checks · **Systems:** vehicles
 
-TESTING §86 has two open boxes that no spec can judge:
+One box is left, for the maintainer's eye (TESTING.md):
 - **Pictures:** the coloured picture on every chassis card, the towed step and the result bar. Check its fringe, ground
   shadow and tail lights.
-- **Rideable seats:** with the Rideable module on, a placed vehicle's token takes as many riders as its Seating, and the
-  module refuses the next one. `vehicle-shop.spec.mjs` checks the seat flags only while the module is active.
+- **Rideable seats:** done 2026-12-28 (`tests/e2e/rideable-seats.spec.mjs`).
 
 ## 366. Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number) — **filed 2026-12-08**
 
@@ -296,9 +246,8 @@ TESTING §86 has two open boxes that no spec can judge:
 
 - **Combo imaging scope** (Q11, ruled 2026-11-07: one item, its price the sum of its modes, one top mount) — no document ships to price;
   needs the CC p.82 mode prices read first. A feature: after the Jan 3 game.
-- **Walked 2026-12-28** (`mods-installed`, `modded-gear`, `migrations` specs). Left in TESTING §77, by eye: the hover tooltips (🔧, 🦾, the
-  Strength source, the fire dialog's recoil), a built-in CyGun's shot, the vehicle sheet with a skull-mounted rig, an external smartgun
-  onto a gun with a laser.
+- **Walked 2026-12-28** (`mods-installed`, `modded-gear`, `migrations` specs). The walk is
+  complete (LIVE-CHECKS.md §77); only the combo scope is left.
 
 ## 410. Correct Ploder's Karma Pool on prod (provisional number) — **left from [#217](TODO-DONE.md#217)**
 
@@ -324,9 +273,8 @@ Consider a tint or glyph per power group (physical, combat, perception, mental) 
 - **Built (2026-12-04, design settled with the maintainer):** the mount is DERIVED from `system.mountId` (TODO 234) — no new
   field, packs unchanged. Firearms and vehicle weapons linked to a mount show their icon with a fixed / pintle / ring / turret
   badge and a "kind · mount" caption (`item-icons.mjs` `mountKindOf`, 100+ drawn variants); an active-GM item hook re-picks stock
-  pictures on link, unlink and mount delete; a 0.10.0 migration badges existing links. **Still open (TESTING §122):** the player-seat link
-  (`tests/e2e/mount-badge-player.spec.mjs`, written but **not run** — the preflight found the Gamemaster tab stale) and the
-  maintainer's eye on the badge look.
+  pictures on link, unlink and mount delete; a 0.10.0 migration badges existing links. **Still open:** the maintainer's eye on the badge look
+  (TESTING.md). The player-seat link passed live 2026-12-28 (`tests/e2e/mount-badge-player.spec.mjs`).
 - The live owned-copy steps (TESTING §42) are walked by `tests/e2e/item-icons.spec.mjs` (the 0.6.2 migration on an owned
   Katana and a chosen picture; a drop through the sheet's `_onDropDocument`).
 
@@ -334,8 +282,8 @@ Consider a tint or glyph per power group (physical, combat, perception, mental) 
 
 **Group:** 🎨 Art & icons · **Systems:** art, e2e
 
-TESTING §124. The e2e baseline `weapon-and-ammo-icons` still shows the old tint: after the merge, run
-`tests/e2e/item-icons.spec.mjs` and re-approve it. The brown of `shot` is faint against the orange case at list size.
+The baseline `weapon-and-ammo-icons` is current (`tests/e2e/item-icons.spec.mjs` passes, 2026-12-28). **Left, the maintainer's eye** (TESTING.md): Hollow Point is
+nearly the plain orange at list size; `shot`'s brown is faint, but no pack entry uses it.
 
 <a id="363"></a>
 
@@ -347,7 +295,7 @@ All 103 shipped armour models have a picture (`styles/armor/`, Flux dev, 2026-12
 - [ ] Judge the pictures; re-roll any with `tools/comfy-run.mjs --only <slug>` (steps in `tools/armor-art-prompts.mjs`).
   Weakest: the three "Clothing" sets (folded stacks or an empty outfit), Massaging Liners, Plastic Restraint Melters,
   the Electro riot shield, Diving Armor (very dark on the dark card).
-- [ ] Live pass: LIVE-CHECKS.md, *Armour pictures — TODO 306*.
+- [x] Live pass 2026-12-28: LIVE-CHECKS.md, *Armour pictures — TODO 306*.
 
 ### 📦 Content gaps
 
@@ -1068,72 +1016,6 @@ maintainer's library, so their note says it was not checked. Needs the book (or 
 <a id="361"></a>
 
 ### 🔧 Tooling & infrastructure
-
-## 7. Expand test coverage for combat, initiative and pools
-
-**Group:** 🔧 Tooling & infrastructure · **Systems:** e2e, ranged
-
-**Audit 2026-12-02:** The ranged e2e now exists (`tests/e2e/ranged.spec.mjs`, 8409e75f) but never exercises recoil: fire mode → recoil → dodge → soak is still uncovered end to end.
-
-Existing: `tests/{combat-rules,damage-codes,initiative,skill-bonus,source-books,targeting}.test.mjs`,
-run via `tests/run.mjs` with the `tests/helpers/foundry.mjs` stub. Read before adding.
-
-Gaps — every one was a real defect the audit found by hand and no test caught:
-
-- **Pool refresh at the round boundary.** Combat/Spell/Astral/Hacking were refreshed only in
-  `endCombat`, staying spent across rounds. Fixed `30bab18`.
-- **Recoil reset at all three phase boundaries** (pass, new round, end of combat). Fixed `802c99b`.
-- **Full Defense ending at a turn boundary** rather than at end of combat. Fixed `30bab18`.
-- **Combat Pool derivation** — ⌊(QUI+INT+WIL)/2⌋, wound mod folded in, available = derived −
-  spent floored at 0, spending accumulates rather than overwrites.
-- **Spell Pool** ⌊(INT+WIL+MAG)/3⌋ and null-for-non-Awakened.
-
-Common thread: state that used to reset because every round called `endCombat()`, orphaned
-when rounds became continuous. `audit/combat-audit.md:338-356` lists the full eight-item
-reset block; `tempMagicLoss` is the one whose correct lifetime was never established.
-
-### ✅ The e2e layer now exists — 16 unit suites (~380 assertions) + 12 Playwright tests
-
-`npm run test:e2e` drives two real clients plus a GM. It covers what unit tests structurally
-**cannot**: behaviour that only exists when two people look at the same card. Every one of the
-defects in [#24](TODO-DONE.md#24)'s table was invisible to a fully green `npm test`.
-
-Three harness facts worth knowing before writing another spec — each cost a wrong diagnosis:
-
-- **Foundry serves from its data directory, not the repo.** `scripts/` `styles/` `lang/` are
-  NTFS junctions back to the checkout; the preflight byte-compares what is served and refuses
-  to run on drift. A whole run once passed against the *previous session's* code.
-- **A stale GM CLIENT breaks GM-routed fixes invisibly.** Every authoritative write runs on
-  `game.users.activeGM` — usually a human tab open for hours, already holding the old module.
-  The caller just sees a number that stays 0. `game.sr3e.loadedAt` + the `sr3e.debug.loadedAt`
-  query let the preflight name whose tab to reload. The janitor is an *assistant* GM and so is
-  **not** `activeGM`: with the Gamemaster logged in, writes land in their browser.
-- **Specs must ARRANGE determinism, not tolerate randomness.** The spellcasting spec depended
-  on a cast succeeding — 6 Sorcery dice at TN 5 fail outright ~9% of the time, and a failed
-  cast posts no resist button, so it died on a missing selector about one run in twelve. It had
-  been reported green repeatedly before the full suite happened to lose the coin toss.
-
-**Closed 2026-09-21 for the unit half — `tests/pools.test.mjs`.** Of the gaps listed above, the
-pool derivations and the reset boundaries were covered; what was NOT covered, anywhere, was
-**`endCombat` itself**. `tests/initiative.test.mjs` pins `_endOfTurnReset` and `startCombat`, and
-nothing pinned the two clears that belong to the end of a FIGHT rather than a turn: Spell Defense,
-and **`tempMagicLoss` — the flag this entry calls "the one whose correct lifetime was never
-established"**. It is established now, and verified by deleting the clear and watching the suite
-fail. The new suite also pins ⌊(QUI+INT+WIL)/2⌋ and ⌊(INT+WIL+MAG)/3⌋ directly (they were asserted
-only incidentally, inside an adept-power test), the floor at 0 on a spent pool, and Spell Pool
-being **null** rather than 0 for a mundane.
-
-⚠ It also asserts the two end-of-fight clears are **NOT** in the per-turn reset. Moving
-`clearSpellDefense` there would look like tidying and would erase a mage's declaration the moment
-the round ticked over — Spell Defense is committed for a whole Combat Turn.
-
-### Still open: the ranged flow end-to-end
-
-⚠ No e2e coverage for **fire mode → recoil → dodge → soak**, the most-played path in the system and
-the one with the most moving parts. It is e2e rather than unit work because the dodge declaration
-and the soak card live on a different client from the attack. Left open deliberately: writing that
-spec needs a running Foundry to verify against, and a spec that has never been run green is worse
-than no spec.
 
 ## 121. Check the code's rules against *sr3-guides* on every version bump — **requested 2026-09-14**
 

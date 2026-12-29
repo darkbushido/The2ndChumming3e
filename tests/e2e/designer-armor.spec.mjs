@@ -76,6 +76,22 @@ pageTest.describe('the Armour tab on the page (LIVE-CHECKS.md §94)', () => {
     await expect(root.locator('.vd-cart-item')).toHaveCount(1);
   });
 
+  pageTest('every pictured model\'s card and the pinned bar show its picture, loaded (Armour pictures, TODO 306)', async ({ page }) => {
+    await page.goto(server.url); await page.locator('[data-kind="armor"]').click(); await settled(page);
+    const seen = new Map();
+    for (const t of ['clothing', 'body', 'helmet', 'shield']) {
+      await page.locator(`#armor-root [data-atype="${t}"]`).click(); await settled(page);
+      const cards = await page.locator('#armor-root [data-abase]').evaluateAll(els => Promise.all(els.map(async e => { const i = e.querySelector('img'); if (i) { i.loading = 'eager'; await i.decode().catch(() => {}); }
+        return { text: e.innerText.split('\n')[0].trim(), src: i?.getAttribute('src') ?? '', w: i?.naturalWidth ?? 0 }; })));
+      for (const c of cards) seen.set(c.text, c);
+    }
+    const pictured = [...seen.values()].filter(c => /styles\/armor|armor\/.*\.webp/.test(c.src));
+    console.log('ZARM', seen.size, 'cards', pictured.length, 'pictured', JSON.stringify([...seen.values()].filter(c => !c.w).slice(0, 5)));
+    expect(pictured.length).toBeGreaterThan(90); expect(pictured.filter(c => !c.w), 'a picture that did not load').toEqual([]);
+    const root = await buildJacket(page, []);
+    expect(await root.locator('img[src*="armor-jacket.webp"]').evaluateAll(i => i.some(x => x.naturalWidth > 0)), 'the pinned bar').toBe(true);
+  });
+
   pageTest('Gel Packs: 4,500¥, hardened; the link reloads on step 3 with the same design', async ({ page }) => {
     const root = await buildJacket(page, [[GEL]]);
     await expect(line(root, 'Total')).toHaveText('4,500¥');
@@ -141,6 +157,22 @@ test.describe('the Armour tab\'s link imported into Foundry (LIVE-CHECKS.md §94
     expect(got.worn).toBe(false);
     expect(got.installed.join()).toMatch(/Insulation/);
     expect(await sheetPrice(player2.page, owner.id, got.id)).toBe(pagePrice);
+  });
+
+  test('a renamed jacket with a mod keeps its model\'s picture, on the item and its own sheet (TODO 306)', async ({ player2, janitor, browser }) => {
+    const owner = await createTestActor(janitor.page, { name: OWNER, ownerUserName: 'Player2', withToken: false }); created.push(owner.id);
+    const ctx = await browser.newContext(), page = await ctx.newPage();
+    await buildJacket(page, [[INSULATION, 4]]); const link = await designLink(page); await ctx.close();
+    const payload = /#d=([A-Za-z0-9_-]+)/.exec(link)[1], design = await GearDesign.decode(payload); design.name = 'Lucky Coat';
+    const p = player2.page; await fireAndForget(p, 'await game.sr3e.SR3EDesignImport.open();');
+    const d = p.locator('.application.dialog').filter({ has: p.locator('#sr3e-design-text') }).first(); await d.waitFor({ state: 'visible' });
+    await d.locator('#sr3e-design-text').fill(link.replace(payload, await GearDesign.encode(design))); await expect(d.locator('#sr3e-design-preview strong')).toContainText('Lucky Coat', { timeout: 15_000 });
+    await d.locator('#sr3e-design-target').selectOption(owner.id); await d.getByRole('button', { name: /^Import$/ }).click();
+    await p.waitForFunction(id => game.actors.get(id)?.items.getName('Lucky Coat'), owner.id, { timeout: 20_000 });
+    const PIC = 'systems/The2ndChumming3e/styles/armor/armor-jacket.webp';
+    const row = await p.evaluate(async id => { const a = game.actors.get(id), it = a.items.getName('Lucky Coat'); await it.sheet.render({ force: true }); await new Promise(r => setTimeout(r, 800));
+      const r = [...it.sheet.element.querySelectorAll('img')].map(i => i.getAttribute('src')); await it.sheet.close(); return { img: it.img, sheet: r, ok: (await fetch('/' + it.img)).ok }; }, owner.id);
+    expect(row.img).toBe(PIC); expect(row.ok).toBe(true); expect(row.sheet).toContain(PIC);
   });
 
   test('an edited claimed cost warns, and the recomputed price is what lands', async ({ player2, janitor, browser }) => {
