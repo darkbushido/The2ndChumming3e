@@ -8,14 +8,74 @@ _0.9.2 was never released; its changes ship here._
 
 - **Surprise is remembered** (SR3 p.109). The ⚡ Surprise roll is kept for the Combat Turn: a card and the combat tracker show who is surprised by whom, and the attack, Combat Pool and dodge windows warn — nothing is blocked. The GM can change or clear it from the tracker.
 
-Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
+A large release: the rest of the magic rules, Edges and Flaws, two-gun fights, a Matrix host run, and the Shadowrun Companion. Also bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
 
 ### Before you upgrade
 
 - **Fully restart Foundry** after updating — the compendium packs changed.
 - **A world migration runs once on the GM's client.** It adds the new descriptions to items characters already own, **adding a note below the existing text** — a GM's own text is kept, and a spell's description is replaced only if it is still the text we shipped — corrects two spells, and applies the compendium corrections below to owned items.
 
+- **Contacts now have a Level from 1 to 3** (SR3 pp.255-256) instead of Loyalty and Connection. The migration takes the old Loyalty, held to 1-3, as the Level; Connection is dropped. Check your players' contacts.
+- **The Shadowrun Companion is on by default**, with its contact upkeep, enemies, and Edges and Flaws. Switch it off in the Source Books setting if your table does not use it.
+- **The old Ambidexterity box becomes the Ambidexterity Edge**, and any hand-made Quality item becomes an Edge or Flaw.
+
+### New
+
+**Magic**
+
+- **Astral projection and nature-spirit domains** (SR3 pp.172-174, 184, 186): 🌅 Sunrise / Sunset offers to send nature spirits away.
+- **Several spells in one action, detection spells rolled by the GM in secret, and Extended Sense spells** (SR3 pp.181-183, 191-192).
+- **Learning spells, starting Spell Points and permanent spells held for their time** (SR3 pp.55, 178, 180).
+- **Initiation**: ordeals, geasa, the thesis and learning metamagic (MitS pp.30-34, 57-79), and the techniques in play: Centering, Shielding, Reflecting, Quickening, Anchoring, Invoking, Masking, Cleansing, Divining and Possessing.
+- **Foci as items**: spell, spirit, power, weapon, sustaining, stacked and anchor foci give their dice and Magic, with focus addiction.
+- **🕯 Ritual sorcery**, step by step: the team, the material link, the Sending Test and Drain (MitS pp.34-38).
+- **Conjuring in time**: hours, elemental services, library, circle and lodge; uncontrolled elementals.
+- **Insect spirits complete** (MitS pp.127-137): Queens, Mothers, hives and nests, Insect Potency.
+- **🔮 Magical Groups** (MitS pp.61-66): founding, joining, strictures, dues and patrons.
+- **Circles and lodges you can draw on the map**, mundane or astral. They stand as astral barriers.
+- **Invisibility works against each sense** (SR3 p.196): thermographic, ultrasound and astral sight each see it by their own rule.
+
+**Combat**
+
+- **Two guns** (SR3 pp.107, 112; CC pp.94-96): fire both in one Simple Action, with recoil and penalties on each; draw two at once; Ambidexterity.
+- **Movement is declared once a Combat Turn**, and the drag ruler is coloured by walking and running distance. Running changes every test that turn (SR3 pp.107-108). Interception and Change Position are in too.
+- **Take Aim is kept from one Combat Phase to the next** (SR3 p.107).
+- **🧱 Walls can have a Barrier Rating.** Blasts open holes in them, and Chunky Salsa reads the walls on the scene.
+- **🔫 Weapons can be damaged**, by a called shot, a blast or a fall, and repaired.
+- **Rockets, missiles and spare clips that belong to one gun** (SR3 pp.120, 281).
+- **How visibly armed are you?** A badge on the sheet shows the most visible weapon carried, and a Perception scan rings the tokens that read as armed.
+- **Thermographic, ultrasound and astral sight keep the map visible**, with a glow on the bodies they show. Attack windows pick the vision and the light by themselves.
+
+**Characters, money and time**
+
+- **⚖ Edges and Flaws** (SRComp pp.15-31): a tab on the sheet and a compendium. Those that change a roll are applied or offered in its window.
+- **Contacts** (SRComp pp.60-64): yearly upkeep, raising a Level with Karma, Friends of a Friend, the Wrong Party Test and enemies.
+- **📅 A world calendar**, with lifestyle and DocWagon upkeep. Healing can wait until its time has passed.
+- **Fake IDs, permits, scanners, street fines and fencing** (SR3 pp.237-239, 273-274).
+- **Gunsmithing** (CC pp.72-84): a gun from a frame in the web designer, FCU on its sheet, and an install test for a mod with no listed price.
+- **📤 Export a character to Nullsheen**, vehicles and Karma log included, and import it again. **Wu Fa** is a magic type.
+- **🖨 Print sheet makes the book's Character Record Sheet**, a two-page PDF you can fill in and edit.
+- **The Condition Monitor is laid out like the record sheet** (SR3 pp.125-126).
+
+**Matrix and rigging**
+
+- **A Matrix Defragged host run**: an initiative card per turn with each icon's actions, the Security Sheaf, and 🗺 a visual host map.
+- **Matrix Defragged deck designer and programming calculator** (MDF pp.13, 33, 37).
+- **Orthodox Matrix**: the icon's own Condition Monitor, combat maneuvers, tar IC, and the Matrix book's IC: data bomb, Pavlov, scout, cerebropathic and psychotropic (Matrix pp.103-109).
+- **Drones commanded from a deck** (SR3 pp.154-157): subscriber list, range, ECCM and one primary drone.
+- **Off-road Handling and Speed** on driving, crash and chase tests (SR3 pp.130-131), and a range-band strip in the Chase Scene.
+
+**Pictures**
+
+- **Drawn icons for cyberware, bioware, drugs, spells, drones, ammunition and weapon mounts**, and a picture for each shipped armour model. A picture you chose is kept.
+
 ### Rules that changed
+
+- ⚠ **Machine pistols are fired with Pistols**, not Submachine Guns (SR3 p.86).
+- ⚠ **A specialisation bought with Karma or added on the sheet gives its dice** on guns, melee, throws, gunnery, driving, chases, wards, escapes and Sprint (SR3 pp.82, 245). Only the old single box was read.
+- ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
+- **Smart Shades count as smart goggles** (SR3 p.281).
+- **Orthodox Matrix: a tortoise user takes no dump shock or black IC damage** (SR3 p.208).
 
 - **The chase window has the whole Vehicle Points Table** (SR3 p.140): boats, Semiballistic (-25, apart from HSCT/Suborbital), small airplane, ultra-light, tracked vehicle, tractor trailer and train. A boat now starts as a small motorboat, not a car.
 - **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
@@ -93,12 +153,24 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Cyberlimb modifications**: Street Index and Legality as M&M pp.152-156 and CC p.55 print them; a cyberlimb Pocket Secretary is 2,000¥.
 - **Vehicle turrets**: CF and Load as R3 p.141; "Extra-larget" is now "Extra-large". **Weapon customization kits** install in 12 hours with a Weapon B/R (4) Test; the MMG/HMG/Assault Cannon kits are 16/14 days.
 - **Ranger-X Bow** (CC p.13): Concealability 2, 5/36hrs, Street Index 2, 5P-D.
-- **Formula-priced items** (Skillwires, Memory, built-in devices, scanners, vid-link) still show 0¥ — their descriptions now give the book's formula; the retinal scanner is (Rating+2)/72 hrs. **Cyber hand razors, blades and spurs** show 0¥ as weapons because the price is on the cyberware item (SR3 p.302).
+- **Prices the book prints as a formula work themselves out.** One by Rating is a Level you pick; one by Mp or by another item's price is a box on the item's sheet and in 🛒 Buy gear.
+- **Armour ratings can be fractions** (CC pp.45-46): the pieces of one outfit add up, then round down.
+- **About 90 more figures in the packs match the printed tables.**
+- **Cyber hand razors, blades and spurs** show 0¥ as weapons because the price is on the cyberware item (SR3 p.302).
 - **Smaller fixes**: Narcoject cites M&M pp.158 and 119; Nano Bioware Regenerator 10/2 weeks; Kid Stealth Legs from M&M p.155; three Matrix Defragged programs on p.31; three Target: Awakened Lands compounds gain their Vector.
 - **Dataline XMT Tap** is removed — it's a 2nd-edition item. Copies characters own are kept.
 - **Sample characters**: the Weapons Specialist's Walther carries its 15 EX explosive rounds only, plus corrections to the Valiant's ammunition, a Gambling skill and the AK-97.
 
 ### At the table
+
+- **An implant put in Storage does nothing** until it is taken out again.
+- **The Roll Skill window works**: picking a specialisation or another skill now changes the dice.
+- **The Armour menu on the Damage Resistance card moves its target number** (SR3 pp.113, 119).
+- **🔧 Buy modded offers only mods that fit**, and every level of a vehicle mod priced from the vehicle.
+- **Chase speeds read metres a turn**, not “km/ct”.
+- **The Condition Monitor no longer cuts off the buttons beside it** on a narrow sheet.
+- **A gun or armour from the web designer keeps its model's picture**, even with a name of its own.
+- **Vehicle top views point the right way**, and are drawn to the vehicle's own proportions.
 
 - **Healing rolls count specialisations** (SR3 p.82): First Aid on the Biotech test, Spellcasting on Heal, Treat and Stabilize. Spell Pool on Heal and Treat is held to the Sorcery dice (p.181).
 - **Patches against implants** (SR3 pp.129, 305): a blood filter now raises the trauma patch's target number, and an antidote patch's stabilization dice are reduced by dermal armor and lost entirely to a blood filter.
@@ -123,6 +195,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Cyberlimb capacity reads the level of an older copy whose level is only in its name.**
 - **Owned bioware named with its level gets its Legality Code**, including in worlds already updated.
 - **+Print Scanner, +Synthetic Fingerprint, +Built in Program and +External Program offer their Level again.**
+- **A specialised skill comes in 1 below the points bought**: 2 points give 1 (3) (SR3 p.57). It came in as 2 (4). Characters already imported are not changed.
 - **Imported implants get their full names.** The generator writes "Vehicle Ctrl Rig [2]"; it now comes in as Vehicle Control Rig [2], so the rules that look for it find it. Characters already imported are renamed by the world update.
 - **The Nullsheen import checks the character against the creation rules** (SR3 pp.54-63, MitS p.22, SRComp p.16). A card in chat, seen by the importer and the GM, lists what is over a limit or worth a look — priorities, points, specializations, Power and Spell Points, money, Edges and Flaws, tradition, language, guns without the skill and ammunition that fits nothing. Nothing is blocked and no number is changed. It is skipped for the budgets of a character already played.
 - **Matrix tests roll Computer, not Computer B/R**, whichever comes first on the sheet.
