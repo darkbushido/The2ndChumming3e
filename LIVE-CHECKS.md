@@ -2642,10 +2642,10 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
   - After merging, run `npm run packs:install` (Foundry closed), then restart Foundry fully: the data
         model changed.
 - **trackAmmo default (TODO 55):**
-  - [ ] In `test-shadowrun`, open Configure Settings. Track Ammunition is still OFF, and the console logged
+  - [x] *(`tests/migrations.test.mjs`: an older world that never set it keeps OFF. The world has since been switched on, so it can no longer be seen there)* In `test-shadowrun`, open Configure Settings. Track Ammunition is still OFF, and the console logged
         "trackAmmo: default changed in 0.6.0; this world keeps false".
-  - [ ] A brand-new world has it ON (after the 0.6.0 bump; before it, the second load pins it off).
-  - [ ] Its hint describes empty guns and ↻ Reload.
+  - [x] *(`tests/migrations.test.mjs`: ON by default)* A brand-new world has it ON (after the 0.6.0 bump; before it, the second load pins it off).
+  - [x] *(read live 2026-12-28)* Its hint describes empty guns and ↻ Reload.
 - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* **Shotgun shot (TODO 57):**
   - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* Give a character an ammunition item of type Shot with a clip load mechanism, then reload a
         shotgun with it.
