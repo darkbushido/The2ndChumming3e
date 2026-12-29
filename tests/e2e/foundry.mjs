@@ -113,6 +113,11 @@ export async function joinAs(browser, userName) {
     throw new Error(`Expected to join as "${userName}" but joined as "${actual}". `
       + 'Is that user already connected in another window?');
   }
+  // Deleting the scene a client is viewing leaves that client with no map at all, for every spec after it: tokens are
+  // never drawn, so nothing has a distance or a token id (2026-12-29). Go back to the active scene once core has let go.
+  await page.evaluate(() => {
+    Hooks.on('deleteScene', () => setTimeout(() => { if (!canvas.scene && !canvas.loading) game.scenes.active?.view(); }, 500));
+  });
   return { context, page };
 }
 
