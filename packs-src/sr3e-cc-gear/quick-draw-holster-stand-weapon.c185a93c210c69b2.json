@@ -19,7 +19,7 @@
       "concealability": "-",
       "rating": null,
       "cost": 100,
-      "weight": 0.1,
+      "weight": 1,
       "availability": "4/48hrs",
       "streetIndex": ".75",
       "bookPage": "cc.33",

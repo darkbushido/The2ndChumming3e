@@ -189,6 +189,7 @@ Bugs marked ⚠ changed results in play, or need a look after the update.
 - **Credstick readers of Rating 6 and up say Restricted** (SR3 p.287, Matrix p.169) instead of 0¥; the GM sets the price.
 - **A single Flare, Glazer or Stun round costs a tenth of its box of ten** (CC pp.38-39): 2.5¥, 7.5¥ and 2.5¥, not rounded up.
 - ⚠ **Imaging scopes and the rangefinder take the top mount only** (SR3 p.280, CC p.33).
+- **The rangefinder and the standard quick-draw holster weigh 1** (CC p.33), not 0.1.
 - **Smart Shades count as smart goggles** (SR3 p.281).
 - ⚠ **Prepacked clips lose 1 Concealability per 10 rounds over 10** (SR3 p.281 footnote): a 20-round clip is 1 worse than the 10-round clip, a 50-round clip 4 worse. 161 clips changed.
 - ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.

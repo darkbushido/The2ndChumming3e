@@ -116092,9 +116092,9 @@
         47,
         47
       ],
-      "hash": "58e7c0e52c",
-      "text": "| Quick Draw Holster (Stand.) (Weapon) |  |  | - | 0.1 | 4/48hrs | 100¥ | CC p.33 | A quick-draw holster: a proper holster for Quick Draw (SR3 p.107). |",
-      "verdict": "diverges",
+      "hash": "37b82afcdd",
+      "text": "| Quick Draw Holster (Stand.) (Weapon) |  |  | - | 1 | 4/48hrs | 100¥ | CC p.33 | A quick-draw holster: a proper holster for Quick Draw (SR3 p.107). |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -116112,7 +116112,7 @@
         {
           "file": "packs-src/sr3e-cc-gear/quick-draw-holster-stand-weapon.c185a93c210c69b2.json",
           "line": 22,
-          "snippet": "\"weight\": 0.1,"
+          "snippet": "\"weight\": 1,"
         },
         {
           "file": "packs-src/sr3e-cc-gear/quick-draw-holster-stand-weapon.c185a93c210c69b2.json",
@@ -116135,7 +116135,7 @@
           "snippet": "\"bookPage\": \"cc.33\","
         }
       ],
-      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Weight: book 1, pack 0.1. Availability 4/48 hrs and 100 yen agree."
+      "note": "Read from the page image (the OCR text row is scrambled or incomplete). Weight 1, 4/48 hrs and 100 yen as printed; the weight was 0.1 until 2026-12-29, when the maintainer confirmed the printed 1."
     },
     {
       "id": "gear/weapon-mods.md#37",
@@ -116197,9 +116197,9 @@
         49,
         49
       ],
-      "hash": "a544f91a38",
-      "text": "| Rangefinder (Weapon) | Top |  | - | 0.1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |",
-      "verdict": "diverges",
+      "hash": "ec58f42144",
+      "text": "| Rangefinder (Weapon) | Top |  | - | 1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -116227,7 +116227,7 @@
         {
           "file": "packs-src/sr3e-cc-gear/rangefinder-weapon.cd11d8ad6cb09063.json",
           "line": 22,
-          "snippet": "\"weight\": 0.1,"
+          "snippet": "\"weight\": 1,"
         },
         {
           "file": "packs-src/sr3e-cc-gear/rangefinder-weapon.cd11d8ad6cb09063.json",
@@ -116240,7 +116240,7 @@
           "snippet": "\"cost\": 150,"
         }
       ],
-      "note": "Top only since 9c032505, as printed. Weight: the page image reads 1 and the OCR text .1; the pack has 0.1. Every other figure agrees."
+      "note": "Top only since 9c032505, as printed. Weight 1 as the page image prints it, confirmed by the maintainer 2026-12-29 (it was 0.1; the OCR text reads .1). Every other figure agrees."
     },
     {
       "id": "gear/weapon-mods.md#39",

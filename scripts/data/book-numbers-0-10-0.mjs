@@ -289,6 +289,9 @@ export const ROWS = [
   // ── The gear read against the printed tables (2026-12-27) ──
   // Rangefinder — CC p.33: top mount
   { name: 'Rangefinder (Weapon)', type: 'gear', bookPage: 'cc.33', field: 'mount', from: 'Top/Under', to: 'Top' },
+  // CC p.33: weight 1 each (the maintainer, 2026-12-29); the concealable quick-draw holster stays 0.1
+  { name: 'Rangefinder (Weapon)', type: 'gear', bookPage: 'cc.33', field: 'weight', from: 0.1, to: 1 },
+  { name: 'Quick Draw Holster (Stand.) (Weapon)', type: 'gear', bookPage: 'cc.33', field: 'weight', from: 0.1, to: 1 },
   // Cannon Companion pp.38-40 — tables priced per 10; one round is a tenth
   { name: 'Net Rnds (Large)', type: 'ammunition', bookPage: 'cc.40', field: 'cost', from: 3000, to: 300 },
   { name: 'Net Rnds (Large)', type: 'ammunition', bookPage: 'cc.40', field: 'weight', from: 7.5, to: 0.75 },

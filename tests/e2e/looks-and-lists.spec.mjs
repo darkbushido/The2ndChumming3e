@@ -15,7 +15,7 @@ test.describe('looks and lists', () => {
   let gm, page, created = [], hide;
   test.beforeEach(async ({ janitor, player2 }) => { gm = janitor.page; page = player2.page; for (const p of [gm, page]) p.setDefaultTimeout(15_000); await closeDialogs(gm, page); await clearChatAll(gm); await sweepTestActors(gm); created = []; hide = await gm.evaluate(s => game.settings.get(s, 'painEditorHidesWounds'), SYSTEM); });
   test.afterEach(async () => {
-    await gm.evaluate(async ({ s, hide, SCENE }) => { if (game.settings.get(s, 'painEditorHidesWounds') !== hide) await game.settings.set(s, 'painEditorHidesWounds', hide); for (const x of game.scenes.filter(x => x.name === SCENE)) await x.delete(); }, { s: SYSTEM, hide, SCENE });
+    await gm.evaluate(async ({ s, hide, SCENE }) => { if (game.settings.get(s, 'painEditorHidesWounds') !== hide) await game.settings.set(s, 'painEditorHidesWounds', hide); if (canvas.scene?.name === SCENE) await game.scenes.active?.view(); for (const x of game.scenes.filter(x => x.name === SCENE)) await x.delete(); }, { s: SYSTEM, hide, SCENE });
     for (const p of [gm, page]) await p.evaluate(async () => { for (const a of game.actors.filter(a => a.name.startsWith('__TEST'))) await a.sheet?.close({ animate: false }); }).catch(() => {});
     await closeDialogs(page, gm); await deleteActors(gm, created); await sweepTestActors(gm); await clearChatAll(gm);
   });

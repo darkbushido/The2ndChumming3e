@@ -9,8 +9,10 @@ const ME = '__TEST Sling Drawer', FOE = '__TEST Sling Mark';
 const flat = s => s.replace(/\s+/g, ' ').trim();
 const press = loc => loc.evaluate(e => e.click());
 const titled = (page, re) => page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('.window-title', { hasText: re }) }).last();
+// Dice outside the wave (the scatter) come up 4 to 6, so three of them always beat the one success and the card shows its sum.
 const forceFaces = (page, faces, rest = 1) => page.evaluate(({ f, rest }) => { window.__faces = [...f, ...Array(60).fill(rest)]; if (!window.__random) { window.__random = Math.random;
-  Math.random = function () { return window.__faces?.length && (new Error().stack ?? '').includes('_rollWave') ? (window.__faces.shift() - 1) / 6 + 0.01 : window.__random.call(Math); }; } }, { f: faces, rest });
+  Math.random = function () { return window.__faces?.length && (new Error().stack ?? '').includes('_rollWave') ? (window.__faces.shift() - 1) / 6 + 0.01 
+        : 0.6 + 0.4 * window.__random.call(Math); }; } }, { f: faces, rest });
 
 test('the Sling Launcher: payload, range, anchors, scatter and an exploding roll (CC p.13, SR3 p.119)', async ({ janitor, player2 }) => {
   test.setTimeout(280_000); const gm = janitor.page, page = player2.page; for (const p of [gm, page]) p.setDefaultTimeout(20_000); const created = [];

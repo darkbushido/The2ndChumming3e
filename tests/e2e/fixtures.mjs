@@ -144,13 +144,22 @@ async function assertActiveGMIsFresh(page) {
     + `  Reload ${res.user}'s Foundry tab (F5) and re-run.`);
 }
 
-/** Build a worker-scoped fixture that joins as `userName`. */
-function clientFixture(userName) {
+/**
+ * The test world's own setting. Most specs save `gmApprovesTN` and put it back, so one killed run that left it "off"
+ * is passed along by every later spec, and the ones that wait for the GM's window time out (2026-12-29).
+ */
+const ownSettings = page => page.evaluate(async () => {
+  if (game.settings.get('The2ndChumming3e', 'gmApprovesTN') !== 'always') await game.settings.set('The2ndChumming3e', 'gmApprovesTN', 'always');
+});
+
+/** Build a worker-scoped fixture that joins as `userName`; `arrange` runs once, after the join. */
+function clientFixture(userName, arrange = null) {
   return [async ({ browser }, use) => {
     await preflight();
     const client = await joinAs(browser, userName);
     await assertActiveGMIsFresh(client.page);
     try {
+      if (arrange) await arrange(client.page);
       await use(client);
     } finally {
       // Always release the Foundry session, however the test ended.
@@ -185,7 +194,7 @@ export const test = base.extend({
    *   FOUNDRY_JANITOR=Gamemaster npm run test:e2e
    * which makes the freshly-loaded Playwright client the active GM.
    */
-  janitor: clientFixture(process.env.FOUNDRY_JANITOR ?? 'mcp-api'),
+  janitor: clientFixture(process.env.FOUNDRY_JANITOR ?? 'mcp-api', ownSettings),
 });
 
 export { expect };

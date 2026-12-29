@@ -312,7 +312,9 @@ export function splitImagingScopes(rows) {
 export const ACCESSORY_FIXES = [
   // CC prices its customisations in Design Points: nuyen = DP × 8 (p.80). The barrel is DP +8 (p.83).
   { name: 'Sawed-Off Shotgun Barrel', page: 'cc.83', set: { Cost: '64', Source: 'Design Points +8 × 8 (Cannon Companion p.80, p.83).' } },
-  { name: 'Rangefinder', page: 'cc.33', set: { Mount: 'Top' } },
+  { name: 'Rangefinder', page: 'cc.33', set: { Mount: 'Top', Weight: '1' } },
+  // CC p.33: the standard quick-draw holster weighs 1 (the concealable one stays .1). Both weights confirmed by the maintainer, 2026-12-29.
+  { name: 'Quick Draw Holster (Stand.)', page: 'cc.33', set: { Weight: '1' } },
   // SR3 p.281: smart goggles "may be built into a helmet or, for double the nuyen, rigged as mirrored sunglasses".
   { name: 'Smart Shades I', page: 'sr3.282', set: { BookPage: 'sr3.281',
     Source: 'Smart goggles rigged as mirrored sunglasses, at double the nuyen (SR3 p.281); 8,000¥ with the +1,000¥ low-light or infrared option, doubled.' } },

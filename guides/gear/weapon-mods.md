@@ -44,9 +44,9 @@ Weapon Accessories & Mods in the system's compendium packs. 66 entries, generate
 | Pers. Safety Modification (Weapon) |  |  | - | 0.1 | 3/36hrs | 1,000¥ | M&M p.33 | The safety stays on unless the gun touches a smartlink with a matching serial (Encryption 8). |
 | Personalized Grip (Weapon) |  |  | - | 0 |  | 200¥ | CC p.82 | A grip fitted to one person: −1 recoil for them, nothing for anyone else. |
 | Quick Draw Holster (Conc.) (Weapon) |  |  | (+2) | 0.1 | 5/72hrs | 150¥ | CC p.33 | A concealable quick-draw holster: +2 Concealability, and a proper holster for Quick Draw (SR3 p.107). |
-| Quick Draw Holster (Stand.) (Weapon) |  |  | - | 0.1 | 4/48hrs | 100¥ | CC p.33 | A quick-draw holster: a proper holster for Quick Draw (SR3 p.107). |
+| Quick Draw Holster (Stand.) (Weapon) |  |  | - | 1 | 4/48hrs | 100¥ | CC p.33 | A quick-draw holster: a proper holster for Quick Draw (SR3 p.107). |
 | Radar Designator (Weapon) | Tripod |  | - | 25 | 24/3months | 48,000¥ | CC p.35 | A tripod radar designator (a Complex Action to set up); chaff works as for microwave. |
-| Rangefinder (Weapon) | Top |  | - | 0.1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |
+| Rangefinder (Weapon) | Top |  | - | 1 | 2/24hrs | 150¥ | CC p.33 | Feeds range to a smartlink: with Smartlink-2, −1 at long and −2 at extreme range; not with magnification. |
 | Remove Safety (Weapon) |  |  | - | 0 |  | 240¥ | CC p.82 | A ready gun fires on a tie in a surprise draw; a hard knock may set it off (GM's call). |
 | Remove Trigger (Weapon) |  |  | - | 0 |  | 400¥ | CC p.82 | The smartgun fires only through a smartlink. |
 | STS (Beacon) (Weapon) |  | 1 | 10 | 0.25 | 1/48hrs | 200¥ | CC p.33 | Worn beacon for the Safe Target System. |

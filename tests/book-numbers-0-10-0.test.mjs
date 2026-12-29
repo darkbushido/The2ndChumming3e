@@ -163,7 +163,9 @@ const PRINTED = [
   ['sr3e-mits-spells', 'Flame Aura', { 'range': 'LOS' }],   // p.168
   ['sr3e-mits-spells', 'Glue', { 'range': 'LOS' }],   // p.168
   // Rangefinder — CC p.33: top mount
-  ['sr3e-cc-gear', 'Rangefinder (Weapon)', { mount: 'Top' }],
+  ['sr3e-cc-gear', 'Rangefinder (Weapon)', { mount: 'Top', weight: 1 }],
+  // Quick-draw holsters — CC p.33: the standard one weighs 1, the concealable one .1
+  ['sr3e-cc-gear', 'Quick Draw Holster (Stand.) (Weapon)', { weight: 1 }],
   // Cannon Companion pp.38-40 — tables priced per 10; one round is a tenth
   ['sr3e-cc-ammunition', 'Net Rnds (Large)', { cost: 300, weight: 0.75 }],
   ['sr3e-cc-ammunition', 'Net Rnds (Normal)', { cost: 150, weight: 0.5 }],

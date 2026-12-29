@@ -451,6 +451,7 @@ export async function createTestActor(gmPage, {
     // "my actor was not created" when in fact it was.
     let tokenId = null;
     if (tok && game.scenes?.active) {
+      if (!canvas.scene) await game.scenes.active.view();   // a spec that deleted the scene it was viewing leaves this client with none
       const proto = await actor.getTokenDocument({ x: tx, y: ty });
       const [placed] = await game.scenes.active.createEmbeddedDocuments('Token', [proto.toObject()]);
       tokenId = placed?.id ?? null;
