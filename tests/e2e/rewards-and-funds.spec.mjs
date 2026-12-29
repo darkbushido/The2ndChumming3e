@@ -151,6 +151,28 @@ test.describe('the end of a session, and money', () => {
     await expect.poll(async () => [await sys(gm, ALPHA, 'nuyen'), await sys(gm, BRAVO, 'nuyen')]).toEqual([[0], [1050]]);
   });
 
+  test('a gift with no GM connected: it says so, and nobody\'s nuyen moves (TODO 192)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, page = player2.page, url = gm.url();
+    test.skip(await page.evaluate(() => game.users.filter(u => u.isGM && u.active).length) > 1, 'another GM is connected');
+    try {
+      await gm.goto('about:blank');
+      await page.waitForFunction(() => !game.users.activeGM, null, { timeout: 45_000 });
+      await sheet(page, ALPHA, 'bio');
+      await page.evaluate(n => game.actors.getName(n).sheet.element.querySelector('[data-action="adjustFunds"]').click(), ALPHA);
+      const d = titled(page, /^Funds — /); await d.waitFor({ state: 'visible' });
+      await d.locator('#fund-mode').selectOption('give'); await d.locator('#fund-who').selectOption({ label: BRAVO }); await d.locator('#fund-amount').fill('300');
+      await page.evaluate(() => { window.__said = []; const e = ui.notifications.error; ui.notifications.error = function (m, ...r) { window.__said.push(String(m)); return e.call(this, m, ...r); }; window.__unsay = () => { ui.notifications.error = e; }; });
+      await d.getByRole('button', { name: /confirm/i }).click();
+      await expect.poll(() => page.evaluate(() => window.__said.join(' | ')), { timeout: 40_000 }).toMatch(/No GM is connected[^.]*\. Nothing was changed/);
+      console.log('ZNOGM', await page.evaluate(() => { window.__unsay(); return window.__said; }));
+      await page.waitForTimeout(1500);
+      expect([await sys(page, ALPHA, 'nuyen'), await sys(player3.page, BRAVO, 'nuyen')]).toEqual([[1000], [200]]);
+    } finally {
+      await gm.goto(url); await gm.waitForFunction(() => globalThis.game?.ready === true && canvas?.ready, null, { timeout: 90_000 });
+    }
+    expect([await sys(gm, ALPHA, 'nuyen'), await sys(gm, BRAVO, 'nuyen')]).toEqual([[1000], [200]]);
+  });
+
   test('the tracker\'s pips and the healing list\'s order (SR3 p.105)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;
     const cid = await gm.evaluate(async ({ a, g }) => { const c = await Combat.create({ scene: canvas.scene.id, active: true }); const rows = [a, g].map((n, i) => { const x = game.actors.getName(n), t = x.getActiveTokens()[0]; return { actorId: x.id, tokenId: t.id, sceneId: canvas.scene.id, initiative: 20 - i }; });

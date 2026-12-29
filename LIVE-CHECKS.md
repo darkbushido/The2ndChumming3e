@@ -2927,7 +2927,7 @@ the seats first if running Playwright.
       `game.sr3e.SR3EQuery.asGM('sr3e.money.give', {payerUuid: <Alpha>, recipientUuid: <Bravo>, amount: 9999})` and `amount: -5` are
       rejected by the GM verb; so is a recipient that is an NPC.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* An **NPC's** sheet: ± Funds → the Give option is disabled ("only player characters can give").
-- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the GM's gift; not with the GM tab closed)* As **GM**, give from Alpha to Bravo works the same; with the GM tab closed and a player giving, the
+- [x] *(live 2026-12-28, `tests/e2e/rewards-and-funds.spec.mjs`, the GM really signed off)* As **GM**, give from Alpha to Bravo works the same; with the GM tab closed and a player giving, the
       toast reads a "no GM connected" error and nobody's nuyen changed.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Player3 cannot give *from* Alpha (the button isn't on a sheet they cannot edit; from the console
       `game.sr3e.SR3EQuery.asGM('sr3e.money.give', {payerUuid: <Alpha>, recipientUuid: <Bravo>, amount: 5})` is rejected: "does not own").
@@ -3996,10 +3996,10 @@ Second pass (the maintainer's feedback, 2026-11-08):
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Tokens to scale:** drag a GMC 4201 onto a scene with 1 m squares → a 2.5 × 9 token; onto one with 3 m squares
       → about 0.75 × 3. Design a van and place it → about 2 × 5.5 squares on a 1 m grid. A token you resized by hand, or a
       prototype you sized yourself, keeps its size.
-- [ ] **Rideable seats** (with the Rideable module on): place a vehicle → its token is rideable, and it takes as many
+- [x] *(live 2026-12-28, `tests/e2e/rideable-seats.spec.mjs`)* **Rideable seats** (with the Rideable module on): place a vehicle → its token is rideable, and it takes as many
       riders as its Seating (a 4-seat car takes 4; the 5th is refused). A token whose Rideable settings you changed keeps them.
   - ⚠ Found (maintainer, 2026-12-04): the Ares Roadmaster's token is 2.5 × 7 squares but its top-down art (`ares-roadmaster-top.webp`, 184×251 px) is far less elongated, so with fit "contain" the hitbox runs about twice the art's length — the footprint and the picture's proportions don't match.
-  - ⚠ Not walked (maintainer, 2026-12-04): with Rideable active, the maintainer found no Mount option on the placed Roadmaster's Token HUD — check whether the token is made rideable at all, or whether Rideable mounts some other way.
+  - ⚠ Not walked (maintainer, 2026-12-04): with Rideable active, the maintainer found no Mount option on the placed Roadmaster's Token HUD — check whether the token is made rideable at all, or whether Rideable mounts some other way. **Answered 2026-12-28:** the token is rideable; Rideable's own HUD button is off by default. Its setting *Mount button position* (per player) → left or right shows it; its Mount key works without.
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Misfits look different:** tick **show the ones that don't fit** in the mod shop and the options step → those cards are
       greyed with an amber dashed edge and a **Doesn't fit** badge, sharp again on hover; the fitting cards are unchanged.
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Availability explained:** on the price step, under Street Index · Availability, a line reads e.g.
@@ -5628,7 +5628,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* Shift-click the GM's **⚔ Resolve now** in melee, then Cancel the physical dice: both sides have their Combat Pool dice back, and the button rolls it again.
 - [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* The same when a **player's** Submit opened the physical dice window: the other fighter's dice come back too, and the GM's *Resolve now* rolls what both submitted.
 - [x] *(live 2026-12-24, `tests/e2e/astral-pool-and-objects.spec.mjs`)* The same in astral combat (a player's Submit, both sides' pools and the initiate's dice) and in a contested roll (the GM's button).
-- [ ] An open Matrix run, Stress, summoning's Control, contacts and the windows opened from chat cards: the same walk.
+- [x] *(live 2026-12-28, `tests/e2e/cancel-walk.spec.mjs`; the card windows in `cancel-cards.spec.mjs`)* An open Matrix run, Stress, summoning's Control, contacts and the windows opened from chat cards: the same walk.
 
 ## 239. Healing spells drain by the wound; Aptitude on a spell; the empty second gun (bug fixes, 2026-12-24; JS only, **reload all clients**)
 - [x] *(live 2026-12-24, `tests/e2e/healing-drain.spec.mjs`)* Heal on a patient with 3 boxes (Moderate): the Force window has a **Drain Level** picker set to "the patient's wound level"; the Drain card says M. Picking Deadly by hand makes it D (SR3 p.194).

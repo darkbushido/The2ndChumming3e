@@ -95,6 +95,18 @@ test.describe('Cancel means cancel', () => {
     'astral combat, dispelling and banishing': [`await ${H}.rollAstralCombat();`, `await ${H}.rollDispel();`, `await ${H}.rollBanish();`],
     'summoning, a ward and a contested roll': [`await game.sr3e.SR3ESpiritSummoning.openSummonDialog(${H}, 'fire_elemental');`, `await game.sr3e.SR3EWard.openCastDialog(${H});`, `await game.sr3e.SR3EActor.openContestedDialog(${H});`],
   };
+  // The later windows: Control, Stress, contacts, a Matrix run. `GM:` runs the flow on the GM's client.
+  const mod = (file, call) => `await (await import('/systems/The2ndChumming3e/scripts/${file}.js')).${file}.${call};`;
+  const CONTACT = `${H}.items.getName('Test Contact')`, HOST = `game.actors.getName('__TEST Host')`;
+  Object.assign(flows, {
+    'control, stress and wound effects': [mod('SR3EControl', `open(${H})`), `GM:await game.sr3e.SR3EStress.open(${H});`, `GM:await game.sr3e.SR3EStress.openWoundEffects(${H});`],
+    'contacts: upkeep, dropping, raising, meeting, legwork': [mod('SR3EContactRules', `payUpkeep(${CONTACT})`), `GM:${mod('SR3EContactRules', `dropLevel(${CONTACT})`)}`, `GM:${mod('SR3EContactRules', `raise(${CONTACT})`)}`,
+      `GM:const p = game.packs.find(p => /johnson|little-black/i.test(p.collection) && p.documentName === 'Actor'); const e = (await p.getIndex()).contents[0]; ${mod('SR3EMeetContact', `open({ archetypeUuid: e.uuid, contact: ${CONTACT} })`)}`,
+      `GM:${mod('SR3ELegwork', 'open()')}`],
+    'a Matrix run: log on by default, data search, its fee, and the host': [mod('SR3EHostRun', `rollTest(${H}, ${HOST}, 'logoff')`), mod('SR3EDataSearch', `open(${H})`),
+      mod('SR3EDataSearch', `pay({ actorId: ${H}.id, type: 'matrix', area: 'general', times: [{ time: 2, spent: 0 }] })`),
+      ...['openShutdownDialog', 'openPaydata', 'openSheaf', 'openSurprise'].map(f => `GM:${mod('SR3EOrthoHost', `${f}(${HOST})`)}`)],
+  });
   for (const [name, list] of Object.entries(flows)) {
     test(name, async ({ janitor, player2 }) => {
       if (/banishing/.test(name)) {   // Banish offers the spirits in the turn order
@@ -103,7 +115,18 @@ test.describe('Cancel means cancel', () => {
         fights.push(id);
         await player2.page.waitForFunction(id => game.combat?.id === id && game.combat.combatants.size === 3, id, { timeout: 15_000 });
       }
-      for (const f of list) console.log(`${f.slice(0, 70)}: ${(await walk([janitor.page, player2.page], f)).join(' → ')}`);
+      if (/stress|contacts|Matrix/.test(name)) {
+        await janitor.page.evaluate(async n => { const a = game.actors.getName(n); await a.update({ 'system.nuyen': 5000, 'system.karma': 40, 'system.wounds.physical.value': 7 });
+          await a.createEmbeddedDocuments('Item', [{ name: 'Test Contact', type: 'contact', system: { level: 2, archetype: 'Fixer' } }, { name: 'Test Datajack', type: 'cyberware', system: { essence: 0.2 } }]); }, HERO);
+        const h = await createTestActor(janitor.page, { name: '__TEST Host', type: 'host', withToken: false, system: { systemRating: 6, orthodoxSecurityCode: 'Orange', orthodoxSecurityValue: 8 } }); created.push(h.id);
+        await player2.page.waitForFunction(n => !!game.actors.getName(n)?.items.getName('Test Contact'), HERO, { timeout: 15_000 });
+        await janitor.page.evaluate(n => game.actors.getName(n).update({ 'ownership.default': 1 }), '__TEST Host');
+        await player2.page.waitForFunction(n => game.actors.getName(n)?.permission >= 1, '__TEST Host', { timeout: 15_000 });
+      }
+      for (const f of list) {
+        const byGM = f.startsWith('GM:'), flow = f.replace(/^GM:/, '');
+        console.log(`ZW ${f.slice(0, 150)}: ${(await walk([janitor.page, byGM ? janitor.page : player2.page], flow)).join(' → ')}`);
+      }
     });
   }
 });

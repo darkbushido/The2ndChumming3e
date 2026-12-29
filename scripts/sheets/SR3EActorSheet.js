@@ -6682,7 +6682,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ui.notifications.info(`${actor.name} gave ${yen(r.moved)} to ${target.name}.`);
       } catch (err) {
         console.error('SR3E | money.give failed', err);
-        ui.notifications.error(`Could not give the money: ${err?.message ?? err}. Nothing was changed unless the ledger says so.`);
+        ui.notifications.error(`Could not give the money: ${String(err?.message ?? err).replace(/\.$/, '')}. Nothing was changed unless the ledger says so.`);
       }
       return;
     }
