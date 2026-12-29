@@ -64,6 +64,12 @@ test.describe('rockets, missiles and their launchers', () => {
     const cc = await page.evaluate(async () => { const p = game.packs.get('The2ndChumming3e.sr3e-cc-ammunition'); return (await p.getDocuments()).filter(d => d.system.gunClass === 'MisLn').map(d => [d.name, d.system.damage, d.system.blast, d.system.weight, d.system.availability, d.system.cost, d.system.legality]); }); console.log('PACK', JSON.stringify(cc)); expect(cc).toHaveLength(8); expect(cc.every(r => r.every(v => v !== '' && v != null))).toBe(true); expect(cc.find(r => /Arbelast/.test(r[0]))).toEqual(['Arbelast II MAW Rocket', '15D', '-1/.5m', expect.anything(), '8/48 hrs', 900, '1-J']);
   });
 
+  test('an AV rocket at a person: the blast is no AV round, so Ballistic 6 stays 6 (SR3 p.120, CC p.36)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page, foe = await createTestActor(gm, { name: FOE, type: 'npc', ownerUserName: 'Player3', x: 1000, y: 1200, system: { attributes: { body: { base: 6 }, willpower: { base: 5 } } }, items: [{ name: 'Test Vest', type: 'armor', system: { ballistic: 6, impact: 4 } }] }); created.push(foe.id); await gm.evaluate(i => game.actors.get(i).items.contents[0].setFlag('The2ndChumming3e', 'worn', true), foe.id); await page.waitForTimeout(800);
+    await fire(gm, page, 'IWS Multi-Launcher', CORE[3], { at: FOE, faces: [5, 5, 5, 5, 5, 5] }); console.log('ZBLAST', JSON.stringify(await offers(gm)));
+    const batch = gm.locator(`${CHAT_LOG} .sr-blast-npc-btn`).last(); await press(await batch.count() ? batch : gm.locator(`${CHAT_LOG} .sr-soak-btn`).last()); await gm.waitForTimeout(2500); const t = flat(await gm.locator(`${CHAT_LOG} .message`).last().evaluate(e => e.textContent)); console.log('ZSOAK', t); expect(t).toMatch(/Ballistic \(6\)|Ballistic 6/); expect(t).not.toMatch(/CC p\.36/);
+  });
+
   test('the range row, halved for the Briefcase Rocket, and the minimum range (SR3 p.111, SotA2064 p.34)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page; const near = {}; for (const [gun, round, at] of [['IWS Multi-Launcher', CORE[5], 15], ['IWS Multi-Launcher', CORE[5], 20], ['Briefcase Rocket', LAW[0], 9], ['Briefcase Rocket', LAW[0], 10]]) near[`${gun} ${at}`] = (await fire(gm, page, gun, round, { at })).text.match(/Under \d+ m/)?.[0] ?? '-'; console.log('NEAR', JSON.stringify(near));
     expect(near).toEqual({ 'IWS Multi-Launcher 15': 'Under 20 m', 'IWS Multi-Launcher 20': '-', 'Briefcase Rocket 9': 'Under 10 m', 'Briefcase Rocket 10': '-' });

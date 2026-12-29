@@ -8436,7 +8436,7 @@ _prepareCharacter(sys, attr) {
       burstRounds, shotgunSpread,
       woundMod:  rigger.driver.system.woundMod ?? 0,
       extra:     SR3EActor.vehicleDamageModifiers(level).tn
-               + SR3EActor.standingTN(rigger.driver) + SR3EActor.stunnedTN(rigger.driver),
+               + SR3EActor.standingTN(rigger.driver),   // the shock stun is already one of the standing penalties
     });
   }
 

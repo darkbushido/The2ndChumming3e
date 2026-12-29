@@ -7713,6 +7713,11 @@ export const MUTANTS = [
     impl: total => Number(total) || 0,
   },
   {
+    id: 'rigger-dodge-stun-twice', suite: 'shock-stun', ...ACTOR, method: 'riggerDodgeTN',
+    was: 'a rigger stunned by a shock weapon dodged with the vehicle at +4: the stun on its own and again inside standingTN; SR3 p.125: +2',
+    impl: (_v, { driver }) => ({ tn: 5 + (driver.flags?.The2ndChumming3e?.stunTurns ? 4 : 0), parts: [] }),
+  },
+  {
     id: 'rigger-dodges-at-four', suite: 'combat-remainder', ...RIG_M, method: 'vehicleDodge',
     was: 'a vehicle dodge at the personal TN 4; SR3 p.149: the Handling',
     impl: () => ({ tn: 4, parts: [] }),

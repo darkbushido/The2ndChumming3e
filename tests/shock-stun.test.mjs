@@ -71,6 +71,10 @@ export async function run(t) {
   t.is('a stunned actor adds +2 to the standing TN', SR3EActor.standingTN(stunned), 2);
   t.is('…an unstunned one adds nothing', SR3EActor.standingTN(clear), 0);
   t.is('…the status icon alone stuns, with no count (a GM ticked it)', SR3EActor.standingTN({ ...clear, statuses: new Set(['sr3e-stunned']) }), 2);
+  // A rigger's dodge with the vehicle added the stun twice (+4) until 2026-12-28.
+  const van = { type: 'vehicle', system: { attributes: { handling: { value: 5, base: 5 } }, damage: { value: 0 } }, items: [] };
+  const dodge = d => SR3EActor.riggerDodgeTN(van, { driver: { ...d, system: { ...d.system, woundMod: 0 } }, vcr: 0 }).tn;
+  t.is('a stunned rigger dodges with the vehicle at +2, once (SR3 pp.125, 149)', dodge(stunned) - dodge(clear), 2);
   t.is('…it stacks with drugs', SR3EActor.standingTN({ system: { sustainedSpells: [], derived: { drugTN: 2 } }, flags: stunned.flags }), 4);
   t.ok('…and the breakdown names it with the turns left', /Stunned \+2 \(3 Combat Turns\)/.test(SR3EActor.standingNote(stunned)));
   t.is('stunTurns reads the flag, 0 when missing', [SR3EActor.stunTurns(stunned), SR3EActor.stunTurns(clear)].join(','), '3,0');
