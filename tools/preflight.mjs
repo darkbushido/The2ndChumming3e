@@ -136,7 +136,7 @@ const tail = (s, n = 6) => String(s).split(/\r?\n/).filter(l => l.trim()).slice(
 /* ── 3. Mutants — every one must be killed ───────────────────────────────────── */
 if (!FAST) {
   begin('mutants (slow — every rule is broken on purpose)');
-  const r = await node('tests/mutate.mjs');
+  const r = await run('node', ['tests/mutate.mjs'], { timeout: 90 * 60_000 });
   const m = r.out.match(/(\d+)\/(\d+) mutants killed/);
   record('mutants', r.ok, m ? m[0] : tail(r.out, 12),
     'A surviving mutant means a rule has no test. node tests/mutate.mjs names it.');
@@ -208,7 +208,7 @@ if (WANT_E2E && !FAST) {
     // progress-reporter prints "[n/N] <test>" as each test STARTS; `list` alone prints a test
     // only once it has finished when its output is piped, as it is here.
     const r = await run('node', [path.join(ROOT, 'node_modules/@playwright/test/cli.js'), 'test',
-      '--reporter=list,./tests/e2e/progress-reporter.mjs'], { timeout: 30 * 60_000 });
+      '--reporter=list,./tests/e2e/progress-reporter.mjs'], { timeout: 180 * 60_000 });   // the full run took 1.5 h in 2026-12
     // ⚠ A failed run is explained from the reporter's E2E-RESULT line, never by its "N passed"
     // count — that hid every failing test and its error (tools/lib/e2e-summary.mjs).
     if (r.ok) {

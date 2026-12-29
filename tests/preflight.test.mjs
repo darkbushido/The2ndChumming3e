@@ -83,6 +83,9 @@ export async function run(t) {
     /const skip = /.test(pre) && !/record\([^)]*,\s*true,\s*'[^']*(skipped|not requested)/.test(pre)
     && /r\.skipped \? 'SKIP'/.test(pre) && /SKIPPED \(not verified\)/.test(pre));
 
+  t.ok('the slow gates get longer than they take: 1.5 h of live tests, and the mutants one after another',
+    /'tests\/mutate\.mjs'\], \{ timeout: 90 \* 60_000 \}/.test(pre) && /progress-reporter\.mjs'\], \{ timeout: 180 \* 60_000 \}/.test(pre));
+
   /* ── release-notes ─────────────────────────────────────────────────────────── */
   t.ok('an unmatched commit subject lands in Other rather than being dropped',
     /buckets\.other\.push\(c\)/.test(notes));
