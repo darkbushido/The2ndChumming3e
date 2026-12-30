@@ -60,8 +60,8 @@ const WEAPON_TYPES = ['firearm', 'melee', 'projectile', 'thrown'];
 export const RIFLES = ['Carb', 'AsRf', 'SptR', 'Snip', 'LCarb'];
 /** A name without its mod tag or level ("Stock (Rigid (Weapon)" → "Stock (Rigid"). Pure, no imports. */
 const baseNameOf = item => String(item?.name ?? '').replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\((?:Weapon|Armor|Cyberlimb|Vehicle)\)\s*$/, '').trim();
-/** Mods that mount top or under whatever their text says — `mountsOf` (ruled 2026-11-07, CC p.82). */
-const TOP_OR_UNDER = /^(?:imaging scope|rangefinder)\b/i;
+/** Mods that go on top only: imaging scopes (SR3 p.280) and the Rangefinder (CC p.33) — the maintainer, 2026-12-27. */
+const TOP_ONLY = /^(imaging scope|rangefinder)\b/i;
 const SCAFFOLDING =['_stats', 'folder', 'sort', 'ownership'];
 
 const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -228,10 +228,23 @@ export const ItemMods = {
    * The weapon mounts a mod can go on, from `system.mount`, else the description's "Mount: Top/Under" (the generated
    * accessories carry it there, TODO 259). Only `MOUNTS` count; anything else (Hand, Tripod, NA) is [].
    */
+  /**
+   * The `system.mount` to fill on a pack's weapon mod (TODO 259), or null — blank fields only, gear only. The book's Mount
+   * column as the description's "Mount:" line carries it ("Top/Under", "Barrel", "Internal", "NA" …); an imaging
+   * scope and the Rangefinder are "Top" whatever the line says. Filling never changes what `mountsOf` reads.
+   */
+  mountFill(mod) {
+    if (mod?.type !== 'gear' || String(mod?.system?.mount ?? '').trim()) return null;
+    if (TOP_ONLY.test(baseNameOf(mod))) return 'Top';
+    const raw = /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1]?.trim() ?? '';
+    return raw || null;
+  },
+
   mountsOf(mod) {
-    // Imaging scopes and the rangefinder go top OR under (the maintainer, 2026-11-07, mods ruling Q3: CC p.82's "Mount: Top or
-    // under" over SR3 p.280's "may only be top-mounted" and the packs' "Top"). Top is still tried first.
-    if (!mod?.system?.mount && TOP_OR_UNDER.test(baseNameOf(mod))) return ['Top', 'Under'];
+    // Imaging scopes and the Rangefinder go on top only (SR3 p.280, CC p.33) — the maintainer, 2026-12-27, replacing ruling Q3 of
+    // 2026-11-07 (CC p.82, top or under). A Rangefinder still holding the "Top/Under" we shipped is one of them; a GM's own mount wins.
+    const typed = String(mod?.system?.mount ?? '').trim();
+    if (TOP_ONLY.test(baseNameOf(mod)) && (!typed || typed === 'Top/Under')) return ['Top'];
     const raw = mod?.system?.mount || /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1] || '';
     return raw.split('/').map(s => s.trim()).map(s => MOUNTS.find(m => m.toLowerCase() === s.toLowerCase())).filter(Boolean);
   },

@@ -1,0 +1,2521 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/v0.10.0/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/v0.10.0/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(1)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(6) > ul > li:nth-child(1) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(6) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(6) > ul > li:nth-child(1) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list > li.nav-list-item:nth-child(1) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/The2ndChumming3e/v0.10.0/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/The2ndChumming3e/v0.10.0/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Firearms | SR3 Table Reference</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Firearms" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<meta name="twitter:description" property="og:description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<link rel="canonical" href="https://darkbushido.github.io/The2ndChumming3e/v0.10.0/gear/firearms/" />
+<meta property="og:url" content="https://darkbushido.github.io/The2ndChumming3e/v0.10.0/gear/firearms/" />
+<meta property="og:site_name" content="SR3 Table Reference" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Firearms" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule.","headline":"Firearms","url":"https://darkbushido.github.io/The2ndChumming3e/v0.10.0/gear/firearms/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <!-- Corrections toggle: set the class before first paint so hidden boxes never flash. -->
+<script>
+  try {
+    if (localStorage.getItem('showCorrections') === '1') {
+      document.documentElement.classList.add('show-corrections');
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap">
+
+<!-- Digital rain behind the page. Throttled, paused in hidden tabs, off for reduced motion. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.createElement('canvas');
+    canvas.id = 'sw-rain';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    var ctx = canvas.getContext('2d');
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+    var size = 16, cols = 0, drops = [], gold = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.ceil(canvas.width / size);
+      drops = []; gold = [];
+      for (var i = 0; i < cols; i++) {
+        drops[i] = Math.random() * -canvas.height / size;
+        gold[i] = Math.random() < 0.06;
+      }
+    }
+
+    function frame() {
+      ctx.fillStyle = 'rgba(3, 8, 7, 0.12)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = size + 'px "Share Tech Mono", monospace';
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        ctx.fillStyle = gold[i] ? '#d9a93f' : (Math.random() < 0.1 ? '#c8ffe0' : '#3ddc84');
+        ctx.fillText(ch, i * size, drops[i] * size);
+        if (drops[i] * size > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+          gold[i] = Math.random() < 0.06;
+        }
+        drops[i] += 1;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    var timer = null;
+    function start() { if (!timer) timer = setInterval(frame, 60); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  });
+</script>
+
+<style>
+  html:not(.show-corrections) blockquote.fixed { display: none; }
+  .corrections-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .corrections-toggle input { cursor: pointer; }
+  .guides-version {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+</style>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/The2ndChumming3e/v0.10.0/" class="site-title lh-tight"><svg class="sw-emblem" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="13" r="6" fill="none" stroke="#d9a93f" stroke-width="2"/>
+  <path d="M24 3v3M24 20v3M14 13h3M31 13h3M17 6l2 2M29 18l2 2M17 20l2-2M29 8l2-2" stroke="#d9a93f" stroke-width="1.5"/>
+  <path d="M6 44h36v-5h-4v-5h-4v-5h-4v-4h-8v4h-4v5h-4v5h-4v5H6z" fill="none" stroke="#2fd6b0" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M21 44v-7h6v7" fill="none" stroke="#5dff9d" stroke-width="1.5"/>
+</svg>
+<span class="sw-title-text">SR3 Table Reference</span>
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Rules submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/rules/" class="nav-list-link">Rules</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/combat/" class="nav-list-link">Actions & Combat</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/weapons/" class="nav-list-link">Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/reloading/" class="nav-list-link">Reloading</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/grenades/" class="nav-list-link">Grenades</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/healing/" class="nav-list-link">Healing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/karma/" class="nav-list-link">Karma</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/instruction/" class="nav-list-link">Instruction & Learning Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/skills/" class="nav-list-link">Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/decking-defragged/" class="nav-list-link">Decking (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/decking/" class="nav-list-link">Decking (SR3 core)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/rigging/" class="nav-list-link">Rigging</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/drones/" class="nav-list-link">Drones</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Magic submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/magic/" class="nav-list-link">Magic</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/awakened-primer/" class="nav-list-link">Primer for the Awakened</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/spellcasting/" class="nav-list-link">Spellcasting, Resistance & Drain</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/spells/" class="nav-list-link">Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/physical-adepts/" class="nav-list-link">Physical Adepts</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/initiation/" class="nav-list-link">How to Initiate</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Grimoire submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/grimoire/" class="nav-list-link">Grimoire</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/combat/" class="nav-list-link">Combat Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/detection/" class="nav-list-link">Detection Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/health/" class="nav-list-link">Health Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/illusion/" class="nav-list-link">Illusion Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/manipulation/" class="nav-list-link">Manipulation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/control/" class="nav-list-link">Control Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/telekinetic/" class="nav-list-link">Telekinetic Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/transformation/" class="nav-list-link">Transformation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/elemental/" class="nav-list-link">Elemental Spells</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Street submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/street/" class="nav-list-link">The Street</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/sins/" class="nav-list-link">SINs & the SINless</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/gear-and-fencing/" class="nav-list-link">Buying Gear & Fencing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/legality/" class="nav-list-link">Legality Codes & Permits</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/cyberware-grades/" class="nav-list-link">Cyberware Grades & Used Chrome</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/contacts/" class="nav-list-link">Contacts & Legwork</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Gear Catalogue submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/gear/" class="nav-list-link">Gear Catalogue</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/firearms/" class="nav-list-link">Firearms</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/melee/" class="nav-list-link">Melee Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/projectiles/" class="nav-list-link">Projectile & Thrown Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/ammunition/" class="nav-list-link">Ammunition</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/weapon-mods/" class="nav-list-link">Weapon Accessories & Mods</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/armor/" class="nav-list-link">Armour</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/cyberware/" class="nav-list-link">Cyberware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/bioware/" class="nav-list-link">Bioware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/drugs/" class="nav-list-link">Drugs & Toxins</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/medical/" class="nav-list-link">Medical Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/general-gear/" class="nav-list-link">General Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/drones/" class="nav-list-link">Drones</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/vehicle-weapons/" class="nav-list-link">Vehicle Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/vehicle-mods/" class="nav-list-link">Vehicle Modifications</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/decks-orthodox/" class="nav-list-link">Cyberdecks (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/programs-orthodox/" class="nav-list-link">Programs (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/decks-defragged/" class="nav-list-link">Cyberdecks (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/programs-defragged/" class="nav-list-link">Programs (Matrix Defragged)</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Hiring & Service Costs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/hiring/" class="nav-list-link">Hiring & Service Costs</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/decker/" class="nav-list-link">Decker</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/rigger/" class="nav-list-link">Rigger</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/combat-mage/" class="nav-list-link">Combat Mage</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/shaman/" class="nav-list-link">Shaman</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/physical-adept/" class="nav-list-link">Physical Adept</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/street-samurai/" class="nav-list-link">Street Samurai</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/face/" class="nav-list-link">Face</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/infiltrator/" class="nav-list-link">Infiltrator</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/combat-medic/" class="nav-list-link">Combat Medic</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Sixth World submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/world/" class="nav-list-link">The Sixth World</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/world/megacorporations/" class="nav-list-link">Megacorporations</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/world/underworld/" class="nav-list-link">The Underworld</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/world/politics-and-security/" class="nav-list-link">Politics, Police & Policlubs</a></li></ul></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear-designer/" class="nav-list-link">Gear Designer</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/sample-characters/" class="nav-list-link">Sample Characters</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/sources/" class="nav-list-link">Source Books & Method</a></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SR3 Table Reference" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SR3 Table Reference</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  <a class="guides-version" href="https://darkbushido.github.io/The2ndChumming3e/versions/" title="These guides describe how this version of The 2nd Chumming handles the rules. Other versions">v0.10.0</a><label class="corrections-toggle" title="Show what was corrected from the original Gemini gists">
+  <input type="checkbox" id="show-corrections">
+  Show corrections
+</label>
+<script>
+  (function () {
+    var box = document.getElementById('show-corrections');
+    var root = document.documentElement;
+    box.checked = root.classList.contains('show-corrections');
+    box.addEventListener('change', function () {
+      root.classList.toggle('show-corrections', box.checked);
+      try { localStorage.setItem('showCorrections', box.checked ? '1' : '0'); } catch (e) {}
+    });
+  })();
+</script>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/">Gear Catalogue</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Firearms</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <!-- Generated by tools/build-guide-catalog.mjs from packs-src/ — do not edit; run `npm run guides:catalog`. -->
+<h1 class="no_toc" id="firearms">
+  
+  
+    <a href="#firearms" class="anchor-heading" aria-labelledby="firearms"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Firearms
+  
+  
+</h1>
+    
+
+<p>Firearms in the system’s compendium packs. 164 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on <a href="../../sources/">Sources</a>. A summary is the system’s own paraphrase; a blank one has not been written yet.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Name</th>
+      <th style="text-align: left">Class</th>
+      <th style="text-align: left">Conceal</th>
+      <th style="text-align: left">Ammo</th>
+      <th style="text-align: left">Mode</th>
+      <th style="text-align: left">Damage</th>
+      <th style="text-align: left">Weight</th>
+      <th style="text-align: left">Avail</th>
+      <th style="text-align: left">Cost</th>
+      <th style="text-align: left">Book</th>
+      <th style="text-align: left">Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">9mm Flechette SMG</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6M(f)</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6/4days</td>
+      <td style="text-align: left">2,000¥</td>
+      <td style="text-align: left">TSS p.7</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">AK-47</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">24/14days</td>
+      <td style="text-align: left">900¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">AK-97</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">38(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">3/36hrs</td>
+      <td style="text-align: left">700¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">AK-97 SMG/Carbine</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">5/3days</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">The SMG/carbine AK-97: a folding stock gives RC 1.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">AK-98</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">38(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">8/4days</td>
+      <td style="text-align: left">2,500¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Arbelast II MAW</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Arbelast II MAW Rocket)</td>
+      <td style="text-align: left">2.75</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">CC p.28</td>
+      <td style="text-align: left">A missile launcher: fires a missile that blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Alpha</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">42(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">5.25</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">2,000¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Antioch</td>
+      <td style="text-align: left">GrLn</td>
+      <td style="text-align: left">6(-3)</td>
+      <td style="text-align: left">6(m)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(Grenade)</td>
+      <td style="text-align: left">+2</td>
+      <td style="text-align: left">8/4days</td>
+      <td style="text-align: left">1,700¥</td>
+      <td style="text-align: left">SR3 p.279</td>
+      <td style="text-align: left">A mini-grenade launcher, standalone or permanently under another barrel (Concealability −3 in that case).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Black Knight</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">15(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">10M</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">7/48hrs</td>
+      <td style="text-align: left">2,500¥</td>
+      <td style="text-align: left">TSS p.16</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Crusader</td>
+      <td style="text-align: left">MaPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">5/36hrs</td>
+      <td style="text-align: left">950¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A machine pistol: a light-pistol frame that can fire bursts.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Exec. Protector</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">10/3</td>
+      <td style="text-align: left">35(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">5/3</td>
+      <td style="text-align: left">6/3days</td>
+      <td style="text-align: left">2,000¥</td>
+      <td style="text-align: left">CC p.31</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares HV MP-LMG</td>
+      <td style="text-align: left">LMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">80(c)/Belt</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6S</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">20/14days</td>
+      <td style="text-align: left">4,500¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">Fires light-pistol rounds at high velocity; internal Smartlink-2, 3 points of compensation, no barrel accessories.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares HVAR</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">50(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">14/7days</td>
+      <td style="text-align: left">3,200¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Heavy Laser Plus</td>
+      <td style="text-align: left">Snip</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">18M</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">27/1month</td>
+      <td style="text-align: left">300,000¥</td>
+      <td style="text-align: left">CC p.30</td>
+      <td style="text-align: left">A laser: no recoil, Ballistic armour useless, Impact halved, −2 Power per range band, not anti-vehicle.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Light Fire 70</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">16(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">475¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares MP Laser III</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">20</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">15M</td>
+      <td style="text-align: left">20</td>
+      <td style="text-align: left">24/3wks</td>
+      <td style="text-align: left">120,000¥</td>
+      <td style="text-align: left">CC p.30</td>
+      <td style="text-align: left">A laser: no recoil, Ballistic armour useless, Impact halved, −2 Power per range band, not anti-vehicle.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares MP-LMG</td>
+      <td style="text-align: left">LMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">50(c)/Belt</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">7.5</td>
+      <td style="text-align: left">6/5days</td>
+      <td style="text-align: left">2,200¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">A light machine gun: sustained burst and full-auto fire.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Predator</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">15(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2.25</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">450¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Predator II</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">15(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">550¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Predator III</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">15(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2.25</td>
+      <td style="text-align: left">5/24hrs</td>
+      <td style="text-align: left">650¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Redline</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">12M</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">18/3wks</td>
+      <td style="text-align: left">75,000¥</td>
+      <td style="text-align: left">CC p.30</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Sonic Beam Rifle</td>
+      <td style="text-align: left">Las</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">10S stun</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">24/3 wks</td>
+      <td style="text-align: left">120,000¥</td>
+      <td style="text-align: left">SOTA 2064 p.35</td>
+      <td style="text-align: left">A non-lethal sound beam: Stun resisted with Willpower, armour ignored.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares SuperSquirt II</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">20</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">(Special)Gel Weapon use DMSO ammo</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">9/14days</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">M&amp;M p.115</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Thunderer</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">10(c)/10(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">10S</td>
+      <td style="text-align: left">6.1</td>
+      <td style="text-align: left">8/1month</td>
+      <td style="text-align: left">2,925¥</td>
+      <td style="text-align: left">CC p.78</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Tommy Gun</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">60(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">5.5</td>
+      <td style="text-align: left">10/60days</td>
+      <td style="text-align: left">2,900¥</td>
+      <td style="text-align: left">TSS p.16</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Tommy Gun Heavy</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">160(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">6.4</td>
+      <td style="text-align: left">10/60days</td>
+      <td style="text-align: left">2,900¥</td>
+      <td style="text-align: left">TSS p.16</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Tommy Gun Lite</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">15(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">4.6</td>
+      <td style="text-align: left">10/60days</td>
+      <td style="text-align: left">2,900¥</td>
+      <td style="text-align: left">TSS p.16</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Viper Slivergun</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9S(f)</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/48hrs</td>
+      <td style="text-align: left">600¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A flechette pistol at heavy-pistol range with a built-in silencer.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">ArmTech MGL-12</td>
+      <td style="text-align: left">GrLn</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">(Grenade)</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">2,200¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">A grenade launcher: fires a grenade, which scatters and blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">ArmTech MGL-6</td>
+      <td style="text-align: left">GrLn</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">6(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">(Grenade)</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">1,600¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">A grenade launcher: fires a grenade, which scatters and blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztechnology Lasher</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">4/-</td>
+      <td style="text-align: left">1(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Rocket/Missle)</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12/2wks</td>
+      <td style="text-align: left">4,000¥</td>
+      <td style="text-align: left">CC p.27</td>
+      <td style="text-align: left">A missile launcher: fires a missile that blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ballista Mis. Launcher</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">4(m)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Ballista Missile)</td>
+      <td style="text-align: left">6.5</td>
+      <td style="text-align: left">18/30days</td>
+      <td style="text-align: left">10,500¥</td>
+      <td style="text-align: left">CC p.28</td>
+      <td style="text-align: left">A missile launcher: fires a missile that blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Baretta Model 70</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">35(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3.75</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">900¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Barret Model 121</td>
+      <td style="text-align: left">Snip</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">14(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">14D</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">14/30days</td>
+      <td style="text-align: left">4,800¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A sniper rifle that takes only its own ammunition (which works like APDS), with +2 recoil on every shot including the first; the bipod gives 2 points of compensation.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Beretta Model 101T</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">350¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Beretta Model 200ST</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">26(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/24hrs</td>
+      <td style="text-align: left">750¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Blowgun</td>
+      <td style="text-align: left">BG</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">1(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">.25</td>
+      <td style="text-align: left">4/12hrs</td>
+      <td style="text-align: left">10¥</td>
+      <td style="text-align: left">CC p.31</td>
+      <td style="text-align: left">Silent; Impact armour counts double against its darts, which mostly carry drugs.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Bracer</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">1(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">.3</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">1,300¥</td>
+      <td style="text-align: left">CC p.31</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Briefcase Rocket</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">12D</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">1,400¥</td>
+      <td style="text-align: left">SOTA 2064 p.35</td>
+      <td style="text-align: left">A briefcase holding one HE rocket, armed by twisting the handle and fired from the nameplate, on M79B1 LAW stats at half range.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Browning Max-Power</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">10(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">450¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Browning Ultra-Power</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">10(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2.25</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">525¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cavalier Deputy</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">7(cy)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2.25</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">300¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cavalier Scout</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">7(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">4L</td>
+      <td style="text-align: left">.25</td>
+      <td style="text-align: left">10/72hrs</td>
+      <td style="text-align: left">600¥</td>
+      <td style="text-align: left">CC p.16</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ceska Black Scorpion</td>
+      <td style="text-align: left">MaPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">35(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5/36hrs</td>
+      <td style="text-align: left">850¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A machine pistol: a light-pistol frame that can fire bursts.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ceska vz/120</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">18(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt 1911</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">7(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">10M</td>
+      <td style="text-align: left">3.2</td>
+      <td style="text-align: left">4/8days</td>
+      <td style="text-align: left">780¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt American L36</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">11(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">350¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt Asp</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6(cy)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt Cobra TZ-110</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">32(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt Cobra TZ-115</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">32(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">750¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt Cobra TZ-118</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">32(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">850¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt M-23</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">950¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt M22A2</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4.75</td>
+      <td style="text-align: left">4/3days</td>
+      <td style="text-align: left">1,600¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt M24A3 Water Carbine</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colt Manhunter</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">16(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">425¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">DB45-A Double Barrel</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">50(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">TSS p.7</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Defiance Super Shock</td>
+      <td style="text-align: left">Tasr</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">10S Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/24hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Defiance T-250</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">5(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">10S</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eichiro Hatamoto II</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1(m)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">8S</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Enfield AS7</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">10(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">8S</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Executive Action</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">24(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1.5</td>
+      <td style="text-align: left">14/7days</td>
+      <td style="text-align: left">1,150¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FA-SB5</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">10S</td>
+      <td style="text-align: left">6.2</td>
+      <td style="text-align: left">14/7days</td>
+      <td style="text-align: left">3,000¥</td>
+      <td style="text-align: left">TSS p.7</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FAM 95</td>
+      <td style="text-align: left">MaPist</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">9/7 days</td>
+      <td style="text-align: left">5,000¥</td>
+      <td style="text-align: left">France p.141</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FN 5-7 [TSS version]</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">2/3weeks</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FN 5-7C</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">9/48hrs</td>
+      <td style="text-align: left">700¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FN HAR</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">35(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FN MAG-5 MMG</td>
+      <td style="text-align: left">MMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">50(box)/Belt</td>
+      <td style="text-align: left">FA</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">9.5</td>
+      <td style="text-align: left">18/14days</td>
+      <td style="text-align: left">3,200¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">A medium machine gun: belt-fed sustained fire.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FN-AAL Gyrojet Pistol</td>
+      <td style="text-align: left">GJPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">10(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">12M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.31</td>
+      <td style="text-align: left">Fires 6 mm self-propelled rockets: shotgun ranges on land, heavy-pistol ranges underwater, where its Damage Level rises by 1.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fichetti Security 500</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">400¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fichetti Security 500a</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">25(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1.25</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">550¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Flame Thrower</td>
+      <td style="text-align: left">Flthr</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">10/1wk</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.30</td>
+      <td style="text-align: left">Needs a Turn to warm up and a Turn to don; Spray Weapons skill at shotgun ranges.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Franchi SPAS-22</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2(4)</td>
+      <td style="text-align: left">10(m)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">10S</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Great Dragon ATGM</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Great Dragon AGTM Missile)</td>
+      <td style="text-align: left">2.75</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">CC p.28</td>
+      <td style="text-align: left">A missile launcher: fires a missile that blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gun Cane</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">2/9</td>
+      <td style="text-align: left">1(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">10/7days</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.31</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">HK G38 Assault</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">12/1wk</td>
+      <td style="text-align: left">4,000¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">HK G38 Carbine</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12/1wk</td>
+      <td style="text-align: left">0¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">A sporting rifle: a long-range semi-automatic hunting weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">HK G38 LMG</td>
+      <td style="text-align: left">LMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">12/1wk</td>
+      <td style="text-align: left">0¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">A light machine gun: sustained burst and full-auto fire.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hammerli Model 610S</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">8/24hrs</td>
+      <td style="text-align: left">1,300¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Heckler &amp; Koch G12A3z</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">32(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">5.25</td>
+      <td style="text-align: left">8/4days</td>
+      <td style="text-align: left">2,200¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Heckler &amp; Koch HK227</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">28(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Heckler &amp; Koch HK227-S</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">28(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">10/7days</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Heckler &amp; Koch MP-5 TX</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">5/36hrs</td>
+      <td style="text-align: left">850¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">IWS Multi-Launcher</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">4(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(Missile)</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">12/14days</td>
+      <td style="text-align: left">8,000¥</td>
+      <td style="text-align: left">SR3 p.279</td>
+      <td style="text-align: left">A break-open reusable launcher holding 4 missiles; collapsible, with no backblast.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ingram Smartgun Mod. 20t</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">32(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">950¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">Has an integral smartlink, a folding stock (1) and a gas vent 2.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ingram SuperMach 100 Ext</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">60(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">9/48hrs</td>
+      <td style="text-align: left">875¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ingram SuperMach 100 Std</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">9/48hrs</td>
+      <td style="text-align: left">850¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ingram Valiant</td>
+      <td style="text-align: left">LMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">belt/50(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">6/5days</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">SR3 p.279</td>
+      <td style="text-align: left">An LMG whose hip brace (1) and gas vent 2 give RC 3.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ingram Warrior-10</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">650¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Jupiter Taser Club</td>
+      <td style="text-align: left">Tasr</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-/1</td>
+      <td style="text-align: left">-/SS</td>
+      <td style="text-align: left">10S stun/8S stun</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12/14days</td>
+      <td style="text-align: left">1,800¥</td>
+      <td style="text-align: left">SOTA 2064 p.98</td>
+      <td style="text-align: left">A stun baton with a built-in one-shot taser for a ranged zap.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Jupiter Taser Club</td>
+      <td style="text-align: left">Tasr</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-/1</td>
+      <td style="text-align: left">-/SS</td>
+      <td style="text-align: left">10S stun/8S stun</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12/14days</td>
+      <td style="text-align: left">1,800¥</td>
+      <td style="text-align: left">SOTA 2064 p.98</td>
+      <td style="text-align: left">A stun baton with a built-in one-shot taser for a ranged zap.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">LeMat Revolver</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">8(cy)[1(BR)]</td>
+      <td style="text-align: left">SA[SS]</td>
+      <td style="text-align: left">9M[9S]</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">18/14days</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">TSS p.7</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">M-12 Portable Mortar</td>
+      <td style="text-align: left">MrTr</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Mortar)</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">12/14days</td>
+      <td style="text-align: left">3,000¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">Needs about 3 minutes to set up and fires at most 2 rounds per Turn; no accessories.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">M-16A1</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/4days</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">M-16B</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">4/5</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">3.8</td>
+      <td style="text-align: left">8/4days</td>
+      <td style="text-align: left">1,625¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">M79B1 LAW</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">4/-</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As M79B1 LAW Rocket)</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">700¥</td>
+      <td style="text-align: left">CC p.28</td>
+      <td style="text-align: left">A missile launcher: fires a missile that blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Morrissey Alta</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Morrissey Elan</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">5(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">5L</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">8/7days</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.16</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Morrissey Elite</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6/48hrs</td>
+      <td style="text-align: left">550¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mossberg CMDT</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">4.25</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mossberg CMDT</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">4.25</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mossberg SM-CMDT</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">12/8days</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mossberg SM-CMDT</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">12/8days</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Neostead Combat</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">12S</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">8/10days</td>
+      <td style="text-align: left">1,450¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Neostead Home Defense</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">6(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">11S(f)</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">3/6days</td>
+      <td style="text-align: left">850¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostal. Ind. Gentleman</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">250¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostal. Ind. Long Gun</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">5(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">10M</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6/24hrs</td>
+      <td style="text-align: left">400¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A sporting rifle: a long-range semi-automatic hunting weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostal. Ind. Police PM5</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">7(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9S(f)</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">650¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostal. Ind. Scattergun</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">3(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">10S(f)</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">280¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostal. Ind. Southerner</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">10(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">3M</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">9/50hrs</td>
+      <td style="text-align: left">300¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostal. Ind. Yankee</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">13(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">375¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nostalgia Ind. Big Bore</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">SS/BF</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nova Inf. Telcom Taser</td>
+      <td style="text-align: left">Tasr</td>
+      <td style="text-align: left">8/12</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">6S Stun</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">750¥</td>
+      <td style="text-align: left">TSS p.5</td>
+      <td style="text-align: left">A taser: a Stun weapon; a hit also stuns the target for a number of Combat Turns.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nova Infranat. OneShot</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">9/14</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">5M</td>
+      <td style="text-align: left">.25</td>
+      <td style="text-align: left">10/7days</td>
+      <td style="text-align: left">80¥</td>
+      <td style="text-align: left">TSS p.5</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Panther Assault Cannon [Bipod]</td>
+      <td style="text-align: left">ACan</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">22(c)/Belt</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">18D</td>
+      <td style="text-align: left">18</td>
+      <td style="text-align: left">16/14days</td>
+      <td style="text-align: left">7,200¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">An assault cannon: a heavy single-shot weapon that does Deadly damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Panther Assault Cannon [Shoulder Strap Hip-Brace]</td>
+      <td style="text-align: left">ACan</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">22(c)/Belt</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">18D</td>
+      <td style="text-align: left">18</td>
+      <td style="text-align: left">16/14days</td>
+      <td style="text-align: left">7,200¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">An assault cannon: a heavy single-shot weapon that does Deadly damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">RPK HMG</td>
+      <td style="text-align: left">HMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">40(c)/Belt</td>
+      <td style="text-align: left">FA</td>
+      <td style="text-align: left">10S</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">18/18days</td>
+      <td style="text-align: left">4,000¥</td>
+      <td style="text-align: left">SR3 p.279</td>
+      <td style="text-align: left">A belt-fed Russian HMG on a fold-out tripod, RC 6 once set up.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Raecor Sting</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">5(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">4M(f)</td>
+      <td style="text-align: left">.25</td>
+      <td style="text-align: left">10/7days</td>
+      <td style="text-align: left">375¥</td>
+      <td style="text-align: left">CC p.16</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ranger Arms SM-3</td>
+      <td style="text-align: left">Snip</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">6(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">14S</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">4,000¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A sniper rifle: a long-range, high-Power semi-automatic.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Remington 750</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">600¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A sporting rifle: a long-range semi-automatic hunting weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Remington 950</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A sporting rifle: a long-range semi-automatic hunting weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Remington 990</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">8S/10D(f)</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/48hrs</td>
+      <td style="text-align: left">650¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rmngton Roomsweeper ShG</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">8(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9S(f)</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">300¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A heavy shotgun on heavy-pistol ranges; with regular shot it does 9M.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruger 100</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">3.75</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">1,300¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A sporting rifle: a long-range semi-automatic hunting weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruger Super Warhawk</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6(cy)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">10M</td>
+      <td style="text-align: left">2.5</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">300¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A heavy revolver that takes every accessory except a silencer.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruger Thunderbolt/Laser</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">BF</td>
+      <td style="text-align: left">12S</td>
+      <td style="text-align: left">2.75</td>
+      <td style="text-align: left">14/12days</td>
+      <td style="text-align: left">1,250¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruger Thunderbolt/Smart</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">BF</td>
+      <td style="text-align: left">12S</td>
+      <td style="text-align: left">2.75</td>
+      <td style="text-align: left">14/12days</td>
+      <td style="text-align: left">1,400¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">SA Puzzler</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">9/1wk</td>
+      <td style="text-align: left">900¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">SCK Model 100</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">7M</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">5/36hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sandler TMP</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">20(c)</td>
+      <td style="text-align: left">BF/FA</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">5/36hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Savage Model 77E</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">5(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">12S</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">8/12days</td>
+      <td style="text-align: left">1,100¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Savalette Guardian</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">900¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Savalette Guardian SL2</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">3.25</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">900¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Seco LD-120</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">12(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">400¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Semopal vz/88V</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">35(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">5.5</td>
+      <td style="text-align: left">5/36hrs</td>
+      <td style="text-align: left">1,800¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shadow Arms Bullpup AR</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">8/7days</td>
+      <td style="text-align: left">3,700¥</td>
+      <td style="text-align: left">TSS p.7</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shiawase Blazer</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12/2wks</td>
+      <td style="text-align: left">750¥</td>
+      <td style="text-align: left">CC p.30</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spear Gun</td>
+      <td style="text-align: left">SpGn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">CC p.31</td>
+      <td style="text-align: left">A firearm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spike</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Rocket/Missle)</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">10/1wk</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">CC p.27</td>
+      <td style="text-align: left">A missile launcher: fires a missile that blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Steyr AUG-CSL Assault</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">10/4days</td>
+      <td style="text-align: left">4,500¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Steyr AUG-CSL Carbine</td>
+      <td style="text-align: left">SptR</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">3.75</td>
+      <td style="text-align: left">10/4days</td>
+      <td style="text-align: left">0¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">A sporting rifle: a long-range semi-automatic hunting weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Steyr AUG-CSL LMG</td>
+      <td style="text-align: left">LMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8M</td>
+      <td style="text-align: left">5.5</td>
+      <td style="text-align: left">10/4days</td>
+      <td style="text-align: left">0¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">A light machine gun: sustained burst and full-auto fire.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Steyr AUG-CSL SMG</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">40(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">3.5</td>
+      <td style="text-align: left">10/4days</td>
+      <td style="text-align: left">0¥</td>
+      <td style="text-align: left">CC p.22</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Steyr TMP</td>
+      <td style="text-align: left">MaPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">30(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8/48hrs</td>
+      <td style="text-align: left">900¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A machine pistol: a light-pistol frame that can fire bursts.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Street Sweeper ShtG</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">10S(f)</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5/24hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">CC p.23</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Streetline Special</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">6(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">4L</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">2/12hrs</td>
+      <td style="text-align: left">100¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A hold-out pistol made of composites, light and easy to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Taurus Multi-6</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">6(cy)</td>
+      <td style="text-align: left">SA/SS</td>
+      <td style="text-align: left">6L/7M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5/24hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tiffani Needler</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">5M(f)</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">7/48hrs</td>
+      <td style="text-align: left">650¥</td>
+      <td style="text-align: left">CC p.16</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tiffani Self-Defender</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4(c)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">4L</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">2/12hrs</td>
+      <td style="text-align: left">450¥</td>
+      <td style="text-align: left">CC p.16</td>
+      <td style="text-align: left">A hold-out pistol: tiny, easy to hide, low Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">US M79</td>
+      <td style="text-align: left">GrLn</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(Grenade)</td>
+      <td style="text-align: left">3.4</td>
+      <td style="text-align: left">48/72hrs</td>
+      <td style="text-align: left">1,250¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">A grenade launcher: fires a grenade, which scatters and blasts an area.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ultimax MMG</td>
+      <td style="text-align: left">MMG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">40(c)/Belt</td>
+      <td style="text-align: left">FA</td>
+      <td style="text-align: left">9S</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">14/14days</td>
+      <td style="text-align: left">2,500¥</td>
+      <td style="text-align: left">SR3 p.279</td>
+      <td style="text-align: left">A belt-fed Singaporean MMG on a tripod or gyro mount, RC 6 once set up.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Uzi III</td>
+      <td style="text-align: left">SMG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">24(c)</td>
+      <td style="text-align: left">BF</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">600¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">A submachine gun: a burst-fire weapon for close quarters.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">VC Boxlock Hammerless</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">12S</td>
+      <td style="text-align: left">3.6</td>
+      <td style="text-align: left">24/48hrs</td>
+      <td style="text-align: left">700¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vehement A-V Full Auto</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SA/BF/FA</td>
+      <td style="text-align: left">8S</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">8,500¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vehement A-V Standard</td>
+      <td style="text-align: left">AsRf</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8(c)</td>
+      <td style="text-align: left">SA/BF</td>
+      <td style="text-align: left">8S</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">8,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left">An assault rifle: the standard burst/full-auto military and corporate long arm.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vigorous Assault Cannon</td>
+      <td style="text-align: left">ACan</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">20(c)/Belt</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">18D</td>
+      <td style="text-align: left">20</td>
+      <td style="text-align: left">16/14days</td>
+      <td style="text-align: left">6,500¥</td>
+      <td style="text-align: left">SR3 p.279</td>
+      <td style="text-align: left">Fires shells like explosive bullets; belt capable.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vindicator Minigun</td>
+      <td style="text-align: left">MinG</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">50(c)/Belt</td>
+      <td style="text-align: left">FA</td>
+      <td style="text-align: left">7S</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">24/14days</td>
+      <td style="text-align: left">2,500¥</td>
+      <td style="text-align: left">CC p.26</td>
+      <td style="text-align: left">A minigun with a Turn of spin-up and a fixed 15 rounds per Complex Action; its battery lasts 10 minutes and it takes no barrel accessories.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vogeljager Man Portable</td>
+      <td style="text-align: left">MisLn</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">(As Vogeljager Missle)</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">18/28days</td>
+      <td style="text-align: left">12,500¥</td>
+      <td style="text-align: left">CC p.28</td>
+      <td style="text-align: left">A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">WW Infiltrator</td>
+      <td style="text-align: left">HPist</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">15(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">9M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">9/1wk</td>
+      <td style="text-align: left">1,200¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A heavy pistol: hard-hitting, harder to hide.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Walther MA-2100</td>
+      <td style="text-align: left">Snip</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">10(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">14S</td>
+      <td style="text-align: left">4.5</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">6,500¥</td>
+      <td style="text-align: left">CC p.21</td>
+      <td style="text-align: left">A sniper rifle: a long-range, high-Power semi-automatic.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Walther PB-120</td>
+      <td style="text-align: left">LPist</td>
+      <td style="text-align: left">8(6)</td>
+      <td style="text-align: left">10(15)(c)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">6L</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">6/36hrs</td>
+      <td style="text-align: left">700¥</td>
+      <td style="text-align: left">CC p.18</td>
+      <td style="text-align: left">A light pistol: concealable, light Power.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Walther Palm Pistol</td>
+      <td style="text-align: left">HOPist</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">2(b)</td>
+      <td style="text-align: left">SS</td>
+      <td style="text-align: left">4L</td>
+      <td style="text-align: left">.25</td>
+      <td style="text-align: left">3/12hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">SR3 p.278</td>
+      <td style="text-align: left">Over-under barrels with a switch that fires both as a short burst.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Win. 1300 Defender PG</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">6(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">11S</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">870¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Win. 1300 Defender SS</td>
+      <td style="text-align: left">ShtG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">11S</td>
+      <td style="text-align: left">3.6</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">950¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left">A shotgun: shot loads that spread and lose Power with range (choke).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Yamaha Pulsar</td>
+      <td style="text-align: left">Tasr</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4(m)</td>
+      <td style="text-align: left">SA</td>
+      <td style="text-align: left">8D Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">12/7days</td>
+      <td style="text-align: left">1,350¥</td>
+      <td style="text-align: left">CC p.19</td>
+      <td style="text-align: left">A taser firing wireless capacitor darts; one top accessory; Pistols skill.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top">Back to top</a></p>
+  
+
+  <p class="text-small mb-0">Unofficial fan reference. Shadowrun is a registered trademark of its owners; no challenge to their rights is intended. Page numbers refer to the printed page of each book, not the PDF page.</p>
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+

@@ -11,7 +11,7 @@
 
 /** Short labels, in the citation style CLAUDE.md uses. Codes not listed print as their code. */
 export const BOOK_ABBREVIATIONS = {
-  sr3: 'SR3', sr2: 'SR2', cc: 'CC', mm: 'M&M', mits: 'MitS', r3: 'R3', sota: 'SOTA 2063', sota2: 'SOTA 2064',
+  sr3: 'SR3', sr2: 'SR2', cc: 'CC', mm: 'M&M', mits: 'MitS', r3: 'R3', comp: 'SRComp', sota: 'SOTA 2063', sota2: 'SOTA 2064',
   tal: 'Target: Awakened Lands', twl: 'Target: Wastelands', fra: 'France', ger: 'Germany', ssg: 'SSG',
   tss: 'TSS', 'matrix-defragged': 'Matrix Defragged', mat: 'Matrix', lbb: 'Little Black Book',
   ct: 'Cybertechnology', ssc: 'SSC', st: 'Shadowtech', fof: 'Fields of Fire', pna: 'Paranormal Animals',

@@ -1,0 +1,1180 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/latest/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/latest/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(2)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(6) > ul > li:nth-child(2) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(6) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(6) > ul > li:nth-child(2) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list > li.nav-list-item:nth-child(2) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/The2ndChumming3e/latest/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/The2ndChumming3e/latest/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Melee Weapons | SR3 Table Reference</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Melee Weapons" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<meta name="twitter:description" property="og:description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<link rel="canonical" href="https://darkbushido.github.io/The2ndChumming3e/latest/gear/melee/" />
+<meta property="og:url" content="https://darkbushido.github.io/The2ndChumming3e/latest/gear/melee/" />
+<meta property="og:site_name" content="SR3 Table Reference" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Melee Weapons" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule.","headline":"Melee Weapons","url":"https://darkbushido.github.io/The2ndChumming3e/latest/gear/melee/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <!-- Corrections toggle: set the class before first paint so hidden boxes never flash. -->
+<script>
+  try {
+    if (localStorage.getItem('showCorrections') === '1') {
+      document.documentElement.classList.add('show-corrections');
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap">
+
+<!-- Digital rain behind the page. Throttled, paused in hidden tabs, off for reduced motion. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.createElement('canvas');
+    canvas.id = 'sw-rain';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    var ctx = canvas.getContext('2d');
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+    var size = 16, cols = 0, drops = [], gold = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.ceil(canvas.width / size);
+      drops = []; gold = [];
+      for (var i = 0; i < cols; i++) {
+        drops[i] = Math.random() * -canvas.height / size;
+        gold[i] = Math.random() < 0.06;
+      }
+    }
+
+    function frame() {
+      ctx.fillStyle = 'rgba(3, 8, 7, 0.12)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = size + 'px "Share Tech Mono", monospace';
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        ctx.fillStyle = gold[i] ? '#d9a93f' : (Math.random() < 0.1 ? '#c8ffe0' : '#3ddc84');
+        ctx.fillText(ch, i * size, drops[i] * size);
+        if (drops[i] * size > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+          gold[i] = Math.random() < 0.06;
+        }
+        drops[i] += 1;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    var timer = null;
+    function start() { if (!timer) timer = setInterval(frame, 60); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  });
+</script>
+
+<style>
+  html:not(.show-corrections) blockquote.fixed { display: none; }
+  .corrections-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .corrections-toggle input { cursor: pointer; }
+  .guides-version {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+</style>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/The2ndChumming3e/latest/" class="site-title lh-tight"><svg class="sw-emblem" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="13" r="6" fill="none" stroke="#d9a93f" stroke-width="2"/>
+  <path d="M24 3v3M24 20v3M14 13h3M31 13h3M17 6l2 2M29 18l2 2M17 20l2-2M29 8l2-2" stroke="#d9a93f" stroke-width="1.5"/>
+  <path d="M6 44h36v-5h-4v-5h-4v-5h-4v-4h-8v4h-4v5h-4v5h-4v5H6z" fill="none" stroke="#2fd6b0" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M21 44v-7h6v7" fill="none" stroke="#5dff9d" stroke-width="1.5"/>
+</svg>
+<span class="sw-title-text">SR3 Table Reference</span>
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Rules submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/rules/" class="nav-list-link">Rules</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/combat/" class="nav-list-link">Actions & Combat</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/weapons/" class="nav-list-link">Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/reloading/" class="nav-list-link">Reloading</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/grenades/" class="nav-list-link">Grenades</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/healing/" class="nav-list-link">Healing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/karma/" class="nav-list-link">Karma</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/instruction/" class="nav-list-link">Instruction & Learning Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/skills/" class="nav-list-link">Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/decking-defragged/" class="nav-list-link">Decking (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/decking/" class="nav-list-link">Decking (SR3 core)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/rigging/" class="nav-list-link">Rigging</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/drones/" class="nav-list-link">Drones</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Magic submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/magic/" class="nav-list-link">Magic</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/awakened-primer/" class="nav-list-link">Primer for the Awakened</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/spellcasting/" class="nav-list-link">Spellcasting, Resistance & Drain</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/spells/" class="nav-list-link">Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/physical-adepts/" class="nav-list-link">Physical Adepts</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/initiation/" class="nav-list-link">How to Initiate</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Grimoire submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/grimoire/" class="nav-list-link">Grimoire</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/combat/" class="nav-list-link">Combat Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/detection/" class="nav-list-link">Detection Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/health/" class="nav-list-link">Health Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/illusion/" class="nav-list-link">Illusion Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/manipulation/" class="nav-list-link">Manipulation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/control/" class="nav-list-link">Control Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/telekinetic/" class="nav-list-link">Telekinetic Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/transformation/" class="nav-list-link">Transformation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/elemental/" class="nav-list-link">Elemental Spells</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Street submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/street/" class="nav-list-link">The Street</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/sins/" class="nav-list-link">SINs & the SINless</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/gear-and-fencing/" class="nav-list-link">Buying Gear & Fencing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/legality/" class="nav-list-link">Legality Codes & Permits</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/cyberware-grades/" class="nav-list-link">Cyberware Grades & Used Chrome</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/contacts/" class="nav-list-link">Contacts & Legwork</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Gear Catalogue submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/gear/" class="nav-list-link">Gear Catalogue</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/firearms/" class="nav-list-link">Firearms</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/melee/" class="nav-list-link">Melee Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/projectiles/" class="nav-list-link">Projectile & Thrown Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/ammunition/" class="nav-list-link">Ammunition</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/weapon-mods/" class="nav-list-link">Weapon Accessories & Mods</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/armor/" class="nav-list-link">Armour</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/cyberware/" class="nav-list-link">Cyberware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/bioware/" class="nav-list-link">Bioware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/drugs/" class="nav-list-link">Drugs & Toxins</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/medical/" class="nav-list-link">Medical Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/general-gear/" class="nav-list-link">General Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/drones/" class="nav-list-link">Drones</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicle-weapons/" class="nav-list-link">Vehicle Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicle-mods/" class="nav-list-link">Vehicle Modifications</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/decks-orthodox/" class="nav-list-link">Cyberdecks (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/programs-orthodox/" class="nav-list-link">Programs (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/decks-defragged/" class="nav-list-link">Cyberdecks (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/programs-defragged/" class="nav-list-link">Programs (Matrix Defragged)</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Hiring & Service Costs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/hiring/" class="nav-list-link">Hiring & Service Costs</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/decker/" class="nav-list-link">Decker</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/rigger/" class="nav-list-link">Rigger</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/combat-mage/" class="nav-list-link">Combat Mage</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/shaman/" class="nav-list-link">Shaman</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/physical-adept/" class="nav-list-link">Physical Adept</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/street-samurai/" class="nav-list-link">Street Samurai</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/face/" class="nav-list-link">Face</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/infiltrator/" class="nav-list-link">Infiltrator</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/combat-medic/" class="nav-list-link">Combat Medic</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Sixth World submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/world/" class="nav-list-link">The Sixth World</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/megacorporations/" class="nav-list-link">Megacorporations</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/underworld/" class="nav-list-link">The Underworld</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/politics-and-security/" class="nav-list-link">Politics, Police & Policlubs</a></li></ul></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear-designer/" class="nav-list-link">Gear Designer</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/sample-characters/" class="nav-list-link">Sample Characters</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/sources/" class="nav-list-link">Source Books & Method</a></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SR3 Table Reference" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SR3 Table Reference</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  <a class="guides-version" href="https://darkbushido.github.io/The2ndChumming3e/versions/" title="These guides describe how this version of The 2nd Chumming handles the rules. Other versions">v0.10.0</a><label class="corrections-toggle" title="Show what was corrected from the original Gemini gists">
+  <input type="checkbox" id="show-corrections">
+  Show corrections
+</label>
+<script>
+  (function () {
+    var box = document.getElementById('show-corrections');
+    var root = document.documentElement;
+    box.checked = root.classList.contains('show-corrections');
+    box.addEventListener('change', function () {
+      root.classList.toggle('show-corrections', box.checked);
+      try { localStorage.setItem('showCorrections', box.checked ? '1' : '0'); } catch (e) {}
+    });
+  })();
+</script>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/The2ndChumming3e/latest/gear/">Gear Catalogue</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Melee Weapons</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <!-- Generated by tools/build-guide-catalog.mjs from packs-src/ — do not edit; run `npm run guides:catalog`. -->
+<h1 class="no_toc" id="melee-weapons">
+  
+  
+    <a href="#melee-weapons" class="anchor-heading" aria-labelledby="melee-weapons"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Melee Weapons
+  
+  
+</h1>
+    
+
+<p>Melee Weapons in the system’s compendium packs. 66 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on <a href="../../sources/">Sources</a>. A summary is the system’s own paraphrase; a blank one has not been written yet.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Name</th>
+      <th style="text-align: left">Class</th>
+      <th style="text-align: left">Conceal</th>
+      <th style="text-align: left">Reach</th>
+      <th style="text-align: left">Damage</th>
+      <th style="text-align: left">Weight</th>
+      <th style="text-align: left">Avail</th>
+      <th style="text-align: left">Cost</th>
+      <th style="text-align: left">Book</th>
+      <th style="text-align: left">Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">ACB Harmony Telescoping Staff</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left">8/-</td>
+      <td style="text-align: left">0/2</td>
+      <td style="text-align: left">(STR+3)M Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">20/60days</td>
+      <td style="text-align: left">14,000¥</td>
+      <td style="text-align: left">TSS p.3</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">AZ-150 Stun Baton</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">8S Stun</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/36hrs</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A shock baton with 12 charges, recovering one use per 5 minutes; a hit stuns the target.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Monosword</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+3)M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/24hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">A broadsword with a monofilament edge that never needs sharpening.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Black Whistle Butterfly Knife</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left">3/4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR+2)L</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">7/65ays</td>
+      <td style="text-align: left">350¥</td>
+      <td style="text-align: left">TSS p.2</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Bo Staff</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+3)M Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">50¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A pole arm or staff: long Reach, so it is harder to get inside.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chain</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR)S</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2/6hrs</td>
+      <td style="text-align: left">10¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">A whip or flail: flexible, with reach and awkward to parry.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chainsaw</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+2)M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/6hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">Listed only in the improvised-weapon table.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claymore</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+1)S</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A two-handed sword: great reach, very heavy, Minimum Strength 4.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Club</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+1)M Stun</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/6hrs</td>
+      <td style="text-align: left">10¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">Any bat or length of timber: (STR+1)M Stun, Reach 1.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Combat Axe</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR)S</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">750¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A pole arm or staff: long Reach, so it is harder to get inside.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Combat Axe Thrusting Point</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR+2)L</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A spring-loaded point hidden in the axe haft: (STR+2)L, Concealability 12.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">CougarFineBladeKnife-Long</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR+1)M</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">8/72hrs</td>
+      <td style="text-align: left">1,500¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">CougarFineBladeKnife-Shrt</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Extendable Baton</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">9/5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+1)M Stun</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">25¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A baton that is Concealability 5 when extended and tucks away when not.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fangs</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">-1</td>
+      <td style="text-align: left">(STR+1)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">5,000¥</td>
+      <td style="text-align: left">M&amp;M p.43</td>
+      <td style="text-align: left">Implanted fangs for biting; −1 Reach, and an extendable version hides better.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fangs</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">-1</td>
+      <td style="text-align: left">(STR+1)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">8,000¥</td>
+      <td style="text-align: left">M&amp;M p.43</td>
+      <td style="text-align: left">Implanted fangs for biting; −1 Reach, and an extendable version hides better.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Forearm Snap Blades</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left">1.5</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">850¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A three-blade cyberspur in a forearm sheath, extended and retracted at will.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">H.Razor</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">9,000¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">A melee weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hand Blade</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR+3)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">6/5days</td>
+      <td style="text-align: left">7,500¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">A blade implanted in the side of the hand; retractable versions are common.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hand Blade</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR+3)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">6/5days</td>
+      <td style="text-align: left">10,000¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">A blade implanted in the side of the hand; retractable versions are common.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hand Razors</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">4,500¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">Blades replacing the fingernails; the improved version hits harder, and a retractable set hides under the nail.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hardliner Gloves</td>
+      <td style="text-align: left">UNA</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR+1)M Stun</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">300¥</td>
+      <td style="text-align: left">CC p.49</td>
+      <td style="text-align: left">Knuckle-duster gloves used with Unarmed Combat.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Harpoon</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)M</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A pole arm or staff: long Reach, so it is harder to get inside.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Horn Implants</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">-1</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">12,000¥</td>
+      <td style="text-align: left">M&amp;M p.43</td>
+      <td style="text-align: left">Implanted horns for butting; −1 Reach, and a retractable version hides better.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Horn Implants</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">-1</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">16,000¥</td>
+      <td style="text-align: left">M&amp;M p.43</td>
+      <td style="text-align: left">Implanted horns for butting; −1 Reach, and a retractable version hides better.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Javelin</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)L</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">100¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A pole arm or staff: long Reach, so it is harder to get inside.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Katana</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+3)M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Katar</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR+3)L</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">800¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">A punch dagger with a grip across the blade.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Knife</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR)L</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">2/4hrs</td>
+      <td style="text-align: left">30¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Kris</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">8/72hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Kusarigama</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+1)M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6/48hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">A two-handed chain-and-sickle; it snares like a whip.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Laser Cresent Axe</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR)S</td>
+      <td style="text-align: left">5.2</td>
+      <td style="text-align: left">6/48hrs</td>
+      <td style="text-align: left">3,500¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">A laser-edged axe: 2D6 against Impact armour can knock the lasers out of alignment, dropping it to (STR)M until realigned (30 min, Electronics B/R 4).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Macauitl</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+2)M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">18/7days</td>
+      <td style="text-align: left">3,000¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">1D6 against Impact armour breaks its obsidian edges; Power falls to STR+1, then it is a (STR)M Stun club.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mace</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+3)M Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">150¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A club: blunt, usually Stun damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Manriki-gusari</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)L Stun</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6/48hrs</td>
+      <td style="text-align: left">150¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">A two-handed weighted chain; snares like a whip and can hurt during the entanglement.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Monofilament Whip</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">10S</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">24/14days</td>
+      <td style="text-align: left">3,000¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">Does 10S whatever the wielder’s Strength, Reach 2.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Morning Star</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">250¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">A spiked ball on a chain: its momentum makes it Physical damage, and it entangles like a whip.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">No-Dachi</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+1)S</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">8/72hrs</td>
+      <td style="text-align: left">3,000¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A two-handed katana-like sword, Minimum Strength 3.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nunchaku</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+1)M Stun</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">100¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">A whip or flail: flexible, with reach and awkward to parry.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Oral Dart</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">Special</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">6/1wk</td>
+      <td style="text-align: left">3,600¥</td>
+      <td style="text-align: left">M&amp;M p.17</td>
+      <td style="text-align: left">Toxin darts in the roof of the mouth at hold-out range, fired with Oral Gun skill; reloading is a Biotech (4) job taking 10 turns.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Oral Gun</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">6/72hrs</td>
+      <td style="text-align: left">5,600¥</td>
+      <td style="text-align: left">M&amp;M p.17</td>
+      <td style="text-align: left">A hold-out pistol built into the mouth: 4 shots, Oral Gun skill.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Oral Slasher</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6M</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">8/1wk</td>
+      <td style="text-align: left">10,500¥</td>
+      <td style="text-align: left">M&amp;M p.17</td>
+      <td style="text-align: left">An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pipe</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+1)M Stun</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2/6hrs</td>
+      <td style="text-align: left">10¥</td>
+      <td style="text-align: left">SR3 p.328</td>
+      <td style="text-align: left">A melee weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pole Arm</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+3)S</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A pole arm or staff: long Reach, so it is harder to get inside.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rattan Stick</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+1)M Stun</td>
+      <td style="text-align: left">.2</td>
+      <td style="text-align: left">2/6hrs</td>
+      <td style="text-align: left">10¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">Damage is treated like flechette: against armour it is (STR+1)M Stun, resisted with Ballistic or double Impact.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Razors(CYB) 1</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR+2)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">6/72hrs</td>
+      <td style="text-align: left">8,500¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">A cyber-implant weapon: part of the body, cannot be dropped or disarmed.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Retract. Climbing Claws</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR-1)L</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">10,000¥</td>
+      <td style="text-align: left">M&amp;M p.32</td>
+      <td style="text-align: left">Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sai</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR+2)L Stun</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">100¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A forked parrying weapon: +2 dice to disarm a firearm or a Reach 1-or-less weapon.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sap</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR+2)M Stun</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2/6hrs</td>
+      <td style="text-align: left">10¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A small springy, concealable club.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shock Glove</td>
+      <td style="text-align: left">UNA</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR-1)M Stun</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">950¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shock Hand</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8S Stun</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">6/4days</td>
+      <td style="text-align: left">1,300¥</td>
+      <td style="text-align: left">M&amp;M p.43</td>
+      <td style="text-align: left">Palm or knuckle pads doing 8S Stun; they recharge after 12 uses.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spear</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+4)L</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A pole arm or staff: long Reach, so it is harder to get inside.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spiked Mace</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+1)M</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/48hrs</td>
+      <td style="text-align: left">150¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">A club: blunt, usually Stun damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spur</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">7,000¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">A bone-anchored blade, or three small ones on the back of the hand.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spur</td>
+      <td style="text-align: left">other</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">11,500¥</td>
+      <td style="text-align: left">SR3 p.302</td>
+      <td style="text-align: left">A bone-anchored blade, or three small ones on the back of the hand.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Staff</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)M Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">50¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A big stick: (STR+2)M Stun, Reach 2.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Stun Baton</td>
+      <td style="text-align: left">CLB</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6S Stun</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/36hrs</td>
+      <td style="text-align: left">750¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A riot stick doing 6S Stun; a hit also stuns the target for turns equal to Power less half Impact armour and Body/Will successes, with +2 to its target numbers while stunned.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Survival Knife</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">(STR+2)L</td>
+      <td style="text-align: left">.75</td>
+      <td style="text-align: left">3/6hrs</td>
+      <td style="text-align: left">450¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sword</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR+2)M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/24hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Telescoping Staff</td>
+      <td style="text-align: left">POL</td>
+      <td style="text-align: left">5/2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)M Stun</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">100¥</td>
+      <td style="text-align: left">CC p.10</td>
+      <td style="text-align: left">Collapses to club size and extends to triple the length.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Three-section Staff</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR+2)M Stun</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">CC p.11</td>
+      <td style="text-align: left">A whip or flail: flexible, with reach and awkward to parry.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tomahawk</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left">.5</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">200¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">An edged weapon: cuts for Physical damage.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Venom Sack</td>
+      <td style="text-align: left">CYB</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left"> </td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">500¥</td>
+      <td style="text-align: left">M&amp;M p.42</td>
+      <td style="text-align: left">A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6).</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vibro Knife</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">(STR)M</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">1,000¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">A vibrating blade that hums audibly, so no stealth attacks; a two-hour battery, an hour to recharge.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vibro Sword</td>
+      <td style="text-align: left">EDG</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">(STR)S</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5/72hrs</td>
+      <td style="text-align: left">2,000¥</td>
+      <td style="text-align: left">CC p.8</td>
+      <td style="text-align: left">A vibrating blade that hums audibly, so no stealth attacks; a two-hour battery, an hour to recharge.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Whip</td>
+      <td style="text-align: left">WHP</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">(STR)L</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4/48hrs</td>
+      <td style="text-align: left">300¥</td>
+      <td style="text-align: left">SR3 p.275</td>
+      <td style="text-align: left">A whip or flail: flexible, with reach and awkward to parry.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top">Back to top</a></p>
+  
+
+  <p class="text-small mb-0">Unofficial fan reference. Shadowrun is a registered trademark of its owners; no challenge to their rights is intended. Page numbers refer to the printed page of each book, not the PDF page.</p>
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+

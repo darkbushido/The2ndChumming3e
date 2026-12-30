@@ -12,14 +12,17 @@ import { WeaponDesignerView } from './lib/weapon-designer-view.mjs';
 import { VehicleDesignerView, blankDesign } from './lib/vehicle-designer-view.mjs';
 import { BookVehicleView } from './lib/book-vehicle-view.mjs';
 import { ArmorDesignerView } from './lib/armor-designer-view.mjs';
+import { DeckDesignerView } from './lib/deck-designer-view.mjs';   // TODO 322 / 323
 import { DesignerArt } from './lib/designer-art.mjs';
 import { WeaponArt } from './lib/weapon-art.mjs';
+import { ArmorArt } from './lib/armor-art.mjs';
 
 const $ = sel => document.querySelector(sel);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 DesignerArt.dir = 'vehicles';
 WeaponArt.dir = 'weapons';
+ArmorArt.dir = 'armor';
 const cat = await (await fetch('catalogue.json')).json();
 const items = cat.items;
 const lookup = ref => items[ref] ?? null;
@@ -42,6 +45,10 @@ const book = { design: { ...GearDesign.blank(cat.system), kind: 'vehicle' }, ui:
 
 const armor = { design: { ...GearDesign.blank(cat.system), kind: 'armor' }, ui: {}, step: 1, items, r: null,
   img: ref => items[ref]?.img ?? '', finish: () => FINISH };
+
+// 💻 / 📀 TODO 322 / 323 — Matrix Defragged decks and programs; choices only, recomputed on import.
+const deck = { design: { ...GearDesign.blank(cat.system), kind: 'deck', name: 'Custom cyberdeck', deck: GearDesign.normaliseDeck({}) }, finish: () => FINISH };
+const program = { design: { ...GearDesign.blank(cat.system), kind: 'program', program: GearDesign.normaliseProgram({}) }, finish: () => FINISH };
 
 /** The vehicle wizard's design as a link's design: its mods become references. */
 function vehicleLink() {
@@ -68,12 +75,16 @@ if (fromHash) {
       const a = await GearDesign.assembleVehicle(r.design, lookup);
       Object.assign(vehicle.design, a.designer);
       vehicle.step = a.designer.chassis ? 5 : 1;
+    } else if (kind === 'deck') {
+      deck.design = { ...r.design, system: cat.system };
+    } else if (kind === 'program') {
+      program.design = { ...r.design, system: cat.system };
     } else if (kind === 'armor') {
       armor.design = { ...r.design, system: cat.system };
       armor.step = r.design.base ? 3 : 1;
     } else {
       weapon.design = { ...r.design, system: cat.system };
-      weapon.step = r.design.base ? 4 : 1;
+      weapon.step = r.design.base ? 4 : 1;   // a frame design has one page
     }
   } catch { loadWarnings.push('The link could not be read — starting a new design.'); }
 }
@@ -86,6 +97,8 @@ async function render() {
 document.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('active', b.dataset.kind === kind));
   $('#weapon-root').hidden = kind !== 'weapon';
   $('#armor-root').hidden = kind !== 'armor';
+  $('#deck-root').hidden = kind !== 'deck';
+  $('#program-root').hidden = kind !== 'program';
   $('#vehicle-modes').hidden = kind !== 'vehicle';
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
   $('#vehicle-root').hidden = kind !== 'vehicle' || mode !== 'design';
@@ -101,7 +114,15 @@ document.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('active
     const el = $('#weapon-root .vd-wizard');
     el.innerHTML = WeaponDesignerView.html(weapon);
     WeaponDesignerView.wire(el, weapon, { render });
-    design.claimed = { cost: r.totals.cost, rc: r.totals.rc };
+    design.claimed = { cost: r.totals.cost, rc: r.totals.rc, ...(r.totals.dp != null ? { dp: r.totals.dp } : {}) };
+    link = design;
+  } else if (kind === 'deck' || kind === 'program') {
+    const st = kind === 'deck' ? deck : program;
+    const { design } = GearDesign.normalise(st.design);
+    st.design = design;
+    const el = $(`#${kind}-root .vd-wizard`);
+    el.innerHTML = kind === 'deck' ? DeckDesignerView.deckHtml(st) : DeckDesignerView.programHtml(st);
+    DeckDesignerView.wire(el, st, { render });
     link = design;
   } else if (kind === 'armor') {
     const { design } = GearDesign.normalise(armor.design);
@@ -140,13 +161,13 @@ document.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('active
 }
 
 function wireFinish(link) {
-  const root = kind === 'weapon' ? $('#weapon-root') : kind === 'armor' ? $('#armor-root') : mode === 'book' ? $('#book-root') : $('#vehicle-root');
+  const root = kind === 'weapon' ? $('#weapon-root') : kind === 'armor' ? $('#armor-root') : kind === 'deck' ? $('#deck-root') : kind === 'program' ? $('#program-root') : mode === 'book' ? $('#book-root') : $('#vehicle-root');
   root.querySelector('.vd-copy')?.addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(location.href); e.target.textContent = '✓ Copied'; }
     catch { prompt('Copy this link:', location.href); }
   });
   root.querySelector('.vd-download')?.addEventListener('click', () => {
-    const name = link.name || (link.base ? items[link.base]?.name : vehicle.design.chassis) || 'design';
+    const name = link.name || (link.kind === 'program' ? link.program.utility : '') || (link.base ? items[link.base]?.name : vehicle.design.chassis) || 'design';
     const blob = new Blob([JSON.stringify(link, null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${name.replace(/[^\w-]+/g, '_')}.sr3e-design.json` });
     a.click();

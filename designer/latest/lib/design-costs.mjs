@@ -13,6 +13,7 @@
  * "25 x Body", "Pilot x 50", "Rating x 50", "Rating 1: 5, 2: 10", "Per level 1-3: 35, 4-6: 75", "(levels)^3 x 50",
  * "Body^2 x 5kg per level". Anything else → null: the GM types it (warn, never refuse).
  */
+import { PAGE_ROWS } from './book-pages-0-10-0.mjs';
 
 const blank = v => v == null || String(v).trim() === '';
 
@@ -38,6 +39,7 @@ export const DESIGN_COSTS = [
   ["Concealed Armor (Vehicle)","r3.132",null,"50 per level","2 per level","Body^2 x 5kg per level"],
   ["Smart Armor System (Vehicle)","r3.133",null,"250","2","Body x 50kg"],
   ["Gunnery Recoil Adjuster (Vehicle)","r3.137",null,"10 per level","",""],
+  ["Vehicle Gyro-Stabilization (Vehicle)","r3.142",null,"15 per level","1","Rating 1: 25, 2: 26, 3: 27, 4: 28, 5: 29, 6: 30, 7: 31, 8: 32, 9: 33, 10: 34, 11: 35, 12: 36"],
   ["Launch Control System(Medium) (Vehicle)","r3.137",null,"10","0.5","10kg"],
   ["Launch Control System(Heavy) (Vehicle)","r3.137",null,"25","1","10kg"],
   ["Smartlink-I (Vehicle)","r3.139",null,"25","",""],
@@ -63,8 +65,8 @@ export const DESIGN_COSTS = [
   ["Mini-Turret (Vehicle)","sr3.312,r3.139",null,"125","6","25kg"],
   ["Small Turret (Vehicle)","sr3.312,r3.139",null,"250","7","100kg"],
   ["Medium Turret (Vehicle)","r3.139",null,"500","16","1000kg"],
-  ["Large Turret (Vehicle)","r3.139",null,"1500","60","6000kg"],
-  ["Extra-larget Turret (Vehicle)","r3.139",null,"3000","120","30000kg"],
+  ["Large Turret (Vehicle)","r3.141",null,"1500","60","6000kg"],
+  ["Extra-large Turret (Vehicle)","r3.141",null,"3000","120","30000kg"],
   ["Remote Micro Turret (Vehicle)","r3.141",null,"100","0","10kg"],
   ["Remote Mini Turret (Vehicle)","r3.141",null,"175","3","25kg"],
   ["Remote Small Turret (Vehicle)","r3.141",null,"350","4","100kg"],
@@ -74,8 +76,8 @@ export const DESIGN_COSTS = [
   ["Mini-Turret(Anti-Air) (Vehicle)","r3.139",null,"187.5","7","25kg"],
   ["Small Turret(Anti-Air) (Vehicle)","r3.139",null,"375","8","100kg"],
   ["Medium Turret(Anti-Air) (Vehicle)","r3.139",null,"750","17","1000kg"],
-  ["Large Turret(Anti-Air) (Vehicle)","r3.139",null,"2250","61","6000kg"],
-  ["Extra-large Turret(Anti-Air) (Vehicle)","r3.139",null,"4500","121","30000kg"],
+  ["Large Turret(Anti-Air) (Vehicle)","r3.141",null,"2250","61","6000kg"],
+  ["Extra-large Turret(Anti-Air) (Vehicle)","r3.141",null,"4500","121","30000kg"],
   ["Remote Micro Turret(Anti-Air) (Vehicle)","r3.141",null,"150","1","10kg"],
   ["Remote Mini Turret(Anti-Air) (Vehicle)","r3.141",null,"262.5","4","25kg"],
   ["Remote Small Turret(Anti-Air) (Vehicle)","r3.141",null,"525","5","100kg"],
@@ -112,10 +114,10 @@ export const DESIGN_COSTS = [
   ["Large Sidecar (Vehicle)","r3.154",null,"35","",""],
   ["White-Light (Vehicle)","r3.154",null,"6","",""],
   ["Medium-Range Infared (Vehicle)","r3.154",null,"6","",""],
-  ["Ejection Seat(Standard) (Vehicle)","r3.150",null,"35","6",""],
-  ["Ejection Seat(Reinforced) (Vehicle)","r3.150",null,"70","",""],
+  ["Ejection Seat(Standard) (Vehicle)","r3.151",null,"35","6",""],
+  ["Ejection Seat(Reinforced) (Vehicle)","r3.151",null,"70","",""],
   ["Valkyrie Module (Vehicle)","r3.155",null,"3000","10","400kg"],
-  ["Photovoltaic Chameleon Paint (Vehicle)","r3.152",null,"50","",""],
+  ["Photovoltaic Chameleon Paint (Vehicle)","r3.153",null,"50","",""],
   ["Pintle Mount (Vehicle)","sr3.312",null,"1","0",""],
   ["Datajack Port (Vehicle)","r3.128",null,"25","",""],
   ["Datajack Port(Motorcycles) (Vehicle)","r3.128",null,"25","",""],
@@ -148,9 +150,13 @@ export const DesignCosts = {
   /** The row for an item — by name and book page (and its cfCost where one name+page has several), or null. */
   rowFor(item) {
     if (item?.type !== 'vehiclemod') return null;
-    const page = String(item?.system?.bookPage ?? '').trim();
+    // An owned rated mod carries its level in its name ("Nitrous Oxide Injectors (Vehicle) [6]"); the rows are by family.
+    const family = String(item.name ?? '').replace(/ \[\d+\]$/, '');
+    const cited = String(item?.system?.bookPage ?? '').trim();
+    // An older world's copy may still carry the page the packs cited before 0.10.0.
+    const page = PAGE_ROWS.find(r => r.type === 'vehiclemod' && r.name === family && r.from === cited)?.to ?? cited;
     return DESIGN_COSTS.find(([name, bookPage, disc]) =>
-      name === item.name && bookPage === page && (disc == null || disc === String(item.system?.cfCost ?? ''))) ?? null;
+      name === family && bookPage === page && (disc == null || disc === String(item.system?.cfCost ?? ''))) ?? null;
   },
 
   /**

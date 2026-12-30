@@ -99,6 +99,7 @@ export const MODS = {
   'Ring Mount':                { shelf: 'weapons', blurb: 'A rotating roof ring the gunner stands in: full circle of fire.' },
   'Ring Mount(Door Mount)':    { shelf: 'weapons', blurb: 'A ring-style mount set in a door or hatch.' },
   'Gunnery Recoil Adjuster':   { shelf: 'weapons', blurb: 'Micro-actuators on a fixed mount or turret: −1 recoil a level.' },
+  'Vehicle Gyro-Stabilization': { shelf: 'weapons', blurb: 'Gyros for fixed-mount and turret weapons: 1 off recoil a level; Handling worse past Body.' },
   'Launch Control System(Medium)': { shelf: 'weapons', blurb: 'Fires one more rocket or missile per pass (uses a firmpoint).' },
   'Launch Control System(Heavy)':  { shelf: 'weapons', blurb: 'Fires one more anti-ship rocket or missile per pass (uses a hardpoint).' },
   'External Missile Mount':    { shelf: 'weapons', blurb: 'Roof rack or wing pylon for rockets and missiles; up to Body of them.' },
@@ -109,7 +110,6 @@ export const MODS = {
   'Small Turret':              { shelf: 'weapons', blurb: 'A crewed turret for one heavier weapon.' },
   'Medium Turret':             { shelf: 'weapons', blurb: 'A crewed turret for heavy or twin weapons.' },
   'Large Turret':              { shelf: 'weapons', blurb: 'A light-tank-class turret (four hardpoints).' },
-  'Extra-larget Turret':       { shelf: 'weapons', blurb: 'The biggest turret, for warships and heavy armour.' },
   'Extra-large Turret':        { shelf: 'weapons', blurb: 'The biggest turret, for warships and heavy armour.' },   // the anti-air pack entry spells it right
   'Remote Micro Turret':       { shelf: 'weapons', blurb: 'A tiny weapons-only turret fired from inside by sensors.' },
   'Remote Mini Turret':        { shelf: 'weapons', blurb: 'A weapons-only turret fired from inside by sensors.' },
@@ -269,6 +269,15 @@ export const ModCatalog = {
     const bands = [...text.matchAll(/\d+\s*-\s*(\d+)\s*:/g)].map(m => Number(m[1]));
     const all = [...listed, ...bands];
     return all.length ? Math.max(...all) : null;
+  },
+
+  /**
+   * The levels of a rated mod with no printed level list: 1 to the book's maximum. Turbocharging's depends on the vehicle's
+   * Speed (R3R p.126), so a mod without one maximum gets 1-6. Null when the mod is not rated (a stored rating of 0 is not).
+   */
+  levelRange(mod) {
+    if (!(Number(mod?.system?.rating) > 0)) return null;
+    return Array.from({ length: ModCatalog.maxLevel(mod) ?? 6 }, (_, i) => i + 1);
   },
 
   /** An aftermarket mod with no design figures (0 points, a note — not a warning). */

@@ -150,3 +150,102 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 #token-hud .sr3e-vision-palette .sr3e-ineligible { opacity: 0.45; font-style: italic; }
 #token-hud .sr3e-vision-palette .sr3e-us-range { display: flex; gap: 4px; align-items: center; font-size: 11px; padding: 2px 6px; }
 #token-hud .sr3e-vision-palette .sr3e-us-range input { width: 52px; }
+
+/* 👁 How visibly armed — header badge · TODO 321 */
+.sr3e-threat-badge { font-size: 11px; padding: 1px 6px; border-radius: var(--r); border: 1px solid var(--sr-border); color: var(--sr-muted); white-space: nowrap; }
+.sr3e-threat-drawn { color: var(--sr-red); border-color: var(--sr-red); background: var(--sr-red-bg); }
+.sr3e-threat-hidden { color: var(--sr-amber); border-color: var(--sr-amber); background: var(--sr-amber-bg); }
+.sr3e-threat-scan { font-size: 11px; padding: 1px 6px; cursor: pointer; }
+
+/* ── Pool dice left — one bold badge in every roll dialog (PoolBadge, scripts/data/pool-badge.mjs) ── */
+.sr-pool-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; margin: 0 4px;
+  border: 1px solid var(--sr-gold); border-radius: 999px;
+  background: color-mix(in srgb, var(--sr-gold) 18%, transparent);
+  color: var(--sr-text); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.sr-pool-badge b { color: var(--sr-gold); font-size: 16px; font-weight: 800; }
+.sr-pool-badge.sr-pool-empty { border-color: var(--sr-amber); background: var(--sr-amber-bg); }
+.sr-pool-badge.sr-pool-empty b { color: var(--sr-amber); }
+
+/* TODO 324 (maintainer, 2026-12-01): the vehicle's L/M/S/D buttons sit over the box each one reaches. */
+.sr-cm-level-btns .sr-cm-level-grid > .damage-btn { justify-self: center; width: 28px; height: 18px; margin-bottom: 2px; }
+.sr-cm .sr-cm-row > .damage-btn-heal { margin-left: 8px; }
+.sr-cm-strips + .sr-cm-level-btns .damage-btn { margin: 2px 0 0; }
+/* Remote-control network panel — TODO 231 (SR3EDroneNetwork.js) */
+.sr-dn-panel { margin-top: 10px; padding: 6px 8px; border: 1px solid var(--sr-border); border-radius: var(--r); background: var(--sr-surface); }
+.sr-dn-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.sr-dn-mods { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--sr-muted); margin-bottom: 6px; }
+.sr-dn-mod { display: inline-flex; align-items: center; gap: 3px; }
+.sr-dn-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 3px 0; border-top: 1px solid var(--sr-border); }
+.sr-dn-name { flex: 1 1 140px; }
+.sr-dn-dist { width: 5em; color: var(--sr-muted); font-size: 11px; }
+.sr-dn-btn { flex: 0 0 auto; width: auto; padding: 1px 6px; font-size: 11px; line-height: 18px; }
+.sr-dn-btn.sr-dn-on { border-color: var(--sr-accent); color: var(--sr-accent); }
+.sr-dn-arm { width: auto; font-size: 11px; height: 20px; }
+.sr-dn-warn { color: var(--sr-amber); font-size: 11px; }
+
+/* TODO 183 — a vehicle's class-and-seats badge under its portrait */
+.sr3e .sr3e-vehicle-badge { display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 4px;
+  border: 1px solid var(--sr-border); border-radius: var(--r); background: var(--sr-card); }
+.sr3e .sr3e-vehicle-badge img { width: 28px; height: 28px; border: none; flex: none; }
+.sr3e .sr3e-vehicle-seats { color: var(--sr-gold); font-size: 10px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }
+
+/* 🏁 Range-band strip (TODO 358) — display only */
+.chase-strip {
+  --chase-strip-pad: 22px;
+  flex-shrink: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 6px 12px;
+  background: var(--sr-bg);
+  border-bottom: 1px solid var(--sr-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chase-strip-empty, .chase-strip-note { font-size: 11px; color: var(--sr-dim); }
+.chase-strip-note { color: var(--sr-amber); }
+.chase-strip-lane {
+  display: grid;
+  grid-template-columns: 130px 1fr 230px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--sr-muted);
+}
+.chase-strip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sr-text); }
+.chase-strip-lead .chase-strip-name { color: var(--sr-gold); font-weight: bold; }
+.chase-strip-track {
+  position: relative;
+  height: 28px;
+  border-bottom: 2px dashed var(--sr-border-hi);
+}
+.chase-strip-quarry .chase-strip-track { border-bottom-style: solid; border-bottom-color: var(--sr-gold); }
+.chase-strip-token {
+  position: absolute;
+  top: 2px;
+  width: 24px; height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--sr-card);
+  border: 2px solid var(--sr-accent);
+}
+.chase-strip-quarry .chase-strip-token { border-color: var(--sr-gold); }
+.chase-strip-lead .chase-strip-token { box-shadow: 0 0 0 2px var(--sr-gold); }
+.chase-strip-dmg-light .chase-strip-token, .chase-strip-dmg-moderate .chase-strip-token { border-color: var(--sr-amber); }
+.chase-strip-dmg-serious .chase-strip-token, .chase-strip-dmg-disabled .chase-strip-token,
+.chase-strip-dmg-destroyed .chase-strip-token { border-color: var(--sr-red); }
+.chase-strip-gap {
+  position: absolute;
+  top: 12px; height: 4px;
+  border-radius: 2px;
+  background: var(--sr-border-hi);
+}
+.chase-strip-gap-ram { background: var(--sr-red); }
+.chase-strip-gap-alongside { background: var(--sr-green); }
+.chase-strip-info { display: flex; flex-direction: column; gap: 2px; }
+.chase-strip-dmgbar { display: block; height: 3px; background: var(--sr-card); border-radius: 2px; overflow: hidden; }
+.chase-strip-dmgbar i { display: block; height: 100%; background: var(--sr-red); }

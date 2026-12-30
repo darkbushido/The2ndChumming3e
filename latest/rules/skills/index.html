@@ -1,0 +1,1278 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/latest/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/latest/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(8)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(2) > ul > li:nth-child(8) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(2) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(2) > ul > li:nth-child(8) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(2) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(2) > ul.nav-list > li.nav-list-item:nth-child(8) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/The2ndChumming3e/latest/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/The2ndChumming3e/latest/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Skills | SR3 Table Reference</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Skills" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<meta name="twitter:description" property="og:description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<link rel="canonical" href="https://darkbushido.github.io/The2ndChumming3e/latest/rules/skills/" />
+<meta property="og:url" content="https://darkbushido.github.io/The2ndChumming3e/latest/rules/skills/" />
+<meta property="og:site_name" content="SR3 Table Reference" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Skills" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule.","headline":"Skills","url":"https://darkbushido.github.io/The2ndChumming3e/latest/rules/skills/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <!-- Corrections toggle: set the class before first paint so hidden boxes never flash. -->
+<script>
+  try {
+    if (localStorage.getItem('showCorrections') === '1') {
+      document.documentElement.classList.add('show-corrections');
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap">
+
+<!-- Digital rain behind the page. Throttled, paused in hidden tabs, off for reduced motion. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.createElement('canvas');
+    canvas.id = 'sw-rain';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    var ctx = canvas.getContext('2d');
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+    var size = 16, cols = 0, drops = [], gold = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.ceil(canvas.width / size);
+      drops = []; gold = [];
+      for (var i = 0; i < cols; i++) {
+        drops[i] = Math.random() * -canvas.height / size;
+        gold[i] = Math.random() < 0.06;
+      }
+    }
+
+    function frame() {
+      ctx.fillStyle = 'rgba(3, 8, 7, 0.12)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = size + 'px "Share Tech Mono", monospace';
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        ctx.fillStyle = gold[i] ? '#d9a93f' : (Math.random() < 0.1 ? '#c8ffe0' : '#3ddc84');
+        ctx.fillText(ch, i * size, drops[i] * size);
+        if (drops[i] * size > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+          gold[i] = Math.random() < 0.06;
+        }
+        drops[i] += 1;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    var timer = null;
+    function start() { if (!timer) timer = setInterval(frame, 60); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  });
+</script>
+
+<style>
+  html:not(.show-corrections) blockquote.fixed { display: none; }
+  .corrections-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .corrections-toggle input { cursor: pointer; }
+  .guides-version {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+</style>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/The2ndChumming3e/latest/" class="site-title lh-tight"><svg class="sw-emblem" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="13" r="6" fill="none" stroke="#d9a93f" stroke-width="2"/>
+  <path d="M24 3v3M24 20v3M14 13h3M31 13h3M17 6l2 2M29 18l2 2M17 20l2-2M29 8l2-2" stroke="#d9a93f" stroke-width="1.5"/>
+  <path d="M6 44h36v-5h-4v-5h-4v-5h-4v-4h-8v4h-4v5h-4v5h-4v5H6z" fill="none" stroke="#2fd6b0" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M21 44v-7h6v7" fill="none" stroke="#5dff9d" stroke-width="1.5"/>
+</svg>
+<span class="sw-title-text">SR3 Table Reference</span>
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Rules submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/rules/" class="nav-list-link">Rules</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/combat/" class="nav-list-link">Actions & Combat</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/weapons/" class="nav-list-link">Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/reloading/" class="nav-list-link">Reloading</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/grenades/" class="nav-list-link">Grenades</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/healing/" class="nav-list-link">Healing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/karma/" class="nav-list-link">Karma</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/instruction/" class="nav-list-link">Instruction & Learning Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/skills/" class="nav-list-link">Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/decking-defragged/" class="nav-list-link">Decking (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/decking/" class="nav-list-link">Decking (SR3 core)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/rigging/" class="nav-list-link">Rigging</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/drones/" class="nav-list-link">Drones</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Magic submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/magic/" class="nav-list-link">Magic</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/awakened-primer/" class="nav-list-link">Primer for the Awakened</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/spellcasting/" class="nav-list-link">Spellcasting, Resistance & Drain</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/spells/" class="nav-list-link">Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/physical-adepts/" class="nav-list-link">Physical Adepts</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/initiation/" class="nav-list-link">How to Initiate</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Grimoire submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/grimoire/" class="nav-list-link">Grimoire</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/combat/" class="nav-list-link">Combat Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/detection/" class="nav-list-link">Detection Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/health/" class="nav-list-link">Health Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/illusion/" class="nav-list-link">Illusion Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/manipulation/" class="nav-list-link">Manipulation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/control/" class="nav-list-link">Control Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/telekinetic/" class="nav-list-link">Telekinetic Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/transformation/" class="nav-list-link">Transformation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/elemental/" class="nav-list-link">Elemental Spells</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Street submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/street/" class="nav-list-link">The Street</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/sins/" class="nav-list-link">SINs & the SINless</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/gear-and-fencing/" class="nav-list-link">Buying Gear & Fencing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/legality/" class="nav-list-link">Legality Codes & Permits</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/cyberware-grades/" class="nav-list-link">Cyberware Grades & Used Chrome</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/contacts/" class="nav-list-link">Contacts & Legwork</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Gear Catalogue submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/gear/" class="nav-list-link">Gear Catalogue</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/firearms/" class="nav-list-link">Firearms</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/melee/" class="nav-list-link">Melee Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/projectiles/" class="nav-list-link">Projectile & Thrown Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/ammunition/" class="nav-list-link">Ammunition</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/weapon-mods/" class="nav-list-link">Weapon Accessories & Mods</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/armor/" class="nav-list-link">Armour</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/cyberware/" class="nav-list-link">Cyberware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/bioware/" class="nav-list-link">Bioware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/drugs/" class="nav-list-link">Drugs & Toxins</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/medical/" class="nav-list-link">Medical Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/general-gear/" class="nav-list-link">General Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/drones/" class="nav-list-link">Drones</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicle-weapons/" class="nav-list-link">Vehicle Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicle-mods/" class="nav-list-link">Vehicle Modifications</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/decks-orthodox/" class="nav-list-link">Cyberdecks (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/programs-orthodox/" class="nav-list-link">Programs (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/decks-defragged/" class="nav-list-link">Cyberdecks (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/programs-defragged/" class="nav-list-link">Programs (Matrix Defragged)</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Hiring & Service Costs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/hiring/" class="nav-list-link">Hiring & Service Costs</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/decker/" class="nav-list-link">Decker</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/rigger/" class="nav-list-link">Rigger</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/combat-mage/" class="nav-list-link">Combat Mage</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/shaman/" class="nav-list-link">Shaman</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/physical-adept/" class="nav-list-link">Physical Adept</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/street-samurai/" class="nav-list-link">Street Samurai</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/face/" class="nav-list-link">Face</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/infiltrator/" class="nav-list-link">Infiltrator</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/combat-medic/" class="nav-list-link">Combat Medic</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Sixth World submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/world/" class="nav-list-link">The Sixth World</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/megacorporations/" class="nav-list-link">Megacorporations</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/underworld/" class="nav-list-link">The Underworld</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/politics-and-security/" class="nav-list-link">Politics, Police & Policlubs</a></li></ul></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear-designer/" class="nav-list-link">Gear Designer</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/sample-characters/" class="nav-list-link">Sample Characters</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/sources/" class="nav-list-link">Source Books & Method</a></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SR3 Table Reference" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SR3 Table Reference</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  <a class="guides-version" href="https://darkbushido.github.io/The2ndChumming3e/versions/" title="These guides describe how this version of The 2nd Chumming handles the rules. Other versions">v0.10.0</a><label class="corrections-toggle" title="Show what was corrected from the original Gemini gists">
+  <input type="checkbox" id="show-corrections">
+  Show corrections
+</label>
+<script>
+  (function () {
+    var box = document.getElementById('show-corrections');
+    var root = document.documentElement;
+    box.checked = root.classList.contains('show-corrections');
+    box.addEventListener('change', function () {
+      root.classList.toggle('show-corrections', box.checked);
+      try { localStorage.setItem('showCorrections', box.checked ? '1' : '0'); } catch (e) {}
+    });
+  })();
+</script>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/The2ndChumming3e/latest/rules/">Rules</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Skills</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <h1 class="no_toc" id="skills">
+  
+  
+    <a href="#skills" class="anchor-heading" aria-labelledby="skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Skills
+  
+  
+</h1>
+    
+
+<p>What each skill covers, its linked Attribute and its usual specialisations, in our own words with the printed page.
+Learning and improving a skill is on <a href="../instruction/">Instruction &amp; Learning Skills</a>; Karma costs on
+<a href="../karma/#skills">Karma</a>.</p>
+
+<ol id="markdown-toc">
+  <li><a href="#combat-skills" id="markdown-toc-combat-skills">Combat skills</a></li>
+  <li><a href="#martial-arts" id="markdown-toc-martial-arts">Martial arts</a></li>
+  <li><a href="#physical-skills" id="markdown-toc-physical-skills">Physical skills</a></li>
+  <li><a href="#social-skills" id="markdown-toc-social-skills">Social skills</a></li>
+  <li><a href="#technical-skills" id="markdown-toc-technical-skills">Technical skills</a></li>
+  <li><a href="#magical-skills" id="markdown-toc-magical-skills">Magical skills</a></li>
+  <li><a href="#vehicle-skills" id="markdown-toc-vehicle-skills">Vehicle skills</a></li>
+  <li><a href="#buildrepair-skills" id="markdown-toc-buildrepair-skills">Build/Repair skills</a></li>
+  <li><a href="#matrix-skills" id="markdown-toc-matrix-skills">Matrix skills</a></li>
+  <li><a href="#knowledge-skills" id="markdown-toc-knowledge-skills">Knowledge skills</a>    <ol>
+      <li><a href="#knowledge-skills-with-their-own-rules" id="markdown-toc-knowledge-skills-with-their-own-rules">Knowledge skills with their own rules</a></li>
+    </ol>
+  </li>
+  <li><a href="#languages" id="markdown-toc-languages">Languages</a></li>
+</ol><hr />
+
+<p>Skills marked <strong>not checked</strong> come from a book this site’s maintainers couldn’t read (TSS is a fan publication;
+<em>Target: Wastelands</em> is a scan), so treat those lines as a summary of the name only. Artisan, Performance and
+Forgery have no page we could find.</p>
+<h2 id="combat-skills">
+  
+  
+    <a href="#combat-skills" class="anchor-heading" aria-labelledby="combat-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Combat skills
+  
+  
+</h2>
+    
+
+<p>Most guns and melee weapons default to related weapon skills <em>(SR3 p.85–86)</em>.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Assault Rifles</td>
+      <td style="text-align: left">All multi-fire-mode rifles. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.85</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Clubs</td>
+      <td style="text-align: left">Short blunt weapons under 1 m, including improvised ones. Rolled for attack tests. Strength; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.85</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cyber Implant Combat</td>
+      <td style="text-align: left">Fighting with combat cyberware. Rolled for attack tests. Strength; specialise by weapon type. Defaults to Unarmed Combat.</td>
+      <td style="text-align: left">SR3 p.85</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Edged Weapons</td>
+      <td style="text-align: left">Blades and points under 1 m. Rolled for attack tests. Strength; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gunnery</td>
+      <td style="text-align: left">Vehicle-mounted weapons, manual or sensor-aided. Rolled for attack tests. Intelligence; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Heavy Weapons</td>
+      <td style="text-align: left">Weapons bigger than an assault rifle, not in a vehicle. Rolled for attack tests. Strength; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Laser Weapons</td>
+      <td style="text-align: left">Laser weapons. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Launch Weapons</td>
+      <td style="text-align: left">Missiles, rockets, grenade launchers and mortars (not vehicle-mounted). Rolled for attack tests. Intelligence; specialise in a missile or rocket type, Grenade Launchers or Spotter.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pistols</td>
+      <td style="text-align: left">Hold-outs, light and heavy pistols and tasers. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pole Arms</td>
+      <td style="text-align: left">Melee weapons longer than 1 m. Rolled for attack tests. Strength; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Projectile Weapons</td>
+      <td style="text-align: left">Bows, crossbows and other muscle-powered shooters. Rolled for attack tests. Strength; specialise in pull-bows or crossbows.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rifles</td>
+      <td style="text-align: left">Sporting and sniper rifles. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shotguns</td>
+      <td style="text-align: left">All shotguns. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spray Weapons</td>
+      <td style="text-align: left">Sprayers of foam or semi-liquids, flame-throwers included. Rolled for attack tests. Strength; Firehose, Flame-thrower, Spray Tank. Defaults to Heavy Weapons.</td>
+      <td style="text-align: left">CC p.105</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Submachine Guns</td>
+      <td style="text-align: left">Light automatic and semi-automatic guns. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Throwing Weapons</td>
+      <td style="text-align: left">Anything thrown, grenades and knives included. Rolled for attack tests. Strength; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Unarmed Combat</td>
+      <td style="text-align: left">Fighting bare-handed. Rolled for melee attack and defence. Strength; Subduing, a martial technique or a body part.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Underwater Combat</td>
+      <td style="text-align: left">Fighting underwater. Strength; Unarmed Attack or Armed Attack.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Whips</td>
+      <td style="text-align: left">Whips and anything used as one. Rolled for attack tests. Quickness; specialise by weapon type.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="martial-arts">
+  
+  
+    <a href="#martial-arts" class="anchor-heading" aria-labelledby="martial-arts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Martial arts
+  
+  
+</h2>
+    
+
+<p>An optional rule: each style is its own Active Combat skill that replaces Unarmed Combat for melee attack and
+defence, linked to Strength, with no specialisations. A style grants <strong>maneuvers</strong>, bought separately
+<em>(CC p.86–92)</em>.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Style</th>
+      <th style="text-align: left">What marks it out</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Aikido, Jujitsu, Juijitsu, Sambo</td>
+      <td style="text-align: left">A defensive style, good at throws and subduing, weaker on the attack.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Arnis De Mano, Escrima, Kali</td>
+      <td style="text-align: left">Filipino stick and knife art whose maneuvers can carry to Clubs or Edged Weapons; weaker charging.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Brawling, Boxing, Pitfighting</td>
+      <td style="text-align: left">Plain street fighting, with no style bonuses or penalties.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Capoeira</td>
+      <td style="text-align: left">Kicks and sweeps, stronger on kick attacks and ground fighting; poor in tight spaces.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Carromeleg</td>
+      <td style="text-align: left">The elven form of Capoeira: kicks and sweeps; poor in tight spaces.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Muay Thai, Kickboxing, Kick Boxing, Savate</td>
+      <td style="text-align: left">A kick-heavy style; poor in tight spaces.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Karate, Kenpo</td>
+      <td style="text-align: left">Hard strikes and blocks, good at all-out attack or defence; poor at subduing.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Kung Fu, Hwarang-do, Wushu</td>
+      <td style="text-align: left">Strikes that make knockdown harder to resist, with maneuvers that can carry to Pole Arms or Edged Weapons; poor at subduing and Full Defense.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tae Kwon Do, Hapkido</td>
+      <td style="text-align: left">Flying kicks that combine with several combat options; weaker at Called Shots.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tai Chi Ch’uan, Tai Chi Wu, Tai Chi Chen</td>
+      <td style="text-align: left">Quicker focus maneuvers; weaker charging.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ninjutsu</td>
+      <td style="text-align: left">A stealth and weapons art taught by clans, with maneuvers that carry to several melee skills.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pentjak-Silat</td>
+      <td style="text-align: left">Weapons and vital points, good at Called Shots; poor at subduing.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Wildcat</td>
+      <td style="text-align: left">A special-forces blend, good at Called Shots and very poor at subduing.</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="physical-skills">
+  
+  
+    <a href="#physical-skills" class="anchor-heading" aria-labelledby="physical-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Physical skills
+  
+  
+</h2>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Athletics</td>
+      <td style="text-align: left">Hard physical activity: running, climbing, jumping, lifting, swimming, escaping. Body; specialise in one of those or a sport.</td>
+      <td style="text-align: left">SR3 p.87</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Diving</td>
+      <td style="text-align: left">Underwater swimming and scuba gear. Body; Deep-water or Mixed-gas Diving.</td>
+      <td style="text-align: left">SR3 p.87</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Parachuting</td>
+      <td style="text-align: left">A controlled jump: one test for deployment, accuracy and landing. Body; Standard, HALO or Low-Altitude.</td>
+      <td style="text-align: left">CC p.102-105</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Stealth</td>
+      <td style="text-align: left">Sneaking, hiding, tailing, sleight of hand and camouflage; usually an Open Test that sets the searchers’ target. Quickness; Alertness, Hiding, Sneaking, Theft.</td>
+      <td style="text-align: left">SR3 p.87, p.95</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="social-skills">
+  
+  
+    <a href="#social-skills" class="anchor-heading" aria-labelledby="social-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Social skills
+  
+  
+</h2>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Acting</td>
+      <td style="text-align: left">Playing a part convincingly. Charisma.</td>
+      <td style="text-align: left">TSS p.13, not checked</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Artisan</td>
+      <td style="text-align: left">Making works of craft or art. Charisma.</td>
+      <td style="text-align: left">—</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Etiquette</td>
+      <td style="text-align: left">Fitting into a subculture and knowing who matters in it. Rolled when dealing with its people. Charisma; specialise by subculture.</td>
+      <td style="text-align: left">SR3 p.87, p.94</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hypnotism</td>
+      <td style="text-align: left">Putting a willing or unwary subject into a suggestible state. Willpower.</td>
+      <td style="text-align: left">TSS p.17, not checked</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Instruction</td>
+      <td style="text-align: left">Teaching someone else more efficiently. Charisma; specialise by subject.</td>
+      <td style="text-align: left">SR3 p.87, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Interrogation</td>
+      <td style="text-align: left">Getting information from the unwilling. Open Test the victim must beat with Willpower. Charisma; Verbal, Lie Detector, Torture, Drugs and others.</td>
+      <td style="text-align: left">SR3 p.87, p.92</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Intimidation</td>
+      <td style="text-align: left">Making people act out of fear. Open Test resisted with Willpower. Charisma; Physical or Mental.</td>
+      <td style="text-align: left">SR3 p.87, p.92</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leadership</td>
+      <td style="text-align: left">Getting others to follow by example and authority; the target’s Intelligence is the target number. Charisma; Political, Military, Commercial, Strategy, Tactics, Morale.</td>
+      <td style="text-align: left">SR3 p.87, p.92</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Legerdemain</td>
+      <td style="text-align: left">Sleight of hand and palming. Quickness.</td>
+      <td style="text-align: left">TSS p.13, not checked</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Negotiation</td>
+      <td style="text-align: left">Bargaining or fast talk, against the other side’s Intelligence. Charisma; Bargain, Bribe, Con, Fast Talk.</td>
+      <td style="text-align: left">SR3 p.88, p.92</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Performance</td>
+      <td style="text-align: left">Entertaining an audience. Charisma.</td>
+      <td style="text-align: left">—</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="technical-skills">
+  
+  
+    <a href="#technical-skills" class="anchor-heading" aria-labelledby="technical-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Technical skills
+  
+  
+</h2>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Biotech</td>
+      <td style="text-align: left">Basic medicine and first aid, at a paramedic’s level. Intelligence; First Aid, Extended Care, Surgery, Cybertechnology Implantation and others.</td>
+      <td style="text-align: left">SR3 p.88</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Computer</td>
+      <td style="text-align: left">Using and understanding computers and programming; needed to jack into the Matrix. Intelligence; Hardware, Decking, Programming, Cybernetics.</td>
+      <td style="text-align: left">SR3 p.88</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Demolitions</td>
+      <td style="text-align: left">Preparing and placing explosives. Intelligence; Commercial, Plastic or Improvised Explosives.</td>
+      <td style="text-align: left">SR3 p.88</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Disguise</td>
+      <td style="text-align: left">Changing someone’s appearance with prosthetics, make-up and wigs (hiding is Stealth). Intelligence; Cosmetic, Theatrical, Trideo.</td>
+      <td style="text-align: left">SOTA 2063 p.104</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Electronics</td>
+      <td style="text-align: left">Using and understanding electronic devices, maglocks included. Intelligence; Maglocks, Electronic Warfare, Control Systems, Diagnostics and others.</td>
+      <td style="text-align: left">SR3 p.88</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Forgery</td>
+      <td style="text-align: left">Producing convincing fake documents, signatures and objects. Intelligence.</td>
+      <td style="text-align: left">—</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lock Picking</td>
+      <td style="text-align: left">Opening mechanical locks with tools; only helps Electronics on mixed locks. Quickness; by lock type.</td>
+      <td style="text-align: left">SOTA 2063 p.104</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Small Unit Tactics</td>
+      <td style="text-align: left">Reading a fight and passing orders at the end of a Combat Turn to raise teammates’ Initiative; can help set up an ambush. Intelligence; BattleTac, Vehicle or Matrix Tactics.</td>
+      <td style="text-align: left">CC p.105-106</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="magical-skills">
+  
+  
+    <a href="#magical-skills" class="anchor-heading" aria-labelledby="magical-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Magical skills
+  
+  
+</h2>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Aura Reading</td>
+      <td style="text-align: left">Reading information from auras, astral forms and signatures; can complement Assensing. Intelligence; Auras, Signatures, Sorcery, Conjuring. No defaulting.</td>
+      <td style="text-align: left">SR3 p.86</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sorcery</td>
+      <td style="text-align: left">Controlling magical energy, mostly as spells; needs Magic. Willpower; Spellcasting, Spell Defense, Dispelling, Astral Combat or a spell category. No defaulting.</td>
+      <td style="text-align: left">SR3 p.87</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Conjuring</td>
+      <td style="text-align: left">Calling and banishing spirits; needs Magic. Willpower; Summoning, Banishing, Controlling. No defaulting.</td>
+      <td style="text-align: left">SR3 p.87</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Centering</td>
+      <td style="text-align: left">An initiate’s technique: a creative skill steadies a magical test, Drain or penalties; rating capped by that skill. Willpower; no defaulting.</td>
+      <td style="text-align: left">MitS p.30, p.72</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Divining</td>
+      <td style="text-align: left">An initiate’s divination through a fortune-telling skill, which caps its rating. Willpower.</td>
+      <td style="text-align: left">MitS p.30, p.74</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Enchanting</td>
+      <td style="text-align: left">Awakened-only making of magical materials and foci. Willpower; Alchemy, Artificing.</td>
+      <td style="text-align: left">MitS p.39</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="vehicle-skills">
+  
+  
+    <a href="#vehicle-skills" class="anchor-heading" aria-labelledby="vehicle-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Vehicle skills
+  
+  
+</h2>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Bike</td>
+      <td style="text-align: left">Operating motorcycles, trikes and sidecar bikes. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Reaction.</td>
+      <td style="text-align: left">SR3 p.88</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Car</td>
+      <td style="text-align: left">Operating vehicles with four or more wheels. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Reaction.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hovercraft</td>
+      <td style="text-align: left">Operating hovercraft. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Reaction.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">LTA Aircraft</td>
+      <td style="text-align: left">Operating blimps and zeppelins. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to other aircraft skills.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Motorboat</td>
+      <td style="text-align: left">Operating motorised watercraft. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Ship.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rotor Aircraft</td>
+      <td style="text-align: left">Operating rotor and tilt-rotor aircraft. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to other aircraft skills.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sailboat</td>
+      <td style="text-align: left">Operating sailing craft. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Reaction.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ship</td>
+      <td style="text-align: left">Operating large surface ships. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Motorboat.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Submarine</td>
+      <td style="text-align: left">Operating underwater craft. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to Reaction.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vector Thrust Aircraft</td>
+      <td style="text-align: left">Operating vectored-thrust aircraft, thunderbirds included. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to other aircraft skills.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fixed-Wing Aircraft</td>
+      <td style="text-align: left">Operating fixed- and swing-wing aircraft and gliders. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to other aircraft skills.</td>
+      <td style="text-align: left">SR3 p.89</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mechanical Arm Operation</td>
+      <td style="text-align: left">Working articulated arms and limbs; also caps other skills used through an arm. Reaction; defaults to Walkers.</td>
+      <td style="text-align: left">R3 p.24</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Semiballistic</td>
+      <td style="text-align: left">Operating rocket-boosted semiballistic craft. Reaction; specialise by vehicle type or Remote Operations.</td>
+      <td style="text-align: left">R3 p.24</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Suborbital</td>
+      <td style="text-align: left">Operating suborbital aircraft. Reaction; specialise by vehicle type or Remote Operations.</td>
+      <td style="text-align: left">R3 p.24</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tracks</td>
+      <td style="text-align: left">Operating tracked ground vehicles. Reaction; specialise by vehicle type or Remote Operations.</td>
+      <td style="text-align: left">R3 p.24</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Walkers</td>
+      <td style="text-align: left">Operating legged vehicles and drones. Reaction; specialise by vehicle type or Remote Operations.</td>
+      <td style="text-align: left">R3 p.24</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="buildrepair-skills">
+  
+  
+    <a href="#buildrepair-skills" class="anchor-heading" aria-labelledby="buildrepair-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Build/Repair skills
+  
+  
+</h2>
+    
+
+<p>Many Active skills have a matching B/R skill: Intelligence, specialised by type, assuming the tools and parts <em>(SR3 p.85, p.95)</em>.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Armor B/R</td>
+      <td style="text-align: left">Building and repairing armour and shields, including design and assessment; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">CC p.104-105</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Assault Rifles B/R</td>
+      <td style="text-align: left">Building and repairing assault rifles; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Bike B/R</td>
+      <td style="text-align: left">Building and repairing motorcycles; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Car B/R</td>
+      <td style="text-align: left">Building and repairing cars and trucks; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Clubs Weapons B/R</td>
+      <td style="text-align: left">Building and repairing clubs; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Computer B/R</td>
+      <td style="text-align: left">Building and repairing computers and cyberdecks; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cyber Implant Weapons B/R</td>
+      <td style="text-align: left">Building and repairing implant weapons; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Diving B/R</td>
+      <td style="text-align: left">Building and repairing diving gear; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Edged Weapons B/R</td>
+      <td style="text-align: left">Building and repairing bladed weapons; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Electronics B/R</td>
+      <td style="text-align: left">Building and repairing electronic devices; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fixed Wing Aircraft B/R</td>
+      <td style="text-align: left">Building and repairing fixed-wing aircraft; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gunnery B/R</td>
+      <td style="text-align: left">Building and repairing vehicle weapons and mounts; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Handyman</td>
+      <td style="text-align: left">General household and field repairs.</td>
+      <td style="text-align: left">TSS p.14, not checked</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Heavy Weapons B/R</td>
+      <td style="text-align: left">Building and repairing heavy weapons; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hovercraft B/R</td>
+      <td style="text-align: left">Building and repairing hovercraft; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Laser Weapons B/R</td>
+      <td style="text-align: left">Building and repairing laser weapons; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Launch Weapons B/R</td>
+      <td style="text-align: left">Building and repairing missile and grenade launchers; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">LTA Aircraft B/R</td>
+      <td style="text-align: left">Building and repairing blimps and zeppelins; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Motorboat B/R</td>
+      <td style="text-align: left">Building and repairing motorboats; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pistols B/R</td>
+      <td style="text-align: left">Building and repairing pistols and tasers; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pole Arms/Staffs B/R</td>
+      <td style="text-align: left">Building and repairing pole arms and staffs; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Projectile Weapons B/R</td>
+      <td style="text-align: left">Building and repairing bows and crossbows; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rifles B/R</td>
+      <td style="text-align: left">Building and repairing rifles; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rotor Aircraft B/R</td>
+      <td style="text-align: left">Building and repairing rotor aircraft; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sailboat B/R</td>
+      <td style="text-align: left">Building and repairing sailing craft; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ship B/R</td>
+      <td style="text-align: left">Building and repairing ships; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shotguns B/R</td>
+      <td style="text-align: left">Building and repairing shotguns; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spray Weapons B/R</td>
+      <td style="text-align: left">Building and repairing sprayers and flame-throwers; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Submachine Guns B/R</td>
+      <td style="text-align: left">Building and repairing submachine guns; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Submarine B/R</td>
+      <td style="text-align: left">Building and repairing submarines; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Throwing Weapons B/R</td>
+      <td style="text-align: left">Building and repairing throwing weapons; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vector Thrust Aircraft B/R</td>
+      <td style="text-align: left">Building and repairing vectored-thrust aircraft; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Whips B/R</td>
+      <td style="text-align: left">Building and repairing whips; assumes the tools, parts and time. New designs also need theory or a blueprint. Intelligence; specialise by type.</td>
+      <td style="text-align: left">SR3 p.85, p.95</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="matrix-skills">
+  
+  
+    <a href="#matrix-skills" class="anchor-heading" aria-labelledby="matrix-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Matrix skills
+  
+  
+</h2>
+    
+
+<p>These follow <em>The Matrix Defragged v2</em> <em>(MDF p.11)</em>.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Computer</td>
+      <td style="text-align: left">Understanding and using virtual technology and networks; needed to enter the Matrix. Intelligence; Cybernetics, Decking, Hardware.</td>
+      <td style="text-align: left">MDF p.11</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cybercombat</td>
+      <td style="text-align: left">Attacking icons, with damage set by the Attack utility. Intelligence; specialise by target (Agent, Persona, Device). Defaults to Computer.</td>
+      <td style="text-align: left">MDF p.11</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hacking</td>
+      <td style="text-align: left">Illegal or closely watched Matrix actions, opposed by the host; doing them without it raises Overwatch. Intelligence; specialise by node or device.</td>
+      <td style="text-align: left">MDF p.11</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Programming</td>
+      <td style="text-align: left">Writing skillsofts, utilities and agents, changing programs, cleaning worms. Intelligence; specialise by language.</td>
+      <td style="text-align: left">MDF p.11</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="knowledge-skills">
+  
+  
+    <a href="#knowledge-skills" class="anchor-heading" aria-labelledby="knowledge-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Knowledge skills
+  
+  
+</h2>
+    
+
+<p>Knowledge skills are open-ended: the lists are examples, and you may invent your own. All default to Intelligence
+<em>(SR3 p.89–90)</em>.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Category</th>
+      <th style="text-align: left">What it covers</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Street</td>
+      <td style="text-align: left">What you learn living in one sprawl: gangs, fences, safehouses, police habits</td>
+      <td style="text-align: left">SR3 p.90</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Academic</td>
+      <td style="text-align: left">Schooled subjects: sciences, history, the arts</td>
+      <td style="text-align: left">SR3 p.90</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sixth World</td>
+      <td style="text-align: left">The Awakened, wired world: magic, dragons, megacorps, data havens</td>
+      <td style="text-align: left">SR3 p.90</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Background</td>
+      <td style="text-align: left">The theory behind an Active skill, without being able to do it. An Active skill may give it free at 3 less</td>
+      <td style="text-align: left">SR3 p.90</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Interests</td>
+      <td style="text-align: left">Hobbies, from opera to troll thrash metal</td>
+      <td style="text-align: left">SR3 p.90</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Area</td>
+      <td style="text-align: left">Knowing your way around a district or region. This system’s own heading: the book’s categories are the five above</td>
+      <td style="text-align: left">—</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Program design</td>
+      <td style="text-align: left">Planning a program, IC or deck part of one type before writing or building it</td>
+      <td style="text-align: left">Matrix p.25</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">System familiarity</td>
+      <td style="text-align: left">One kind of Matrix system; a test on entering one can add Hacking Pool while there</td>
+      <td style="text-align: left">Matrix p.24</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3 id="knowledge-skills-with-their-own-rules">
+  
+  
+    <a href="#knowledge-skills-with-their-own-rules" class="anchor-heading" aria-labelledby="knowledge-skills-with-their-own-rules"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Knowledge skills with their own rules
+  
+  
+</h3>
+    
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Skill</th>
+      <th style="text-align: left">What it does</th>
+      <th style="text-align: left">Page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Talismongering</td>
+      <td style="text-align: left">Enchanting’s theory, open to mundanes: finding and preparing materials, fetishes and ritual goods. Intelligence.</td>
+      <td style="text-align: left">MitS p.39-40</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Astrology</td>
+      <td style="text-align: left">Reading the stars; can serve as a fortune-telling skill for divination. Intelligence; Western, Chinese, Vedic and other traditions.</td>
+      <td style="text-align: left">SOTA 2063 p.53</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Dowsing</td>
+      <td style="text-align: left">Locating or reading things with an implement; a divination skill that can also complement Sensing. Intelligence; by implement.</td>
+      <td style="text-align: left">SOTA 2063 p.53</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Civil Engineering</td>
+      <td style="text-align: left">Planning tunnels and structures and spotting weak points; complements Demolitions. Intelligence; by kind of construction.</td>
+      <td style="text-align: left">SOTA 2063 p.104</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Security Design</td>
+      <td style="text-align: left">Designing, installing and second-guessing security layouts; can complement Perception. Intelligence; by kind of site.</td>
+      <td style="text-align: left">SOTA 2063 p.104</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Security Companies</td>
+      <td style="text-align: left">How security providers operate and what to expect from them. Intelligence; specialise by company.</td>
+      <td style="text-align: left">SOTA 2063 p.104</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Navigation</td>
+      <td style="text-align: left">Finding your way by map, sky and instruments. Intelligence.</td>
+      <td style="text-align: left">Target: Wastelands p.105, not checked</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Riding</td>
+      <td style="text-align: left">Riding and handling mounts. Reaction.</td>
+      <td style="text-align: left">TSS p.17, not checked</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Wilderness Survival</td>
+      <td style="text-align: left">Staying alive in the wild: shelter, water, food. Willpower.</td>
+      <td style="text-align: left">Target: Wastelands p.105, not checked</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2 id="languages">
+  
+  
+    <a href="#languages" class="anchor-heading" aria-labelledby="languages"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Languages
+  
+  
+</h2>
+    
+
+<p>You only roll when understanding matters. A language defaults to Intelligence at +4, or +2 from a close relative
+at the gamemaster’s call. <strong>Lingos</strong> (Cityspeak, Netspeak and the like) are specialisations of a language.
+Reading and writing is a separate skill that starts at half the spoken rating, and <strong>Sperethiel</strong> is related to no
+other language <em>(SR3 p.91)</em>.</p>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top">Back to top</a></p>
+  
+
+  <p class="text-small mb-0">Unofficial fan reference. Shadowrun is a registered trademark of its owners; no challenge to their rights is intended. Page numbers refer to the printed page of each book, not the PDF page.</p>
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+

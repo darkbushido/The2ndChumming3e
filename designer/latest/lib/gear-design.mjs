@@ -18,6 +18,7 @@
  *     claimed: { cost: 1250 } }
  */
 import { ItemMods } from './item-mods.mjs';
+import { Gunsmithing, FRAMES, DESIGN_OPTIONS, MODIFICATIONS, AMMO_LOADINGS } from './gunsmithing.mjs';
 import { ModRatings } from './mod-ratings.mjs';
 import { WeaponAccessories } from './weapon-accessories.mjs';
 import { VehicleDesign, CLASSES } from './vehicle-design.mjs';
@@ -28,10 +29,12 @@ import { ModCatalog } from './mod-catalog.mjs';
 import { WeaponArt } from './weapon-art.mjs';
 import { VehicleMods } from './vehicle-mods.mjs';
 import { ArmorMods } from './armor-mods.mjs';
+import { DeckDesign, UTILITIES, AGENT_SKILLS, MAINFRAME_MOD } from './deck-design.mjs';
+import { ArmorArt } from './armor-art.mjs';
 
 export const FORMAT = 'sr3e-design';
 export const SCHEMA = 1;
-export const KINDS = ['weapon', 'vehicle', 'armor'];
+export const KINDS = ['weapon', 'vehicle', 'armor', 'deck', 'program'];   // deck / program: TODO 322 / 323
 /** The system's id — compendium UUIDs are `Compendium.<SYSTEM_ID>.<pack>.Item.<id>`. */
 export const SYSTEM_ID = 'The2ndChumming3e';
 /** Caps on what a design may ask for — a link is untrusted input. Over the cap is cut, with a warning. */
@@ -91,6 +94,11 @@ export const GearDesign = {
     design.name = String(raw.name ?? '').replace(/[<>]/g, '').slice(0, LIMITS.name).trim();
     if (raw.base && !GearDesign.parseRef(raw.base)) warnings.push('The base weapon reference is malformed.');
     design.base = GearDesign.parseRef(raw.base) ? raw.base : '';
+    // A gun DESIGNED from a frame (CC pp.74-78, TODO 360): choices only — frame, options, mods — priced by `Gunsmithing`.
+    if (design.kind === 'weapon' && raw.frame) {
+      const f = GearDesign.normaliseFrame(raw.frame, warnings);
+      if (f) { design.frame = f; design.base = ''; }
+    }
     const list = (key, cap, shape) => {
       const src = Array.isArray(raw[key]) ? raw[key] : [];
       if (src.length > cap) warnings.push(`${src.length} ${key} — only the first ${cap} are read.`);
@@ -103,9 +111,76 @@ export const GearDesign = {
     design.ammo = design.kind === 'weapon' ? list('ammo', LIMITS.ammo, e => ({ ref: e.ref, qty: clampInt(e.qty ?? 1, 1, LIMITS.qty) })) : [];
     // A vehicle with a `base` is a BOOK vehicle plus aftermarket mods (the maintainer, 2026-11-12); without one, an R3R design.
     if (design.kind === 'vehicle') design.vehicle = GearDesign.normaliseVehicle(design.base ? {} : raw.vehicle, warnings);
+    // A cyberdeck (TODO 322) or a program (TODO 323): choices only, every figure recomputed by `data/deck-design.mjs`.
+    if (design.kind === 'deck') design.deck = GearDesign.normaliseDeck(raw.deck);
+    if (design.kind === 'program') design.program = GearDesign.normaliseProgram(raw.program, warnings);
     const claimed = raw.claimed && typeof raw.claimed === 'object' ? raw.claimed : {};
     design.claimed = Object.fromEntries(['cost', 'rc', 'dp', 'conceal'].filter(k => Number.isFinite(Number(claimed[k]))).map(k => [k, Number(claimed[k])]));
     return { design, warnings };
+  },
+
+  /**
+   * A frame design's choices (`{ frame, options, mods }`), cleaned: a frame the table knows, options and modifications by
+   * key with clamped levels/rounds, a choice only from the table's own. Typed figures are never read — `Gunsmithing`
+   * recomputes everything. Null when the frame is unknown.
+   */
+  normaliseFrame(raw, warnings = []) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    if (!FRAMES[r.frame]) { warnings.push(`Unknown frame "${String(r.frame ?? '').slice(0, 30)}" — the frame design is ignored.`); return null; }
+    const out = { frame: r.frame, options: [], mods: [] };
+    const modes = new Set(['SS', 'SA', 'BF', 'FA']);
+    for (const o of (Array.isArray(r.options) ? r.options : []).slice(0, LIMITS.options)) {
+      if (!DESIGN_OPTIONS[o?.key]) { warnings.push(`Unknown design option "${String(o?.key ?? '').slice(0, 30)}" — skipped.`); continue; }
+      const e = { key: o.key };
+      if (o.level != null) e.level = clampInt(o.level, 1, 60);
+      if (o.key === 'ammoLoading') e.choice = AMMO_LOADINGS[o.choice] ? o.choice : 'clip';
+      if (o.key === 'firingMode') { const m = String(o.choice ?? '').split('/').filter(x => modes.has(x)); e.choice = m.length ? m.join('/') : FRAMES[r.frame].modes.join('/'); }
+      out.options.push(e);
+    }
+    for (const m of (Array.isArray(r.mods) ? r.mods : []).slice(0, LIMITS.mods)) {
+      const def = MODIFICATIONS[m?.key];
+      if (!def) { warnings.push(`Unknown modification "${String(m?.key ?? '').slice(0, 30)}" — skipped.`); continue; }
+      const e = { key: m.key };
+      if (def.choices) e.choice = Object.hasOwn(def.choices, m.choice) ? m.choice : Object.keys(def.choices)[0];
+      if (def.dpPerRound) e.rounds = clampInt(m.rounds ?? 0, 0, 200);
+      if (m.permanent === false) e.permanent = false;
+      out.mods.push(e);
+    }
+    return out;
+  },
+
+  /**
+   * A gun designed from a frame as the same `{ weapon, ammo, warnings, unknown, totals }` `assemble` returns — so the page,
+   * the preview and the importer need no second path. DPV × 5 (CC p.78); its mods are built in (`Gunsmithing.buildItem`).
+   */
+  assembleFrame(design, { newId = defaultId } = {}) {
+    const built = Gunsmithing.buildItem({ ...design.frame, name: design.name }, { newId });
+    const weapon = built.item;
+    const totals = { cost: built.nuyen, dp: built.dpv, rc: built.rc, conceal: built.conceal, fcu: built.fcu,
+      smartgun: !!weapon?.system?.smartgun, laserSight: !!weapon?.system?.laserSight,
+      mounts: weapon ? ItemMods.mountsInUse(ItemMods.installed(weapon)) : {} };
+    return { weapon, ammo: [], warnings: [...new Set(built.warnings)], unknown: [], totals };
+  },
+
+  /** A deck design's choices, clamped (MDF p.13: MPCP up to 14 is plenty; over a limit is DeckDesign's warning, not a cut). */
+  normaliseDeck(raw = {}) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const mpcp = clampInt(r.mpcp ?? 4, 1, 20);
+    return { mpcp, firewall: clampInt(r.firewall ?? 0, 0, 20), response: clampInt(r.response ?? 0, 0, 3),
+      memory: clampInt(r.memory ?? DeckDesign.baseMemory(mpcp), 0, LIMITS.figure), extraMemoryCost: clampInt(r.extraMemoryCost ?? 0, 0, 10000000) };
+  },
+
+  /** A program design's choices: a utility by NAME from MDF p.33's list, agent add-ons by name; unknown names dropped. */
+  normaliseProgram(raw = {}, warnings = []) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const names = new Set(UTILITIES.map(u => u.name));
+    const utility = names.has(r.utility) ? r.utility : UTILITIES[0].name;
+    if (r.utility && r.utility !== utility) warnings.push(`Unknown utility "${String(r.utility).slice(0, 40)}" — read as ${utility}.`);
+    const arr = v => (Array.isArray(v) ? v.slice(0, LIMITS.mods) : []);
+    return { kind: r.kind === 'agent' ? 'agent' : 'utility', utility, rating: clampInt(r.rating ?? 4, 1, LIMITS.rating),
+      skills: arr(r.skills).filter(x => AGENT_SKILLS.includes(x)), utilities: arr(r.utilities).filter(x => names.has(x)),
+      planSuccesses: clampInt(r.planSuccesses ?? 0, 0, 20), noPlan: !!r.noPlan, doubleMemory: !!r.doubleMemory,
+      mainframe: Object.hasOwn(MAINFRAME_MOD, r.mainframe) ? r.mainframe : 'none' };
   },
 
   /**
@@ -277,6 +352,9 @@ export const GearDesign = {
       protections: armor ? ArmorMods.protections([armor]) : [],
     };
     if (armor && design.name) armor.name = design.name;
+    // Its model's picture, once the ComfyUI batch has drawn one (TODO 306) — read on the BOOK name; else the pack icon stays.
+    const pic = base && ArmorArt.pictureOf(base.name);
+    if (armor && pic) armor.img = pic;
     return { armor, warnings: [...new Set(warnings)], unknown, totals };
   },
 
@@ -323,6 +401,7 @@ export const GearDesign = {
    * `newId` makes an installed mod's `_id`.
    */
   async assemble(design, lookup, { newId = defaultId } = {}) {
+    if (design.frame?.frame) return GearDesign.assembleFrame(design, { newId });
     const warnings = [], unknown = [];
     const get = async ref => {
       const data = await lookup(ref);
@@ -350,10 +429,11 @@ export const GearDesign = {
       cost += num(mod.system?.cost);
       weapon = { ...weapon, system: { ...weapon.system, installed: ItemMods.install(ItemMods.installed(weapon), mod, newId) } };
     }
-    if (weapon && design.name) weapon.name = design.name;
-    // Its model's picture, once the ComfyUI batch has drawn one (TODO 300); else the pack icon stays.
+    // Its model's picture, once the ComfyUI batch has drawn one (TODO 300); else the pack icon stays. Before the rename:
+    // with no mods `weapon` IS `base`, and a design with a name of its own lost its picture.
     const pic = base && WeaponArt.pictureOf(base.name);
     if (weapon && pic) weapon.img = pic;
+    if (weapon && design.name) weapon.name = design.name;
     const ammo = [];
     for (const entry of design.ammo) {
       const data = await get(entry.ref);

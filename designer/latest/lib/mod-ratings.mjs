@@ -29,14 +29,16 @@
  * Pure — no Foundry.
  */
 import { MOD_RATING_TABLE, COLLAPSED_SOURCES } from './mod-rating-table.mjs';
+import { ModDescriptions } from './mod-descriptions.mjs';
 import { BookPage } from './book-page.mjs';
+import { VirtualInstructor } from './virtual-instructor.mjs';
 
 /**
  * A level written into a name: `[3]`, `Rating [3]`, `Lvl [3]`, `Lv [3]`, glued (`Bod[3]`) or spaced, with the
  * one upstream stray after it (`Protocol Emulation Module [10]  1`). Only a BRACKET counts — a bare
  * trailing number is a model ("Ares Predator 2").
  */
-const LEVEL = /^(.*?)\s*(?:\b(?:Rating|Lvl|Lv)\s*)?\[(\d+)\](?:\s+\d+)?\s*$/;
+const LEVEL = /^(.*?)\s*(?:\b(?:Rating|Lvl|Lv)\s*)?\[(?:Rating\s+)?(\d+)\](?:\s+\d+)?\s*$/;
 
 /**
  * The same level written WITHOUT a bracket — "Medkit Rating 6", "Alpha Hospital Rating 3" (the upstream generator
@@ -285,6 +287,20 @@ export const ModRatings = {
   },
 
   /**
+   * What a NEW copy's name and rating become, or null. A blank rating beside a name that carries a level ("Gas Vent II",
+   * "+Signal Locator 7" from an old export) is not a cleared one: the level moves into the rating. Otherwise the name follows
+   * the rating (`syncName`).
+   */
+  createDelta(item) {
+    const level = ModRatings.levelValue(item);
+    // A fixed-level adept power's `level: 1` is the schema's initial, never a choice: "Combat Sense +2" is level 2.
+    const unset = level === null || level === undefined || level === '' || (item?.type === 'adeptpower' && !item.system?.hasLevels);
+    if (unset && ModRatings.splitName(item?.name)) return ModRatings.renameDelta(item);
+    const name = ModRatings.syncName(item?.name, level, item?.type);
+    return name !== item?.name ? { name } : null;
+  },
+
+  /**
    * What a rename leaves unsaid: a name's level that DISAGREES with a rating someone typed. The rating
    * wins (a GM's houserule) and the name's stale level goes — this is the line the migration logs.
    */
@@ -356,7 +372,8 @@ export const ModRatings = {
   /** The levels the books print for this mod, `{ "1": { fields… }, … }`, or null when it has none. */
   levelsOf(item, table = MOD_RATING_TABLE) {
     const key = ModRatings.keyOf(item);
-    return (key && table[key]) || null;
+    // ⚠ A few rows keep the "+" the key drops ("+Print Scanner"): without this they offer no Level.
+    return (key && (table[key] ?? table[key.replace('|', '|+')])) || null;
   },
 
   /**
@@ -400,6 +417,14 @@ export const ModRatings = {
     const delta = { [`system.${ModRatings.levelField(item)}`]: Number(rating) };
     const row = ModRatings.levelsOf(item, table)?.[Number(rating)];
     for (const [field, value] of Object.entries(row ?? {})) delta[`system.${field}`] = value;
+    // A level that replaces the description keeps the "At the table / In this system" note (TODO 320).
+    if ('system.description' in delta) delta['system.description'] = ModDescriptions.keepNote(item?.system?.description, delta['system.description']);
+    // A Virtual Instructor chip with its own Instruction rating is priced from it, not the table's row (TODO 352).
+    if (VirtualInstructor.isChip(item) && item.system?.instruction != null) {
+      const vi = VirtualInstructor.change(item, { rating });
+      for (const k of ['system.cost', 'system.availability']) delta[k] = vi[k];
+      if (vi['system.description'] && 'system.description' in delta) delta['system.description'] = VirtualInstructor.change({ system: { description: delta['system.description'] } }, { rating, instruction: VirtualInstructor.instructionOf(item) })['system.description'];
+    }
     return delta;
   },
 

@@ -35,12 +35,13 @@
  * `derived.ew`. Handling is a target number — a higher Handling is WORSE (SR3 p.134). Warn, never refuse.
  */
 import { VehicleMounts } from './vehicle-mounts.mjs';
+import { Gyro } from './gyro.mjs';
 
 export const PAGES = {
   armor: 'R3R p.131', concealed: 'R3R p.132', ablative: 'R3R p.131', pilot: 'R3R p.127', autonav: 'R3R p.127',
   sensor: 'R3R p.147', ecm: 'R3R p.143', eccm: 'R3R p.145',
   dbw: 'R3R p.129', suspension: 'R3R p.129', control: 'R3R p.129', offroad: 'R3R p.129-130', turbo: 'R3R p.126',
-  ram: 'R3R p.134', baffles: 'R3R p.135', masking: 'R3R p.134', noisemaker: 'R3R p.134', mounts: 'SR3 p.307',
+  ram: 'R3R p.134', baffles: 'R3R p.135', masking: 'R3R p.134', noisemaker: 'R3R p.134', mounts: 'SR3 p.307', gyro: 'R3 p.142',
 };
 
 /** The most levels a mod may add (its "Max Rating/Improvement"). Warned past, never refused. */
@@ -65,6 +66,7 @@ export const EFFECTS = {
   'Thermal Baffles':               { kind: 'baffles' },
   'Active Thermal Masking':        { kind: 'masking' },
   'Noisemaker Dispenser':          { kind: 'noisemaker' },
+  'Vehicle Gyro-Stabilization':    { kind: 'gyro' },
 };
 
 /** The vehicle numbers this module changes. `ecm` / `eccm` live in `system.ew`, the rest in `system.attributes`. */
@@ -89,6 +91,8 @@ export const PRICES = {
   // p.134: the engine customization's cost × 2 for the first level, +0.25 for each more — the turbocharging on this vehicle.
   masking:    (v, level) => (v.turboCost > 0 ? v.turboCost * (2 + 0.25 * (level - 1)) : null),
 };
+/** Priced from the vehicle but changing none of its numbers, so not in EFFECTS: a bike's balancing gear (R3R p.129, original cost × 0.25). */
+const PRICED_ONLY = { 'Bike Gyro-Stabilization Gear': v => 0.25 * v.cost };
 const EW = ['ecm', 'eccm'];
 
 const baseName = name => String(name ?? '').replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\(Vehicle\)\s*$/i, '').trim();
@@ -197,6 +201,7 @@ export const VehicleMods = {
       if (MAX_LEVEL[kind] && r > MAX_LEVEL[kind]) warnings.push(`${mod.name}: ${r} levels — the most is ${MAX_LEVEL[kind]} (${PAGES[kind]}).`);
     };
     let turboLevel = 0;
+    let gyroTotal = 0;
     const splits = [];
     for (const { mod, fx } of list) {
       const r = ratingOf(mod);
@@ -234,10 +239,21 @@ export const VehicleMods = {
         if (fx.kind === 'baffles') notes.push(`${mod.name}: +${r} to Perception Tests against the vehicle by thermographic means other than a vehicle's sensors (${page}).`);
       } else if (fx.kind === 'masking') {
         notes.push(`${mod.name}: Signature +${r} while it runs (${60 - 5 * r} minutes), Speed −${15 * r} m/turn; then Signature 2 for 10 minutes (${page}).`);
+      } else if (fx.kind === 'gyro') {
+        gyroTotal += r;   // the Handling it costs comes from the TOTAL, below (R3 p.142)
       } else if (fx.kind === 'noisemaker') {
         notes.push(`${mod.name}: once released, +3 to every target number to detect or target the boat this Combat Turn and the next two (${page}).`);
         if (!WATER.includes(type)) warnings.push(`${mod.name} is for ships, subs and boats (${page}).`);
       }
+    }
+    // ── Vehicle gyro-stabilisation (R3 p.142): +1 Handling for every point of the total above Body; Body x 2 at most; not with a
+    // gunnery recoil adjuster. The recoil it takes off a weapon is read at the weapon (`VehicleWeaponRecoil`). ──
+    if (gyroTotal > 0) {
+      const adjuster = [...(items ?? [])].reduce((s, i) => s + (i?.type === 'vehiclemod' && /gunnery recoil adjuster/i.test(String(i.name ?? '')) ? (ratingOf(i)) : 0), 0);
+      const g = Gyro.vehicle({ rating: gyroTotal, body, adjuster });
+      for (const s of ['handling', 'handlingOffRoad']) add(s, g.penalty, `gyro-stabilization ${gyroTotal} over Body ${body}`, PAGES.gyro);
+      warnings.push(...g.warnings);
+      notes.push(...g.notes);
     }
     const masking = list.filter(r => r.fx.kind === 'masking').reduce((s, r) => s + ratingOf(r.mod), 0);
     if (masking > turboLevel) warnings.push(`Active Thermal Masking ${masking} — one level for each level of engine customization (turbocharging ${turboLevel}) (${PAGES.masking}).`);
@@ -273,13 +289,13 @@ export const VehicleMods = {
    */
   price(mod, vehicle, items = []) {
     const fx = VehicleMods.effectOf(mod);
-    const fn = fx && PRICES[fx.kind];
+    const fn = PRICED_ONLY[baseName(mod?.name)] ?? (fx && PRICES[fx.kind]);
     if (!fn) return null;
     const sys = vehicle?.system ?? {};
     const turbo = [...(items ?? [])].find(i => VehicleMods.effectOf(i)?.kind === 'turbo');
     const v = { cost: num(sys.cost), body: num(sys.attributes?.body?.base), type: String(sys.vehicleType ?? ''),
       turboCost: turbo ? 0.1 * num(sys.cost) * ratingOf(turbo) : 0 };
-    if (fx.kind !== 'ram' && fx.kind !== 'baffles' && fx.kind !== 'masking' && v.cost <= 0) return null;
+    if (!['ram', 'baffles', 'masking'].includes(fx?.kind) && v.cost <= 0) return null;
     const p = fn(v, ratingOf(mod));
     return Number.isFinite(p) && p > 0 ? Math.round(p) : null;
   },

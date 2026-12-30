@@ -1,0 +1,4192 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/v0.10.0/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/v0.10.0/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    .site-nav > ul.nav-list:first-child > li > a,
+    
+    .site-nav > ul.nav-list:first-child > li > ul > li:not(:nth-child(12)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(6) > ul > li:nth-child(12) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(6) > button svg,
+    .site-nav > ul.nav-list:first-child > li:nth-child(6) > ul > li:nth-child(12) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list,
+    .site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(6) > ul.nav-list > li.nav-list-item:nth-child(12) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/The2ndChumming3e/v0.10.0/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/The2ndChumming3e/v0.10.0/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Vehicles | SR3 Table Reference</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Vehicles" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<meta name="twitter:description" property="og:description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<link rel="canonical" href="https://darkbushido.github.io/The2ndChumming3e/v0.10.0/gear/vehicles/" />
+<meta property="og:url" content="https://darkbushido.github.io/The2ndChumming3e/v0.10.0/gear/vehicles/" />
+<meta property="og:site_name" content="SR3 Table Reference" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Vehicles" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule.","headline":"Vehicles","url":"https://darkbushido.github.io/The2ndChumming3e/v0.10.0/gear/vehicles/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <!-- Corrections toggle: set the class before first paint so hidden boxes never flash. -->
+<script>
+  try {
+    if (localStorage.getItem('showCorrections') === '1') {
+      document.documentElement.classList.add('show-corrections');
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap">
+
+<!-- Digital rain behind the page. Throttled, paused in hidden tabs, off for reduced motion. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.createElement('canvas');
+    canvas.id = 'sw-rain';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    var ctx = canvas.getContext('2d');
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+    var size = 16, cols = 0, drops = [], gold = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.ceil(canvas.width / size);
+      drops = []; gold = [];
+      for (var i = 0; i < cols; i++) {
+        drops[i] = Math.random() * -canvas.height / size;
+        gold[i] = Math.random() < 0.06;
+      }
+    }
+
+    function frame() {
+      ctx.fillStyle = 'rgba(3, 8, 7, 0.12)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = size + 'px "Share Tech Mono", monospace';
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        ctx.fillStyle = gold[i] ? '#d9a93f' : (Math.random() < 0.1 ? '#c8ffe0' : '#3ddc84');
+        ctx.fillText(ch, i * size, drops[i] * size);
+        if (drops[i] * size > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+          gold[i] = Math.random() < 0.06;
+        }
+        drops[i] += 1;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    var timer = null;
+    function start() { if (!timer) timer = setInterval(frame, 60); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  });
+</script>
+
+<style>
+  html:not(.show-corrections) blockquote.fixed { display: none; }
+  .corrections-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .corrections-toggle input { cursor: pointer; }
+  .guides-version {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+</style>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/The2ndChumming3e/v0.10.0/" class="site-title lh-tight"><svg class="sw-emblem" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="13" r="6" fill="none" stroke="#d9a93f" stroke-width="2"/>
+  <path d="M24 3v3M24 20v3M14 13h3M31 13h3M17 6l2 2M29 18l2 2M17 20l2-2M29 8l2-2" stroke="#d9a93f" stroke-width="1.5"/>
+  <path d="M6 44h36v-5h-4v-5h-4v-5h-4v-4h-8v4h-4v5h-4v5h-4v5H6z" fill="none" stroke="#2fd6b0" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M21 44v-7h6v7" fill="none" stroke="#5dff9d" stroke-width="1.5"/>
+</svg>
+<span class="sw-title-text">SR3 Table Reference</span>
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Rules submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/rules/" class="nav-list-link">Rules</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/combat/" class="nav-list-link">Actions & Combat</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/weapons/" class="nav-list-link">Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/reloading/" class="nav-list-link">Reloading</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/grenades/" class="nav-list-link">Grenades</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/healing/" class="nav-list-link">Healing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/karma/" class="nav-list-link">Karma</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/instruction/" class="nav-list-link">Instruction & Learning Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/skills/" class="nav-list-link">Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/decking-defragged/" class="nav-list-link">Decking (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/decking/" class="nav-list-link">Decking (SR3 core)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/rigging/" class="nav-list-link">Rigging</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/rules/drones/" class="nav-list-link">Drones</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Magic submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/magic/" class="nav-list-link">Magic</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/awakened-primer/" class="nav-list-link">Primer for the Awakened</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/spellcasting/" class="nav-list-link">Spellcasting, Resistance & Drain</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/spells/" class="nav-list-link">Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/physical-adepts/" class="nav-list-link">Physical Adepts</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/magic/initiation/" class="nav-list-link">How to Initiate</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Grimoire submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/grimoire/" class="nav-list-link">Grimoire</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/combat/" class="nav-list-link">Combat Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/detection/" class="nav-list-link">Detection Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/health/" class="nav-list-link">Health Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/illusion/" class="nav-list-link">Illusion Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/manipulation/" class="nav-list-link">Manipulation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/control/" class="nav-list-link">Control Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/telekinetic/" class="nav-list-link">Telekinetic Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/transformation/" class="nav-list-link">Transformation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/grimoire/elemental/" class="nav-list-link">Elemental Spells</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Street submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/street/" class="nav-list-link">The Street</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/sins/" class="nav-list-link">SINs & the SINless</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/gear-and-fencing/" class="nav-list-link">Buying Gear & Fencing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/legality/" class="nav-list-link">Legality Codes & Permits</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/cyberware-grades/" class="nav-list-link">Cyberware Grades & Used Chrome</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/street/contacts/" class="nav-list-link">Contacts & Legwork</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Gear Catalogue submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/gear/" class="nav-list-link">Gear Catalogue</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/firearms/" class="nav-list-link">Firearms</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/melee/" class="nav-list-link">Melee Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/projectiles/" class="nav-list-link">Projectile & Thrown Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/ammunition/" class="nav-list-link">Ammunition</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/weapon-mods/" class="nav-list-link">Weapon Accessories & Mods</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/armor/" class="nav-list-link">Armour</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/cyberware/" class="nav-list-link">Cyberware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/bioware/" class="nav-list-link">Bioware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/drugs/" class="nav-list-link">Drugs & Toxins</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/medical/" class="nav-list-link">Medical Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/general-gear/" class="nav-list-link">General Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/drones/" class="nav-list-link">Drones</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/vehicle-weapons/" class="nav-list-link">Vehicle Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/vehicle-mods/" class="nav-list-link">Vehicle Modifications</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/decks-orthodox/" class="nav-list-link">Cyberdecks (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/programs-orthodox/" class="nav-list-link">Programs (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/decks-defragged/" class="nav-list-link">Cyberdecks (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/programs-defragged/" class="nav-list-link">Programs (Matrix Defragged)</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Hiring & Service Costs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/hiring/" class="nav-list-link">Hiring & Service Costs</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/decker/" class="nav-list-link">Decker</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/rigger/" class="nav-list-link">Rigger</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/combat-mage/" class="nav-list-link">Combat Mage</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/shaman/" class="nav-list-link">Shaman</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/physical-adept/" class="nav-list-link">Physical Adept</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/street-samurai/" class="nav-list-link">Street Samurai</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/face/" class="nav-list-link">Face</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/infiltrator/" class="nav-list-link">Infiltrator</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/hiring/combat-medic/" class="nav-list-link">Combat Medic</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Sixth World submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/v0.10.0/world/" class="nav-list-link">The Sixth World</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/world/megacorporations/" class="nav-list-link">Megacorporations</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/world/underworld/" class="nav-list-link">The Underworld</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/world/politics-and-security/" class="nav-list-link">Politics, Police & Policlubs</a></li></ul></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear-designer/" class="nav-list-link">Gear Designer</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/sample-characters/" class="nav-list-link">Sample Characters</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/v0.10.0/sources/" class="nav-list-link">Source Books & Method</a></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SR3 Table Reference" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SR3 Table Reference</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  <a class="guides-version" href="https://darkbushido.github.io/The2ndChumming3e/versions/" title="These guides describe how this version of The 2nd Chumming handles the rules. Other versions">v0.10.0</a><label class="corrections-toggle" title="Show what was corrected from the original Gemini gists">
+  <input type="checkbox" id="show-corrections">
+  Show corrections
+</label>
+<script>
+  (function () {
+    var box = document.getElementById('show-corrections');
+    var root = document.documentElement;
+    box.checked = root.classList.contains('show-corrections');
+    box.addEventListener('change', function () {
+      root.classList.toggle('show-corrections', box.checked);
+      try { localStorage.setItem('showCorrections', box.checked ? '1' : '0'); } catch (e) {}
+    });
+  })();
+</script>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-nav-list">
+    <li class="breadcrumb-nav-list-item"><a href="/The2ndChumming3e/v0.10.0/gear/">Gear Catalogue</a></li>
+    <li class="breadcrumb-nav-list-item"><span>Vehicles</span></li>
+  </ol>
+</nav>
+
+
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <!-- Generated by tools/build-guide-catalog.mjs from packs-src/ — do not edit; run `npm run guides:catalog`. -->
+<h1 class="no_toc" id="vehicles">
+  
+  
+    <a href="#vehicles" class="anchor-heading" aria-labelledby="vehicles"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Vehicles
+  
+  
+</h1>
+    
+
+<p>Vehicles in the system’s compendium packs. 211 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on <a href="../../sources/">Sources</a>. A summary is the system’s own paraphrase; a blank one has not been written yet.</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Name</th>
+      <th style="text-align: left">Type</th>
+      <th style="text-align: left">Handling</th>
+      <th style="text-align: left">Speed</th>
+      <th style="text-align: left">Accel</th>
+      <th style="text-align: left">Body</th>
+      <th style="text-align: left">Armor</th>
+      <th style="text-align: left">Sig</th>
+      <th style="text-align: left">Autonav</th>
+      <th style="text-align: left">Pilot</th>
+      <th style="text-align: left">Sensor</th>
+      <th style="text-align: left">Seats</th>
+      <th style="text-align: left">Avail</th>
+      <th style="text-align: left">Cost</th>
+      <th style="text-align: left">Book</th>
+      <th style="text-align: left">Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">A-M Hoplite (F)</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">65</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">23,600¥</td>
+      <td style="text-align: left">Target: Wastelands p.133</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">A-M Hoplite (G)</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">12,600¥</td>
+      <td style="text-align: left">Target: Wastelands p.133</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">A/S-K Grande Concorde Semiballistic</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1000</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">156</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">75,000,000¥</td>
+      <td style="text-align: left">R3 p.193</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Agusta-Clerva Plutocrat</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">290</td>
+      <td style="text-align: left">17</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">26/26 Days</td>
+      <td style="text-align: left">421,000¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Agusta-Clerva Plutocrat (S)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">290</td>
+      <td style="text-align: left">17</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">517,000¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Airbus A1570 HSCT</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3000</td>
+      <td style="text-align: left">80</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">124</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">8,040,000¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Airship Industries Skyswimmer</td>
+      <td style="text-align: left">airship</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12/12 days</td>
+      <td style="text-align: left">240,000¥</td>
+      <td style="text-align: left">R3 p.191</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Citymaster</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">13/13days</td>
+      <td style="text-align: left">136,300¥</td>
+      <td style="text-align: left">SR3 p.310 · R3 p.170</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Dragon</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">260</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">30/1Month</td>
+      <td style="text-align: left">590,000¥</td>
+      <td style="text-align: left">SR3 p.310 · R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Mobmaster</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">19/19days</td>
+      <td style="text-align: left">173,000¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares Roadmaster</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/3days</td>
+      <td style="text-align: left">45,000¥</td>
+      <td style="text-align: left">SR3 p.309 · R3 p.170</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares TR-55 Class C</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">320</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">17/17Days</td>
+      <td style="text-align: left">338,000¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares TR-55 Class E</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">11</td>
+      <td style="text-align: left">21/21 Days</td>
+      <td style="text-align: left">338,000¥</td>
+      <td style="text-align: left">R3 p.185</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ares TR-55 Class T</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">18/18Days</td>
+      <td style="text-align: left">350,000¥</td>
+      <td style="text-align: left">R3 p.185</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Artemis Nightglider</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">60</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/72 hrs</td>
+      <td style="text-align: left">46,500¥</td>
+      <td style="text-align: left">R3 p.181</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Audi A9 GTX Scirocco</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">140</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/7days</td>
+      <td style="text-align: left">45,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Audi Avus</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">250</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/7days</td>
+      <td style="text-align: left">195,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztech Halcon GAA</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1800</td>
+      <td style="text-align: left">80</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">4,500,000¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztech Lobo Medium Scout LAV</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">850</td>
+      <td style="text-align: left">35</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">2,420,000¥</td>
+      <td style="text-align: left">R3 p.191</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztech Nightrunner (E)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">45,625¥</td>
+      <td style="text-align: left">R3 p.160</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztech Nightrunner(M)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">30,000¥</td>
+      <td style="text-align: left">R3 p.160</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztech Tiburon</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">650,000¥</td>
+      <td style="text-align: left">R3 p.161</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztech Tiburon(cbt)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">2,670,000¥</td>
+      <td style="text-align: left">R3 p.161</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztechnology Aguilar-EX</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">27</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">1,508,250¥</td>
+      <td style="text-align: left">R3 p.183</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztechnology Atalante</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">200</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4/8days</td>
+      <td style="text-align: left">400,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Aztechnology Salsa (E)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/48hrs</td>
+      <td style="text-align: left">12,500¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">BAE Agincourt APC</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">80</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">13/13days</td>
+      <td style="text-align: left">256,700¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">BMW Blitzen 2050</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">220</td>
+      <td style="text-align: left">13</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">26,300¥</td>
+      <td style="text-align: left">R3 p.158</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Bac-Dessault-MBB EFA Variants</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2000</td>
+      <td style="text-align: left">150</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">2,137,500¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Blohm &amp; Voss River Commander</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">19/19days</td>
+      <td style="text-align: left">260,000¥</td>
+      <td style="text-align: left">R3 p.161</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">CASA J-239 Raven</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">400</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">17/17 days</td>
+      <td style="text-align: left">331,000¥</td>
+      <td style="text-align: left">R3 p.180</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">CAT Snowbear Science</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">40</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">10/10days</td>
+      <td style="text-align: left">407,445¥</td>
+      <td style="text-align: left">Target: Wastelands p.133</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">CAT Snowbear Standard</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">40</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">10/10days</td>
+      <td style="text-align: left">186,300¥</td>
+      <td style="text-align: left">Target: Wastelands p.133</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">CSS Stuart Class Corvette</td>
+      <td style="text-align: left">ship</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">70</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">60,000,000¥</td>
+      <td style="text-align: left">R3 p.186</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cessna C750(Cargo)</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">340</td>
+      <td style="text-align: left">22</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">9/9 days</td>
+      <td style="text-align: left">177,000¥</td>
+      <td style="text-align: left">SR3 p.310 · R3 p.180</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cessna C750(Passenger)</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">340</td>
+      <td style="text-align: left">22</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">9/9 days</td>
+      <td style="text-align: left">167,000¥</td>
+      <td style="text-align: left">SR3 p.310 · R3 p.180</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan Cirrus</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">30,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan G12A(cargo)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/72 hrs</td>
+      <td style="text-align: left">62,000¥</td>
+      <td style="text-align: left">SR3 p.309 · R3 p.182</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan G12A(passenger)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3/72 hrs</td>
+      <td style="text-align: left">57,000¥</td>
+      <td style="text-align: left">SR3 p.309 · R3 p.182</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan G14</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">10/10 days</td>
+      <td style="text-align: left">750,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan Jackrabbit(E)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">80</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">20,500¥</td>
+      <td style="text-align: left">SR3 p.307 · R3 p.168</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan Jackrabbit(M)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">16,500¥</td>
+      <td style="text-align: left">SR3 p.307 · R3 p.168</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Chrysler-Nissan Patrol-1</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">180</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">9/9days</td>
+      <td style="text-align: left">43,700¥</td>
+      <td style="text-align: left">SR3 p.310 · R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Colorado Craft Cigarette Hydro</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">35,000¥</td>
+      <td style="text-align: left">R3 p.161</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Conestoga Trailblazer</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">152,000¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Crystler-Nissan Camaro</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">110</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">30,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Crystler-Nissan Camaro Turbo</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">160</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">35,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cunard Princess Victoria Liner</td>
+      <td style="text-align: left">ship</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">40,000,000¥</td>
+      <td style="text-align: left">R3 p.187</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Daimler Benz Swatch C</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">80,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Doc Wagon CRT Air Unit</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">320</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1,266,750¥</td>
+      <td style="text-align: left">R3 p.185</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Doc Wagon Hughes WK-2</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">190</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">828,750¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Doc Wagon Osprey II</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">380</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">935,000¥</td>
+      <td style="text-align: left">SR3 p.311 · R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Doc Wagon SRT</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">250</td>
+      <td style="text-align: left">18</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">773,750¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">DocWagon Ares Citymaster</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">677,000¥</td>
+      <td style="text-align: left">R3 p.170</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">DocWagon CRT Ambulance</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">27/27days</td>
+      <td style="text-align: left">537,000¥</td>
+      <td style="text-align: left">R3 p.170</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">DocWagon SRT Ambulance</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">80</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">18/18days</td>
+      <td style="text-align: left">341,200¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Dodge Scoot</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">60</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">5,900¥</td>
+      <td style="text-align: left">SR3 p.308 · R3 p.160</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">E-D Dorocilo(Drone Carrier)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">260/130 Days</td>
+      <td style="text-align: left">1,050,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">E-D Dorocilo(Luxury)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">18/18 Days</td>
+      <td style="text-align: left">800,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">E-D Dorocilo(Troop Carrier)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">260/130 Days</td>
+      <td style="text-align: left">750,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">E-D Dorocilo(base)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">11/10 Days</td>
+      <td style="text-align: left">550,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">E-D Dorocilo(cargo)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">11/10 Days</td>
+      <td style="text-align: left">575,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">E-D Dorocilo(commuter)</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">15/15 Days</td>
+      <td style="text-align: left">600,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">EMC Eurocar (G)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">110</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">27,500¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">EMC Eurocar (M)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">25,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">EMC Eurocar Hatchback (G)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">110</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">30,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">EMG Slipstream</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">225</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">95,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Embraer-Dassault Mistral</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">300</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">17</td>
+      <td style="text-align: left">18/18 days</td>
+      <td style="text-align: left">362,000¥</td>
+      <td style="text-align: left">R3 p.180</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Entertainment Systems Papoose</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">6,600¥</td>
+      <td style="text-align: left">R3 p.160</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eurocar Westwind 2000</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">210</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">57,000¥</td>
+      <td style="text-align: left">SR3 p.308 · R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eurocar Westwind 2000 Turbo</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">240</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4/96hrs</td>
+      <td style="text-align: left">77,000¥</td>
+      <td style="text-align: left">SR3 p.308 · R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eurocopter Tiger</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">300</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">982,500¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">F-B China Clipper Suborbital</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1250</td>
+      <td style="text-align: left">150</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">156</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">32,000,000¥</td>
+      <td style="text-align: left">R3 p.192</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fed-Boeing Commuter</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">320</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">17</td>
+      <td style="text-align: left">16/16Days</td>
+      <td style="text-align: left">318,000¥</td>
+      <td style="text-align: left">R3 p.185</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Federated Boeing Eagle</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1800</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">12,102,000¥</td>
+      <td style="text-align: left">R3 p.191</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ferrari Appaloosa Light Scout</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">125</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">775,300¥</td>
+      <td style="text-align: left">R3 p.163</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ferrari Open-Wheel Racer</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">311</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">11/11days</td>
+      <td style="text-align: left">210,300¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fiat-Fokker Cloud Nine</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">200</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">16/16 days</td>
+      <td style="text-align: left">315,000¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ford Americar</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">20,000¥</td>
+      <td style="text-align: left">SR3 p.308 · R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ford E-255M Media Van</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">85</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">37,900¥</td>
+      <td style="text-align: left">SOTA 2064 p.39</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ford-Canada Bison</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">135</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">145,000¥</td>
+      <td style="text-align: left">SR3 p.309 · R3 p.164</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ford-Min Pao Commuter</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">70</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">7,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ford-Min Pao Spider</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">150</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/48hrs</td>
+      <td style="text-align: left">18,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Fuchi Tsumukari</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">400</td>
+      <td style="text-align: left">20</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">260/130 Days</td>
+      <td style="text-align: left">7,500,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GD SV250 Semiballistic</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1500</td>
+      <td style="text-align: left">60</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">126</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">76,000,000¥</td>
+      <td style="text-align: left">R3 p.192</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC 4201</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">85</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4/4days</td>
+      <td style="text-align: left">80,000¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Banshee</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1000</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">18</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">2,560,000¥</td>
+      <td style="text-align: left">SR3 p.311 · R3 p.191</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Beachcraft Patroller</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">165</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">15/15 days</td>
+      <td style="text-align: left">176,000¥</td>
+      <td style="text-align: left">SR3 p.311 · R3 p.182</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Beachcraft Vacationer</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">15/15 days</td>
+      <td style="text-align: left">289,000¥</td>
+      <td style="text-align: left">R3 p.182</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Bulldog Step-Van</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">85</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">32,600¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Bulldog Step-Van(Security)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">85</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">9/9days</td>
+      <td style="text-align: left">52,600¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Harpy Scout LAV</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">850</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">2,210,000¥</td>
+      <td style="text-align: left">R3 p.191</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC MPUV</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">13/13days</td>
+      <td style="text-align: left">70,000¥</td>
+      <td style="text-align: left">R3 p.166</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Riverine</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">5/5days</td>
+      <td style="text-align: left">100,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Riverine(Police)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">13/13days</td>
+      <td style="text-align: left">125,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC Riverine(Security)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">18/18days</td>
+      <td style="text-align: left">150,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">GMC-Nissan Hovertruck</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">10/10 days</td>
+      <td style="text-align: left">200,000¥</td>
+      <td style="text-align: left">R3 p.182</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gaz-Niki White Eagle</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">13,000¥</td>
+      <td style="text-align: left">R3 p.159</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Gaz-Willys Nomad</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">34,500¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">General Products COP</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">34,800¥</td>
+      <td style="text-align: left">R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Goodyear Commuter-47</td>
+      <td style="text-align: left">airship</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">250</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">18/18 days</td>
+      <td style="text-align: left">360,000¥</td>
+      <td style="text-align: left">R3 p.191</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Harland &amp; Wolff Classique</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">15/15days</td>
+      <td style="text-align: left">207,500¥</td>
+      <td style="text-align: left">R3 p.163</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Harley-Davidson Electroglide</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">225</td>
+      <td style="text-align: left">13</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">10/10days</td>
+      <td style="text-align: left">70,000¥</td>
+      <td style="text-align: left">R3 p.158</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Harley-Davidson Scorpion</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">13,500¥</td>
+      <td style="text-align: left">SR3 p.308 · R3 p.158</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hawker-Ridley HS-895 Skytruck</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">320</td>
+      <td style="text-align: left">22</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">42</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1,131,250¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Honda Viking</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">20,000¥</td>
+      <td style="text-align: left">R3 p.158</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Honda-GM 3220</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">160</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">28,000¥</td>
+      <td style="text-align: left">R3 p.168</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Honda-GM 3220 Turbo</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">190</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">44,000¥</td>
+      <td style="text-align: left">R3 p.168</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hughes Airstar</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">200</td>
+      <td style="text-align: left">16</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">11</td>
+      <td style="text-align: left">n/a</td>
+      <td style="text-align: left">1,330,500¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hughes WK-2</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">190</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">13/13 Days</td>
+      <td style="text-align: left">257,500¥</td>
+      <td style="text-align: left">SR3 p.310 · R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hyundai Offroader</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">13,000¥</td>
+      <td style="text-align: left">R3 p.159</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ilyushin IL-159 Suborbital</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">750</td>
+      <td style="text-align: left">80</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">154</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">30,000,000¥</td>
+      <td style="text-align: left">R3 p.192</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ilyushin-Greifswald Argus</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">275</td>
+      <td style="text-align: left">20</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">7/7Days</td>
+      <td style="text-align: left">200,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Isdera Warp</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">240</td>
+      <td style="text-align: left">18</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4/73hrs</td>
+      <td style="text-align: left">400,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">KM Jorgensen Class Merchantman</td>
+      <td style="text-align: left">ship</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">25</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">140,000,000¥</td>
+      <td style="text-align: left">R3 p.186</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">KM Triton Class Submarine</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">435,000,000¥</td>
+      <td style="text-align: left">R3 p.189</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">KS Vaneyev Class Patrol Sub</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">210,000,000¥</td>
+      <td style="text-align: left">R3 p.190</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">LAV-103 Striker Light Tank</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">26/26days</td>
+      <td style="text-align: left">305,100¥</td>
+      <td style="text-align: left">R3 p.164</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">LAV-93 Devil Rat</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">23/23days</td>
+      <td style="text-align: left">260,100¥</td>
+      <td style="text-align: left">R3 p.163</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Land Rover Model 2046(Pickup)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">29,000¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Land Rover Model 2046(Van)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">32,000¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lear-Cessna Platinum I</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">330</td>
+      <td style="text-align: left">24</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">15/15 days</td>
+      <td style="text-align: left">213,000¥</td>
+      <td style="text-align: left">R3 p.180</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lear-Cessna Platinum II</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">800</td>
+      <td style="text-align: left">40</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">26/26 days</td>
+      <td style="text-align: left">427,000¥</td>
+      <td style="text-align: left">R3 p.181</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Rover Trans(E Cl Bed)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">49,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Rover Trans(E Mini)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">52,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Rover Trans(E Pickup)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">49,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Rover Trans(G Cl Bed)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">51,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Rover Trans(G Mini)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">51,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Rover Trans(G Pickup)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">51,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Zil Tsarina(E)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">60</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">16,000¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Leyland-Zil Tsarina(M)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">12,500¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lockheed Arrow HSCT</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2500</td>
+      <td style="text-align: left">60</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">204</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">8,275,000¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lockheed C-260 Transport</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">600</td>
+      <td style="text-align: left">35</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">5,876,500¥</td>
+      <td style="text-align: left">R3 p.179</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lockheed-Chenowth LSV</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">12,300¥</td>
+      <td style="text-align: left">R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lone Star Black Mariah USPTV</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">12/12days</td>
+      <td style="text-align: left">115,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lone Star Ford Americar</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">38,500¥</td>
+      <td style="text-align: left">R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lone Star Honda-GM 3220 Turbo</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">190</td>
+      <td style="text-align: left">14</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">9/9days</td>
+      <td style="text-align: left">49,000¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Lone Star SWAT Hovertruck</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">17/17 days</td>
+      <td style="text-align: left">214,000¥</td>
+      <td style="text-align: left">R3 p.183</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Luftschiffbau LA-2049</td>
+      <td style="text-align: left">airship</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">200</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">16/16 days</td>
+      <td style="text-align: left">318,000¥</td>
+      <td style="text-align: left">R3 p.192</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Luftschiffbau LA-2051-C</td>
+      <td style="text-align: left">airship</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">140</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">16/16 days</td>
+      <td style="text-align: left">310,000¥</td>
+      <td style="text-align: left">R3 p.192</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">M-K Sperber Military Variant</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">32</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1,380,000¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">M-K Sperber Security Variant</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">350</td>
+      <td style="text-align: left">32</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1,123,250¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">MF Akihito-Class Supercarrier</td>
+      <td style="text-align: left">ship</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">9,000,000,000¥</td>
+      <td style="text-align: left">R3 p.186</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Marine Technologies Dolphin II</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">11/11days</td>
+      <td style="text-align: left">125,000¥</td>
+      <td style="text-align: left">R3 p.163</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mitsubishi Citycab</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">75,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mitsubishi Nightsky</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">13/13days</td>
+      <td style="text-align: left">171,200¥</td>
+      <td style="text-align: left">R3 p.164</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mitsubishi Runabout</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">12,200¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mitsuhama Anago(security)</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">35</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8/8 Days</td>
+      <td style="text-align: left">15,000¥</td>
+      <td style="text-align: left">R3 p.189</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mitsuhama Anago(standard)</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">35</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24 hrs</td>
+      <td style="text-align: left">13,750¥</td>
+      <td style="text-align: left">R3 p.186</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Moonlight Aerospace Avenger</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">200</td>
+      <td style="text-align: left">21</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3/72 hrs</td>
+      <td style="text-align: left">50,000¥</td>
+      <td style="text-align: left">R3 p.181</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mostrans KVP-14T(passenger)</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">180</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">11</td>
+      <td style="text-align: left">8/8 days</td>
+      <td style="text-align: left">143,000¥</td>
+      <td style="text-align: left">R3 p.183</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mostrans KVP-14T(standard)</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">180</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">7/7 days</td>
+      <td style="text-align: left">124,000¥</td>
+      <td style="text-align: left">R3 p.183</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">N-C Bergen(tractor)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">750,000¥</td>
+      <td style="text-align: left">R3 p.193</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">N-C Bergen(trailer)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">10/10 days</td>
+      <td style="text-align: left">227,000¥</td>
+      <td style="text-align: left">R3 p.193</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">NT Vodianoi Assault Craft</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">150</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">25/25days</td>
+      <td style="text-align: left">489,600¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">NT Vodianoi Personnel Carrier</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">150</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">24/24days</td>
+      <td style="text-align: left">468,600¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nissan-Holden Brumby</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">100</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">19,000¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nizhinyi BMV-2</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">250</td>
+      <td style="text-align: left">40</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">1,844,750¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Northrup Mosquito PRC-51F</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">18</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4/4Days</td>
+      <td style="text-align: left">250,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Northrup Wasp PRC-42B</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">130</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">9/9 days</td>
+      <td style="text-align: left">54,000¥</td>
+      <td style="text-align: left">SR3 p.311 · R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Northrup Wasp PRC-42F</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">130</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">10/10 Days</td>
+      <td style="text-align: left">72,000¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Northrup YellowJacket PRC44B</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">130</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">9/9 days</td>
+      <td style="text-align: left">52,000¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Northrup YellowJacket PRC44F</td>
+      <td style="text-align: left">helicopter</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">130</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">10/10 Days</td>
+      <td style="text-align: left">76,000¥</td>
+      <td style="text-align: left">R3 p.184</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pontiac Stratocruiser</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">150</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">30,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Renault-Fiat Eurovan(Camper)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">53,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Renault-Fiat Eurovan(Cov. Bed)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">34,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Renault-Fiat Eurovan(Pickup)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">38,000¥</td>
+      <td style="text-align: left">R3 p.171</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Renault-Fiat Mulipla</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">10,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Renraku Tendai LAV</td>
+      <td style="text-align: left">fixedwing</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">700</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">20,000,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rolls-Royce Phaeton</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">140</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">15/15days</td>
+      <td style="text-align: left">218,800¥</td>
+      <td style="text-align: left">R3 p.164</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rolls-Royce Prairie Cat</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">10/10days</td>
+      <td style="text-align: left">113,400¥</td>
+      <td style="text-align: left">R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rover Ascot</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">50,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Rover Journeyman</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">125</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">50,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruhr. Falkener Air Defense APC</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">31/1month</td>
+      <td style="text-align: left">619,600¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruhr. Frettchen</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">85</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">22</td>
+      <td style="text-align: left">11</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">16,800,000¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruhr. Keller A4</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">28</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">4,600,000¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruhr. Leopard III</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">40</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">7,290,000¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruhr. Vogelhund</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">13/13days</td>
+      <td style="text-align: left">257,000¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Ruhrmetall Wolf II AFV APC</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">26/26days</td>
+      <td style="text-align: left">332,200¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">S Snowglide</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">70</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">28,600¥</td>
+      <td style="text-align: left">Target: Wastelands p.133</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">S-D Kreuzritter Propelled Gun</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">14/14days</td>
+      <td style="text-align: left">279,400¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Saab Dynamit 778 TI</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">250</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5/5days</td>
+      <td style="text-align: left">92,000¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Saeder-Krupp D.J. Locker</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">10/10 days</td>
+      <td style="text-align: left">193,000¥</td>
+      <td style="text-align: left">R3 p.189</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Samuvani-Criscraft Otter</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">32,500¥</td>
+      <td style="text-align: left">SR3 p.309 · R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Sendako Marlin</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">18,750¥</td>
+      <td style="text-align: left">SR3 p.309 · R3 p.160</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Shiawase Aohana-Class Frigate</td>
+      <td style="text-align: left">ship</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">116,000,000¥</td>
+      <td style="text-align: left">R3 p.186</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Silkorsky-Bell Red Ranger</td>
+      <td style="text-align: left">hovercraft</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">270</td>
+      <td style="text-align: left">16</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">17/17 days</td>
+      <td style="text-align: left">336,000¥</td>
+      <td style="text-align: left">R3 p.182</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Surfstar Marine Seacop</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">15/15days</td>
+      <td style="text-align: left">170,000¥</td>
+      <td style="text-align: left">R3 p.160</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Suzuki Aurora</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">210</td>
+      <td style="text-align: left">11</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">18,100¥</td>
+      <td style="text-align: left">R3 p.159</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Suzuki Watersport(E)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">11,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Suzuki Watersport(G)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">45</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">10,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Thundercloud Pinto</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">85</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">35,000¥</td>
+      <td style="text-align: left">R3 p.158</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Toyota Elite</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">120</td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">8/8days</td>
+      <td style="text-align: left">66,400¥</td>
+      <td style="text-align: left">R3 p.165</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Toyota Gopher</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">29,500¥</td>
+      <td style="text-align: left">R3 p.167</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">U-D Semaphore Command Center</td>
+      <td style="text-align: left">military</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">NA</td>
+      <td style="text-align: left">1,196,500¥</td>
+      <td style="text-align: left">SOTA 2063 p.78</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">USS New Hampshire Attack Sub</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">860,000,000¥</td>
+      <td style="text-align: left">R3 p.188</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">V-W Superkombi III</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">46,300¥</td>
+      <td style="text-align: left">R3 p.172</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">V-W Superkombi III(Cov. Bed)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">47,700¥</td>
+      <td style="text-align: left">R3 p.172</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">V-W Superkombi III(Flat Bed)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">42,700¥</td>
+      <td style="text-align: left">R3 p.172</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">V-W Superkombi III(Pickup)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">42,200¥</td>
+      <td style="text-align: left">R3 p.172</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">V-W Superkombi III(RV)</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">105</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">50,300¥</td>
+      <td style="text-align: left">R3 p.172</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Volkswagen Beetle III</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">12,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Volkswagen Elektro</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">10,000¥</td>
+      <td style="text-align: left">R3 p.169</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Volkswagen Mayfly</td>
+      <td style="text-align: left">car</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">6,000¥</td>
+      <td style="text-align: left">TSS p.6</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vulkan Delphin RQ7(patrol)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">9</td>
+      <td style="text-align: left">7</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">-</td>
+      <td style="text-align: left">1,262,000¥</td>
+      <td style="text-align: left">R3 p.189</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vulkan Delphin RQ7(standard)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">50</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">27/27 days</td>
+      <td style="text-align: left">546,000¥</td>
+      <td style="text-align: left">R3 p.189</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Vulkan Electronaut</td>
+      <td style="text-align: left">submarine</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">15</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">8</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">3/3 days</td>
+      <td style="text-align: left">45,000¥</td>
+      <td style="text-align: left">R3 p.190</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Yamaha Rapier</td>
+      <td style="text-align: left">motorcycle</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">195</td>
+      <td style="text-align: left">10</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">2/24hrs</td>
+      <td style="text-align: left">14,200¥</td>
+      <td style="text-align: left">SR3 p.308 · R3 p.159</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Zemlya Poltava Swordsman(AME)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">30</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">3/72hrs</td>
+      <td style="text-align: left">58,375¥</td>
+      <td style="text-align: left">R3 p.161</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Zemlya Poltava Swordsman(P.O.)</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">90</td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">37,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Zemlya-Poltava Swordsman</td>
+      <td style="text-align: left">boat</td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left">75</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left">5</td>
+      <td style="text-align: left">2/48hrs</td>
+      <td style="text-align: left">29,000¥</td>
+      <td style="text-align: left">R3 p.162</td>
+      <td style="text-align: left"> </td>
+    </tr>
+  </tbody>
+</table></div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top">Back to top</a></p>
+  
+
+  <p class="text-small mb-0">Unofficial fan reference. Shadowrun is a registered trademark of its owners; no challenge to their rights is intended. Page numbers refer to the printed page of each book, not the PDF page.</p>
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+

@@ -1,0 +1,1176 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/latest/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/The2ndChumming3e/latest/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    
+    .site-nav > ul.nav-list:first-child > li:not(:nth-child(10)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(10) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(10) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(10) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/The2ndChumming3e/latest/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/The2ndChumming3e/latest/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Sample Characters | SR3 Table Reference</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Sample Characters" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<meta name="twitter:description" property="og:description" content="Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule." />
+<link rel="canonical" href="https://darkbushido.github.io/The2ndChumming3e/latest/sample-characters/" />
+<meta property="og:url" content="https://darkbushido.github.io/The2ndChumming3e/latest/sample-characters/" />
+<meta property="og:site_name" content="SR3 Table Reference" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Sample Characters" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Unofficial Shadowrun 3rd Edition reference pages for players and GMs, checked against the rulebooks with a book and page for every rule.","headline":"Sample Characters","url":"https://darkbushido.github.io/The2ndChumming3e/latest/sample-characters/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <!-- Corrections toggle: set the class before first paint so hidden boxes never flash. -->
+<script>
+  try {
+    if (localStorage.getItem('showCorrections') === '1') {
+      document.documentElement.classList.add('show-corrections');
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap">
+
+<!-- Digital rain behind the page. Throttled, paused in hidden tabs, off for reduced motion. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.createElement('canvas');
+    canvas.id = 'sw-rain';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    var ctx = canvas.getContext('2d');
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
+    var size = 16, cols = 0, drops = [], gold = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.ceil(canvas.width / size);
+      drops = []; gold = [];
+      for (var i = 0; i < cols; i++) {
+        drops[i] = Math.random() * -canvas.height / size;
+        gold[i] = Math.random() < 0.06;
+      }
+    }
+
+    function frame() {
+      ctx.fillStyle = 'rgba(3, 8, 7, 0.12)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = size + 'px "Share Tech Mono", monospace';
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        ctx.fillStyle = gold[i] ? '#d9a93f' : (Math.random() < 0.1 ? '#c8ffe0' : '#3ddc84');
+        ctx.fillText(ch, i * size, drops[i] * size);
+        if (drops[i] * size > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+          gold[i] = Math.random() < 0.06;
+        }
+        drops[i] += 1;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    var timer = null;
+    function start() { if (!timer) timer = setInterval(frame, 60); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  });
+</script>
+
+<style>
+  html:not(.show-corrections) blockquote.fixed { display: none; }
+  .corrections-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .corrections-toggle input { cursor: pointer; }
+  .guides-version {
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+</style>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/The2ndChumming3e/latest/" class="site-title lh-tight"><svg class="sw-emblem" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="13" r="6" fill="none" stroke="#d9a93f" stroke-width="2"/>
+  <path d="M24 3v3M24 20v3M14 13h3M31 13h3M17 6l2 2M29 18l2 2M17 20l2-2M29 8l2-2" stroke="#d9a93f" stroke-width="1.5"/>
+  <path d="M6 44h36v-5h-4v-5h-4v-5h-4v-4h-8v4h-4v5h-4v5h-4v5H6z" fill="none" stroke="#2fd6b0" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M21 44v-7h6v7" fill="none" stroke="#5dff9d" stroke-width="1.5"/>
+</svg>
+<span class="sw-title-text">SR3 Table Reference</span>
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/" class="nav-list-link">Home</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Rules submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/rules/" class="nav-list-link">Rules</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/combat/" class="nav-list-link">Actions & Combat</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/weapons/" class="nav-list-link">Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/reloading/" class="nav-list-link">Reloading</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/grenades/" class="nav-list-link">Grenades</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/healing/" class="nav-list-link">Healing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/karma/" class="nav-list-link">Karma</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/instruction/" class="nav-list-link">Instruction & Learning Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/skills/" class="nav-list-link">Skills</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/decking-defragged/" class="nav-list-link">Decking (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/decking/" class="nav-list-link">Decking (SR3 core)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/rigging/" class="nav-list-link">Rigging</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/rules/drones/" class="nav-list-link">Drones</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Magic submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/magic/" class="nav-list-link">Magic</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/awakened-primer/" class="nav-list-link">Primer for the Awakened</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/spellcasting/" class="nav-list-link">Spellcasting, Resistance & Drain</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/spells/" class="nav-list-link">Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/physical-adepts/" class="nav-list-link">Physical Adepts</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/magic/initiation/" class="nav-list-link">How to Initiate</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Grimoire submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/grimoire/" class="nav-list-link">Grimoire</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/combat/" class="nav-list-link">Combat Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/detection/" class="nav-list-link">Detection Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/health/" class="nav-list-link">Health Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/illusion/" class="nav-list-link">Illusion Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/manipulation/" class="nav-list-link">Manipulation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/control/" class="nav-list-link">Control Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/telekinetic/" class="nav-list-link">Telekinetic Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/transformation/" class="nav-list-link">Transformation Spells</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/grimoire/elemental/" class="nav-list-link">Elemental Spells</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Street submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/street/" class="nav-list-link">The Street</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/sins/" class="nav-list-link">SINs & the SINless</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/gear-and-fencing/" class="nav-list-link">Buying Gear & Fencing</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/legality/" class="nav-list-link">Legality Codes & Permits</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/cyberware-grades/" class="nav-list-link">Cyberware Grades & Used Chrome</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/street/contacts/" class="nav-list-link">Contacts & Legwork</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Gear Catalogue submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/gear/" class="nav-list-link">Gear Catalogue</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/firearms/" class="nav-list-link">Firearms</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/melee/" class="nav-list-link">Melee Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/projectiles/" class="nav-list-link">Projectile & Thrown Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/ammunition/" class="nav-list-link">Ammunition</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/weapon-mods/" class="nav-list-link">Weapon Accessories & Mods</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/armor/" class="nav-list-link">Armour</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/cyberware/" class="nav-list-link">Cyberware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/bioware/" class="nav-list-link">Bioware</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/drugs/" class="nav-list-link">Drugs & Toxins</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/medical/" class="nav-list-link">Medical Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/general-gear/" class="nav-list-link">General Gear</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicles/" class="nav-list-link">Vehicles</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/drones/" class="nav-list-link">Drones</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicle-weapons/" class="nav-list-link">Vehicle Weapons</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/vehicle-mods/" class="nav-list-link">Vehicle Modifications</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/decks-orthodox/" class="nav-list-link">Cyberdecks (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/programs-orthodox/" class="nav-list-link">Programs (Orthodox Matrix)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/decks-defragged/" class="nav-list-link">Cyberdecks (Matrix Defragged)</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear/programs-defragged/" class="nav-list-link">Programs (Matrix Defragged)</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Hiring & Service Costs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/hiring/" class="nav-list-link">Hiring & Service Costs</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/decker/" class="nav-list-link">Decker</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/rigger/" class="nav-list-link">Rigger</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/combat-mage/" class="nav-list-link">Combat Mage</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/shaman/" class="nav-list-link">Shaman</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/physical-adept/" class="nav-list-link">Physical Adept</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/street-samurai/" class="nav-list-link">Street Samurai</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/face/" class="nav-list-link">Face</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/infiltrator/" class="nav-list-link">Infiltrator</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/hiring/combat-medic/" class="nav-list-link">Combat Medic</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="The Sixth World submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/The2ndChumming3e/latest/world/" class="nav-list-link">The Sixth World</a><ul class="nav-list"><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/megacorporations/" class="nav-list-link">Megacorporations</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/underworld/" class="nav-list-link">The Underworld</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/world/politics-and-security/" class="nav-list-link">Politics, Police & Policlubs</a></li></ul></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/gear-designer/" class="nav-list-link">Gear Designer</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/sample-characters/" class="nav-list-link">Sample Characters</a></li><li class="nav-list-item"><a href="/The2ndChumming3e/latest/sources/" class="nav-list-link">Source Books & Method</a></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search SR3 Table Reference" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search SR3 Table Reference</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  <a class="guides-version" href="https://darkbushido.github.io/The2ndChumming3e/versions/" title="These guides describe how this version of The 2nd Chumming handles the rules. Other versions">v0.10.0</a><label class="corrections-toggle" title="Show what was corrected from the original Gemini gists">
+  <input type="checkbox" id="show-corrections">
+  Show corrections
+</label>
+<script>
+  (function () {
+    var box = document.getElementById('show-corrections');
+    var root = document.documentElement;
+    box.checked = root.classList.contains('show-corrections');
+    box.addEventListener('change', function () {
+      root.classList.toggle('show-corrections', box.checked);
+      try { localStorage.setItem('showCorrections', box.checked ? '1' : '0'); } catch (e) {}
+    });
+  })();
+</script>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <h1 class="no_toc" id="sample-characters">
+  
+  
+    <a href="#sample-characters" class="anchor-heading" aria-labelledby="sample-characters"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Sample Characters
+  
+  
+</h1>
+    
+
+<p>Every ready-made character with a full stat block in the Shadowrun Third Edition books in the
+maintainer’s library, by book, with the book and printed page for each. Stat blocks are
+transcribed from the book. The one-line descriptions are ours. For the art, background and
+quotes, read the page cited.</p>
+
+<ol id="markdown-toc">
+  <li><a href="#core-rules-archetypes" id="markdown-toc-core-rules-archetypes">Core Rules archetypes</a>    <ol>
+      <li><a href="#adept" id="markdown-toc-adept">Adept</a></li>
+      <li><a href="#combat-decker" id="markdown-toc-combat-decker">Combat Decker</a></li>
+      <li><a href="#combat-mage" id="markdown-toc-combat-mage">Combat Mage</a></li>
+      <li><a href="#covert-ops-specialist" id="markdown-toc-covert-ops-specialist">Covert Ops Specialist</a></li>
+      <li><a href="#drone-rigger" id="markdown-toc-drone-rigger">Drone Rigger</a></li>
+      <li><a href="#face" id="markdown-toc-face">Face</a></li>
+      <li><a href="#investigator" id="markdown-toc-investigator">Investigator</a></li>
+      <li><a href="#mercenary" id="markdown-toc-mercenary">Mercenary</a></li>
+      <li><a href="#sprawl-ganger" id="markdown-toc-sprawl-ganger">Sprawl Ganger</a></li>
+      <li><a href="#street-mage" id="markdown-toc-street-mage">Street Mage</a></li>
+      <li><a href="#street-samurai" id="markdown-toc-street-samurai">Street Samurai</a></li>
+      <li><a href="#street-shaman" id="markdown-toc-street-shaman">Street Shaman</a></li>
+      <li><a href="#tech-wiz" id="markdown-toc-tech-wiz">Tech-Wiz</a></li>
+      <li><a href="#tribal-shaman" id="markdown-toc-tribal-shaman">Tribal Shaman</a></li>
+      <li><a href="#vehicle-rigger" id="markdown-toc-vehicle-rigger">Vehicle Rigger</a></li>
+      <li><a href="#weapons-specialist" id="markdown-toc-weapons-specialist">Weapons Specialist</a></li>
+    </ol>
+  </li>
+  <li><a href="#fan-made-the-matrix-defragged" id="markdown-toc-fan-made-the-matrix-defragged">Fan-made: The Matrix Defragged</a>    <ol>
+      <li><a href="#fazetripper" id="markdown-toc-fazetripper">Fazetripper</a></li>
+    </ol>
+  </li>
+  <li><a href="#for-the-gm-opposition-and-contacts" id="markdown-toc-for-the-gm-opposition-and-contacts">For the GM: opposition and contacts</a>    <ol>
+      <li><a href="#patrol-officer" id="markdown-toc-patrol-officer">Patrol Officer</a></li>
+      <li><a href="#detective" id="markdown-toc-detective">Detective</a></li>
+      <li><a href="#magician-officer" id="markdown-toc-magician-officer">Magician Officer</a></li>
+      <li><a href="#elite-officer" id="markdown-toc-elite-officer">Elite Officer</a></li>
+      <li><a href="#decker" id="markdown-toc-decker">Decker</a></li>
+      <li><a href="#deckmeister" id="markdown-toc-deckmeister">Deckmeister</a></li>
+      <li><a href="#info-broker" id="markdown-toc-info-broker">Info Broker</a></li>
+      <li><a href="#otaku" id="markdown-toc-otaku">Otaku</a></li>
+      <li><a href="#researcher" id="markdown-toc-researcher">Researcher</a></li>
+      <li><a href="#security-sysop" id="markdown-toc-security-sysop">Security Sysop</a></li>
+      <li><a href="#software-pirate" id="markdown-toc-software-pirate">Software Pirate</a></li>
+      <li><a href="#telecommuting-wage-slave" id="markdown-toc-telecommuting-wage-slave">Telecommuting Wage Slave</a></li>
+    </ol>
+  </li>
+</ol>
+
+<blockquote class="note">
+  <p><strong>What was searched.</strong> All of the SR3 books in the library, scans included: SR3, the Quick
+Start Rules, the GM Screen, MitS, M&amp;M, Matrix, Rigger 3 Revised, Cannon Companion,
+Critters, Otaku, State of the Art 2063 and 2064, MJLBB, New Seattle, Shadowrun Companion, Brainscan,
+Corporate Download, Renraku Arcology: Shutdown, System Failure, Shadows of Asia, Shadows of
+Europe, Shadows of North America, Target: Matrix, Target: Awakened Lands, Target:
+Wastelands, Target: Smuggler Havens, Threats 2, Year of the Comet, Sprawl Survival Guide,
+Dragons of the Sixth World, California Free State and the Character Dossier. <strong>Only the core
+book prints player sample characters.</strong> The sourcebooks print opposition and contacts,
+listed further down. Mr. Johnson’s Little Black Book’s sixty or so contacts are
+left out; that book is their reference.</p>
+</blockquote>
+<h2 id="core-rules-archetypes">
+  
+  
+    <a href="#core-rules-archetypes" class="anchor-heading" aria-labelledby="core-rules-archetypes"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Core Rules archetypes
+  
+  
+</h2>
+    
+
+<p>The sixteen archetypes are on SR3 pp.65–80. Each one’s Initiative, pools, weapons, armour,
+gear, lifestyle, contacts and starting nuyen are on the <strong>Sample Character Record Sheets</strong>,
+pp.326–329, and are merged into its entry here. Numbers in parentheses are the augmented
+values as printed. The letters after an attribute line are the priorities the book used.
+The archetypes are also in the system’s <em>Characters</em> compendium.</p>
+<h3 id="adept">
+  
+  
+    <a href="#adept" class="anchor-heading" aria-labelledby="adept"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Adept
+  
+  
+</h3>
+    
+
+<p><em>Human (Race E) physical adept; shadowrunner and bodyguard · (SR3 p.65; record sheet p.326)</em></p>
+
+<p>A martial-arts-trained human whose magic goes into his own body, making him a stealthy, fast unarmed and stick fighter with a philosophical bent.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 5, Q 6, S 6 (7), C 3, I 6, W 4, E 6, M 6, R 6 (8) [Attributes priority A; Race E; Active Skills C; Resources D 20,000¥]. Initiative: 6 (8) + 1D6 (2D6). Combat Pool: 8. Karma Pool: 1.</li>
+  <li><strong>Skills (active):</strong> Athletics 6; Clubs (Rattan Sticks) 5 (7); Etiquette 3; Stealth 6; Throwing Weapons 6; Unarmed Combat 6 (7)</li>
+  <li><strong>Knowledge skills:</strong> Chinese 4 (Read/Write 2); English 5 (Read/Write 2); Filipino 4 (Read/Write 2); Legendary Martial Artists 3; Magic Background 4; Medicine 4; Meditation 4; Philosophy 4; Professional Bodyguarding 4; Sculpture 3</li>
+  <li><strong>Adept powers:</strong> Improved Strength (1); Improved Unarmed Combat (1); Increased Reflexes (1); Killing Hands (M); Pain Resistance (3)</li>
+  <li><strong>Cyberware:</strong> none</li>
+  <li><strong>Gear (record sheet):</strong> Climbing Gear (harness, kit, gloves, 50m rope), Flash-Pak, Jammer (Rating 5), Low-light Goggles, Micro-Transceiver (Rating 5), Pocket Secretary, 5 Stim Patches (Rating 4), 3 Tranq Patches (Rating 5)</li>
+  <li><strong>Weapons / armor:</strong> 5 Cue Balls [7L Stun]; Killing Hands [7M]; Rattan Sticks [+1 Reach, 8L]; Shock Gloves [7S, Stun]; Armor Jacket [5/3]</li>
+  <li><strong>Lifestyle:</strong> Low Lifestyle (5 months). Nuyen: 248¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Fixer (Level 1); Professional Bodyguard (Level 1)</li>
+</ul>
+<h3 id="combat-decker">
+  
+  
+    <a href="#combat-decker" class="anchor-heading" aria-labelledby="combat-decker"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Combat Decker
+  
+  
+</h3>
+    
+
+<p><em>Ork (Race D) street-fighting decker · (SR3 p.66; record sheet p.326)</em></p>
+
+<p>A chromed ork decker who prefers to go on-site, mixing fast Matrix work with cyberlimb melee and pistol skills.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 6, Q 4, S 5 (7), C 2, I 5, W 5, E 1.54, M 0, R 4 (6) [Attributes C; Active Skills B; Resources A 1,000,000¥]. Initiative: 4 (6) + 1D6 (2D6). Matrix Initiative: 6 + 2D6. Combat Pool 7. Hacking Pool 4. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Bike 4; Computer 6; Computer B/R 4; Cyber-Implant Combat (Spur) 4 (6); Electronics B/R 4; Etiquette (Matrix) 1 (3); Pistols 5; Stealth 4; Unarmed Combat 4</li>
+  <li><strong>Knowledge skills:</strong> Data Havens 5; English (Decker Lingo) 3 (5), Read/Write 2 (NA); Jackpoint Locations 4; Japanese 3, Read/Write 1; Matrix Gangs 4; Seattle Corporate Hosts 4; Seedy Ork Bars 4; 20th Century Comic Books 4</li>
+  <li><strong>Cyberware:</strong> 2 Datajacks (Alphaware); Headware Memory (Alphaware) [200 MP]; Headware Radio (Alphaware, Rating 5); Obvious Cyberlimb [with built-in Smartgun Link, Strength Enhancement (Rating 2) and Retractable Spur]; Wired Reflexes (Alphaware, Rating 1) [with Reflex Trigger]</li>
+  <li><strong>Cyberdeck &amp; programs:</strong> CMT Avatar Cyberdeck [MPCP 7, Response Increase 1] with Analyze 4, Armor 6, Attack 6D, Browse 6, Cloak 4, Commlink 5, Deception 6, Decrypt 6, Killjoy 5, Medic 6, Read/Write 5, Relocate 5, Scanner 4, Sleaze 6, Spoof 4</li>
+  <li><strong>Weapons / armor:</strong> Ceska Black Scorpion [SA/BF, 6L] (smartlinked) with 50 rounds and 20 explosive rounds [7L], Range 0-5, 6-15, 16-30, 31-50; Retractable Spur [7M]; Armor Jacket [5/3]</li>
+  <li><strong>Gear:</strong> Computer Tools Shop; Yamaha Rapier with datajack port</li>
+  <li><strong>Lifestyle:</strong> Low Lifestyle (2 months); Middle Lifestyles (2 months). Nuyen: 250¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Bartender (Level 1); Fixer (Level 1); Mercenary (Level 1); Renraku Corporate Decker (Level 2); Technician (Level 2)</li>
+</ul>
+<h3 id="combat-mage">
+  
+  
+    <a href="#combat-mage" class="anchor-heading" aria-labelledby="combat-mage"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Combat Mage
+  
+  
+</h3>
+    
+
+<p><em>Troll (Race C) combat magician · (SR3 p.67; record sheet p.326)</em></p>
+
+<p>A big, intimidating troll mage who deals damage with exclusive area spells and bolts and can also heal teammates, backed by a sword and an SMG.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 6 (7), Q 5, S 6, C 4, I 4, W 6, E 6, M 6, R 4 [Attributes B; Active Skills E; Resources D 20,000¥]. Initiative: 4 + 1D6. Astral Initiative: 24 + 1D6. Astral Combat Pool 7. Combat Pool 7. Karma Pool 1. Spell Pool 5.</li>
+  <li><strong>Skills (active):</strong> Conjuring 6; Etiquette (Street) 2 (4); Intimidation 4; Edged Weapons (Sword) 4 (6); Sorcery (Spellcasting) 5 (7); Submachine Gun 3</li>
+  <li><strong>Knowledge skills:</strong> Chinese (Triad) 1 (3); English (Cityspeak) 3 (5), Read/Write 1 (NA); Gang Identification 4; Magic Background 4; Paranormal Animals (Urban) 1 (3); Redmond Barrens 4; Seattle Ork Underground 4; Triad Politics 2</li>
+  <li><strong>Spells:</strong> Heal 4; Increase Reaction 3; Lightning Bolt 4; Manaball (E) 5; Mana Bolt 4; Powerball (E) 5; Stunbolt 4</li>
+  <li><strong>Cyberware:</strong> none</li>
+  <li><strong>Gear:</strong> Conjuring Materials (Force 5), 2 Expendable Spell Foci (Combat, Force 2)</li>
+  <li><strong>Weapons / armor:</strong> Uzi III [BF, 6M] (troll-customized) with 50 rounds, Range 0-10, 11-40, 41-80, 81-150; Sword [8M, +1 Reach]; Secure Ultra-Vest [3/2]</li>
+  <li><strong>Lifestyle:</strong> Low Lifestyle (1 month). Nuyen: 25¥ (3D6 x 100¥) (as printed, “25¥ (3D6 x 100¥)”)</li>
+  <li><strong>Contacts:</strong> Talismonger (Level 1); Triad Enforcer (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="covert-ops-specialist">
+  
+  
+    <a href="#covert-ops-specialist" class="anchor-heading" aria-labelledby="covert-ops-specialist"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Covert Ops Specialist
+  
+  
+</h3>
+    
+
+<p><em>Elf (Race C) infiltrator / information gatherer · (SR3 p.68; record sheet p.326)</em></p>
+
+<p>A cybered elf infiltrator who uses electronics, athletics and social skills to bypass security and gather intel.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 3, Q 5, S 3, C 6, I 4, W 3, E 3.22, M 0, R 4 [Attributes D; Active Skills A; Resources B 400,000¥]. Initiative: 4 + 1D6 (2D6). Combat Pool 6. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Athletics 6; Clubs (Stun Baton) 3 (5); Computers 4; Electronics (Maglock Systems) 3 (5); Etiquette (Corporate) 5 (7); Negotiations (Fast Talking) 5 (7); Pistols 4; Stealth 6; Unarmed Combat (Kick Attacks) 3 (5)</li>
+  <li><strong>Knowledge skills:</strong> Corporate Finances 4; Corporate Politics 4; Elven Wines 1; English 4, Read/Write 2; Japanese Culture 4; Japanese 4, Read/Write 2; Modern Jazz 1; Psychology 4</li>
+  <li><strong>Cyberware:</strong> Boosted Reflexes (Rating 1); Cyberears (Alphaware) [with Dampener, Hearing Amplification, Recorder]; Cybereyes (Alphaware) [with Camera, Flare Compensation, Low-light, Retinal Duplication (Rating 3) and Thermographic Vision]; Datajack (Alphaware); Headware Memory (Alphaware) [150 MP]; Headware Radio (Alphaware, Rating 6); Smartgun Link (Alphaware)</li>
+  <li><strong>Gear:</strong> Climbing Gear (harness, kit, gloves, 50m rope), Dataline Tap (Rating 6), Electronics Tools Kit, Flash-Pak, Magnifying Goggles, Grapple Gun, Large Flashlight, Pocket Secretary, Respirator with Pressure Regulator, Scanner (Rating 6), Sequencer (Rating 4), Stealth Grapple Line (100m) and Catalyst Stick, Tabletop Computer (200 MP), 5 Tranq Patches (Rating 5), Tres Chic Clothing, Tracking Signal and Signal Locator (AOD, Rating 6), Wristphone with Flip-up Screen</li>
+  <li><strong>Weapons / armor:</strong> Defiance Super Shock [SA, 10S] (smartlinked) and 40 taser darts, Ranges 0-5, 6-10, 11-12, 13-15; Walther Palm Pistol [SS, 4L] (smartlinked) with 15 EX explosive rounds [6L], Ranges 0-5, 6-15, 16-30, 31-50; Stun Baton [6S Stun]; Secure Armored Clothing [3/0]</li>
+  <li><strong>Lifestyle:</strong> High Lifestyle (2 months); 2 Middle Lifestyles (2 months each). Nuyen: (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Fixer (Level 1); Lone Star Cop (Level 1); Novatech Suit (Level 1); Yamatetsu Business Manager (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="drone-rigger">
+  
+  
+    <a href="#drone-rigger" class="anchor-heading" aria-labelledby="drone-rigger"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Drone Rigger
+  
+  
+</h3>
+    
+
+<p><em>Dwarf (Race D) drone rigger / pilot · (SR3 p.69; record sheet p.327)</em></p>
+
+<p>A cheerful dwarf rigger who runs a fleet of armed and sensor drones from a remote deck and can also pilot vehicles.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 5, Q 5, S 5, C 3, I 5, W 5, E 1.43, M 0, R 5 (9) [Attributes C; Active Skills A; Resources B 400,000¥]. Initiative: 5 + 1D6. Rigging Initiative: 9 + 3D6. Combat Pool 7. Control Pool 9. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Car 5; Car B/R 3; Computer 3; Electronics 5; Electronics B/R 4; Etiquette 3; Gunnery 6; Pistols 4; Rotor Aircraft 5; Rotor Aircraft B/R 3; Vector Thrust Aircraft 5; Vector Thrust Aircraft B/R 3</li>
+  <li><strong>Knowledge skills:</strong> Computer Background 4; English 6, Read/Write 3; Mafia Finances 4; Opera 3; Pirate Trid Broadcasters 5; Safehouse Locations 4; Seattle Junkyards 5</li>
+  <li><strong>Cyberware:</strong> Cybereyes (Alphaware) [with Image Link, Thermographic Vision, and Flare Compensation]; Commlink 5; 2 Datajacks (Alphaware); Headware Memory (Alphaware) [100 MP]; Headware Radio (Alphaware, Rating 5); Knowsoft Link (Alphaware); Smartlink (Alphaware); Vehicle Control Rig (Alphaware, Rating 2)</li>
+  <li><strong>Vehicles &amp; drones:</strong> Chrysler-Nissan Jackrabbit (rigged, remote controllable, dwarf-adjusted); Cyberspace Designs Dalmatian Drone; GM-Nissan Doberman Drone with Ingram Valiant LMG (smartlinked, 100 rounds) and Defiance Supershock (smartlinked, 10 taser darts); MCT-Nissan Roto-Drone with Internal Firmpoint and Laser Microphone (Rating 6)</li>
+  <li><strong>Gear:</strong> Electronics Tools Kit; Remote Control Deck (Rating 6) with AV Screen Display, Intercom, and 4 Hitcher Jacks; Pocket Secretary; Vehicle Tools Kit and Shop</li>
+  <li><strong>Weapons / armor:</strong> Browning Max-Power [SA, 9M] (smartlinked) with 50 rounds, Range 0-5, 6-20, 21-40, 41-60; Armor Jacket [5/3]</li>
+  <li><strong>Lifestyle:</strong> 2 Middle Lifestyles (3 months each). Nuyen: 460¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Mafia Bookie (Level 1); Mechanic (Level 2); Media Snoop (Level 1)</li>
+</ul>
+<h3 id="face">
+  
+  
+    <a href="#face" class="anchor-heading" aria-labelledby="face"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Face
+  
+  
+</h3>
+    
+
+<p><em>Elf (Race C) social specialist / negotiator · (SR3 p.70; record sheet p.327)</em></p>
+
+<p>A charismatic elf who handles talk, deception and high society, with voice and retinal cyberware for undercover work and an enormous contact network.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 3, Q 6, S 3, C 8, I 6, W 4, E 4.26, M 0, R 6 [Attributes B; Active Skills D; Resources A 1,000,000¥]. Initiative: 6 + 1D6. Combat Pool 8. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Car 2; Etiquette 6; Interrogation 6; Negotiation 6; Pistols (Fichetti Security) 2 (4); Stealth 4; Unarmed Combat (Carromeleg) 2 (4)</li>
+  <li><strong>Knowledge skills:</strong> Elven Society 4; English 5, Read/Write 2; Esoteric Trivia 4; Literature 3; Megacorporate Politics 5; Modern Art 4; Sperethiel 4, Read/Write 2; Seattle High Society 5; Underworld Politics 5</li>
+  <li><strong>Cyberware:</strong> Datajack (Alphaware); Display Link (Alphaware Retinal Mod); Ear Recorder (Alphaware); Headware Memory (Alphaware) [150 MP]; Knowsoft Link (Alphaware); Retinal Clock (Alphaware Retinal Mod); Retinal Duplication (Rating 5); Select Sound Filter (Rating 5); Voice Modulator with Playback and Secondary Pattern (Rating 6)</li>
+  <li><strong>Vehicles &amp; drones:</strong> Eurocar Westwind 2000 Turbo with datajack port; Samuvani Criscraft Otter</li>
+  <li><strong>Gear:</strong> Bug Scanner (Rating 6), Dataline Scanner (Rating 6), Gold DocWagon Contract (1 year), Micro-Camcorder, Micro-Transceiver (Rating 5), Pocket Secretary, Tres Chic Clothing, Vidlink transmitter (Rating 5), White Noise Generator (Rating 5), Wristphone with Flip-up Screen</li>
+  <li><strong>Weapons / armor:</strong> Fichetti Security 500 [SA, 6L] with 50 rounds and concealable holster, Ranges 0-5, 6-15, 16-30, 31-50; Fichetti Security 500a [SA, 6L] with 50 rounds and Silencer, same ranges; Real Leather Jacket [0/2]; Secure Long Coat [4/2]</li>
+  <li><strong>Lifestyle:</strong> 2 High Lifestyles (4 months each); Low Lifestyle (10 months); Luxury Lifestyle (1 month). Nuyen: 635¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Big 10 Megacorporate Contacts (1 each, Level 1); Club Owner (Level 1); Decker (Level 2); Fence (Level 1); Fixer (Level 2); Government Official (Level 2); Lone Star Cop (Level 1); Mafia Sottocapo (Level 2); Street Mage (Level 1); Technician (Level 1); Triad Soldier (Level 1); Yakuza Soldier (level 1); 10 Other Level 1 Contacts as appropriate</li>
+</ul>
+<h3 id="investigator">
+  
+  
+    <a href="#investigator" class="anchor-heading" aria-labelledby="investigator"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Investigator
+  
+  
+</h3>
+    
+
+<p><em>Ork (Race D) detective / private eye · (SR3 p.71; record sheet p.327)</em></p>
+
+<p>A cyber-free ork gumshoe who relies on surveillance gear, contacts and street smarts to dig up information for the little guy.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 5, Q 5, S 5, C 5, I 5, W 5, E 6, M 0, R 5 [Attributes B; Active Skills A; Resources C 90,000¥]. Initiative: 5 + 1D6. Combat Pool 7. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Athletics 3; Biotech 3; Car 3; Computer 5; Electronics 4; Etiquette 5; Interrogation 5; Intimidation 4; Negotiation 5; Pistols 4; Stealth 5; Unarmed Combat 4</li>
+  <li><strong>Knowledge skills:</strong> Chemistry (Pharmaceuticals) 2 (4); English (Cityspeak) 4 (6), Read/Write 2 (NA); Forensics 4; Gang Identification 4; Magic Background 2; Medicine 4; Police Procedures 4; Spanish 3, Read/Write 1; Underworld Politics 4</li>
+  <li><strong>Cyberware:</strong> none</li>
+  <li><strong>Vehicles &amp; drones:</strong> Ford Americar</li>
+  <li><strong>Gear:</strong> Basic DocWagon Contract (1 year), Bug Scanner (Rating 6), Electronics Tools Kit, Dataline Tap (Rating 6), Large Flashlight, Laser Microphone (Rating 4), Low-Light Binoculars, Medkit, Micro-Camcorder, Plasteel Restraints (2 pair), Pocket Secretary, Scanner (Rating 6), Sequencer (Rating 4), Shotgun Microphone (Rating 5), 2 Stim Patches (Rating 4), Tracking Signal and Signal Locator (AOD, Rating 5), 2 Tranq Patches (Rating 5), Wristphone, Vidlink Transmitter (Rating 2)</li>
+  <li><strong>Weapons / armor:</strong> Browning Max-Power [SA, 9M] with laser sight, concealable holster and 50 rounds, Ranges 0-5, 6-20, 21-40, 41-60; Secure Long Coat [4/2]</li>
+  <li><strong>Lifestyle:</strong> 2 Low Lifestyles (3 months each). Nuyen: 398¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Bartender (Level 1); Decker (Level 1); Lone Star Detective (Level 2)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="mercenary">
+  
+  
+    <a href="#mercenary" class="anchor-heading" aria-labelledby="mercenary"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Mercenary
+  
+  
+</h3>
+    
+
+<p><em>Troll (Race C) professional soldier · (SR3 p.72; record sheet p.327)</em></p>
+
+<p>A veteran troll warrior with heavy weapons training, military-grade cyberware and ex-army contacts.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 10 (13), Q 5 (7), S 9 (11), C 2, I 4, W 4, E 1.02, M 0, R 4 (5) [Attributes A; Active Skills D; Resources B 400,000¥]. Initiative: 4 (5) + 1D6 (2D6). Combat Pool 7. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Assault Rifles 5; Etiquette (Mercenary) 1 (3); Heavy Weapons 6; Launch Weapons 4; Pistols 4; Stealth (Sneaking) 2 (4); Unarmed Combat 6</li>
+  <li><strong>Knowledge skills:</strong> Desert Wars 4; Electronics Background 4; English 5, Read/Write 2; Mercenary Groups 4; Mercenary Hot Spots 4; Weightlifting 4</li>
+  <li><strong>Cyberware:</strong> Boosted Reflexes (Alphaware, Rating 2); Electronic Vision Magnification (Retinal Mod, Rating 3); Flare Compensation (Alphaware Retinal Mod); Muscle Replacement (Alphaware, Rating 2); Smartlink (Alphaware); Titanium Bone Lacing (Alphaware)</li>
+  <li><strong>Gear:</strong> Goggles with Low-light and Thermographic Vision, Micro-Transceiver (Rating 5), Nav-Dat GPS, Ration Bars, Survival Kit, 3 Trauma Patches</li>
+  <li><strong>Weapons / armor:</strong> Ares Antioch Grenade Launcher [SS, as grenade] (smartlinked) with 10 Offensive HE Mini-grenades [10S], Range 5-50, 51-100, 101-150, 151-300; Ingram Valiant LMG [BF/FA, 7S] (smartlinked) with 200 standard rounds, 100 EX explosive rounds [9S] and Deluxe Gyro Mount, Range 0-75, 76-200, 201-400, 401-800; Beretta Model 101T [SA, 6L] (smartlinked) with 50 rounds, Range 0-5, 6-15, 16-30, 31-50; FN HAR [SA/BF/FA, 8M] (smartlinked) with 100 rounds, Range 0-50, 51-150, 151-350, 351-550; Titanium Bone Lacing [15M Stun] Unarmed Combat; Armor Vest with Plates [4/3]; Camouflage Suit [5/3]; Titanium Bone Lacing [1/1]</li>
+  <li><strong>Lifestyle:</strong> Middle Lifestyle (3 months). Nuyen: 330¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Ares Arms Quartermaster (Level 2); Dealer (Mercenary Fixer, Level 1); Street Doc (Level 2); UCAS Military Officer (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="sprawl-ganger">
+  
+  
+    <a href="#sprawl-ganger" class="anchor-heading" aria-labelledby="sprawl-ganger"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Sprawl Ganger
+  
+  
+</h3>
+    
+
+<p><em>Troll (Race C) street thug / gang enforcer · (SR3 p.73; record sheet p.328)</em></p>
+
+<p>A hulking gang troll who relies on raw strength, chains and implanted blades rather than guns.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 11 (13), Q 5, S 10, C 2, I 3, W 3, E 5.25, M 0, R 4 [Attributes A; Active Skills B; Resources D 20,000¥]. Initiative: 4 + 1D6. Combat Pool 5. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Athletics 4; Bike 3; Clubs 6; Cyber-Implant Combat (Handblade) 3 (5); Etiquette (Street) 1 (3); Intimidation (Physical) 3 (5); Pistols 4; Unarmed Combat 6; Whips (Heavy Chains) 4 (6)</li>
+  <li><strong>Knowledge skills:</strong> BTL Dealers 3; Cheap Synthahol Guzzling 3; English (Cityspeak) 3 (5), Read/Write 1 (NA); Gang Identification 3; Gang Turf 3; Prostitution Rings 3</li>
+  <li><strong>Cyberware:</strong> Dermal Plating (Rating 1); Retractable Handblade</li>
+  <li><strong>Gear:</strong> BTL Simdeck and 5 BTL Chips</li>
+  <li><strong>Weapons / armor:</strong> Ruger Super Warhawk [SS, 10M] (troll-customized) with 50 rounds, Range 0-5, 6-20, 21-40, 41-60; Heavy Chains [10L Stun, +2 Reach]; Lead Pipe [11M Stun]; Retractable Handblade [13L]; Armor Vest [2/1]</li>
+  <li><strong>Lifestyle:</strong> Squatter Lifestyle (5 months). Nuyen: 200¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Bartender (Level 1); Fence (Level 1)</li>
+</ul>
+<h3 id="street-mage">
+  
+  
+    <a href="#street-mage" class="anchor-heading" aria-labelledby="street-mage"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Street Mage
+  
+  
+</h3>
+    
+
+<p><em>Elf (Race C) hermetic magician · (SR3 p.74; record sheet p.328)</em></p>
+
+<p>A balanced street magician covering offense, illusion, health and astral overwatch, with summoned elementals as backup.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 2, Q 4, S 1, C 6, I 5, W 6, E 6, M 6, R 4 [Attributes D; Active Skills E; Resources B 400,000¥]. Initiative: 4 + 1D6. Astral Initiative: 24 + 1D6. Astral Combat Pool 8. Combat Pool 7. Karma Pool 1. Spell Pool 5.</li>
+  <li><strong>Skills (active):</strong> Aura Reading 5; Conjuring 6; Etiquette 4; Pistols 3; Sorcery 6; Stealth 3</li>
+  <li><strong>Knowledge skills:</strong> English 4, Read/Write 2; Magic Background 5; Magical Groups 3; Magical Threats 4; Named Spirits 5; Parapsychology 5; Sperethiel 3, Read/Write 1; Tir Tairngire Politics 3</li>
+  <li><strong>Spells:</strong> Armor 5; Detect Enemies 4; Influence 5; Heal 5; Levitate 5; Mana Bolt 6; Physical Mask 4</li>
+  <li><strong>Cyberware:</strong> none</li>
+  <li><strong>Gear:</strong> Binoculars, Elemental Conjuring Supplies (Force 6, 3 sets), Expendable Spell Focus (Combat, Force 4), Expendable Spell Focus (Transformation Manipulation, Force 4), Gold DocWagon Contract (1 year), Hermetic Library (Sorcery 6, Conjuring 6), Micro-Transceiver (Rating 6), Pocket Secretary, 2 Stim Patches (Rating 4)</li>
+  <li><strong>Weapons / armor:</strong> Remington Roomsweeper [SA, 9S(f)] with 50 rounds, Ranges 0-5, 6-20, 21-40, 41-60; Secure Long Coat [4/2]</li>
+  <li><strong>Lifestyle:</strong> 2 Middle Lifestyles (3 months each). Nuyen: 365¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Ancients Gang Member (Level 1); Street Shaman (Level 1); Talismonger (Level 1)</li>
+</ul>
+<h3 id="street-samurai">
+  
+  
+    <a href="#street-samurai" class="anchor-heading" aria-labelledby="street-samurai"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Street Samurai
+  
+  
+</h3>
+    
+
+<p><em>Human (Race E) cybered street samurai · (SR3 p.75; record sheet p.328)</em></p>
+
+<p>The classic heavily augmented human mercenary, fast and well-armed, with leadership and security know-how.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 4 (6), Q 6, S 5 (7), C 3, I 6, W 3, E .01, M 0, R 6 (11) [Attributes B; Active Skills C; Resources A 1,000,000¥]. Initiative: 6 (11) + 1D6 (3D6). Combat Pool 7. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Athletics 4; Cyber-Implant Weaponry (Spurs) 4 (6); Edged Weapons 3; Etiquette (Street) 2 (4); Leadership 3; Pistols 6; Stealth 4; Submachine Guns 6</li>
+  <li><strong>Knowledge skills:</strong> Bushido Philosophy 5; English 5, Read/Write 2; Gang Identification 4; Japanese 4, Read/Write 2; Japanese Society 3; Megacorporate Security 4; Security Procedures 4; Shadowrunner Haunts 4; Small-Unit Tactics 6</li>
+  <li><strong>Cyberware:</strong> Cybereyes (Alphaware) [with Flare Compensation, Display Link, Low-light, Protective Covers, and Thermographic Vision]; Dampener (Alphaware); Datajack (Alphaware); Dermal Plating (Alphaware, Rating 1); Hearing Amplification (Alphaware); Two Obvious Cyberarms [with built-in Smartlink, two Retractable Spurs, and Strength Enhancement (Rating 3)]; Reaction Enhancer (1); Wired Reflexes (Alphaware, Rating 2)</li>
+  <li><strong>Gear:</strong> 5 Concussion Grenades [12M Stun], Gold DocWagon Contract (1 year), Micro-Transceiver (Rating 5), Plasteel Restraints (2 pair), 2 Stim Patches (Rating 6), 2 Trauma Patches, Ultrasound Goggles and Sight, Wristphone</li>
+  <li><strong>Weapons / armor:</strong> Ares Predator [SA, 9M] (smartlinked) with 300 standard rounds, 100 EX explosive rounds [11M], and Silencer, Range 0-5, 6-20, 21-40, 41-60; Colt American L36 [SA, 6L] (smartlinked) with 150 rounds and concealable holster, Range 0-5, 6-15, 16-30, 31-50; Ingram Smartgun [BF/FA, 7M] (smartlinked) with 200 standard rounds and 50 gel rounds each, Range 0-10, 11-40, 41-80, 81-150; Retractable Spurs [7M]; Survival Knife [9L]; Sword [9M]; Armor Jacket [5/3]</li>
+  <li><strong>Lifestyle:</strong> 2 Middle Lifestyles (3 months each). Nuyen: 220¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Armorer (Level 1); Bartender (Level 1); Fixer (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="street-shaman">
+  
+  
+    <a href="#street-shaman" class="anchor-heading" aria-labelledby="street-shaman"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Street Shaman
+  
+  
+</h3>
+    
+
+<p><em>Ork (Race D) Rat shaman · (SR3 p.76; record sheet p.328)</em></p>
+
+<p>A sewer-dwelling Rat-totem shaman who uses stealth, spirits and detection/illusion magic to guard and scavenge the Ork Underground.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 5, Q 5, S 4, C 5, I 5, W 6, E 6, M 6, R 5 [Attributes B; Active Skills C; Resources E 5,000¥]. Initiative: 5 + 1D6. Astral Initiative: 25 + 1D6. Astral Combat Pool 8. Combat Pool 8. Karma Pool 1. Spell Pool 5.</li>
+  <li><strong>Skills (active):</strong> Conjuring 6; Electronics B/R 4; Etiquette (Street) 4 (6); Pistols 3; Sorcery 6; Stealth 6; Unarmed Combat (Bite) 2 (4)</li>
+  <li><strong>Knowledge skills:</strong> Ecology (Sewers) 3 (5); English (Cityspeak) 5 (7), Read/Write 2 (NA); Magic Background 5; Mechanical Traps 4; Scrounging 5; Seattle Ork Underground 3; Toxic Hazards 4</li>
+  <li><strong>Spells:</strong> Analyze Device (F) 4; Chaotic World 5; Detect Life 4; Improved Invisibility 5; Magic Fingers 4; Silence 4</li>
+  <li><strong>Cyberware:</strong> none</li>
+  <li><strong>Gear:</strong> 2 Antidote Patches (Rating 5), Fetish (Analyze Device), Satchel of scavenged junk, Shamanic Lodge (Force 6)</li>
+  <li><strong>Weapons / armor:</strong> Remington Roomsweeper [SA, 9S(f)] with 50 rounds, Range 0-5, 6-20, 21-40, 41-60; Lined Coat [4/2]</li>
+  <li><strong>Lifestyle:</strong> Street Lifestyle. Nuyen: 35¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Gang Member (Level 1); Talismonger (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="tech-wiz">
+  
+  
+    <a href="#tech-wiz" class="anchor-heading" aria-labelledby="tech-wiz"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tech-Wiz
+  
+  
+</h3>
+    
+
+<p><em>Dwarf (Race D) technician-decker · (SR3 p.77; record sheet p.329)</em></p>
+
+<p>A machine-savvy dwarf who splices into the Matrix and handles all the team’s electronics and tech needs.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 4, Q 5, S 5, C 3, I 6, W 5, E 4.72, M 0, R 5 [Attributes C; Active Skills A; Resources B 400,000¥]. Initiative: 5 + 1D6. Matrix Initiative: 7 + 2D6. Combat Pool 8. Hacking Pool 4. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Bike B/R 4; Biotech 3; Car B/R 4; Computer 6; Computer B/R 6; Demolitions 4; Electronics 5; Electronics B/R 6; Etiquette (Matrix) 2 (4); Heavy Weapons B/R 3; Pistols 3; Stealth 3</li>
+  <li><strong>Knowledge skills:</strong> Conspiracy Theories 4; Cybertechnology 5; Engineering 4; English 6, Read/Write 3; Japanese 3, Read/Write 1; Matrix Topography 4; Megacorporate Research 4; Metallurgy 4; Physics 5</li>
+  <li><strong>Cyberware:</strong> Chipjack (Alphaware); Datajack (Alphaware); Headware Memory (Alphaware) [300 MP]; Image Link (Alphaware Retinal Mod)</li>
+  <li><strong>Cyberdeck &amp; programs:</strong> Novatech Hyperdeck-6 [MPCP 6, Response Increase 1] with Hitcher Jacks and programs Analyze 4, Browse 4, Commlink 6, Deception 4, Decrypt 5, Read/Write 4, Sleaze 5</li>
+  <li><strong>Gear:</strong> Computer Tools Shop and Kit, Dataline Tap (Rating 6), Electronics Tools Shop and Kit, Maglock Passkey (Rating 4), Micro-Transceiver (Rating 5), Pocket Computer (500 MP) and Printer, Scanner (Rating 6), Sequencer (Rating 4), Vehicle Tools Kit (dwarf-modified), Wristphone</li>
+  <li><strong>Weapons / armor:</strong> Remington Roomsweeper [SA, 9S(f)] with 50 rounds, Range 0-5, 6-20, 21-40, 41-60; Armor Jacket [5/3] (dwarf-modified)</li>
+  <li><strong>Lifestyle:</strong> Low Lifestyle (3 months); Middle Lifestyles (2 months). Nuyen: 526¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Deckmeister (Level 1); Fixer (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h3 id="tribal-shaman">
+  
+  
+    <a href="#tribal-shaman" class="anchor-heading" aria-labelledby="tribal-shaman"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Tribal Shaman
+  
+  
+</h3>
+    
+
+<p><em>Dwarf (Race D) Raven shaman · (SR3 p.78; record sheet p.329)</em></p>
+
+<p>A chaos-minded dwarf Raven shaman who prefers wilderness runs and mixes healing, illusion and trickster magic.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 4, Q 4, S 4, C 5, I 4, W 7, E 6, M 6, R 4 [Attributes C; Active Skills B; Resources E 5,000¥]. Initiative: 4 + 1D6. Astral Initiative: 24 + 1D6. Astral Combat Pool 8. Combat Pool 7. Karma Pool 1. Spell Pool 5.</li>
+  <li><strong>Skills (active):</strong> Athletics 3; Aura Reading 4; Biotech (First Aid) 2 (4); Conjuring 6; Etiquette (Tribal) 2 (4); Negotiation (Con) 3 (5); Projectile Weapons (Bow) 3 (5); Sorcery 6; Stealth 4; Unarmed Combat 3</li>
+  <li><strong>Knowledge skills:</strong> Anthropology 4; Cooking 4; English 5, Read/Write 2; Magic Background 4; Tribal Politics 4; Zoology (Wilderness) 3 (5)</li>
+  <li><strong>Spells:</strong> Confusion 5; Heal (F) 5; Ignite 4; Influence 4; Lightning Bolt 4; Physical Barrier 4</li>
+  <li><strong>Cyberware:</strong> none</li>
+  <li><strong>Gear:</strong> Fetish (Heal), Medkit, Shamanic Lodge (Rating 5), Survival Kit [list ends with trailing comma as printed]</li>
+  <li><strong>Weapons / armor:</strong> Bow [6M], (STR min. of 4) 10 arrows, Range 0-STR, to STR x10, to STR x 30, to STR x 60; Survival Knife [6L]; Real Leathers [0/2]</li>
+  <li><strong>Lifestyle:</strong> Street Lifestyle. Nuyen: (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Cascade Ork Tribal Elder (Level 1 [closing parenthesis missing in print]); Talismonger (Level 1)</li>
+</ul>
+<h3 id="vehicle-rigger">
+  
+  
+    <a href="#vehicle-rigger" class="anchor-heading" aria-labelledby="vehicle-rigger"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Vehicle Rigger
+  
+  
+</h3>
+    
+
+<p><em>Dwarf (Race D) vehicle rigger / pilot · (SR3 p.79; record sheet p.329)</em></p>
+
+<p>A dwarf rigger who drives and flies a stable of armed vehicles and knows smuggler routes and border patrol tactics.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 4, Q 5, S 5, C 3, I 6, W 5, E 0.44, M 0, R 5 (11) [Attributes C; Active Skills B; Resources A 1,000,000¥]. Initiative: 5 + 1D6. Rigging Initiative: 11 + 4D6. Combat Pool 8. Control Pool 11. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Car 5; Car B/R 3; Electronics B/R 4; Etiquette 3; Hovercraft 3; Gunnery 5; Rotor Aircraft 5; Rotor Aircraft B/R 5; Shotguns (Enfield) 3 (5); Vector Thrust Aircraft 3</li>
+  <li><strong>Knowledge skills:</strong> Engineering 4; English (Cityspeak) 4 (6), Read/Write 2 (NA); Gang Identification (Go-gangs) 4 (6); Hardcore Punk Bands 3; Military Winged Aircraft 3; NAN Border Patrol Tactics 4; Sioux 4, Read/Write 2; Smuggler Havens 5; Smuggler Routes 5</li>
+  <li><strong>Cyberware:</strong> Datajack (Alphaware); Smartlink (Alphaware); Vehicle Control Rig (Rating 3)</li>
+  <li><strong>Vehicles &amp; drones:</strong> Ford Americar (rigged, remote controllable); Ford-Canada Bison Off-road Vehicle (rigged); Gaz-Niki Snooper Drone; Hughes WK-2 Stallion Rotorcraft (rigged) with External Hardpoint (Ares Vermicide Autocannon, smartlinked, 100 rounds) and 3 AV Missiles; Northrup Wasp Rotorcraft (rigged, remote controllable) with AK-97 assault rifle (smartlinked, 100 rounds)</li>
+  <li><strong>Gear:</strong> 4 Micro Flares with Launcher, Nav-Dat GPS, Remote Control Deck (Rating 4), Scanner (Rating 5), Vehicle Tool Kit and Shop (dwarf-modified)</li>
+  <li><strong>Weapons / armor:</strong> Enfield Shotgun [SA/BF, 8S] with Gas Vent 3, 50 rounds (smartlinked, dwarf-modified), Range 0-10, 11-20, 21-50, 51-100; Underbarrel Grenade Launcher with 10 Offensive HE Mini-Grenades [10S], Range 5-50, 51-100, 101-150, 151-300; Secure Ultra-Vest [3/2] (dwarf-modified)</li>
+  <li><strong>Lifestyle:</strong> 2 Middle Lifestyles (2 months each). Nuyen: (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Seattle DMV Worker (Level 1); Fixer (Level 1); Technician (Level 2)</li>
+</ul>
+<h3 id="weapons-specialist">
+  
+  
+    <a href="#weapons-specialist" class="anchor-heading" aria-labelledby="weapons-specialist"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Weapons Specialist
+  
+  
+</h3>
+    
+
+<p><em>Human (Race E) arms expert / gunsmith · (SR3 p.80; record sheet p.329)</em></p>
+
+<p>A human weapons expert who can use and repair almost anything that shoots or cuts, with boosted reflexes and a smartlink.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 4, Q 6, S 5, C 3, I 6, W 3, E 4.15, M 0, R 6 (7) [Attributes B; Active Skills A; Resources C 90,000¥]. Initiative: 6 (7) + 1D6 (2D6). Combat Pool 7. Karma Pool 1.</li>
+  <li><strong>Skills (active):</strong> Biotech (First Aid) 1 (3); Edged Weapons 5; Etiquette 3; Gunnery 6; Heavy Weapons 5; Heavy Weapons B/R 3; Pistols 6; Pistols B/R 4; Projectile Weapons 4; Submachine Guns 6; Stealth (Sneaking) 1 (3); Throwing Weapons 4</li>
+  <li><strong>Knowledge skills:</strong> Arms Dealers 4; Body Armor Fabrication 3; Demolitions Background 4; English 5, Read/Write 2; Gambling Card Games 4; German 4, Read/Write 2; Gunsmithing 5; Miltech Manufacturers 3; Physics (Ballistics) 2 (4); SWAT Team Tactics 4</li>
+  <li><strong>Cyberware:</strong> Boosted Reflexes (Rating 2); Cybereyes [with Display Link, Flare Compensation, Low Light, Electronic Vision Magnification (Rating 3)]; Smartlink (Alphaware)</li>
+  <li><strong>Gear:</strong> 5 Concussion Grenades [12M Stun], Pistol Tools Kit, Medkit, Micro-Transceiver (Rating 1), 5 Offensive (HE) Grenades [10S], 5 Smoke (IR) Grenades, Thermographic Goggles, Wristphone</li>
+  <li><strong>Weapons / armor:</strong> AK-97 SMG [SA/BF/FA, 6M] (smartlinked) with sound suppresser, 50 rounds, and 50 gel rounds; Ingram Smartgun [BF/FA, 7M] with 50 rounds, Range 0-10, 11-40, 41-80, 81-150; Ares Predator [SA, 9M] (smartlinked) with 50 rounds, 20 explosive rounds [10M]; Ruger Super Warhawk [SS, 10M] (smartlinked) with 50 rounds, 50 gel rounds, Range 0-5, 6-20, 21-40, 41-60; Fichetti Security 500a [SA, 6L] (smartlinked) with 50 rounds, concealable holster, Range 0-5, 6-15, 16-30, 31-50; Ingram Valiant LMG [BF/FA, 7S] (smartlinked) with 100 rounds, Range 0-75, 76-200, 201-400, 401-800; Heavy Crossbow with 50 bolts [6S], Range 0-25, 26-75, 76-200, 201-300; Katana [8M]; 10 Shuriken [5L]; Survival Knife [7L]; Armor Jacket [5/3]; Camouflage Suit [5/3]; Riot Shield [Ballistic, 3/1]</li>
+  <li><strong>Lifestyle:</strong> 2 Low Lifestyles (1 month each). Nuyen: 35¥ + (3D6 x 100¥)</li>
+  <li><strong>Contacts:</strong> Knight Errant Security Guard (Level 1); Gun Dealer (Level 1)</li>
+</ul>
+
+<p>Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.</p>
+<h2 id="fan-made-the-matrix-defragged">
+  
+  
+    <a href="#fan-made-the-matrix-defragged" class="anchor-heading" aria-labelledby="fan-made-the-matrix-defragged"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Fan-made: The Matrix Defragged
+  
+  
+</h2>
+    
+
+<blockquote class="house">
+  <p><em>The Matrix Defragged v2</em> is a <strong>fan-made</strong> replacement for the SR3 Matrix rules, which this
+system supports as an option. It is not a FASA or FanPro book, and its deck and utility
+statistics only work with its own rules.</p>
+</blockquote>
+<h3 id="fazetripper">
+  
+  
+    <a href="#fazetripper" class="anchor-heading" aria-labelledby="fazetripper"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Fazetripper
+  
+  
+</h3>
+    
+
+<p><em>Elf decker, SINless, a member of the Ancients · (MDF p.9)</em></p>
+
+<p>A rebel decker who steals paydata from the megacorps for the cause, built to the MDF rules.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 3, Q 7, S 2, C 3, I 5, W 4, E 1.9, M –, R 7 (9) +3d6</li>
+  <li><strong>Dice Pools:</strong> Combat (8), Hacking (7)</li>
+  <li><strong>Skills:</strong> Bike (4), Computer (6), Computer B/R (4), Cybercombat (6), Electronics B/R (4), Etiquette: Matrix (5), Hacking (7), Pistols (3), Programming (4), Stealth (4), Unarmed Combat (3)</li>
+  <li><strong>Knowledge skills:</strong> Data Havens (6), Local Gangs (6), Arcade Games (4), Decker Manifesto (4)</li>
+  <li><strong>Language skills:</strong> City Speak (4), Decker Lingo (5), The Ancients Gang Lingo (4), Schockwellenreiter Lingo (4), Wingdings (3)</li>
+  <li><strong>Cyberware:</strong> Datajack (x2), Chipjack (x2), Boosted Reflexes (3), Smartlink</li>
+  <li><strong>Cyberdeck:</strong> Fuchi Cyber-7 — MPCP 7, FW 3, RESP 2; Memory 3500 Mp; Transfer Rate 70 Mp; Matrix Initiative 7 (11)+3d6</li>
+  <li><strong>Active utilities:</strong> Analyze (5), Armor (3), Attack: M-Overload (5), Exploit (4), Decrypt (3), Sleaze (6), Smoke Screen (5)</li>
+  <li><strong>Gear:</strong> Armor Jacket [5/3], Ares Viper Slivergun [9Sf; SA/BF], Fuchi Cyber-7 Cyberdeck, Cyberdeck Repair Kit; Sportz AR Goggles</li>
+</ul>
+<h2 id="for-the-gm-opposition-and-contacts">
+  
+  
+    <a href="#for-the-gm-opposition-and-contacts" class="anchor-heading" aria-labelledby="for-the-gm-opposition-and-contacts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> For the GM: opposition and contacts
+  
+  
+</h2>
+    
+
+<p>None of these is a player character. They’re here because they come with a full stat block.</p>
+<h3 class="no_toc" id="new-seattle-police">
+  
+  
+    <a href="#new-seattle-police" class="anchor-heading" aria-labelledby="new-seattle-police"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> New Seattle police
+  
+  
+</h3>
+    
+
+<p>The book’s law-enforcement “archetypes” <em>(NS pp.113–114)</em>. The book prints them as humans.
+Its text says how to adjust them for metahumans.</p>
+<h4 id="patrol-officer">
+  
+  
+    <a href="#patrol-officer" class="anchor-heading" aria-labelledby="patrol-officer"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Patrol Officer
+  
+  
+</h4>
+    
+
+<p><em>Human patrol officer (Lone Star, Knight Errant, Metroplex Guard, military police) · (NS p.113)</em></p>
+
+<p>The standard beat cop who is first on scene; the book notes some forces use the Ares Predator instead of the Thunderbolt and that military police have only Military Etiquette.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 4, Q 4, S 4, C 2, I 3, W 4, E 5.1, R 3; Initiative 3 + 1D6; Karma Pool/Professional Rating 2/2</li>
+  <li><strong>Skills:</strong> Active: Car 3, Clubs 2 (Stun Baton 5), Etiquette 2 (Corporate 3, Street 4), Pistols 3 (Ruger Thunderbolt 5), Unarmed Combat 3. Knowledge: City Law 4, Police Procedure 5, Psychology 1</li>
+  <li><strong>Cyberware:</strong> Commlink (Rating 3), Radio (Rating 3)</li>
+</ul>
+<h4 id="detective">
+  
+  
+    <a href="#detective" class="anchor-heading" aria-labelledby="detective"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Detective
+  
+  
+</h4>
+    
+
+<p><em>Human law-enforcement investigator · (NS p.113)</em></p>
+
+<p>A long-haul investigator and undercover operative who also joins firefights as part of Reinforcements.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 3, Q 4, S 4, C 4, I 5, W 5, E 5.1, R 4; Initiative 4 + 1D6; Karma Pool/Professional Rating 3/3</li>
+  <li><strong>Skills:</strong> Active: Clubs 2 (Stun Baton 4), Car 2, Computer 3, Electronics 3, Etiquette 4 (Corporate 5, Street 6), Pistols 3 (Ruger Thunderbolt 4), Interrogation 4, Negotiation 3, Unarmed Combat 3. Knowledge: City Law 6, Police Procedure 6, Psychology 4, Sociology 2</li>
+  <li><strong>Contacts:</strong> Detectives will have a minimum of D6 + 6 street contacts.</li>
+  <li><strong>Cyberware:</strong> Commlink (Rating 3), Radio (Rating 3)</li>
+</ul>
+<h4 id="magician-officer">
+  
+  
+    <a href="#magician-officer" class="anchor-heading" aria-labelledby="magician-officer"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Magician Officer
+  
+  
+</h4>
+    
+
+<p><em>Human combat/security mage on a police force · (NS p.113-114)</em></p>
+
+<p>A police spellcaster who shields fellow officers, favours incapacitating spells, and actively dispels hostile magic.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 3, Q 5, S 3, C 3, I 6, W 5, E 6, M 6, R 5; Initiative 7 + 1D6; Karma Pool/Professional Rating 3/3</li>
+  <li><strong>Skills:</strong> Active: Aura Reading 4, Clubs 2, Conjuring 5, Etiquette 2 (Corporate 3, Street 3, Magic 4), Pistols 2, Sorcery 6, Unarmed Combat 2. Knowledge: City Law 6, Magical Theory 3, Police Procedure 6</li>
+  <li><strong>Spells:</strong> Analyze Truth<em>, Armor 3, Clairaudience</em>, Clairvoyance 4, Clout 4, Combat Sense 4, Confusion 4, Control Actions<em>, Control Emotions 3, Control Thoughts</em>, Detect Enemies 2, Increase Reaction 3, Influence 3, Manaball 3, Manabolt 3, Mind Probe* (* = legally restricted; any one of the starred spells only with approval)</li>
+  <li><strong>Gear:</strong> Power Focus (Rating 2), Sustaining Focus (Rating 3, Armor spell), Transceiver (Rating 3)</li>
+</ul>
+<h4 id="elite-officer">
+  
+  
+    <a href="#elite-officer" class="anchor-heading" aria-labelledby="elite-officer"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Elite Officer
+  
+  
+</h4>
+    
+
+<p><em>Human elite law-enforcement officer (may be rigger, magician or detective) · (NS p.114)</em></p>
+
+<p>A top-tier officer who leads response to major conflicts.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 5, Q 6, S 5, C 3, I 4, W 4, E 2.6, R 5 (7); Initiative 7 + 2D6; Karma Pool/Professional Rating 4/4</li>
+  <li><strong>Skills:</strong> Active: Assault Rifles 5, Athletics 4, Car 2, Clubs 6 (Stun Baton 7), Etiquette 3 (Corporate 4, Military 5, Street 4), Pistols 5 (Ruger Thunderbolt 7), Rifles 5, Shotguns 5, Stealth 3, Unarmed Combat 3. Knowledge: City Law 6, Criminal Organization 4, Gang Identification 5, Leadership 4, Lone Star Tactics 6, Military Tactics 4, Police Procedure 6</li>
+  <li><strong>Cyberware:</strong> Smartlink, Wired Reflexes 1, Commlink (Rating 5), Radio (Rating 5)</li>
+  <li><strong>Gear:</strong> Gamemaster should choose the assault rifle and shotgun the character will use.</li>
+</ul>
+<h3 class="no_toc" id="matrix-contacts">
+  
+  
+    <a href="#matrix-contacts" class="anchor-heading" aria-labelledby="matrix-contacts"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Matrix contacts
+  
+  
+</h3>
+    
+
+<p>Matrix contacts with full Game Statistics <em>(Matrix pp.126–128)</em>. ⚠ This book prints attributes
+in the order <strong>B Q S I W C E R</strong>, not the core book’s order, and the entries below keep it.</p>
+<h4 id="decker">
+  
+  
+    <a href="#decker" class="anchor-heading" aria-labelledby="decker"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Decker
+  
+  
+</h4>
+    
+
+<p><em>(Matrix p.126)</em></p>
+
+<p>A programmer-savvy runner-type who knows the Matrix’s dark side and sells backup, information and connections.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B3 Q5 S3 I 6(7) W5 C3 E3.9 R 5(6)</li>
+  <li><strong>INIT:</strong> 5 (6) + 1D6, Matrix INIT (pure DNI): 11 + 3D6</li>
+  <li><strong>Dice Pools:</strong> Combat 8, Hacking 5 (8), Task 1</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 3/2</li>
+  <li><strong>Skills (Active):</strong> Computer 5 (Decking 7), Computer B/R 4, Electronics 4, Electronics B/R 3, Etiquette 3 (Matrix 5), Negotiation 3, Pistols 3</li>
+  <li><strong>Knowledge:</strong> Data Brokerage 5, Data Havens 4, LTG Familiarity 5, Operational Utility Design 4, plus 3 others at rating 5</li>
+  <li><strong>Bioware/Cyberware:</strong> Cerebral booster 1, datajack, encephalon 1, headware memory (300 Mp), math SPU 2</li>
+  <li><strong>Gear:</strong> Dataline tap 8, microtronics kit, Renraku Kraftwerk-8 cyberdeck, various programs</li>
+</ul>
+<h4 id="deckmeister">
+  
+  
+    <a href="#deckmeister" class="anchor-heading" aria-labelledby="deckmeister"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Deckmeister
+  
+  
+</h4>
+    
+
+<p><em>(Matrix pp.126–127)</em></p>
+
+<p>A cyberdeck craftsman who sells and modifies decks and Matrix jackpoints.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B4 Q4 S3 I 6(8) W5 C2 E4.23 R 5(6)</li>
+  <li><strong>INIT:</strong> 5 (6) + 1D6</li>
+  <li><strong>Dice Pools:</strong> Combat 8, Task 1</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 2/1</li>
+  <li><strong>Skills (Active):</strong> Biotech 3, Computer 5 (Hardware 7), Computer B/R 5 (Hardware 7), Electronics 5, Electronics B/R 4 (Diagnostics 6), Etiquette 2 (Matrix 4), Laser Weapons 2, Pistols 2</li>
+  <li><strong>Knowledge:</strong> Cyberdecks 6, Cyberterminal Code Design 4, Microchips 6, 7 others at rating 5</li>
+  <li><strong>Bioware/Cyberware:</strong> Cerebral booster 2, cybereyes (high-power eye laser system w/tool laser, microscopic vision), datajack, encephalon 1, headware memory (50 Mp), math SPU 3, mnemonic enhancer 3</li>
+  <li><strong>Gear:</strong> Microtronics shop, various decks and programs</li>
+</ul>
+<h4 id="info-broker">
+  
+  
+    <a href="#info-broker" class="anchor-heading" aria-labelledby="info-broker"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Info Broker
+  
+  
+</h4>
+    
+
+<p><em>(Matrix p.127)</em></p>
+
+<p>A well-connected seller of information and further contacts who wants a reputation or voucher before dealing.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B3 Q3 S3 I 6(7) W5 C6 E3.05 R 4(5)</li>
+  <li><strong>INIT:</strong> 4 (5) + 1D6, Matrix INIT: 4 (7) + 2D6</li>
+  <li><strong>Dice Pools:</strong> Combat 7, Hacking 4 (6), Task 2</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 2/2</li>
+  <li><strong>Skills (Active):</strong> Computer 4 (Search Operations 7), Etiquette 5 (Matrix 7), Interrogation 4 (Mental 6), Negotiation 6, Pistols 3</li>
+  <li><strong>Knowledge:</strong> Corporate Politics 7, Criminal Organizations 6, Data Brokerage 8, Data Havens 6, Famous Deckers 5, 10 others at rating 5</li>
+  <li><strong>Bioware/Cyberware:</strong> Cerebral booster 1, data compactor 4, datajack, encephalon 2, headware memory (300 Mp), mnemonic enhancer 3</li>
+  <li><strong>Gear:</strong> Ares Predator II, bug scanner 8, CMT Avatar cyberdeck, data codebreaker 8, data encryption system 8, dataline scanner 8, dataline tap 8, white noise generator 8</li>
+</ul>
+<h4 id="otaku">
+  
+  
+    <a href="#otaku" class="anchor-heading" aria-labelledby="otaku"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Otaku
+  
+  
+</h4>
+    
+
+<p><em>(Matrix p.127)</em></p>
+
+<p>A native Matrix dweller who needs no deck or terminal, hard to find, often young and susceptible to offers.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B2 Q3 S2 I 7(9) W7 C6 E3.95 R 5(6)</li>
+  <li><strong>INIT:</strong> 5 (6) + 1D6, Matrix INIT: 8 + 4D6</li>
+  <li><strong>Dice Pools:</strong> Combat 9, Hacking 7, Task 1</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 3/1</li>
+  <li><strong>Skills (Active):</strong> Access Channel 6, Computer 7 (Programming 9), Control Channel 6, Electronics 3, Etiquette 5 (Matrix 7) (Street 6), Index Channel 5, Files Channel 5, Slave Channel 3</li>
+  <li><strong>Knowledge:</strong> Deep Resonance 3, Gang Identification 3, Otaku Tribes 5, 2 others at rating 4</li>
+  <li><strong>Bioware/Cyberware:</strong> Cerebral booster 2, datajack with ASIST converter, encephalon 1, headware memory (300 Mp), math SPU 1</li>
+  <li><strong>Gear:</strong> Lined coat, various complex forms</li>
+</ul>
+<h4 id="researcher">
+  
+  
+    <a href="#researcher" class="anchor-heading" aria-labelledby="researcher"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Researcher
+  
+  
+</h4>
+    
+
+<p><em>(Matrix p.127)</em></p>
+
+<p>An information gatherer and correlator for scientific, corporate or government clients, with unmatched research ability.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B3 Q3 S3 I 6(8) W4 C3 E3.8 R 4(5)</li>
+  <li><strong>INIT:</strong> 4 (5) + 1D6</li>
+  <li><strong>Dice Pools:</strong> Combat 7, Task 1</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 3/1</li>
+  <li><strong>Skills (Active):</strong> Computer 5 (Search Operations 7), Electronics 4, Etiquette 5 (Matrix 7) (Corporate 6), Interrogation 3 (Mental 5), Negotiation 4 (Bribe 6)</li>
+  <li><strong>Knowledge:</strong> Databases 6, 10 others at rating 6</li>
+  <li><strong>Bioware/Cyberware:</strong> Cerebral booster 2, data compactor 4, datajack, encephalon 2, headware memory (75 Mp), mnemonic enhancer 3</li>
+  <li><strong>Gear:</strong> Cyberterminal, various programs</li>
+</ul>
+<h4 id="security-sysop">
+  
+  
+    <a href="#security-sysop" class="anchor-heading" aria-labelledby="security-sysop"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Security Sysop
+  
+  
+</h4>
+    
+
+<p><em>(Matrix pp.127–128)</em></p>
+
+<p>The security chief of a corporate or government host who directs its deckers and IC and sometimes moonlights helping people in.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B3 Q5 S3 I 6(7) W6 C5 E3.6 R 5(6)</li>
+  <li><strong>INIT:</strong> 5 (6) + 1D6, Matrix INIT (pure DNI): 7 (11) + 1D6 (3D6)</li>
+  <li><strong>Dice Pool:</strong> Combat 9, Hacking 5 (10), Task 2</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 3/2</li>
+  <li><strong>Skills (Active):</strong> Computer 6 (Decking 8), Computer B/R 3, Electronics 4, Etiquette 4 (Matrix 6) (Corporate 5), Instruction 2 (Decking 4), Leadership 4, Pistols 4, Small Unit Tactics 4 (Matrix Tactics 6)</li>
+  <li><strong>Knowledge:</strong> Decker Tricks 4, IC profiles 6, Matrix Topography 5, 5 others at rating 5</li>
+  <li><strong>Bioware/Cyberware:</strong> Cerebral booster 1, datajack, encephalon 2, headware memory (150 Mp), math SPU 3</li>
+  <li><strong>Gear:</strong> Transys Highlander cyberdeck, various programs</li>
+</ul>
+<h4 id="software-pirate">
+  
+  
+    <a href="#software-pirate" class="anchor-heading" aria-labelledby="software-pirate"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Software Pirate
+  
+  
+</h4>
+    
+
+<p><em>(Matrix p.128)</em></p>
+
+<p>A code thief who steals, coerces or buys programs and sells the newest software, usually reckless.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B4 Q5 S3 I 6 W6 C4 E2.9 R5 (no bracketed values printed)</li>
+  <li><strong>INIT:</strong> 5 + 3D6</li>
+  <li><strong>Dice Pools:</strong> Combat 8 (the line sits at top of the right column, continuing the Pirate’s block)</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 3/3</li>
+  <li><strong>Skills (Active):</strong> Computer 5 (Programming 9), Computer B/R 2, Electronics 4, Etiquette 2 (Matrix 4), Negotiation 4, Pistols 4, Stealth 4</li>
+  <li><strong>Knowledge:</strong> Corporate Program Designers 4, Data Havens 4, Matrix Programs 8, 5 program design skills at rating 6, 3 others at rating 5</li>
+  <li><strong>Bioware/Cyberware:</strong> Cybereyes (w/camera, display link), datajack w/data lock (rating 8), encephalon 2, headware memory (300 Mp)</li>
+  <li><strong>Gear:</strong> Cyberterminal, data codebreaker 10, data encryption system 8, dataline tap 6, dataline scanner 5, pocket computer w/1,000 Mp memory</li>
+</ul>
+<h4 id="telecommuting-wage-slave">
+  
+  
+    <a href="#telecommuting-wage-slave" class="anchor-heading" aria-labelledby="telecommuting-wage-slave"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Telecommuting Wage Slave
+  
+  
+</h4>
+    
+
+<p><em>(Matrix p.128)</em></p>
+
+<p>A work-from-home corporate employee with only modest stats, useful for corporate information and connections.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B2 Q2 S2 I4 W3 C3 E5.55 R3 (no bracketed values printed)</li>
+  <li><strong>INIT:</strong> 3 + 1D6</li>
+  <li><strong>Dice Pools:</strong> Combat 4</li>
+  <li><strong>Karma Pool/Professional Rating:</strong> 1/1</li>
+  <li><strong>Skills (Active):</strong> Computer 3, Etiquette 2 (Corporate 4), plus any skill required by their job at rating 4</li>
+  <li><strong>Knowledge:</strong> Corporate Politics 2, plus 3 others at rating 3</li>
+  <li><strong>Bioware/Cyberware:</strong> Datajack, headware memory (75 Mp)</li>
+  <li><strong>Gear:</strong> Cyberterminal</li>
+</ul>
+<h3 class="no_toc" id="security-decker-fan-made">
+  
+  
+    <a href="#security-decker-fan-made" class="anchor-heading" aria-labelledby="security-decker-fan-made"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Security Decker (fan-made)
+  
+  
+</h3>
+    
+
+<p><em>MDF opposition · (MDF p.40)</em></p>
+
+<p>A generic corporate security decker for <em>The Matrix Defragged</em>’s rules.</p>
+
+<ul>
+  <li><strong>Attributes:</strong> B 2, Q 3, S 1, C 1, I 4, W 3, E 5.8, M –, R 3 +1d6</li>
+  <li><strong>Dice Pools:</strong> Combat (5), Hacking (6)</li>
+  <li><strong>Skills:</strong> Computer (4), Cybercombat (5), Electronics B/R (2), Etiquette: Matrix (3), Hacking (4), Programming (2), Unarmed Combat (2)</li>
+  <li><strong>Knowledge skills:</strong> Matrix Security Procedures (6)</li>
+  <li><strong>Cyberware:</strong> Datajack</li>
+  <li><strong>Cyberdeck:</strong> Sony CTY-360-D — MPCP 5, FW 2, RESP 1; Memory 2500 Mp; Transfer Rate 50 Mp; Matrix Initiative 3 (5)+2d6</li>
+  <li><strong>Active utilities:</strong> Analyze (5), Attack: M-Overload (5), Jamboree (4), Lock-On (4), System Passcodes (5)</li>
+  <li><strong>Gear:</strong> Ordinary Clothing, Sony CTY-360-D Cyberdeck</li>
+</ul>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top">Back to top</a></p>
+  
+
+  <p class="text-small mb-0">Unofficial fan reference. Shadowrun is a registered trademark of its owners; no challenge to their rights is intended. Page numbers refer to the printed page of each book, not the PDF page.</p>
+
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+
